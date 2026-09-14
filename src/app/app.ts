@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('Alexander-Tito-tp1-progra4-2026-c2');
+  protected readonly title = signal('sistema-de-cine');
 }
