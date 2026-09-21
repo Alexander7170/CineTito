@@ -7,15 +7,55 @@
 # Requesitos funcionales
 
 
-## Sprint 1
+## 21/9 - 26/9
 
-*Sala*
-Los administradores podran crear salas la cual solo deberan indicar el numero de sala.
-Los administradores pueden desactivar salas activarlas o modificarlas.
+*Login*
+Registrarse al sistema como Empleado, administrador o usuario. Los que no se registran son anonimos 
+
+*Administradores*
+Un perfil superior (el superadministrador o dueño) gestiona administradores.
+Puede crear cuentas de administrador, deshabilitarlas o volverlas a habilitar
+
+*Empleados*
+Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
+administradores pueden desactivar salas activarlas o modificarlas.
+
+*Resgistrarse como cliente*
+El cliente puede registrarse y obtener beneficios especiales como el cupon de primera compra, los puntos y la posibilidad de cancelar una compra. 
+ 
 
 *Peliculas*
 Los administradores podran crear peliculas, modificarlas o desactivarlas u activarlas
 Las peliculas contienen nombre, descripcion, portada, formato disponible, idiomas disponibles, calificacion (minimo de edad), genero entre otros datos
+
+*Funcionalidad butacas*
+son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
+La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
+Las ultimas 3 filas, las R, S, T filas son para VIP.
+Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
+El admin gestiona el precio de las butacas VIP.
+Cada tipo de butaca debe estar marcada de forma diferente. 
+
+*Sala*
+Los administradores podran crear salas la cual solo deberan indicar el numero de sala.
+
+*Candy productos*
+El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
+El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
+El administrador puede crear nuevas categorias que luego los productos pueden asociarse.
+
+*Puntos*
+Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
+1 punto equivale a 1 peso abonado con tajeta o con credito pero solo se otorga los puntos cuando la compra fue validad por el empleado, sino se descarta los puntos.
+El dueño define un valor de puntos a cada producto de candy.
+El dueño define un valor de puntos, por formato, a entradas.
+Los puntos no son transmisibles a otros usuarios.
+Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
+
+*Buscador peliculas*
+Los usuarios, en cartelera, podran filtrar las peliculas por: su nombre y/o genero
+
+## 26/9 - 30/9
 
 *Crear Funcion*
 Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
@@ -24,14 +64,6 @@ Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara u
 Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
 No puede haber dos funciones en una sala al mismo tiempo.
 El tiempo minimo entre funciones es de media hora.
-
-
-*Funciones y plantillas de función*
-el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
-para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
-Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
-Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
-Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
 
 *Entradas*
 El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
@@ -42,25 +74,8 @@ Tambien la compra en el sector candy se referencia en esta instancia.
 La compra se valida escaneando el codigo QR o ingresando el codigo.
 La compra solo se puede validar una vez que no puedan hacer la cancelacion de la pelicula, es decir, dos horas antes de la funcion.
 
-*Empleados*
-Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
-    - CRUD BASICO(Crear, modificar, desactivar, getAll, getByID)
-    - Valida codigo QR de compra
-
 *Validar compra*
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
-
-*Resgistrarse como cliente*
-El cliente puede registrarse y obtener beneficios especiales como el cupon de primera compra, los puntos y la posibilidad de cancelar una compra. 
- 
-*Generar PDF de entrada*
-El sistema genera el PDF de la entrada y se lo envia al cliente.
-
-
-*Funcionalidad butacas*
-20 filas numeradas, de la A a la T y en columnas son 4 20 4. La fila J y K son para discapacitados y van en columnas 2 10 2 (Se reconfiguran).
-Las ultimas 3 filas, la R S T son para VIP, el precio lo determina el admin desde el panel.
-Cada tipo de butaca debe estar marcada de forma diferente. 
 
 *Butacas tiempo real*
 Los usuario podran visualizar un mapa de la estructura de las butacas.
@@ -74,27 +89,10 @@ Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las qu
 Una vez que hizo la compa 
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
 
-*Reseña*
-El usuario puede dejar reseñas y una calificacion de 1 a 5 entrellas a cada pelicula pelicula vista.
-Una pelicula se considerara vista cuando el usuario haya comprado la entrada y la haya validado.
-
-*Candy productos*
-El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
-El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
-El administrador puede crear nuevas categorias que luego los productos pueden asociarse.
-
 *Candy compra*
 Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
 que los productos del candy se verifica junto con el codigo QR.
 Los usuarios pueden elige la forma de abono al final de la compra, y alli puede elegir si la compra del candy lo paga con puntos o con otra forma de pago.
-
-
-## Sprint 2
-*Peliculas mas vistas*
-Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas, es decir, con entradas mas vendidas y validadas.
-
-*Buscador peliculas*
-Los usuarios, en cartelera, podran filtrar las peliculas por: su nombre y/o genero
 
 *Resticcion de edad*
 Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es que el cliente esta registrado, que cumpla con la edad requerida para la pelicula.
@@ -102,9 +100,14 @@ Si no cumple la edad, no podra comprar la entradas.
 Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
 Si es un usuario anonimo, tambien se le avisara el limite de edad. 
 
-*Historial de compras*
-Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
-De cada pelicula, podran ver el poster, la calificacion propia y el comentario
+## 30/9 - 04/10
+
+*Funciones y plantillas de función*
+el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
+para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
+Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
+Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
+Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
 
 *Proximas peliculas*
 El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
@@ -153,27 +156,36 @@ El credito solo se puede utilizar en el cine
 El credito gastado tambien reserva puntos para el cliente.
 Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
 
-*Puntos*
-Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
-1 punto equivale a 1 peso abonado con tajeta o con credito pero solo se otorga los puntos cuando la compra fue validad por el empleado, sino se descarta los puntos.
-El dueño define un valor de puntos a cada producto de candy.
-El dueño define un valor de puntos, por formato, a entradas.
-Los puntos no son transmisibles a otros usuarios.
-Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
+## 04/10 - 08/10g
 
-## Sprint 3  
+*Reseña*
+El usuario puede dejar reseñas y una calificacion de 1 a 5 entrellas a cada pelicula pelicula vista.
+Una pelicula se considerara vista cuando el usuario haya comprado la entrada y la haya validado.
+
+*Peliculas mas vistas*
+Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas, es decir, con entradas mas vendidas y validadas.
+
+*Promedio calificacion peliculas*
+Las peliculas deben mostrar un promedio de calificacion visible para el usuario
+
+*Generar PDF de entrada*
+El sistema genera el PDF de la entrada y se lo envia al cliente.
+
+
+*Historial de compras*
+Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
+De cada pelicula, podran ver el poster, la calificacion propia y el comentario
 
 *Informes*
-El admin puede crear informes por dia, indicando cuanto facturaron y cuantas entradas se vendiaron ese dia
+El admin puede crear informes de facturacion por dia, cuantas entradas se vendiaron ese dia
+
+*Exportacion de informes*
+El admin podra exportar el informe de facturacion a PDF y a Excel.
 
 *Log admin*
 El administrador puede ver quien creo una funcion, quien la valido, quien modifico, los cambios de administradores o de empleados, el log .
 El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles del cambio.
-Agregar un log en panel de admin.Que todo quede registrado con fecha y hora, quien creo un precio, quien creo una funcion, quien valido un QR  o quien modifico un precio o una funcion etc
 
-*Funcionalidad grafico estadistico*
+*Grafico estadistico*
 El admin tiene que saber cual las peliculas mas vistas, por semana y por mes y visualizarlo en graficos.
 El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
-
-*Facturar reporte*
-El admin podra exportar el reporte de facturacion a PDF y a Excel.
