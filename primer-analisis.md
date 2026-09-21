@@ -9,140 +9,171 @@
 
 ## Sprint 1
 
+*Sala*
+Los administradores podran crear salas la cual solo deberan indicar el numero de sala.
+Los administradores pueden desactivar salas activarlas o modificarlas.
 
-*CRUD Sala*
-    - CRUD BASICO(Crear, modificar, getAll, getByID)
-    - desactivar sala --> alternativa de eliminar sala
-    - crear butacas --> Metodo harcodeado privado, butacas siempre fijas e iguales entre todas
 *Peliculas*
-    - CRUD BASICO(Crear, modificar, desactivar, getAll, getByID)
+Los administradores podran crear peliculas, modificarlas o desactivarlas u activarlas
+Las peliculas contienen nombre, descripcion, portada, formato disponible, idiomas disponibles, calificacion (minimo de edad), genero entre otros datos
 
-*Funcion*
-    - CRUD BASICO(Crear, modificar, desactivar, getAll, getByID)
-
-*Butaca*
-    - Crear butaca --> Metodo privado lo usa solo la Sala
-    - getByID
-    
-*ButacaFuncion*
-    - CRUD BASICO(Crear, modificar, desactivar, getAll, getByID)
-
-*ProductosCandy*
-    - CRUD BASICO(crear, modificar, eliminar, getAll, getByID)
-    - Admin crea una nueva categoria de producto --> Si ya existe no se puede
-    - Admin elimina la categoria de producto --> Si esta referenciado no se puede
-
-*DetalleCompraCandy*
-    - Cliente agrega un producto
+*Crear Funcion*
+Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
+Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
+Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
+Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
+No puede haber dos funciones en una sala al mismo tiempo.
+El tiempo minimo entre funciones es de media hora.
 
 
-*empleados*
-    - CRUD BASICO(Crear, modificar, desactivar, getAll, getByID)
-    - Valida codigo QR de compra
-    - 
+*Funciones y plantillas de función*
+el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
+para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
+Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
+Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
+Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
 
 *Entradas*
-    - crear Entrada --> con la butaca de la funcion y el precio final
-    - eliminar entrada --> Si la compra se cancela, la entrada se elimina
-Sistema genera una entrada por cada butaca seleccionada en una funcion.
+El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
 
-*Butaca funcion*
+*Compra*
+El cliente podra sacar muchas entradas asociadas a dicha compra. 
+Tambien la compra en el sector candy se referencia en esta instancia.
+La compra se valida escaneando el codigo QR o ingresando el codigo.
+La compra solo se puede validar una vez que no puedan hacer la cancelacion de la pelicula, es decir, dos horas antes de la funcion.
 
-    -
+*Empleados*
+Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
+    - CRUD BASICO(Crear, modificar, desactivar, getAll, getByID)
+    - Valida codigo QR de compra
 
-*Reseña*
-    - CRUD BASICO(crear, modificar, eliminar, getAll, getByID)
-    - get all reseñas de x cliente
-    - get all reseñas de x pelicula
-    - get promedio de calificacion de x pelicula
-    - Regla de negocio: Solo puede crear reseñas si vio la pelicula
-
-*Funcionalidad candy*
-Un sistema de compra de productos del sector candy: pochoclos, bebidas y otras categorias.
-Estos productos se tienen que poder comprar junto con las entradas, con el mismo codigo QR
-
-
-*CRUD Administradores*
-El dueño gestiona administrador. Crea o elimina.
+*Validar compra*
+Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
 
 *Resgistrarse como cliente*
-El cliente puede registrarse. Datos minimos: nombre, apellido, fecha nacimiento, mail, contraseña. 
-
-*Emitir entrada*
-Cliente emite una entrada
-
-*Generar codigo QR*
-El cliente genera un codigo QR luego de comprar la entrada.
-
+El cliente puede registrarse y obtener beneficios especiales como el cupon de primera compra, los puntos y la posibilidad de cancelar una compra. 
+ 
 *Generar PDF de entrada*
-Luego de emitir entrada, los clientes generan un PDF con los datos de la entrada
+El sistema genera el PDF de la entrada y se lo envia al cliente.
 
-
-*Funcionalidad administracion de roles*
-Un rol de administrador que controle: Salas, Funciones, Distribuccion de butacas, productos...
-Un rol de empleado que valide las entradas, escaneado el codigo QRs o solicitando el codigo de la entrada. *Consultar sobre si Candy bar necesita codigo qr propio*
-
-
-*Funcionalidad funciones programadas*
-Administrador puede programar funciones que automaticamente se asignen a una sala, en una hora especifica, en dias especificos de la semana, hasta cierto dia. 
-Validar que no se colapsen funciones
 
 *Funcionalidad butacas*
 20 filas numeradas, de la A a la T y en columnas son 4 20 4. La fila J y K son para discapacitados y van en columnas 2 10 2 (Se reconfiguran).
 Las ultimas 3 filas, la R S T son para VIP, el precio lo determina el admin desde el panel.
 Cada tipo de butaca debe estar marcada de forma diferente. 
 
-*Funcionalidad Butacas tiempo real*
+*Butacas tiempo real*
+Los usuario podran visualizar un mapa de la estructura de las butacas.
+Las butacas se distinguiran por el tipo de butaca, si es VIP, discapacitados o normal
+Las butacas se distinguiran por su estado, si esta ocupado, reservado o disponible
+El sistema le reserva automaticamente butacas al cliente, la cantidad de butacas por el numero de entradas compradas. Preferentemente eligira butacas unidas
+El cliente puede cambiar a otras butacas y verificar disponibilidad antes de reservarlas.
+Si la butaca no esta disponible, entonces la pantalla se actualiza (se actualiza el estado de las butacas), muestra mensaje al usuario indicando que las butacas no estan disponibles y 
+el sistema vuelve a redirigir a las mismas butacas elegidas previavente por el sistema.
+Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las que estaban previamente reservadas por el sistema, estaran de nuevo disponible
+Una vez que hizo la compa 
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
 
+*Reseña*
+El usuario puede dejar reseñas y una calificacion de 1 a 5 entrellas a cada pelicula pelicula vista.
+Una pelicula se considerara vista cuando el usuario haya comprado la entrada y la haya validado.
+
+*Candy productos*
+El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
+El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
+El administrador puede crear nuevas categorias que luego los productos pueden asociarse.
+
+*Candy compra*
+Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
+que los productos del candy se verifica junto con el codigo QR.
+Los usuarios pueden elige la forma de abono al final de la compra, y alli puede elegir si la compra del candy lo paga con puntos o con otra forma de pago.
+
+
 ## Sprint 2
+*Peliculas mas vistas*
+Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas, es decir, con entradas mas vendidas y validadas.
 
-*Funcionalidad proximamente*
-Los usuarios sabran que peliculas se estrenaran, ellos pueden recibir una notificacion en cuanto las entradas a la pelicula este disponible.
+*Buscador peliculas*
+Los usuarios, en cartelera, podran filtrar las peliculas por: su nombre y/o genero
 
-*Funcionalidad Preventa*
-7 dias antes de el estreno de una pelicula, se habilita la preventa. La preventa tiene precios especiales, configurable por X y es por pelicula.
-Esta preventa terminara el dia de estreno de esa pelicula, los precios vuelven a la normalidad.
+*Resticcion de edad*
+Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es que el cliente esta registrado, que cumpla con la edad requerida para la pelicula.
+Si no cumple la edad, no podra comprar la entradas.
+Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
+Si es un usuario anonimo, tambien se le avisara el limite de edad. 
 
-*Funcionalidad Filtrar peliculas por ventas*
-tener y mostrar las 3 peliculas mas vendidas en pagina principal
+*Historial de compras*
+Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
+De cada pelicula, podran ver el poster, la calificacion propia y el comentario
 
-*Funcionalidad buscador peliculas*
-Un buscador que filtre peliculas por su nombre, tambien poder filtrar por su genero
+*Proximas peliculas*
+El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
+a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
+Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no estara en la seccion de "Proximamente"
 
-*Funcionalidad Resticcion de edad*
-Verificar que el cliente que compre la entrada cumpla con el minimo de edad de la peli que ve y avisar siempre el limite de edad al momento de comprar la peli.
+*Suscripcion a peliculas proximas*
+Los usuarios pueden suscribirse a peliculas que se extrenaran proximamente. 
+Los usuario recibiran notificaion en cuento la peli este disponible entradas a una funcion con esa peli
+Los usuarios pueden ver a que peliculas estan suscritos.
+Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
 
-*Funcionalidad Mis peliculas*
-Pantalla donde los clientes visualizan el historial de peliculas compradas y vistas. Podran ver de cada pelicula, el poster, la calificacion propia y el comentario.
+*Preventa*
+La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
+El admin configura preventa por pelicula y formato.
+La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
+La preventa se puede comprar con puntos pero el admin no administra puntos especificos para esa pelicula en preventa, toma el valor por defecto del formato de dicha pelicula
+Un usuario registrado puede cancelar la entrada si compro en epoca de preventa y recibir el credito por la plata gastada.
+La entrada en preventa puede usarse en combos disponibles.
+La preventa acepta cupones.
+La compra en preventa reserva puntos.
 
-*Funcionalidad sistema cupones*
-Un sistema de cupones que afecten a los clientes que hacen su primero compra  tambien cupones para los mayores de 50 años.
-Los cupones son configurables, en cuanto a su porcentaje de descuento.
+*cupones*
+Los cupones son descuentos que se aplican al precio final de una compra, ya sea combo o cualquier entrada, solo de clientes registrados.
+Existen dos tipos de cupones, el que se aplica en la primera compra del cliente y a los clientes mayores de 50 años.
+Los cupones no son acumulables, es decir, se elige un solo cupon de los disponibles
+Los cupones no son reembolsables, es decir, se consume al aplicarlo, no vuelve al cancelar.
+Si la compra es 100% con puntos, el cupón no puede aplicarse. En compras mixtas, el cupón descuenta sobre la parte abonada con credito o tarjeta.
+El administrador puede modificar cupones.
 
-*Funcionalidad Combos Especiales*
-El admin puede crear y configurar combos especiales, como entrada + pochocolos + bebidas y aparecen en destacados en pagina de compra.
+*Combos*
+El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. Puede modificar el combo o desactivarlo. 
+Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
+Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
+Aparecen en pantalla principal
 
-*Funcionalidad cancelar entrada*
-Una compra puede ser cancelada hasta 2 horas antes de la funcion. El dinero no se devuelve, sino que se usa como "credito" para futuras compras.
-El credito debe aparecer en su perfil, se puede usar con otros metodos de pago. 
+*cancelar entrada*
+Una entrada puede ser cancelada 2 horas antes de inicio de funcion, y se da una forma de devolucion dependiendo la forma de abono.
+La entrada no puede ser validada antes de 2 horas de inico de funcion para evitar la validacion de entrada, que registra los puntos, y que luego intenten cancelar la funcion.
+Si abono con tarjeta o con credito, se devolvera en forma de credito equivalente a lo abonado con tarjeta o credito.
+Si abono con puntos, se devolver los puntos usados al usuario.
+Los puntos que el usuario iba a recibir por la compra, si abono con tarjeta o credito, se descartaran.
 
-*Funcionalidad Fidelizacion*
+*credito*
+El credito solo se puede utilizar en el cine
+El credito gastado tambien reserva puntos para el cliente.
+Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
+
+*Puntos*
 Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
-Cada peso gastado equivale a 1 punto, el dueño puede configurar el valor en puntos a las entradas y a los productos del candy bar.
-El cliente puede ver los puntos acumulados y el historial de canjes pero no puede transmitir puntos a otros.
-
+1 punto equivale a 1 peso abonado con tajeta o con credito pero solo se otorga los puntos cuando la compra fue validad por el empleado, sino se descarta los puntos.
+El dueño define un valor de puntos a cada producto de candy.
+El dueño define un valor de puntos, por formato, a entradas.
+Los puntos no son transmisibles a otros usuarios.
+Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
 
 ## Sprint 3  
 
-*Funcionalidad informes*
-El admin  puede crear informes por dia, indicando cuanto facturaron y cuantas entradas se vendiaron ese dia
+*Informes*
+El admin puede crear informes por dia, indicando cuanto facturaron y cuantas entradas se vendiaron ese dia
 
-*Funcionalidad log admin*
-Agregar un log en panel de admin. Que todo quede registrado con fecha y hora, quien creo un precio, quien creo una funcion, quien valido un QR  o quien modifico un precio o una funcion etc
+*Log admin*
+El administrador puede ver quien creo una funcion, quien la valido, quien modifico, los cambios de administradores o de empleados, el log .
+El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles del cambio.
+Agregar un log en panel de admin.Que todo quede registrado con fecha y hora, quien creo un precio, quien creo una funcion, quien valido un QR  o quien modifico un precio o una funcion etc
 
 *Funcionalidad grafico estadistico*
-El admin tiene que poder ver un grafico de las peliculas mas vistas, por semana y por mes, y cual es el producto del candy bar que mas se vende
+El admin tiene que saber cual las peliculas mas vistas, por semana y por mes y visualizarlo en graficos.
+El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
 
-*Funcionalidad facturar reporte*
+*Facturar reporte*
 El admin podra exportar el reporte de facturacion a PDF y a Excel.
