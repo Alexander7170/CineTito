@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "Alexander-Tito-tp1-progra4-2026-c2": {
+    "sistema-de-cine": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Alexander-Tito-tp1-progra4-2026-c2:build:production"
+              "buildTarget": "sistema-de-cine:build:production"
             },
             "development": {
-              "buildTarget": "Alexander-Tito-tp1-progra4-2026-c2:build:development"
+              "buildTarget": "sistema-de-cine:build:development"
             }
           },
           "defaultConfiguration": "development"
