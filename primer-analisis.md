@@ -23,10 +23,8 @@ administradores pueden desactivar salas activarlas o modificarlas.
 *Resgistrarse como cliente*
 El cliente puede registrarse y obtener beneficios especiales como el cupon de primera compra, los puntos y la posibilidad de cancelar una compra. 
  
-
 *Peliculas*
 Los administradores podran crear peliculas, modificarlas o desactivarlas u activarlas
-Las peliculas contienen nombre, descripcion, portada, formato disponible, idiomas disponibles, calificacion (minimo de edad), genero entre otros datos
 
 *Funcionalidad butacas*
 son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
@@ -38,11 +36,11 @@ Cada tipo de butaca debe estar marcada de forma diferente.
 
 *Sala*
 Los administradores podran crear salas la cual solo deberan indicar el numero de sala.
+Las salas pueden ser desactivadas y activadas, siempre y cuando no haya ninguna funcion encima.
 
 *Candy productos*
 El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
 El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
-El administrador puede crear nuevas categorias que luego los productos pueden asociarse.
 
 *Puntos*
 Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
@@ -170,7 +168,6 @@ Las peliculas deben mostrar un promedio de calificacion visible para el usuario
 
 *Generar PDF de entrada*
 El sistema genera el PDF de la entrada y se lo envia al cliente.
-
 
 *Historial de compras*
 Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
