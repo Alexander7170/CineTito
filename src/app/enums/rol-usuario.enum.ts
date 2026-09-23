@@ -1,4 +1,4 @@
-export enum RolUsuario {
+export enum RolUsuarioEnum {
     ANONIMO,
     CLIENTE,
     ADMINISTRADOR,

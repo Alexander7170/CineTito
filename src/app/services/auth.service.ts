@@ -1,18 +1,16 @@
 import { Service, inject, signal, WritableSignal} from '@angular/core';
-import { Supabase } from './supabase';
+import { SupabaseService } from './supabase.service';
 import { Router } from '@angular/router';
-import { IUsuarioLogin } from '../interfaces/IUsuarioLogin';
-import { Session, User } from '@supabase/supabase-js';
+import { UsuarioLoginModel } from '../models/usuario-login.model';
+import { User } from '@supabase/supabase-js';
 @Service()
-export class Auth {
-
-private supabaseS = inject(Supabase);
+export class AuthService {
 private routerS = inject(Router);
-
+private auth =  inject(SupabaseService).Auth;
 public usuarioActual: WritableSignal< User| null> = signal(null);
 
 constructor() {
-    this.supabaseS.Supabase.auth.onAuthStateChange((event, session) => {
+    this.auth.onAuthStateChange((event, session) => {
         if (session?.user) {
             this.usuarioActual.set(session.user);
             this.routerS.navigateByUrl('/home');
@@ -24,16 +22,16 @@ constructor() {
     }); 
 }
 
-public async registrar(usuarioLogin: IUsuarioLogin) {
-    const respuesta = await this.supabaseS.Supabase.auth.signUp({
+public async registrar(usuarioLogin: UsuarioLoginModel) {
+    const respuesta = await this.auth.signUp({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia
     });
     console.log(respuesta);
 }
 
-async loguear(usuarioLogin: IUsuarioLogin) {
-    const { data, error } = await this.supabaseS.Supabase.auth.signInWithPassword({
+async loguear(usuarioLogin: UsuarioLoginModel) {
+    const { data, error } = await this.auth.signInWithPassword({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia,
     });
@@ -41,7 +39,7 @@ async loguear(usuarioLogin: IUsuarioLogin) {
 }
 
 async cerrarSesion() {
-    const { error } = await this.supabaseS.Supabase.auth.signOut();
+    const { error } = await this.auth.signOut();
 }
 
 }

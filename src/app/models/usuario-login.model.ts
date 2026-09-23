@@ -1,5 +1,5 @@
 
-export interface IUsuarioLogin {
+export interface UsuarioLoginModel {
     mail: string,
     contrasenia: string
 }
