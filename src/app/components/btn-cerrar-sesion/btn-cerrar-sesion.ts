@@ -3,9 +3,9 @@ import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [],
-  selector: 'app-cerrar-sesion',
-  styleUrl: './cerrar-sesion.scss',
-  templateUrl: './cerrar-sesion.html',
+  selector: 'app-btn-cerrar-sesion',
+  styleUrl: './btn-cerrar-sesion.scss',
+  templateUrl: './btn-cerrar-sesion.html',
 })
 export class CerrarSesion {
 
