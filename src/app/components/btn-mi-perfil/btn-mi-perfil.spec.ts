@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CerrarSesion } from './cerrar-sesion';
+import { BtnMiPerfil } from './btn-mi-perfil';
 
-describe('CerrarSesion', () => {
-  let component: CerrarSesion;
-  let fixture: ComponentFixture<CerrarSesion>;
+describe('BtnMiPerfil', () => {
+  let component: BtnMiPerfil;
+  let fixture: ComponentFixture<BtnMiPerfil>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CerrarSesion],
+      imports: [BtnMiPerfil],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CerrarSesion);
+    fixture = TestBed.createComponent(BtnMiPerfil);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
