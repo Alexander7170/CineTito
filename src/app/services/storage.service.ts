@@ -3,7 +3,7 @@ import { SupabaseService } from './supabase.service';
 import { environment } from '../../environments/environment';
 @Service()
 export class StorageService {
-    private storage = inject(SupabaseService).Storage
+    private storage = inject(SupabaseService).storage
     
 async subirArchivo(file: File): Promise<string | null> {
     // El date.now puede producir que se creen imagenes con el mismo nombre y se sobreescriban

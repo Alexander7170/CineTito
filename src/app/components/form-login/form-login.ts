@@ -4,11 +4,11 @@ import { AuthService } from '../../services/auth.service';
 import { UsuarioLoginModel } from '../../models/usuario-login.model';
 @Component({
   imports: [ReactiveFormsModule],
-  selector: 'app-login',
-  styleUrl: './login.scss',
-  templateUrl: './login.html',
+  selector: 'app-form-login',
+  styleUrl: './form-login.scss',
+  templateUrl: './form-login.html',
 })
-export class Login {
+export class FormLogin {
 
   private authService = inject(AuthService);
   private formBuilder: FormBuilder = inject(FormBuilder);

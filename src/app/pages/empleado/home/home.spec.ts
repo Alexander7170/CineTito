@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CerrarSesion } from './cerrar-sesion';
+import { Home } from './home';
 
-describe('CerrarSesion', () => {
-  let component: CerrarSesion;
-  let fixture: ComponentFixture<CerrarSesion>;
+describe('Home', () => {
+  let component: Home;
+  let fixture: ComponentFixture<Home>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CerrarSesion],
+      imports: [Home],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CerrarSesion);
+    fixture = TestBed.createComponent(Home);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

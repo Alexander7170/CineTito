@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Login } from './login';
+import { BtnMiPerfil } from './btn-mi-perfil';
 
-describe('Login', () => {
-  let component: Login;
-  let fixture: ComponentFixture<Login>;
+describe('BtnMiPerfil', () => {
+  let component: BtnMiPerfil;
+  let fixture: ComponentFixture<BtnMiPerfil>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Login],
+      imports: [BtnMiPerfil],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Login);
+    fixture = TestBed.createComponent(BtnMiPerfil);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

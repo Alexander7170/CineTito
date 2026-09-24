@@ -2,9 +2,9 @@ import { Component} from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-sala-page',
-  styleUrl: './sala.page.scss',
-  templateUrl: './sala.page.html',
+  selector: 'app-sala',
+  styleUrl: './sala.scss',
+  templateUrl: './sala.html',
 })
 export class Sala {
 
