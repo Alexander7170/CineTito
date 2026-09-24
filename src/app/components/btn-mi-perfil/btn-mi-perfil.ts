@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './btn-mi-perfil.scss',
   templateUrl: './btn-mi-perfil.html',
 })
-export class BtnMiPerfil {}
+export class BtnMiPerfil {
+
+}
