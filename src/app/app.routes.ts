@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { tipoLoginGuard } from './guards/tipo-login-guard';
+import { esRolUsuarioGuard } from './guards/es-rol-usuario-guard';
+import { RolUsuarioEnum } from './enums/rol-usuario.enum';
 export const routes: Routes = [
     {
         path: "sala",
@@ -11,6 +12,8 @@ export const routes: Routes = [
     },
     {
         path:"admin",
+        data:{rolPermitido: RolUsuarioEnum.ADMINISTRADOR},
+        canActivate: [esRolUsuarioGuard],
         children:[
             {
                 path:"home",
@@ -20,6 +23,8 @@ export const routes: Routes = [
     },
     {
         path:"empleado",
+        data:{rolPermitido: RolUsuarioEnum.EMPLEADO},
+        canActivate: [esRolUsuarioGuard],
         children:[
             {
                 path:"home",
@@ -29,16 +34,19 @@ export const routes: Routes = [
     },
     {
         path:"cliente",
+        data:{rolPermitido: RolUsuarioEnum.CLIENTE},
+        canActivate: [esRolUsuarioGuard],
         children:[
             {
                 path:"home",
                 loadComponent:()=>import("./pages/cliente/home/home").then(m=>m.Home)
             }
         ]
-    },
+    }, 
     {
         path:"anonimo",
-        canActivate:[tipoLoginGuard],
+        data:{rolPermitido: RolUsuarioEnum.ANONIMO},
+        canActivate:[esRolUsuarioGuard],
         children:[
             {
                 path:"home",

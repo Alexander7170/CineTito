@@ -1,46 +1,69 @@
 import { Service, inject, signal, WritableSignal} from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { UsuarioLoginModel } from '../models/usuario-login.model';
-import { User } from '@supabase/supabase-js';
 import { NavegacionService } from './navegacion.service';
 import { UsuarioService } from './usuario.service';
+import { UsuarioLoginModel } from '../models/usuario-login.model';
+import { RolUsuarioEnum } from '../enums/rol-usuario.enum';
 @Service()
 export class AuthService {
+
 private navegacionService = inject(NavegacionService);
+private usuarioService = inject(UsuarioService);
 private auth =  inject(SupabaseService).auth;
-public usuarioActual: WritableSignal< User| null> = signal(null);
+private idUsuarioActual: WritableSignal<string|null> = signal(null);
+
 constructor() {
+    /* Solo setea el usuario actual si hay sesion o no, no redirige al home */
     this.auth.onAuthStateChange((event, session) => {
         if (session?.user) {
-            this.usuarioActual.set(session.user);
-            this.navegacionService.navegarAHomePorId(session.user.id);
+            this.idUsuarioActual.set(session.user.id);
         }
         else {
-            this.usuarioActual.set(null);
-            this.navegacionService.navegarAHomePorId(null);
+            this.idUsuarioActual.set(null);
         }
     }); 
 }
 
 public async registrar(usuarioLogin: UsuarioLoginModel):Promise<void>{
-    const respuesta = await this.auth.signUp({
+    const {data, error} = await this.auth.signUp({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia
     });
-    console.log(respuesta);
+    if(error){
+        console.log(error);
+    }
+    this.idUsuarioActual.set(data.user!.id);
+    this.navegacionService.navegarAHome(await this.rolDelUsuario());
 }
 
-async loguear(usuarioLogin: UsuarioLoginModel):Promise<void> {
+public async loguear(usuarioLogin: UsuarioLoginModel):Promise<void> {
     const { data, error } = await this.auth.signInWithPassword({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia,
     });
-    console.log(data, error);
+    
+    if(error){
+        console.log(error);
+    }
+    this.idUsuarioActual.set(data.user!.id);
+    this.navegacionService.navegarAHome(await this.rolDelUsuario());
 }
 
-async cerrarSesion():Promise<void>{
+public async cerrarSesion():Promise<void>{
     const { error } = await this.auth.signOut();
-    console.log("Cerro sesion")
+    this.idUsuarioActual.set(null);
+    this.navegacionService.navegarAHome(await this.rolDelUsuario())
+}
+
+/* Con este metodo solo expongo el rol del usuario, no al usuario en si. */
+
+public async rolDelUsuario():Promise<RolUsuarioEnum>{
+    const { data: { session }, error } = await this.auth.getSession();
+    if(!session?.user){
+        return RolUsuarioEnum.ANONIMO;
+    }
+    const usuarioRegistrado = await this.usuarioService.getUsuarioPorId(session.user.id);
+    return usuarioRegistrado.rol;
 }
 
 }
