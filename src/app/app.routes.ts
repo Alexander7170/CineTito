@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { esRolUsuarioGuard } from './guards/es-rol-usuario-guard';
 import { RolUsuarioEnum } from './enums/rol-usuario.enum';
+import { estaLogueadoGuard } from './guards/esta-logueado-guard';
 export const routes: Routes = [
     {
         path: "sala",
@@ -53,6 +54,12 @@ export const routes: Routes = [
                 loadComponent:()=>import("./pages/anonimo/home/home").then(m=>m.Home)
             }
         ]
+    },
+    {
+        path:"perfil",
+        data:{rolNoPermitido: RolUsuarioEnum.ANONIMO},
+        canActivate:[estaLogueadoGuard],
+        loadComponent: ()=>import("./pages/perfil/perfil").then(m =>m.Perfil)
     },
     {
         path: "**",

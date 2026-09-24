@@ -7,5 +7,8 @@ import { Component } from '@angular/core';
   templateUrl: './btn-mi-perfil.html',
 })
 export class BtnMiPerfil {
-
+  
+  public irAPerfil(){
+    
+  }
 }

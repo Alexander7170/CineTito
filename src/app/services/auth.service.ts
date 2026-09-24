@@ -59,7 +59,7 @@ public async cerrarSesion():Promise<void>{
     
 }
 
-/* Con este metodo solo expongo el rol del usuario, no al usuario en si. */
+/* Con este metodo solo expongo el rol del usuario, no al usuario en si.*/
 
 public async rolDelUsuario():Promise<RolUsuarioEnum>{
     const { data: { session }, error } = await this.auth.getSession();
