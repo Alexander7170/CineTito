@@ -2,11 +2,13 @@
 
 <form (ngSubmit)="enviar()" [formGroup]="formulario">
     <label for="email"> Correo electronico</label>
-    <input id="email"type="email" formControlName="email" placeholder="cine@gmail.com">
+    <input id="email"type="email" formControlName="mail" placeholder="cine@gmail.com">
 
     <label for="password">Contraseña</label>
-    <input id="password" type="password" formControlName="password" placeholder="****">
+    <input id="password" type="password" formControlName="contrasenia" placeholder="****">
     <input type="submit">
 </form>
+
+<app-accesos-rapidos (accesoRapido)="clickAccesoRapido($event)"></app-accesos-rapidos>
 
 
