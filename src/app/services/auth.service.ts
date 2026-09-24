@@ -51,8 +51,12 @@ public async loguear(usuarioLogin: UsuarioLoginModel):Promise<void> {
 
 public async cerrarSesion():Promise<void>{
     const { error } = await this.auth.signOut();
+    if(error){
+        console.log(error);
+    }
     this.idUsuarioActual.set(null);
     this.navegacionService.navegarAHome(await this.rolDelUsuario())
+    
 }
 
 /* Con este metodo solo expongo el rol del usuario, no al usuario en si. */
