@@ -7,12 +7,12 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './btn-cerrar-sesion.scss',
   templateUrl: './btn-cerrar-sesion.html',
 })
-export class CerrarSesion {
+export class BtnCerrarSesion {
 
   private authService = inject(AuthService);
 
-  protected cerrarSesion(){
-    this.authService.cerrarSesion();
+  protected async cerrarSesion(){
+    await this.authService.cerrarSesion();
   }
   
 }

@@ -15,12 +15,16 @@ public get Supabase(): SupabaseClient{
     return this.supabase;
 }
 
-public get Auth(){
+public get auth(){
     return this.supabase.auth;
 }
 
-public get Storage(){
+public get storage(){
     return this.supabase.storage;
+}
+
+public get tablaUsuarios(){
+    return this.supabase.from("usuarios");
 }
 
 }

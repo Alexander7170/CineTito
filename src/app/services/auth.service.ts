@@ -1,23 +1,23 @@
 import { Service, inject, signal, WritableSignal} from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { Router } from '@angular/router';
 import { UsuarioLoginModel } from '../models/usuario-login.model';
 import { User } from '@supabase/supabase-js';
+import { NavegacionService } from './navegacion.service';
+import { UsuarioService } from './usuario.service';
 @Service()
 export class AuthService {
-private routerS = inject(Router);
-private auth =  inject(SupabaseService).Auth;
+private navegacionService = inject(NavegacionService);
+private auth =  inject(SupabaseService).auth;
 public usuarioActual: WritableSignal< User| null> = signal(null);
-
 constructor() {
     this.auth.onAuthStateChange((event, session) => {
         if (session?.user) {
             this.usuarioActual.set(session.user);
-            this.routerS.navigateByUrl('/sala');
+            this.navegacionService.navegarAHomePorId(session.user.id);
         }
         else {
             this.usuarioActual.set(null);
-            this.routerS.navigateByUrl('/login');
+            this.navegacionService.navegarAHomePorId(null);
         }
     }); 
 }
@@ -40,6 +40,7 @@ async loguear(usuarioLogin: UsuarioLoginModel):Promise<void> {
 
 async cerrarSesion():Promise<void>{
     const { error } = await this.auth.signOut();
+    console.log("Cerro sesion")
 }
 
 }

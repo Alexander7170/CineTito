@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { BtnCerrarSesion } from '../../../components/btn-cerrar-sesion/btn-cerrar-sesion';
 
 @Component({
-  imports: [],
+  imports: [BtnCerrarSesion],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
