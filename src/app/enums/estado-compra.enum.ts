@@ -1,1 +1,7 @@
-export enum EstadoCompraEnum {}
+export enum EstadoCompraEnum {
+    PENDIENTE = "PENDIENTE",
+    ABONADA = "ABONADA",
+    VALIDADA = "VALIDADA",
+    CANCELADA = "CANCELADA",
+    EXPIRADA = "EXPIRADA"
+}

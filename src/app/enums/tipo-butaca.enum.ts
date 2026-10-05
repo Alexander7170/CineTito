@@ -1,1 +1,5 @@
-export enum TipoButacaEnum {}
+export enum TipoButacaEnum {
+    ESTANDAR = "ESTANDAR",
+    VIP = "VIP",
+    DISCAPACITADOS = "DISCAPACITADOS"
+}

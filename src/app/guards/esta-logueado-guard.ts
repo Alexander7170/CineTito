@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { AuthService } from '../services/supabase/auth.service';
 import { NavegacionService } from '../services/navegacion.service';
 export const estaLogueadoGuard: CanActivateFn = async(route, state) => {
   const navegacionService = inject(NavegacionService);

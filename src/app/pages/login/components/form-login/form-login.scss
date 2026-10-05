@@ -1,0 +1,15 @@
+form{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px 20px;
+}
+
+label{
+    font-size: 0.9rem;
+}
+
+button{
+    grid-column: 2;
+    justify-self: start;
+}

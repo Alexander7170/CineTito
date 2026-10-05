@@ -1,0 +1,24 @@
+main{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 16px;
+}
+
+.logo{
+    align-self: flex-start;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+app-form-login{
+    width: min(460px, 100%);
+}
+
+app-accesos-rapidos{
+    width: min(640px, 100%);
+}
