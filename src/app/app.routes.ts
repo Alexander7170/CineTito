@@ -11,12 +11,8 @@ export const routes: Routes = [
         path:"administrador",
         data:{rolesPermitidos: [RolUsuarioEnum.ADMINISTRADOR]},
         canActivate: [esRolUsuarioGuard],
-        children:[
-            {
-                path:"home",
-                loadComponent:()=>import("./pages/administrador/home/home").then(m=>m.Home)
-            }
-        ]
+        loadComponent: ()=>import("./pages/administrador/administrador").then(m=>m.Administrador),
+        loadChildren: ()=>import ("./pages/administrador/administrador.routes").then(m=>m.RUTAS_ADMINISTRADOR)
     },
     {
         path:"empleado",

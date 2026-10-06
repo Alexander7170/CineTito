@@ -1,8 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { PeliculaModel } from '../../models/pelicula.model';
 import { SupabaseService } from '../supabase/supabase.service';
-import { TipoFormatoEnum } from '../../enums/tipo-formato.enum';
-import { GeneroPeliculaEnum } from '../../enums/genero-pelicula.enum';
 import { PeliculaGeneroService } from './pelicula-genero.service';
 import { PeliculaFormatoService } from './pelicula-formato.service';
 import { PeliculaIdiomaService } from './pelicula-idioma.service';
@@ -40,20 +38,26 @@ export class PeliculaService {
 
         // Inserto primero la imagen y reemplazo el resulto al pelicula.url_img
         pelicula.url_img = await this.storageS.subirPosterPelicula(poster);
-        
+
         const {generos, idiomas, formatos, ...datosTablaPeliculas} = pelicula;
-        const {data, error} = await this.tablaPeliculas.insert(datosTablaPeliculas);
+
+        const {data, error} = await this.tablaPeliculas.insert(datosTablaPeliculas).select("id").single();
+        console.log("Pelicula insertada correctamente");
         if(error){
             console.error(error.message);
             return;
         }
         if (!data){
-            console.log("No se hizo ninguna insercion");
+            console.error("No se hizo ninguna insercion");
             return;
         }
-        await this.peliculaFormatoS.insert(pelicula.id, formatos);
-        await this.peliculaGeneroS.insert(pelicula.id, generos);
-        await this.peliculaIdiomaS.insert(pelicula.id, idiomas);
+
+        pelicula.id = data.id;
+        
+        await this.peliculaFormatoS.insert(data.id, formatos);
+        await this.peliculaGeneroS.insert(data.id, generos);
+        await this.peliculaIdiomaS.insert(data.id, idiomas);
+    
     }
 
     public async desactivar(){

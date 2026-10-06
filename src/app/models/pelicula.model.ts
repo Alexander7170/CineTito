@@ -4,12 +4,12 @@ import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
 
 export interface PeliculaModel {
-    id: string,
+    id?: string,
     nombre: string,
     sinopsis: string,
     duracion: number,
     clasificacion: ClasificacionPeliculasEnum
-    url_img: string|null,
+    url_img?: string,
     esta_oculto: boolean,
     fecha_estreno: string,
     generos: GeneroPeliculaEnum[],

@@ -9,6 +9,11 @@ export class PeliculaFormatoService {
     private readonly tablaPeliculaFormato = inject(SupabaseService).tablaPeliculaFormato;
 
     public async insert(idPelicula:string, formatos:TipoFormatoEnum[]):Promise<void>{
+        
+        if(!idPelicula || !formatos){
+            console.error(`parametros incorrectos`)
+        }
+
         const datosInserciones:PeliculaFormatoModel[] = formatos.map((item) =>(
             {
                 id_pelicula: idPelicula,
@@ -19,10 +24,7 @@ export class PeliculaFormatoService {
         const {data, error} = await this.tablaPeliculaFormato.insert(datosInserciones);
         if(error){
             console.error(error.message);
+            return;
         }
-        if(!data){
-            console.error("No se hizo ninguna insercion")
-        }
-
     }
 }

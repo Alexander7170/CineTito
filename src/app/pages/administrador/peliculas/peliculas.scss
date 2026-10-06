@@ -1,0 +1,16 @@
+.container-peliculas{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 20px;
+    .container-navegacion{
+        display: flex;
+        flex-flow: row wrap;
+        gap:40px;
+    }
+    button{
+        padding: 10px 60px;
+    }
+
+}
+

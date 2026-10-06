@@ -12,6 +12,7 @@ export class FormLogin {
 
   private authService = inject(AuthService);
   private formBuilder: FormBuilder = inject(FormBuilder);
+  
   protected formulario = this.formBuilder.group({
     mail:["", [Validators.required, Validators.email]],
     contrasenia:["", Validators.required]

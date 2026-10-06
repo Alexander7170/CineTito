@@ -29,7 +29,7 @@ public get tablaPeliculaFormato(){
     return this.supabase.from("pelicula_formatos");
 };
 public get tablePeliculaIdiomas(){
-    return this.supabase.from("peliculas_idiomas");
+    return this.supabase.from("pelicula_idiomas");
 };
 public getFormatos(){
     return this.supabase.from("formatos");

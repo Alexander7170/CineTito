@@ -2,6 +2,10 @@ import { Routes } from "@angular/router";
 
 export const RUTAS_ADMINISTRADOR: Routes =[
     {
+                path:"home",
+                loadComponent:()=>import("./home/home").then(m=>m.Home)
+    },
+    {
         path: "peliculas",
         loadComponent: () => import("./peliculas/peliculas").then(m=>m.Peliculas),
         children: [
@@ -10,9 +14,10 @@ export const RUTAS_ADMINISTRADOR: Routes =[
                 loadComponent: () => import("./peliculas/creacion-pelicula/creacion-pelicula").then(m=>m.CreacionPelicula),
             },
             {
-                path: "lista",
+                path: "",
                 loadComponent: () => import("./peliculas/lista-pelicula/lista-pelicula").then(m=>m.ListaPelicula),
-            }
+            },
+            
         ]
     },
     {

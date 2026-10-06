@@ -1,1 +1,18 @@
-<p>administrador works!</p>
+<div class="divididor">
+
+<nav>
+    <app-btn-nav-home></app-btn-nav-home>
+    <button class="btn-nav" (click)="irAPeliculas()">PELICULAS</button>
+    <button class="btn-nav" (click)="irAFunciones()" > FUNCIONES</button>
+    <button class="btn-nav" (click)="irAEmpleados()"> EMPLEADOS </button>
+    <button class="btn-nav" (click)="irACandyBar()"> CANDY BAR</button>
+</nav>
+<div class="contenedor">
+    <router-outlet></router-outlet>
+</div>
+</div>
+
+
+
+
+

@@ -17,9 +17,7 @@ export class PeliculaIdiomaService {
         const {data, error} = await this.tablaPeliculaIdioma.insert(datosInserciones);
         if(error){
             console.error(error.message);
-        }
-        if(!data){
-            console.log("No se hizo ninguna insercion");
+            return;
         }
     }
 
