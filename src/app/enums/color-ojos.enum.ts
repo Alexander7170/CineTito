@@ -1,4 +1,4 @@
-export enum ColorOjos{
+export enum ColorOjosEnum{
     MARRON = "MARRON",
     ROJO = "ROJO",
     AZUL = "AZUL",

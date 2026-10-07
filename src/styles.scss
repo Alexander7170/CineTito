@@ -141,7 +141,7 @@ input {
   }
 }
 
-.card {
+.tito-card {
   background-color: var(--card-bg);
   color: var(--card-color);
   border: 1px solid var(--card-borde);
@@ -149,7 +149,7 @@ input {
   padding: 24px;
 }
 
-.btn {
+.tito-btn {
   background-color: var(--btn-bg);
   color: var(--btn-color);
   border: 1px solid var(--btn-borde);
@@ -164,8 +164,8 @@ input {
   }
 }
 
-.btn-nav {
-  @extend .btn;
+.tito-btn-nav {
+  @extend .tito-btn;
   background-color: var(--btn-nav-bg);
   color: var(--btn-nav-color);
   border-color: var(--btn-nav-borde);
@@ -180,13 +180,13 @@ input {
     color: var(--btn-nav-hover-color);
   }
   // routerLinkActive agrega esta clase al link de la ruta actual
-  &.activo {
+  &.tito-activo {
     border-color: var(--btn-nav-activo-borde);
   }
 }
 
-.btn-primario {
-  @extend .btn;
+.tito-btn-primario {
+  @extend .tito-btn;
   background-color: var(--btn-primario-bg);
   color: var(--btn-primario-color);
   border-color: var(--btn-primario-borde);
@@ -198,8 +198,8 @@ input {
   }
 }
 
-.btn-secundario {
-  @extend .btn;
+.tito-btn-secundario {
+  @extend .tito-btn;
   background-color: var(--btn-secundario-bg);
   color: var(--btn-secundario-color);
   border-color: var(--btn-secundario-borde);
@@ -211,8 +211,8 @@ input {
   }
 }
 
-.btn-peligro {
-  @extend .btn;
+.tito-btn-peligro {
+  @extend .tito-btn;
   background-color: var(--btn-peligro-bg);
   color: var(--btn-peligro-color);
   border-color: var(--btn-peligro-borde);

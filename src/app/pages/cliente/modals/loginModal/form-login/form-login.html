@@ -1,16 +1,16 @@
-<form class="card" (ngSubmit)="enviar()" [formGroup]="formulario">
+<form class="tito-card" (ngSubmit)="enviar()" [formGroup]="formulario">
 
     <input id="email" type="email" formControlName="mail" placeholder="correo electronico">
     <input id="password" type="password" formControlName="contrasenia" placeholder="Contrasenia">
 
-    <button class="btn-primario" type="submit" [disabled]="formulario.invalid">Iniciar sesión</button>
+    <button class="tito-btn-primario" type="submit" [disabled]="formulario.invalid">Iniciar sesión</button>
 </form>
 
 <section class="accesos-rapidos">
     <h2>Accesos rapidos</h2>
     <div class="botones">
-        <button class="btn-secundario" (click)="accederComoAdmin()" >Administrador</button>
-        <button class="btn-secundario" (click)="accederComoCliente()" >Cliente</button>
-        <button class="btn-secundario" (click)="accederComoEmpleado()" >Empleado</button>
+        <button class="tito-btn-secundario" (click)="accederComoAdmin()" >Administrador</button>
+        <button class="tito-btn-secundario" (click)="accederComoCliente()" >Cliente</button>
+        <button class="tito-btn-secundario" (click)="accederComoEmpleado()" >Empleado</button>
     </div>
 </section>
