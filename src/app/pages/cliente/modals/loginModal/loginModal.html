@@ -1,0 +1,13 @@
+<div class="container-login">
+    <div class="fila-btns">
+        <button class="btn-primario" (click)="quiereRegistrarse.set(false)"> Tengo cuenta</button>
+        <button class="btn-primario" (click)="quiereRegistrarse.set(true)">No tengo cuenta</button>
+    </div>
+    @if(quiereRegistrarse()){
+        <app-form-cliente></app-form-cliente>
+    }
+    @else {
+        <app-form-login></app-form-login>
+    }
+
+</div>

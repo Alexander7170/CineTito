@@ -1,7 +1,0 @@
-<form class="card" (ngSubmit)="enviar()" [formGroup]="formulario">
-
-    <input id="email" type="email" formControlName="mail" placeholder="correo electronico">
-    <input id="password" type="password" formControlName="contrasenia" placeholder="Contrasenia">
-
-    <button class="btn-primario" type="submit" [disabled]="formulario.invalid">Iniciar sesión</button>
-</form>

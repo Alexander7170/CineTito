@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { Navegacion } from '../components/navegacion/navegacion';
 
 @Component({
-  imports: [Navegacion],
+  imports: [],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
