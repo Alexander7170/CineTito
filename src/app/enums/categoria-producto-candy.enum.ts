@@ -1,1 +1,6 @@
-export enum CategoriaProductoCandyEnum {}
+export enum CategoriaProductoCandyEnum {
+    POCHOCLOS = "POCHOCLOS",
+    BEBIDAS = "BEBIDAS",
+    DULCES = "DULCES",
+    SNACKS = "SNACKS"
+}

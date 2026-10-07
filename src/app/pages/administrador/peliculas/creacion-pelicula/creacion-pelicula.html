@@ -1,0 +1,16 @@
+<form class="formulario" [formGroup]="formulario">
+
+    <input type="text" formControlName="nombre", placeholder="Nombre de la pelicula">
+    <input type="text" formControlName="sinopsis", placeholder="Sinopsis">
+    <input type="number" formControlName="duracion", placeholder="duracion">
+    <input type="text" formControlName="clasificacion", placeholder="clasificacion">
+    <label for="">Esta oculto</label>
+    <input type="checkbox" formControlName="estaOculto", placeholder="esta oculto">
+    <input type="file" (change)="abrioSelectorDeFiles($event)">
+    
+    <input type="text" formControlName="fechaEstreno", placeholder="fecha estreno">
+    <input type="text" formControlName="idiomas" placeholder="idiomas">
+    <input type="text" formControlName="formatos" placeholder="formatos">
+    <input type="text" formControlName="generos" placeholder="generos">
+    <input type="submit" (click)="crearPelicula()" value="Enviar">
+</form>

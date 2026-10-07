@@ -1,29 +1,18 @@
 import { Routes } from '@angular/router';
 import { esRolUsuarioGuard } from './guards/es-rol-usuario-guard';
 import { RolUsuarioEnum } from './enums/rol-usuario.enum';
+import { estaLogueadoGuard } from './guards/esta-logueado-guard';
 export const routes: Routes = [
     {
-        path: "sala",
-        loadComponent: () => import("./pages/sala/sala").then(m => m.Sala)
-    },
-    {
-        path:"login",
-        loadComponent: () => import("./components/form-login/form-login").then(m=>m.FormLogin)
-    },
-    {
-        path:"admin",
-        data:{rolPermitido: RolUsuarioEnum.ADMINISTRADOR},
+        path:"administrador",
+        data:{rolesPermitidos: [RolUsuarioEnum.ADMINISTRADOR]},
         canActivate: [esRolUsuarioGuard],
-        children:[
-            {
-                path:"home",
-                loadComponent:()=>import("./pages/admin/home/home").then(m=>m.Home)
-            }
-        ]
+        loadComponent: ()=>import("./pages/administrador/administrador").then(m=>m.Administrador),
+        loadChildren: ()=>import ("./pages/administrador/administrador.routes").then(m=>m.RUTAS_ADMINISTRADOR)
     },
     {
         path:"empleado",
-        data:{rolPermitido: RolUsuarioEnum.EMPLEADO},
+        data:{rolesPermitidos: [RolUsuarioEnum.EMPLEADO]},
         canActivate: [esRolUsuarioGuard],
         children:[
             {
@@ -34,28 +23,19 @@ export const routes: Routes = [
     },
     {
         path:"cliente",
-        data:{rolPermitido: RolUsuarioEnum.CLIENTE},
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE, RolUsuarioEnum.ANONIMO]},
+        loadComponent: ()=> import("./pages/cliente/cliente").then(m=>m.Cliente),
         canActivate: [esRolUsuarioGuard],
-        children:[
-            {
-                path:"home",
-                loadComponent:()=>import("./pages/cliente/home/home").then(m=>m.Home)
-            }
-        ]
+        loadChildren:()=>import ("./pages/cliente/cliente.routes").then(m => m.RUTAS_CLIENTES)
     }, 
     {
-        path:"anonimo",
-        data:{rolPermitido: RolUsuarioEnum.ANONIMO},
-        canActivate:[esRolUsuarioGuard],
-        children:[
-            {
-                path:"home",
-                loadComponent:()=>import("./pages/anonimo/home/home").then(m=>m.Home)
-            }
-        ]
+        path:"perfil",
+        data:{rolNoPermitido: RolUsuarioEnum.ANONIMO},
+        canActivate:[estaLogueadoGuard],
+        loadComponent: ()=>import("./pages/cliente/perfil/perfil").then(m =>m.Perfil)
     },
     {
         path: "**",
-        redirectTo:"anonimo/home"
+        redirectTo:"cliente/home"
     }
 ];

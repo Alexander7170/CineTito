@@ -1,0 +1,17 @@
+.divididor{
+    display: flex;
+    flex-flow: row nowrap;
+    min-height: 100vh;
+    height: 100vh;
+}
+nav{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: start;
+    gap: 20px;
+    background-color: var(--card-bg);
+    height: 100%;
+}
+.contenedor{
+    width: 100%;
+}

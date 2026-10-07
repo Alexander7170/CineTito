@@ -2,6 +2,5 @@ export enum RolUsuarioEnum {
     ANONIMO = "ANONIMO",
     CLIENTE = "CLIENTE",
     ADMINISTRADOR = "ADMINISTRADOR",
-    DUENIO = "DUENIO",
     EMPLEADO = "EMPLEADO"
 }

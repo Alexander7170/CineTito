@@ -1,0 +1,26 @@
+.card{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px 20px;
+}
+
+label{
+    font-size: 0.9rem;
+}
+
+button{
+    grid-column: 2;
+    justify-self: start;
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.botones{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
