@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import { AuthService } from '../../../../../services/supabase/auth.service';
-import { UsuarioLoginModel } from '../../../../../models/usuario-login.model';
+import { UsuarioLoginModel } from '../../../../../models/usuarios/usuario-login.model';
 import { MatDialogClose } from '@angular/material/dialog';
 import { MatDialogRef } from '@angular/material/dialog';
 import { LoginModal } from '../loginModal';

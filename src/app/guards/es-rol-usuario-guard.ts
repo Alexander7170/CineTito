@@ -9,9 +9,16 @@ export const esRolUsuarioGuard: CanActivateFn = async (route, state) => {
   const navegacionService = inject(NavegacionService);
 
   const rolesPermitidos: RolUsuarioEnum[] = route.data["rolesPermitidos"];
-  const rolUsuarioActual: RolUsuarioEnum = await inject(AuthService).rolDelUsuario();
-  if(rolesPermitidos.includes(rolUsuarioActual)) return true
-  navegacionService.navegarAHome(rolUsuarioActual);
-  return false
+  const rolUsuarioActual: RolUsuarioEnum = inject(AuthService).rolUser;
+  
+  let puedePasar:boolean = true;
+  if(!rolesPermitidos.includes(rolUsuarioActual)){
+    navegacionService.navegarAHome(rolUsuarioActual);
+    puedePasar = false;
+  } 
+  return puedePasar
+    
+  
+  
 
 };

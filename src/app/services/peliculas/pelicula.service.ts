@@ -11,7 +11,8 @@ export class PeliculaService {
     private readonly peliculaFormatoS = inject(PeliculaFormatoService);
     private readonly peliculaIdiomaS = inject(PeliculaIdiomaService);
     private readonly storageS = inject(StorageService);
-    private readonly tablaPeliculas = inject(SupabaseService).tablaPeliculas;
+    private readonly nombreTablaPeliculas = "peliculas";
+    private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
     public async getAll(){
 

@@ -5,7 +5,8 @@ import { PeliculaGeneroModel } from '../../models/pelicula.model';
 @Service()
 export class PeliculaGeneroService {
     
-    private readonly tablaPeliculaGeneros = inject(SupabaseService).tablaPeliculaGenero;
+    private readonly nombreTablaPeliculaGeneros = "pelicula_generos";
+    private readonly tablaPeliculaGeneros = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculaGeneros);
 
     public async insert(idPelicula: string, generos: GeneroPeliculaEnum[]): Promise<void>{
         const datosInserciones: PeliculaGeneroModel[] = generos.map((item) => (

@@ -6,7 +6,8 @@ import { PeliculaFormatoModel } from '../../models/pelicula.model';
 @Service()
 export class PeliculaFormatoService {
 
-    private readonly tablaPeliculaFormato = inject(SupabaseService).tablaPeliculaFormato;
+    private readonly nombreTablaPeliculaFormato = "pelicula_formatos";
+    private readonly tablaPeliculaFormato = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculaFormato);
 
     public async insert(idPelicula:string, formatos:TipoFormatoEnum[]):Promise<void>{
         

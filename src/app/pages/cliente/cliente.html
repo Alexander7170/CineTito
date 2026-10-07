@@ -5,7 +5,7 @@
     <div class="card-links">
         <a class="btn-nav" routerLink="/cliente/cartelera" routerLinkActive="activo">Cartelera</a>
         <a class="btn-nav" routerLink="/cliente/proximamente" routerLinkActive="activo">Próximamente</a>
-        @if (authService.getIdUsuarioActual() !== null) {
+        @if (authService.rolUser === RolUsuarioEnum.CLIENTE) {
             <a class="btn-nav" routerLink="/cliente/mis-compras" routerLinkActive="activo">Mis compras</a>
             <a class="btn-nav" routerLink="/perfil" routerLinkActive="activo">Perfil</a>
             <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
