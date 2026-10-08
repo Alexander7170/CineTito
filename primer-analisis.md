@@ -25,30 +25,30 @@ FUNCIONALIDAD Sacar entrada
 Historia de usuario
 Como cliente o anonimo quiero poder sacar entradas, el codigo QR, y el pdf con los datos de la entrada para presentarlo y ver la pelicula
 
-FUNCIONALIDAD controlar las peliculas que aparecen en pagina principal:
+### FUNCIONALIDAD controlar las peliculas que aparecen en pagina principal:
 
-FUNCIONALIDAD gestionar las funciones de peliculas, especificamente sus horarios, el formato, y el idioma. "TODO"
-
-
-FUNCIONALIDAD anonimos pueden comprar, siempre que paguen
+### FUNCIONALIDAD gestionar las funciones de peliculas, especificamente sus horarios, el formato, y el idioma. "TODO"
 
 
+### FUNCIONALIDAD anonimos pueden comprar, siempre que paguen
 
-FUNCIONALIDAD *Login* 
+
+
+### FUNCIONALIDAD *Login* 
 Registrarse al sistema como Empleado, administrador o usuario. Los que no se registran son anonimos 
 
-*Escanear codigoQR*
+### *Escanear codigoQR*
 Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
 Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
 administradores pueden desactivar salas activarlas o modificarlas.
 
-*Resgistrarse como cliente*
+### *Resgistrarse como cliente*
 El cliente puede registrarse y obtener beneficios especiales como el cupon de primera compra, los puntos y la posibilidad de cancelar una compra. 
  
-*Peliculas*
+### *Peliculas*
 Los administradores podran crear peliculas, modificarlas o desactivarlas u activarlas
 
-*Funcionalidad butacas*
+### *Funcionalidad butacas*
 son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
 La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
 Las ultimas 3 filas, las R, S, T filas son para VIP.
@@ -56,11 +56,11 @@ Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen 
 El admin gestiona el precio de las butacas VIP.
 Cada tipo de butaca debe estar marcada de forma diferente. 
  
-*Candy productos*
+### *Candy productos*
 El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
 El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
 
-*Puntos*
+### *Puntos*
 Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
 1 punto equivale a 1 peso abonado con tajeta o con credito pero solo se otorga los puntos cuando la compra fue validad por el empleado, sino se descarta los puntos.
 El dueño define un valor de puntos a cada producto de candy.
@@ -68,7 +68,7 @@ El dueño define un valor de puntos, por formato, a entradas.
 Los puntos no son transmisibles a otros usuarios.
 Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
 
-*Crear Funcion*
+### *Crear Funcion*
 Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
 Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
 Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
@@ -76,19 +76,19 @@ Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra
 No puede haber dos funciones en una sala al mismo tiempo.
 El tiempo minimo entre funciones es de media hora.
 
-*Entradas*
+### *Entradas*
 El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
 
-*Compra*
+### *Compra*
 El cliente podra sacar muchas entradas asociadas a dicha compra. 
 Tambien la compra en el sector candy se referencia en esta instancia.
 La compra se valida escaneando el codigo QR o ingresando el codigo.
 La compra solo se puede validar una vez que no puedan hacer la cancelacion de la pelicula, es decir, dos horas antes de la funcion.
 
-*Validar compra*
+### *Validar compra*
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
 
-*Butacas tiempo real*
+### *Butacas tiempo real*
 Los usuario podran visualizar un mapa de la estructura de las butacas.
 Las butacas se distinguiran por el tipo de butaca, si es VIP, discapacitados o normal
 Las butacas se distinguiran por su estado, si esta ocupado, reservado o disponible
@@ -100,12 +100,12 @@ Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las qu
 Una vez que hizo la compa 
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
 
-*Candy compra*
+### *Candy compra*
 Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
 que los productos del candy se verifica junto con el codigo QR.
 Los usuarios pueden elige la forma de abono al final de la compra, y alli puede elegir si la compra del candy lo paga con puntos o con otra forma de pago.
 
-*Resticcion de edad*
+### *Resticcion de edad*
 Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es que el cliente esta registrado, que cumpla con la edad requerida para la pelicula.
 Si no cumple la edad, no podra comprar la entradas.
 Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
@@ -113,25 +113,25 @@ Si es un usuario anonimo, tambien se le avisara el limite de edad.
 
 ## 30/9 - 04/10
 
-*Funciones y plantillas de función*
+### *Funciones y plantillas de función*
 el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
 para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
 Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
 Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
 Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
 
-*Proximas peliculas*
+### *Proximas peliculas*
 El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
 a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
 Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no estara en la seccion de "Proximamente"
 
-*Suscripcion a peliculas proximas*
+### *Suscripcion a peliculas proximas*
 Los usuarios pueden suscribirse a peliculas que se extrenaran proximamente. 
 Los usuario recibiran notificaion en cuento la peli este disponible entradas a una funcion con esa peli
 Los usuarios pueden ver a que peliculas estan suscritos.
 Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
 
-*Preventa*
+### *Preventa*
 La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
 El admin configura preventa por pelicula y formato.
 La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
@@ -142,7 +142,7 @@ La preventa acepta cupones.
 La compra en preventa reserva puntos.
 
 
-FUNCIONALIDAD *Asignacion automatica de cupones primera compra*
+### FUNCIONALIDAD *Asignacion automatica de cupones primera compra*
 Como usuario quiero usar mi cupon de primera compra en una compra para obtener descuentos.
 Como administrador quiero modificar el descuento del cupon de primera compra.
 Como sistema quiero darle un cupon de primera compra a los clientes que se hayan registrado para incentivarlos a loguearse.
@@ -153,10 +153,10 @@ Reglas de negocio de Alex:
     3. Aplica solo a tarjeta, no tiene logica que se aplique a credito o puntos.
     4. Se aplican al final de la compra
 
-FUNCIONALIDAD *Modificacion de descuento de cupon primera compra*
+### FUNCIONALIDAD *Modificacion de descuento de cupon primera compra*
 
 
-FUNCIONALIDAD *Aplicar cupon en una compra*
+### FUNCIONALIDAD *Aplicar cupon en una compra*
 Como cliente registrado quiero aplicar un cupon en el precio final de una compra para obtener descuentos.
 
 Reglas de negocio de Alex:
@@ -166,7 +166,7 @@ Reglas de negocio de Alex:
 
 
 
-FUNCIONALIDAD *Cupon*
+### FUNCIONALIDAD *Cupon*
 Como usuario mayor de 50 años, quiero usar mi cupon de descuento por ser mayor de edad para reducir el 
 precio de la compra.
 Como adminis
@@ -177,80 +177,80 @@ Los cupones no son reembolsables, es decir, se consume al aplicarlo, no vuelve a
 Si la compra es 100% con puntos, el cupón no puede aplicarse. En compras mixtas, el cupón descuenta sobre la parte abonada con credito o tarjeta.
 El administrador puede modificar cupones.
 
-*Combos*
+### *Combos*
 El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. Puede modificar el combo o desactivarlo. 
 Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
 Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
 Aparecen en pantalla principal
 
-*cancelar entrada*
+### *cancelar entrada*
 Una entrada puede ser cancelada 2 horas antes de inicio de funcion, y se da una forma de devolucion dependiendo la forma de abono.
 La entrada no puede ser validada antes de 2 horas de inico de funcion para evitar la validacion de entrada, que registra los puntos, y que luego intenten cancelar la funcion.
 Si abono con tarjeta o con credito, se devolvera en forma de credito equivalente a lo abonado con tarjeta o credito.
 Si abono con puntos, se devolver los puntos usados al usuario.
 Los puntos que el usuario iba a recibir por la compra, si abono con tarjeta o credito, se descartaran.
 
-*credito*
+### *credito*
 El credito solo se puede utilizar en el cine
 El credito gastado tambien reserva puntos para el cliente.
 Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
 
 ## 04/10 - 08/10g
 
-FUNCIONALIDAD *crear Reseñas*
+### FUNCIONALIDAD *crear Reseñas*
 El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
 comentario corto.
 
 REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
 REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
 
-FUNCIONALIDAD *ver reseñas de peliculas*
+### FUNCIONALIDAD *ver reseñas de peliculas*
 El usuario puede ver reseñas ANTES de sacar la entradas
 
-FUNCIONALIDAD *puntuacion promedio de peliculas*
+### FUNCIONALIDAD *puntuacion promedio de peliculas*
 Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
 
 REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
 
 
-FUNCIONALIDAD *Visualizar peliculas mas vistas*
+### FUNCIONALIDAD *Visualizar peliculas mas vistas*
 Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
 
 REGLA DE NEGOCIOS DE ALEX:
     1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
     2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
 
-FUNCIONALIDAD *Buscador*
+### FUNCIONALIDAD *Buscador*
 El listado de peliculas tiene incorporado un buscador
 
 REGLA DE NEGOCIO DE ALEX:
     1. El buscador solo filtra por el nombre de la pelicula.
     2. Si no hay coincidencias muestra mensaje de feeedback
 
-FUNCIONALIDAD *Filtraciones por genero*
+### FUNCIONALIDAD *Filtraciones por genero*
 Los usuarios pueden filtrar peliculas por genero.
 
 Regla de negocio de Alex:
     1. Si no hay coincidencias muestra mensaje de feedback.
 
 
-*Generar PDF de entrada*
+### *Generar PDF de entrada*
 El sistema genera el PDF de la entrada y se lo envia al cliente.
 
-*Historial de compras*
+### *Historial de compras*
 Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
 De cada pelicula, podran ver el poster, la calificacion propia y el comentario
 
-*Informes*
+### *Informes*
 El admin puede crear informes de facturacion por dia, cuantas entradas se vendiaron ese dia
 
-*Exportacion de informes*
+### *Exportacion de informes*
 El admin podra exportar el informe de facturacion a PDF y a Excel.
 
-*Log admin*
+### *Log admin*
 El administrador puede ver quien creo una funcion, quien la valido, quien modifico, los cambios de administradores o de empleados, el log .
 El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles del cambio.
 
-*Grafico estadistico*
+### *Grafico estadistico*
 El admin tiene que saber cual las peliculas mas vistas, por semana y por mes y visualizarlo en graficos.
 El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
