@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import { AuthService } from '../../../../../services/supabase/auth.service';
-import { UsuarioLoginModel } from '../../../../../models/usuarios/usuario-login.model';
+import { AuthModel } from '../../../../../models/usuarios/auth.model';
 import { MatDialogClose } from '@angular/material/dialog';
 import { MatDialogRef } from '@angular/material/dialog';
 import { LoginModal } from '../loginModal';
@@ -22,7 +22,7 @@ export class FormLogin {
   })
 
   protected async enviar(): Promise<void>{
-    const usuario: UsuarioLoginModel = 
+    const usuario: AuthModel = 
     {
       mail: this.formulario.value.mail!,
       contrasenia: this.formulario.value.contrasenia!

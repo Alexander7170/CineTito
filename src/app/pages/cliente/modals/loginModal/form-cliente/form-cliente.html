@@ -1,0 +1,12 @@
+<form class="form" [formGroup]="formCliente">
+    <input type="text" formControlName="nombre" placeholder="nombre">
+    <input type="text" formControlName="apellido" placeholder="apellido">
+    <input type="email" formControlName="mail" placeholder="mail">
+    <input type="password" formControlName="contrasenia" placeholder="contrasenia">
+    <input type="text" formControlName="colorOjos" placeholder="color ojos">
+    <input type="text" formControlName="tipoSangre" placeholder="tipo sangre">
+    <input type="text" formControlName="diasVacaciones" placeholder="dias vacaciones">
+    <input type="submit" (click)="crearCliente()" value="REGIRTRASE">
+</form>
+    
+

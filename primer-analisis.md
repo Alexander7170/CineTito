@@ -9,14 +9,36 @@
 
 ## 21/9 - 26/9
 
-*Login*
+
+## CASOS DE USO DEL SISTEMA
+## CASOS DE USO DEL ADMINISTRADOR
+
+## CASOS DE USO DEL EMPLEADO
+
+Validar codigo QR
+Como empleado q
+
+## CASOS DE USO DEL 
+
+FUNCIONALIDAD Sacar entrada
+
+Historia de usuario
+Como cliente o anonimo quiero poder sacar entradas, el codigo QR, y el pdf con los datos de la entrada para presentarlo y ver la pelicula
+
+FUNCIONALIDAD controlar las peliculas que aparecen en pagina principal:
+
+FUNCIONALIDAD gestionar las funciones de peliculas, especificamente sus horarios, el formato, y el idioma. "TODO"
+
+
+FUNCIONALIDAD anonimos pueden comprar, siempre que paguen
+
+
+
+FUNCIONALIDAD *Login* 
 Registrarse al sistema como Empleado, administrador o usuario. Los que no se registran son anonimos 
 
-*Administradores*
-Un perfil superior (el superadministrador o dueño) gestiona administradores.
-Puede crear cuentas de administrador, deshabilitarlas o volverlas a habilitar
-
-*Empleados*
+*Escanear codigoQR*
+Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
 Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
 administradores pueden desactivar salas activarlas o modificarlas.
 
@@ -33,11 +55,7 @@ Las ultimas 3 filas, las R, S, T filas son para VIP.
 Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
 El admin gestiona el precio de las butacas VIP.
 Cada tipo de butaca debe estar marcada de forma diferente. 
-
-*Sala*
-Los administradores podran crear salas la cual solo deberan indicar el numero de sala.
-Las salas pueden ser desactivadas y activadas, siempre y cuando no haya ninguna funcion encima.
-
+ 
 *Candy productos*
 El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
 El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
@@ -49,11 +67,6 @@ El dueño define un valor de puntos a cada producto de candy.
 El dueño define un valor de puntos, por formato, a entradas.
 Los puntos no son transmisibles a otros usuarios.
 Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
-
-*Buscador peliculas*
-Los usuarios, en cartelera, podran filtrar las peliculas por: su nombre y/o genero
-
-## 26/9 - 30/9
 
 *Crear Funcion*
 Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
@@ -128,8 +141,36 @@ La entrada en preventa puede usarse en combos disponibles.
 La preventa acepta cupones.
 La compra en preventa reserva puntos.
 
-*cupones*
-Los cupones son descuentos que se aplican al precio final de una compra, ya sea combo o cualquier entrada, solo de clientes registrados.
+
+FUNCIONALIDAD *Asignacion automatica de cupones primera compra*
+Como usuario quiero usar mi cupon de primera compra en una compra para obtener descuentos.
+Como administrador quiero modificar el descuento del cupon de primera compra.
+Como sistema quiero darle un cupon de primera compra a los clientes que se hayan registrado para incentivarlos a loguearse.
+
+Reglas de negocio de Alex:
+    1. No es acumulable con otro cupon
+    2. No es reembolsable el cupon, una vez consumido, deja de ser valido, aun si cancelo la compra
+    3. Aplica solo a tarjeta, no tiene logica que se aplique a credito o puntos.
+    4. Se aplican al final de la compra
+
+FUNCIONALIDAD *Modificacion de descuento de cupon primera compra*
+
+
+FUNCIONALIDAD *Aplicar cupon en una compra*
+Como cliente registrado quiero aplicar un cupon en el precio final de una compra para obtener descuentos.
+
+Reglas de negocio de Alex:
+    1. Se aplica un solo cupon por compra
+    2. Una vez consumido el cupon en la compra, no es reembolsable y deja de ser valido.
+    3. Se aplican solo para la parte abonada en tarjeta.
+
+
+
+FUNCIONALIDAD *Cupon*
+Como usuario mayor de 50 años, quiero usar mi cupon de descuento por ser mayor de edad para reducir el 
+precio de la compra.
+Como adminis
+
 Existen dos tipos de cupones, el que se aplica en la primera compra del cliente y a los clientes mayores de 50 años.
 Los cupones no son acumulables, es decir, se elige un solo cupon de los disponibles
 Los cupones no son reembolsables, es decir, se consume al aplicarlo, no vuelve al cancelar.
@@ -156,15 +197,42 @@ Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos 
 
 ## 04/10 - 08/10g
 
-*Reseña*
-El usuario puede dejar reseñas y una calificacion de 1 a 5 entrellas a cada pelicula pelicula vista.
-Una pelicula se considerara vista cuando el usuario haya comprado la entrada y la haya validado.
+FUNCIONALIDAD *crear Reseñas*
+El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
+comentario corto.
 
-*Peliculas mas vistas*
-Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas, es decir, con entradas mas vendidas y validadas.
+REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
+REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
 
-*Promedio calificacion peliculas*
-Las peliculas deben mostrar un promedio de calificacion visible para el usuario
+FUNCIONALIDAD *ver reseñas de peliculas*
+El usuario puede ver reseñas ANTES de sacar la entradas
+
+FUNCIONALIDAD *puntuacion promedio de peliculas*
+Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
+
+REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
+
+
+FUNCIONALIDAD *Visualizar peliculas mas vistas*
+Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
+
+REGLA DE NEGOCIOS DE ALEX:
+    1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
+    2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
+
+FUNCIONALIDAD *Buscador*
+El listado de peliculas tiene incorporado un buscador
+
+REGLA DE NEGOCIO DE ALEX:
+    1. El buscador solo filtra por el nombre de la pelicula.
+    2. Si no hay coincidencias muestra mensaje de feeedback
+
+FUNCIONALIDAD *Filtraciones por genero*
+Los usuarios pueden filtrar peliculas por genero.
+
+Regla de negocio de Alex:
+    1. Si no hay coincidencias muestra mensaje de feedback.
+
 
 *Generar PDF de entrada*
 El sistema genera el PDF de la entrada y se lo envia al cliente.

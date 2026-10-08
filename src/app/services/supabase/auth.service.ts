@@ -2,7 +2,7 @@ import { Service, inject, signal} from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { NavegacionService } from '../navegacion.service';
 import { UsuarioService } from './../usuarios/usuario.service';
-import { UsuarioLoginModel } from '../../models/usuarios/usuario-login.model';
+import { AuthModel } from '../../models/usuarios/auth.model';
 import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
 import { UsuarioModel } from '../../models/usuarios/usuario.model';
 import { Session } from '@supabase/supabase-js';
@@ -15,20 +15,23 @@ private auth =  inject(SupabaseService).Supabase.auth;
 private rolDelUsuarioActual = signal<RolUsuarioEnum>(RolUsuarioEnum.ANONIMO);
 
 
-public async registrar(usuarioLogin: UsuarioLoginModel):Promise<void>{
+public async registrar(usuarioLogin: AuthModel):Promise<string|null>{
+    const data = await this.auth.
     const {data, error} = await this.auth.signUp({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia
     });
     if(error){
         console.error(error);
+        return null;
     }
-    await this.actualizarRolActual(data.session);
-    this.navegacionService.navegarAHome(this.rolDelUsuarioActual());
+    /* No redirige, crea un usuario nuevo, loguearse si redirige*/
+    console.log("Usuario insertado en tabla Auth");
+    return data.user!.id;
 }
 
 
-public async loguear(usuarioLogin: UsuarioLoginModel):Promise<void> {
+public async loguear(usuarioLogin: AuthModel):Promise<void> {
     const { data, error } = await this.auth.signInWithPassword({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia,
@@ -59,13 +62,17 @@ public async inicializarPagina():Promise<void>{
     await this.actualizarRolActual(session)
 }
 
-private async actualizarRolActual(session: Session|null){
+private async actualizarRolActual(session: Session|null):Promise<void>{
 
     if(!session?.user){
         this.rolDelUsuarioActual.set(RolUsuarioEnum.ANONIMO);
     }
     else{
-        const usuarioRegistrado:UsuarioModel = await this.usuarioService.getUsuarioPorId(session.user.id);
+        const usuarioRegistrado:UsuarioModel|null = await this.usuarioService.getUsuarioPorId(session.user.id);
+        if(!usuarioRegistrado){
+            console.error("No existe el usuario registrado, no se puede obtener el rol")
+            return;
+        }
         this.rolDelUsuarioActual.set(usuarioRegistrado.rol);
     }
 }
