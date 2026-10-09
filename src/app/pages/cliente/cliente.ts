@@ -19,6 +19,6 @@ export class Cliente {
   protected readonly authService = inject(AuthService);
 
   public clickIniciarSesion(){
-    const referencia = this.modalIngresarCine.open(LoginModal);
+    const modal = this.modalIngresarCine.open(LoginModal);
   }
 }

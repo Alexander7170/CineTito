@@ -16,7 +16,6 @@ private rolDelUsuarioActual = signal<RolUsuarioEnum>(RolUsuarioEnum.ANONIMO);
 
 
 public async registrar(usuarioLogin: AuthModel):Promise<string|null>{
-    const data = await this.auth.
     const {data, error} = await this.auth.signUp({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia
@@ -31,16 +30,18 @@ public async registrar(usuarioLogin: AuthModel):Promise<string|null>{
 }
 
 
-public async loguear(usuarioLogin: AuthModel):Promise<void> {
+public async loguear(usuarioLogin: AuthModel):Promise<boolean> {
     const { data, error } = await this.auth.signInWithPassword({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia,
     });
     if(error){
         console.error(error);
+        return false;
     }
     await this.actualizarRolActual(data.session);
     this.navegacionService.navegarAHome(this.rolDelUsuarioActual());
+    return true;
 }
 
 

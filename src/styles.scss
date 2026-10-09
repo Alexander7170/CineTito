@@ -119,28 +119,6 @@ html {
   background-color: var(--pagina-bg);
   color: var(--pagina-color);
 }
-
-input {
-  outline: none;
-  background-color: var(--input-bg);
-  color: var(--input-color);
-  padding: 10px 12px;
-  border: 1px solid var(--input-borde);
-  border-radius: 8px;
-  font-size: 1rem;
-
-  &::placeholder {
-    color: var(--input-placeholder-color);
-  }
-  &:focus {
-    border-color: var(--input-focus-borde);
-  }
-  // Angular agrega estas clases solas cuando el control es invalido y ya fue tocado
-  &.ng-invalid.ng-touched {
-    border-color: var(--input-error-borde);
-  }
-}
-
 .tito-card {
   background-color: var(--card-bg);
   color: var(--card-color);

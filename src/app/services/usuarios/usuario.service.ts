@@ -49,4 +49,16 @@ export class UsuarioService {
             usuario.id = data.id;
         } 
     }
+
+    public async estaMailOcupado(mail:string):Promise<boolean>{ 
+        if(!mail){
+            console.error("El mail no es un string");
+        }
+        const {data, error} = await this.tablaUsuario.select("mail").eq("mail",mail);
+
+        if(error){
+            console.error(error.message);
+        }
+        return data!.length === 1;
+    }
 }

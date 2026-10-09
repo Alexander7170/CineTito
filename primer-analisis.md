@@ -1,52 +1,87 @@
-## Requerimientos Cine
-
-### Reglas de negocio Obligatorio
-
-* El tiempo entre cada funcion en una sala debe ser de minimo 30 minutos
-
-# Requesitos funcionales
+# LISTA DE FUNCIONALIDADES
 
 
-## 21/9 - 26/9
+### Funcionalidad *Registrarse* Estado: COMPLETADO
+
+#### Historia de usuario: 
+Como cliente quiero poder registrarme para obtener los beneficios y guardar mis compras
+
+#### Caso de uso:
+    Flujo principal:
+
+    - 1. Cliente ingresa su nombre, apellido, color de ojos, dias de vacaciones por año, fecha nacimiento, tipo de sangre, mail y contraseña.
+    - 2. Sistema verifica/informa errores de formato
+    - 3. Sistema valida mail ocupado.
+    - 3. Sistema registra al usuario, lo redirige al home
+
+    Flujo altenativo: 
+    - Datos con formato incorrecto: Se muestra mensaje de formato incorrecto
+    - Mail ocupado: Se muestra mensaje de mail ocupado
+
+    Nota:
+    - Falta validar la fecha antes del dia actual
+    - Falta agregar un boton que  permita visualizar la constraseña
+    - Falta mejorar el estilo visual
 
 
-## CASOS DE USO DEL SISTEMA
-## CASOS DE USO DEL ADMINISTRADOR
+### Funcionalidad *Iniciar sesion* Estado: COMPLETADO
+Como usuario registrado quiero poder iniciar sesion para entrar al sistema con 
+mi respectivo rol y usarlo.
 
-## CASOS DE USO DEL EMPLEADO
+#### Caso de uso:
+    Flujo principal:
 
-Validar codigo QR
-Como empleado q
+    -1. Cliente ingresa su mail y su contraseña
+    -2. Sistema busca una coincidencia en base de datos
+    -3. Sistema encuentra al usuario y redirige al home dependiendo de su rol
 
-## CASOS DE USO DEL 
+    Flujo alternativo:
+    - Sistema no encuentra al usuario: Se muestra mensaje
 
-FUNCIONALIDAD Sacar entrada
+### Funcionalidad *Cerrar sesion*: Estado: COMPLETADO
 
-Historia de usuario
-Como cliente o anonimo quiero poder sacar entradas, el codigo QR, y el pdf con los datos de la entrada para presentarlo y ver la pelicula
-
-### FUNCIONALIDAD controlar las peliculas que aparecen en pagina principal:
-
-### FUNCIONALIDAD gestionar las funciones de peliculas, especificamente sus horarios, el formato, y el idioma. "TODO"
-
-
-### FUNCIONALIDAD anonimos pueden comprar, siempre que paguen
-
+Flujo principal:
+    -1. Cliente cliclea para cerrar sesion
+    -2. Sistema desloguea al usuario
+    -3. Sistema redirige al home del anonimo
 
 
-### FUNCIONALIDAD *Login* 
-Registrarse al sistema como Empleado, administrador o usuario. Los que no se registran son anonimos 
+### FUNCIONALIDAD *Crear Peliculas*
+
+Como administrador quiero crear una pelicula para usarla en funciones.
+
+### FUNCIONALIDAD *Ver peliculas en cartelera*
+
+Regla de negocio: Las peliculas deben mostrar su nombre, portada y promedio. 
+
+Flujo principal:
+    -1 Cliente accede a cartelera
+    -2 Cliente visualiza todas las peliculas
+
+### FUNCIONALIDAD *Ver peliculas para el admin*
+
+
+
+
+#### Caso de uso:
+    Flujo principal:
+
+    -1. Administrador ingresa nombre, sinopsis, imagen, formatos disponibles, idioma disponible, activo, generos, duracion, clasificacion
+    -2. Sistema verifica campos con formatos correctos.
+    -3. Sistema  crea pelicula y avisa al usuario lo hecho
+
+    Flujo alternativo:
+    Fomatos incorrectis: Sistema avisa los formatos incorrectos
+    
+
+Regla de negocio de Alex:
+    1. Las peliculas tienen tambien formatos disponibles y idiomas disponibles.
+
 
 ### *Escanear codigoQR*
 Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
 Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
 administradores pueden desactivar salas activarlas o modificarlas.
-
-### *Resgistrarse como cliente*
-El cliente puede registrarse y obtener beneficios especiales como el cupon de primera compra, los puntos y la posibilidad de cancelar una compra. 
- 
-### *Peliculas*
-Los administradores podran crear peliculas, modificarlas o desactivarlas u activarlas
 
 ### *Funcionalidad butacas*
 son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
@@ -56,8 +91,12 @@ Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen 
 El admin gestiona el precio de las butacas VIP.
 Cada tipo de butaca debe estar marcada de forma diferente. 
  
-### *Candy productos*
-El administrador podra crear productos para el sector candy. A cada producto podra asignarle una categoria.
+### FUNCIONALIDAD *Crear producto candy*
+
+    * Como administrador quiero poder crear productos para el sector candy
+    * Como administrador quiero poder  A cada producto podra asignarle una categoria.
+
+### 
 El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
 
 ### *Puntos*

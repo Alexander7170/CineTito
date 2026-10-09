@@ -2,8 +2,8 @@ import { Routes } from "@angular/router";
 
 export const RUTAS_ADMINISTRADOR: Routes =[
     {
-                path:"home",
-                loadComponent:()=>import("./home/home").then(m=>m.Home)
+        path:"home",
+        loadComponent:()=>import("./home/home").then(m=>m.Home)
     },
     {
         path: "peliculas",
@@ -23,10 +23,6 @@ export const RUTAS_ADMINISTRADOR: Routes =[
     {
         path: "funciones",
         loadComponent: () => import("./funciones/funciones").then(m=>m.Funciones)
-    },
-    {
-        path: "empleados",
-        loadComponent: () => import("./empleados/empleados").then(m=>m.Empleados)
     },
     {
         path: "candy",

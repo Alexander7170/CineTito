@@ -66,9 +66,8 @@ export class ClienteService {
             return;
         }
         
-        // Paso 4: Loguear al usuario al sistema
+        // Paso 4: Loguear al usuario al sistema, redirige a su home
         console.log(`Cliente insertado: ${data}`)
-        this.authS.loguear()
+        this.authS.loguear(authModel);
     }
-
 }
