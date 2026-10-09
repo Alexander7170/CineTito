@@ -1,4 +1,4 @@
-import { RolUsuarioEnum } from "../enums/rol-usuario.enum"
+import { RolUsuarioEnum } from "./../../enums/rol-usuario.enum"
 export interface UsuarioModel {
     id:string
     nombre: string

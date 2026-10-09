@@ -1,78 +1,85 @@
-import { Service, inject, signal, WritableSignal} from '@angular/core';
+import { Service, inject, signal} from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { NavegacionService } from '../navegacion.service';
-import { UsuarioService } from '../usuario.service';
-import { UsuarioLoginModel } from '../../models/usuario-login.model';
+import { UsuarioService } from './../usuarios/usuario.service';
+import { AuthModel } from '../../models/usuarios/auth.model';
 import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
+import { UsuarioModel } from '../../models/usuarios/usuario.model';
+import { Session } from '@supabase/supabase-js';
 @Service()
 export class AuthService {
 
 private navegacionService = inject(NavegacionService);
 private usuarioService = inject(UsuarioService);
 private auth =  inject(SupabaseService).Supabase.auth;
-private idUsuarioActual: WritableSignal<string|null> = signal(null);
+private rolDelUsuarioActual = signal<RolUsuarioEnum>(RolUsuarioEnum.ANONIMO);
 
-constructor() {
-    /* Solo setea el usuario actual si hay sesion o no, no redirige al home */
-    this.auth.onAuthStateChange((event, session) => {
-        if (session?.user) {
-            this.idUsuarioActual.set(session.user.id);
-        }
-        else {
-            this.idUsuarioActual.set(null);
-        }
-    }); 
-}
 
-public async registrar(usuarioLogin: UsuarioLoginModel):Promise<void>{
+public async registrar(usuarioLogin: AuthModel):Promise<string|null>{
     const {data, error} = await this.auth.signUp({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia
     });
     if(error){
-        console.log(error);
+        console.error(error);
+        return null;
     }
-    this.idUsuarioActual.set(data.user!.id);
-    this.navegacionService.navegarAHome(await this.rolDelUsuario());
+    /* No redirige, crea un usuario nuevo, loguearse si redirige*/
+    console.log("Usuario insertado en tabla Auth");
+    return data.user!.id;
 }
 
-public async loguear(usuarioLogin: UsuarioLoginModel):Promise<void> {
+
+public async loguear(usuarioLogin: AuthModel):Promise<boolean> {
     const { data, error } = await this.auth.signInWithPassword({
         email: usuarioLogin.mail,
         password: usuarioLogin.contrasenia,
     });
-    
     if(error){
-        console.log(error);
+        console.error(error);
+        return false;
     }
-    this.idUsuarioActual.set(data.user!.id);
-    this.navegacionService.navegarAHome(await this.rolDelUsuario());
+    await this.actualizarRolActual(data.session);
+    this.navegacionService.navegarAHome(this.rolDelUsuarioActual());
+    return true;
 }
 
+
+
 public async cerrarSesion():Promise<void>{
+    
     const { error } = await this.auth.signOut();
     if(error){
         console.log(error);
     }
-    this.idUsuarioActual.set(null);
-    this.navegacionService.navegarAHome(await this.rolDelUsuario())
+    this.rolDelUsuarioActual.set(RolUsuarioEnum.ANONIMO);
+    this.navegacionService.navegarAHome(this.rolDelUsuarioActual())
     
 }
 
-/* Con este metodo solo expongo el rol del usuario, no al usuario en si.*/
+public async inicializarPagina():Promise<void>{
 
-public async rolDelUsuario():Promise<RolUsuarioEnum>{
     const { data: { session }, error } = await this.auth.getSession();
-    if(!session?.user){
-        return RolUsuarioEnum.ANONIMO;
-    }
-    const usuarioRegistrado = await this.usuarioService.getUsuarioPorId(session.user.id);
-    return usuarioRegistrado.rol;
+    await this.actualizarRolActual(session)
 }
 
-/* Lee el signal, asi la vista que lo use se actualiza sola al loguearse o cerrar sesion. Si es null no hay sesion.*/
-public getIdUsuarioActual(): string|null{
-    return this.idUsuarioActual();
+private async actualizarRolActual(session: Session|null):Promise<void>{
+
+    if(!session?.user){
+        this.rolDelUsuarioActual.set(RolUsuarioEnum.ANONIMO);
+    }
+    else{
+        const usuarioRegistrado:UsuarioModel|null = await this.usuarioService.getUsuarioPorId(session.user.id);
+        if(!usuarioRegistrado){
+            console.error("No existe el usuario registrado, no se puede obtener el rol")
+            return;
+        }
+        this.rolDelUsuarioActual.set(usuarioRegistrado.rol);
+    }
+}
+
+public get rolUser():RolUsuarioEnum{
+    return this.rolDelUsuarioActual();
 }
 
 }

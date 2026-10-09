@@ -6,7 +6,8 @@ import { IdiomaEnum } from '../../enums/idioma.enum';
 @Service()
 export class PeliculaIdiomaService {
 
-    private readonly tablaPeliculaIdioma = inject(SupabaseService).tablePeliculaIdiomas;
+    private readonly nombreTablaPeliculaIdioma = "pelicula_idiomas";
+    private readonly tablaPeliculaIdioma = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculaIdioma);
 
     public async insert(idPelicula: string, idiomas: IdiomaEnum[]): Promise<void>{
         const datosInserciones: PeliculaIdiomasModel[] = idiomas.map((item) => (

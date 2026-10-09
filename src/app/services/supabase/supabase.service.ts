@@ -14,25 +14,4 @@ constructor() {
 public get Supabase(): SupabaseClient{
     return this.supabase;
 };
-
-public get tablaUsuarios(){
-    return this.supabase.from("usuarios");
-};
-
-public get tablaPeliculas(){
-    return this.supabase.from("peliculas");
-};
-public get tablaPeliculaGenero(){
-    return this.supabase.from("pelicula_generos");
-};
-public get tablaPeliculaFormato(){
-    return this.supabase.from("pelicula_formatos");
-};
-public get tablePeliculaIdiomas(){
-    return this.supabase.from("pelicula_idiomas");
-};
-public getFormatos(){
-    return this.supabase.from("formatos");
-};
-
 }

@@ -1,0 +1,73 @@
+import { Service } from '@angular/core';
+import { DatosCreacionCliente, ClienteModel } from '../../models/usuarios/cliente.model';
+import { SupabaseService } from '../supabase/supabase.service';
+import { inject } from '@angular/core';
+import { UsuarioService } from './usuario.service';
+import { AuthService } from '../supabase/auth.service';
+import { UsuarioModel } from '../../models/usuarios/usuario.model';
+import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
+import { AuthModel } from '../../models/usuarios/auth.model';
+@Service()
+export class ClienteService {
+    
+    private readonly nombreTabla = "clientes";
+    private readonly tabla = inject(SupabaseService).Supabase.from(this.nombreTabla);
+    private readonly usuarioS = inject(UsuarioService)
+    private readonly authS = inject(AuthService); 
+    
+    public async crear(userCreacion: DatosCreacionCliente):Promise<void>{
+        
+        if(!userCreacion){
+            console.error(`Parametro incorrecto`);
+            return;
+        }
+        // Paso 1: Registrar usuario en tabla Auth
+        const authModel: AuthModel =
+        {
+            mail:userCreacion.mail,
+            contrasenia: userCreacion.mail
+        };
+        const idUserAuth = await this.authS.registrar(authModel);
+        if(!idUserAuth){
+            return;
+        }
+
+        // Paso 2: Registrar usuario en tabla Usuarios
+        const usuarioNuevo:UsuarioModel =
+        {
+            id:idUserAuth,
+            nombre: userCreacion.nombre,
+            apellido: userCreacion.apellido,
+            mail: userCreacion.mail,
+            rol: RolUsuarioEnum.CLIENTE
+        }
+        await this.usuarioS.crear(usuarioNuevo);
+
+        //Paso 3: Registrar usuario en tabla Clientes
+        const clienteNuevo:ClienteModel =
+        {
+            id: usuarioNuevo.id,
+            color_ojos: userCreacion.color_ojos,
+            dias_vacaciones: userCreacion.dias_vacaciones,
+            tipo_sangre: userCreacion.tipo_sangre,
+            fecha_nacimiento: userCreacion.fecha_nacimiento,
+            credito:0,
+            puntos:0
+        }
+        const {data, error} = await this.tabla.insert(clienteNuevo).select().single();
+
+        if(error){
+            console.error(error.message);
+            return
+        }
+
+        if(!data){
+            console.error("No se hizo la insercion del cliente");
+            return;
+        }
+        
+        // Paso 4: Loguear al usuario al sistema, redirige a su home
+        console.log(`Cliente insertado: ${data}`)
+        this.authS.loguear(authModel);
+    }
+}

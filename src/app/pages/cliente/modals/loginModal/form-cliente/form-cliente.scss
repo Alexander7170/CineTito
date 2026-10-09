@@ -1,0 +1,10 @@
+.form{
+    display: flex;
+    flex-flow: column nowrap;
+    gap:30px;
+    .fila{
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 13px;
+    }
+}
