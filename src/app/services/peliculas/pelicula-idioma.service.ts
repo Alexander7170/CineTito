@@ -9,17 +9,18 @@ export class PeliculaIdiomaService {
     private readonly nombreTablaPeliculaIdioma = "pelicula_idiomas";
     private readonly tablaPeliculaIdioma = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculaIdioma);
 
-    public async insert(idPelicula: string, idiomas: IdiomaEnum[]): Promise<void>{
+    public async crear(idPelicula: string, idiomas: IdiomaEnum[]): Promise<void>{
         const datosInserciones: PeliculaIdiomasModel[] = idiomas.map((item) => (
             {
                 id_pelicula: idPelicula,
                 idioma :item
             }));
-        const {data, error} = await this.tablaPeliculaIdioma.insert(datosInserciones);
+        const {error} = await this.tablaPeliculaIdioma.insert(datosInserciones);
         if(error){
             console.error(error.message);
             return;
         }
+        console.log("Idiomas de peliculas insertados ");
     }
 
     public delete(idiomasDePelicula: PeliculaIdiomasModel[]){

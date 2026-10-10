@@ -4,17 +4,41 @@ import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
 
 export interface PeliculaModel {
-    id?: string,
+    id: string,
     nombre: string,
     sinopsis: string,
     duracion: number,
     clasificacion: ClasificacionPeliculasEnum
-    url_img?: string,
-    esta_oculto: boolean,
+    url_img: string,
+    esta_en_cartelera: boolean,
+    fecha_estreno: string,
+}
+
+/* Los datos necesarios y en el formato necesario para la creacion de una pelicula */
+export interface PeliculaCreacion {
+    nombre: string,
+    sinopsis: string,
+    duracion: number,
+    clasificacion: ClasificacionPeliculasEnum
+    file: File,
+    esta_en_cartelera:boolean,
     fecha_estreno: string,
     generos: GeneroPeliculaEnum[],
     idiomas: IdiomaEnum[],
-    formatos: TipoFormatoEnum[] 
+    formatos: TipoFormatoEnum[]
+}
+export interface PeliculaModificacion {
+    id:string
+    nombre?: string,
+    sinopsis?: string,
+    duracion?: number,
+    clasificacion?: ClasificacionPeliculasEnum
+    file?: File,
+    esta_en_cartelera?:boolean,
+    fecha_estreno?: string,
+    generos?: GeneroPeliculaEnum[],
+    idiomas?: IdiomaEnum[],
+    formatos?: TipoFormatoEnum[]
 }
 
 export interface PeliculaFormatoModel{

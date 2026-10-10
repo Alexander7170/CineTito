@@ -9,10 +9,11 @@ export class PeliculaFormatoService {
     private readonly nombreTablaPeliculaFormato = "pelicula_formatos";
     private readonly tablaPeliculaFormato = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculaFormato);
 
-    public async insert(idPelicula:string, formatos:TipoFormatoEnum[]):Promise<void>{
+    public async crear(idPelicula:string, formatos:TipoFormatoEnum[]):Promise<void>{
         
         if(!idPelicula || !formatos){
             console.error(`parametros incorrectos`)
+            return ;
         }
 
         const datosInserciones:PeliculaFormatoModel[] = formatos.map((item) =>(
@@ -22,10 +23,11 @@ export class PeliculaFormatoService {
                 precio_preventa: null
             }
         ))
-        const {data, error} = await this.tablaPeliculaFormato.insert(datosInserciones);
+        const {error} = await this.tablaPeliculaFormato.insert(datosInserciones);
         if(error){
             console.error(error.message);
             return;
         }
+        console.log("Formatos de pelicula insertados");
     }
 }

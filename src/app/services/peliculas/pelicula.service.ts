@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { PeliculaModel } from '../../models/pelicula.model';
+import { PeliculaCreacion, PeliculaModel } from '../../models/pelicula.model';
 import { SupabaseService } from '../supabase/supabase.service';
 import { PeliculaGeneroService } from './pelicula-genero.service';
 import { PeliculaFormatoService } from './pelicula-formato.service';
@@ -20,45 +20,48 @@ export class PeliculaService {
 
     public async getPorID(id:string):Promise<PeliculaModel | null>{
 
-        const {data, error} = await this.tablaPeliculas
-            .select("*, pelicula_generos(genero), pelicula_idiomas(idioma), pelicula_formatos(tipo_formato)").eq("id",id).single();
+        const {data, error} = await this.tablaPeliculas.select("*").eq("id",id).single();
 
         if(error){
             console.error(error.message);
             return null;
         }
-        const pelicula: PeliculaModel = data as PeliculaModel;
-        pelicula.generos = data.pelicula_generos.map((g:any) => g.genero);
-        pelicula.idiomas = data.pelicula_idiomas.map((g:any) => g.idioma);
-        pelicula.formatos = data.pelicula_formatos.map((g:any) => g.tipo_formato);
-
-        return pelicula;
+        return data as PeliculaModel;
     }
     
-    public async crear(pelicula: PeliculaModel, poster:File):Promise<void>{
+    /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
 
-        // Inserto primero la imagen y reemplazo el resulto al pelicula.url_img
-        pelicula.url_img = await this.storageS.subirPosterPelicula(poster);
+    public async crear(peliculaACrear: PeliculaCreacion):Promise<void>{
 
-        const {generos, idiomas, formatos, ...datosTablaPeliculas} = pelicula;
+        if(!peliculaACrear){
+            console.error("El parametro es invalido");
+            return;
+        }
+        const {file, generos, idiomas, formatos, ...datosExtras} = peliculaACrear;
+        
+        // Insercion y obtencion de la URL imagen
+        const urlIMG = await this.storageS.subirPosterPelicula(file);
+        if(!urlIMG){
+            return;
+        }
+        const {data, error} = await this.tablaPeliculas.insert({...datosExtras, url_img:urlIMG}).select("*").single();
 
-        const {data, error} = await this.tablaPeliculas.insert(datosTablaPeliculas).select("id").single();
-        console.log("Pelicula insertada correctamente");
         if(error){
             console.error(error.message);
             return;
         }
-        if (!data){
-            console.error("No se hizo ninguna insercion");
+        if(!data){
+            console.error("La data del insert es invalida");
             return;
         }
 
-        pelicula.id = data.id;
+        console.log("Pelicula insertada");
+
+        const idPelicula = data.id;
         
-        await this.peliculaFormatoS.insert(data.id, formatos);
-        await this.peliculaGeneroS.insert(data.id, generos);
-        await this.peliculaIdiomaS.insert(data.id, idiomas);
-    
+        await this.peliculaFormatoS.crear(idPelicula, formatos);
+        await this.peliculaGeneroS.crear(idPelicula, generos);
+        await this.peliculaIdiomaS.crear(idPelicula, idiomas);
     }
 
     public async desactivar(){

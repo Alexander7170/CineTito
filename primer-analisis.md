@@ -6,37 +6,37 @@
 #### Historia de usuario: 
 Como cliente quiero poder registrarme para obtener los beneficios y guardar mis compras
 
-#### Caso de uso:
-    Flujo principal:
 
-    - 1. Cliente ingresa su nombre, apellido, color de ojos, dias de vacaciones por año, fecha nacimiento, tipo de sangre, mail y contraseña.
-    - 2. Sistema verifica/informa errores de formato
-    - 3. Sistema valida mail ocupado.
-    - 3. Sistema registra al usuario, lo redirige al home
+Flujo principal:
 
-    Flujo altenativo: 
-    - Datos con formato incorrecto: Se muestra mensaje de formato incorrecto
-    - Mail ocupado: Se muestra mensaje de mail ocupado
+- 1. Cliente ingresa su nombre, apellido, color de ojos, dias de vacaciones por año, fecha nacimiento, tipo de sangre, mail y contraseña.
+- 2. Sistema verifica/informa errores de formato
+- 3. Sistema valida mail ocupado.
+- 3. Sistema registra al usuario, lo redirige al home
 
-    Nota:
-    - Falta validar la fecha antes del dia actual
-    - Falta agregar un boton que  permita visualizar la constraseña
-    - Falta mejorar el estilo visual
+Flujo altenativo: 
+- Datos con formato incorrecto: Se muestra mensaje de formato incorrecto
+- Mail ocupado: Se muestra mensaje de mail ocupado
+
+Nota:
+- Falta validar la fecha antes del dia actual
+- Falta agregar un boton que  permita visualizar la constraseña
+- Falta mejorar el estilo visual
 
 
 ### Funcionalidad *Iniciar sesion* Estado: COMPLETADO
 Como usuario registrado quiero poder iniciar sesion para entrar al sistema con 
 mi respectivo rol y usarlo.
 
-#### Caso de uso:
-    Flujo principal:
 
-    -1. Cliente ingresa su mail y su contraseña
-    -2. Sistema busca una coincidencia en base de datos
-    -3. Sistema encuentra al usuario y redirige al home dependiendo de su rol
+Flujo principal:
 
-    Flujo alternativo:
-    - Sistema no encuentra al usuario: Se muestra mensaje
+-1. Cliente ingresa su mail y su contraseña
+-2. Sistema busca una coincidencia en base de datos
+-3. Sistema encuentra al usuario y redirige al home dependiendo de su rol
+
+Flujo alternativo:
+- Sistema no encuentra al usuario: Se muestra mensaje
 
 ### Funcionalidad *Cerrar sesion*: Estado: COMPLETADO
 
@@ -50,6 +50,9 @@ Flujo principal:
 
 Como administrador quiero crear una pelicula para usarla en funciones.
 
+Flujo:
+-1. Administrador completa los campos: nombre, sinopsis, restriccion
+
 ### FUNCIONALIDAD *Ver peliculas en cartelera*
 
 Regla de negocio: Las peliculas deben mostrar su nombre, portada y promedio. 
@@ -61,6 +64,54 @@ Flujo principal:
 ### FUNCIONALIDAD *Ver peliculas para el admin*
 
 
+### FUNCIONALIDAD *crear Reseñas*
+El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
+comentario corto.
+
+REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
+REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
+
+### FUNCIONALIDAD *ver reseñas de peliculas*
+El usuario puede ver reseñas ANTES de sacar la entradas
+
+### FUNCIONALIDAD *puntuacion promedio de peliculas*
+Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
+
+REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
+
+### FUNCIONALIDAD *Visualizar peliculas mas vistas*
+Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
+
+REGLA DE NEGOCIOS DE ALEX:
+    1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
+    2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
+
+### FUNCIONALIDAD *Buscador* ESTADO: POR HACER
+El listado de peliculas tiene incorporado un buscador
+
+Flujo: 
+    -1. Cliente escibre el nombre de la peli
+    -2. Sistema filtra y devuelve el resultado
+
+Flujo alternativo
+-Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
+
+### FUNCIONALIDAD *Filtraciones por genero*
+Los usuarios pueden filtrar peliculas por genero.
+
+Flujo:
+-1. Cliente visualiza todos los generos
+-2. Cliente selecciona un genero
+-3. Sistema filtra y devuelve las pelis por ese genero
+-4. Sistema muestra las peliculas filtradas
+
+Flujo alternativo: 
+-Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
+
+### *Proximas peliculas*
+El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
+a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
+Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no estara en la seccion de "Proximamente"
 
 
 #### Caso de uso:
@@ -96,8 +147,7 @@ Cada tipo de butaca debe estar marcada de forma diferente.
     * Como administrador quiero poder crear productos para el sector candy
     * Como administrador quiero poder  A cada producto podra asignarle una categoria.
 
-### 
-El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
+### El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
 
 ### *Puntos*
 Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
@@ -159,10 +209,6 @@ Este comando debe verificar si hay solapamiento de plantillas de funcion antes d
 Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
 Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
 
-### *Proximas peliculas*
-El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
-a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
-Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no estara en la seccion de "Proximamente"
 
 ### *Suscripcion a peliculas proximas*
 Los usuarios pueden suscribirse a peliculas que se extrenaran proximamente. 
@@ -233,45 +279,6 @@ Los puntos que el usuario iba a recibir por la compra, si abono con tarjeta o cr
 El credito solo se puede utilizar en el cine
 El credito gastado tambien reserva puntos para el cliente.
 Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
-
-## 04/10 - 08/10g
-
-### FUNCIONALIDAD *crear Reseñas*
-El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
-comentario corto.
-
-REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
-REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
-
-### FUNCIONALIDAD *ver reseñas de peliculas*
-El usuario puede ver reseñas ANTES de sacar la entradas
-
-### FUNCIONALIDAD *puntuacion promedio de peliculas*
-Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
-
-REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
-
-
-### FUNCIONALIDAD *Visualizar peliculas mas vistas*
-Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
-
-REGLA DE NEGOCIOS DE ALEX:
-    1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
-    2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
-
-### FUNCIONALIDAD *Buscador*
-El listado de peliculas tiene incorporado un buscador
-
-REGLA DE NEGOCIO DE ALEX:
-    1. El buscador solo filtra por el nombre de la pelicula.
-    2. Si no hay coincidencias muestra mensaje de feeedback
-
-### FUNCIONALIDAD *Filtraciones por genero*
-Los usuarios pueden filtrar peliculas por genero.
-
-Regla de negocio de Alex:
-    1. Si no hay coincidencias muestra mensaje de feedback.
-
 
 ### *Generar PDF de entrada*
 El sistema genera el PDF de la entrada y se lo envia al cliente.
