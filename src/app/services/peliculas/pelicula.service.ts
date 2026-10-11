@@ -28,6 +28,18 @@ export class PeliculaService {
         }
         return data as PeliculaModel;
     }
+
+    public async getCartelera():Promise<PeliculaModel[]|null>{
+        
+        const {data, error} = await this.tablaPeliculas.select("*").eq("esta_en_cartelera",true);
+
+        if(error){
+            console.error(error.message);
+            return null
+        }
+        
+        return data as PeliculaModel[];
+    }
     
     /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
 
