@@ -1,10 +1,13 @@
 import { inject, Service } from '@angular/core';
-import { PeliculaCreacion, PeliculaModel } from '../../models/pelicula.model';
+import { PeliculaCreacion, PeliculaModel, PeliculaVisualizacion } from '../../models/pelicula.model';
 import { SupabaseService } from '../supabase/supabase.service';
 import { PeliculaGeneroService } from './pelicula-genero.service';
 import { PeliculaFormatoService } from './pelicula-formato.service';
 import { PeliculaIdiomaService } from './pelicula-idioma.service';
 import { StorageService } from '../supabase/storage.service';
+import { GeneroPeliculaEnum } from '../../enums/genero-pelicula.enum';
+import { TipoFormatoEnum } from '../../enums/tipo-formato.enum';
+import { IdiomaEnum } from '../../enums/idioma.enum';
 @Service()
 export class PeliculaService {
     private readonly peliculaGeneroS = inject(PeliculaGeneroService);
@@ -14,7 +17,24 @@ export class PeliculaService {
     private readonly nombreTablaPeliculas = "peliculas";
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
-    public async getAll(){
+    public async getPelis():Promise<PeliculaVisualizacion[]|null>{
+        
+        const {data,error} = await this.tablaPeliculas.select(
+            `*,
+            ${this.peliculaGeneroS.generosSQL}, 
+            ${this.peliculaFormatoS.formatosSQL},
+            ${this.peliculaIdiomaS.idiomasSQL}`).overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+
+        if(error){
+            console.error(error.message);
+            return null;
+        }
+        if(!data){
+            console.log("Data es null")
+            return null;
+        }
+        console.log(data);
+        return data;
 
     }
 

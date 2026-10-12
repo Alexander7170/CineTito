@@ -23,11 +23,13 @@ export class PeliculaIdiomaService {
         console.log("Idiomas de peliculas insertados ");
     }
 
-    public delete(idiomasDePelicula: PeliculaIdiomasModel[]){
+    public get idiomasSQL():string{
+        return `...${this.nombreTablaPeliculaIdioma}(idioma)`
+    }
 
+    public delete(idiomasDePelicula: PeliculaIdiomasModel[]){
     }
     public update(idPelicula:string, idiomas:IdiomaEnum[]){
-        
     }
 
 }

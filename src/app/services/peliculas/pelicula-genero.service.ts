@@ -22,4 +22,8 @@ export class PeliculaGeneroService {
         console.log("Generos de pelicula insertados")
     }
 
+    public get generosSQL():string{
+        return `...${this.nombreTablaPeliculaGeneros}(genero)`
+    }
+
 }

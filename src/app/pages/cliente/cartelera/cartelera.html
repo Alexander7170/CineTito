@@ -2,8 +2,11 @@
     
     <h2>Cartelera</h2>
     <div class="peliculas">
-        
-        @for(pelicula of this.cartelera(); track pelicula){
+        @if(this.cartelera()?.length === 0){
+            <p class="txt-cartelera-vacia">No nay ningun producto en cartelera</p>
+        }
+        @else{
+            @for(pelicula of this.cartelera(); track pelicula){
             
             <button class="tito-btn pelicula">
 
@@ -22,7 +25,7 @@
                 </div>
 
             </button>
+            }
         }
-
     </div>
 </section>

@@ -27,6 +27,14 @@ export interface PeliculaCreacion {
     idiomas: IdiomaEnum[],
     formatos: TipoFormatoEnum[]
 }
+
+export interface PeliculaVisualizacion extends PeliculaModel{
+    genero: GeneroPeliculaEnum[],
+    idioma: IdiomaEnum[],
+    tipo_formato: TipoFormatoEnum[],
+
+}
+
 export interface PeliculaModificacion {
     id:string
     nombre?: string,

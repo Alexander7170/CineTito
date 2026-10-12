@@ -8,7 +8,6 @@ export class SupabaseService {
 
 constructor() {
     this.supabase = createClient(environment.SUPABASE_URL, environment.SUPABASE_KEY);
-    console.log(this.supabase);
 };
 
 public get Supabase(): SupabaseClient{

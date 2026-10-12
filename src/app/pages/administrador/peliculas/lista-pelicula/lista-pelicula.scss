@@ -1,0 +1,96 @@
+:host {
+    display: block;
+    margin: 24px;
+    max-height: 80vh;
+    overflow: auto;
+    border: 1px solid var(--color-azul);
+    border-radius: 12px;
+}
+
+
+.tabla-peliculas {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    color: var(--color-crema);
+}
+
+.cabecera-celda, .cuerpo-celda {
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+// <thead> -> <tr> -> <th>: los titulos de las columnas
+// Encabezado fijo arriba al scrollear la tabla
+// (z-index para que los posters no le pasen por encima)
+.cabecera-celda {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-purpura);
+    color: var(--color-celeste);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+// <tbody> -> <tr>: una fila por pelicula
+.cuerpo-fila {
+    border-top: 1px solid color-mix(in srgb, var(--color-azul) 50%, transparent);
+    transition: background-color 0.2s;
+
+    // Filas alternadas (cebra) para seguir mejor cada pelicula
+    &:nth-child(even) {
+        background-color: color-mix(in srgb, var(--color-purpura) 35%, transparent);
+    }
+    &:hover {
+        background-color: color-mix(in srgb, var(--color-azul) 45%, transparent);
+    }
+}
+
+.cuerpo-celda.col-poster {
+    width: 64px;
+    img {
+        display: block;
+        width: 48px;
+        height: 72px; // proporcion 2:3 de un poster
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--color-azul);
+    }
+}
+
+.cuerpo-celda.col-nombre {
+    min-width: 140px;
+    font-weight: bold;
+    color: var(--color-celeste);
+}
+
+.cuerpo-celda.col-sinopsis {
+    min-width: 150px;
+    max-width: 200px;
+    color: var(--color-gris);
+    line-height: 1.4;
+}
+
+
+.col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
+    white-space: nowrap;
+}
+.col-clasificacion, .col-cartelera {
+    text-align: center;
+}
+
+.cuerpo-celda.col-generos, .cuerpo-celda.col-formatos, .cuerpo-celda.col-idiomas {
+    min-width: 120px;
+    white-space: pre-line;
+    line-height: 1.4;
+}
+
+.tabla-vacia {
+    padding: 40px;
+    text-align: center;
+    color: var(--color-gris);
+}

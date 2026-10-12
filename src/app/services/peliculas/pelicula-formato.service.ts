@@ -30,4 +30,8 @@ export class PeliculaFormatoService {
         }
         console.log("Formatos de pelicula insertados");
     }
+
+    public get formatosSQL():string{
+        return `...${this.nombreTablaPeliculaFormato}(tipo_formato)`;
+    }
 }
