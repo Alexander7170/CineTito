@@ -1,14 +1,12 @@
 # LISTA DE FUNCIONALIDADES
 
+## Etapa 1
+Funcionalidades principales antes del flujo de compra de entradas
 
-### Funcionalidad *Registrarse* Estado: COMPLETADO
-
-#### Historia de usuario: 
+### *Registrarse* Estado: COMPLETADO
 Como cliente quiero poder registrarme para obtener los beneficios y guardar mis compras
 
-
 Flujo principal:
-
 - 1. Cliente ingresa su nombre, apellido, color de ojos, dias de vacaciones por año, fecha nacimiento, tipo de sangre, mail y contraseña.
 - 2. Sistema verifica/informa errores de formato
 - 3. Sistema valida mail ocupado.
@@ -19,26 +17,24 @@ Flujo altenativo:
 - Mail ocupado: Se muestra mensaje de mail ocupado
 
 Nota:
-- Falta validar la fecha antes del dia actual
-- Falta agregar un boton que  permita visualizar la constraseña
+- Falta validar la fecha nacimiento antes del dia actual
+- Falta agregar un boton que permita visualizar la constraseña
 - Falta mejorar el estilo visual
 
-
-### Funcionalidad *Iniciar sesion* Estado: COMPLETADO
+### *Iniciar sesion* Estado: COMPLETADO
 Como usuario registrado quiero poder iniciar sesion para entrar al sistema con 
 mi respectivo rol y usarlo.
 
-
 Flujo principal:
-
--1. Cliente ingresa su mail y su contraseña
--2. Sistema busca una coincidencia en base de datos
--3. Sistema encuentra al usuario y redirige al home dependiendo de su rol
+    -1. Cliente ingresa su mail y su contraseña
+    -2. Sistema busca una coincidencia en base de datos
+    -3. Sistema encuentra al usuario y redirige al home dependiendo de su rol
 
 Flujo alternativo:
 - Sistema no encuentra al usuario: Se muestra mensaje
 
-### Funcionalidad *Cerrar sesion*: Estado: COMPLETADO
+### *Cerrar sesion*: Estado: COMPLETADO
+Como usuario registrado quiero poder cerrar sesion
 
 Flujo principal:
     -1. Cliente cliclea para cerrar sesion
@@ -46,47 +42,44 @@ Flujo principal:
     -3. Sistema redirige al home del anonimo
 
 
-### FUNCIONALIDAD *Crear Peliculas*
-
+### *Crear Peliculas* Estado: COMPLETADO
 Como administrador quiero crear una pelicula para usarla en funciones.
 
 Flujo:
 -1. Administrador completa los campos: nombre, sinopsis, restriccion
 
-### FUNCIONALIDAD *Ver peliculas en cartelera*
+Nota: No se puede hacer el copy paste de una imagen, solo si esta descargada se puede.
 
-Regla de negocio: Las peliculas deben mostrar su nombre, portada y promedio. 
+### *Ver peliculas en cartelera* Estado: COMPLETADO
+Como cliente quiero ver todas las peliculas disponibles en cartelera
 
 Flujo principal:
     -1 Cliente accede a cartelera
-    -2 Cliente visualiza todas las peliculas
+    -2 Cliente visualiza todas las peliculas, sus nombres, portadas, clasificacion y duracion
 
-### FUNCIONALIDAD *Ver peliculas para el admin*
+Alternativo:
+Ninguna pelicula en catalogo. Se muestra un mensaje en su lugar.
 
+## 11/10
 
-### FUNCIONALIDAD *crear Reseñas*
-El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
-comentario corto.
+### *Ver peliculas para el admin* Estado: COMPLETADO
+Como administrador quiero ver todas las peliculas cargadas.
 
-REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
-REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
+Flujo principal:
+    -1 Administrador accede a lista de peliculas
+    -2 administrador ve todas las peliculas, con todos sus datos cargados
 
-### FUNCIONALIDAD *ver reseñas de peliculas*
-El usuario puede ver reseñas ANTES de sacar la entradas
+### *desactivar/activar pelicula en cartelera* Estado:POR HACER
+Como administrador quiero desactivar una pelicula para que no aparesca en cartelera
+Como administrador quiero activar una pelicula para que aparesca en cartelera
 
-### FUNCIONALIDAD *puntuacion promedio de peliculas*
-Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
+Regla de alex: Las peliculas que fueron desactivadas de cartelera y tenian funciones, las funciones seguiran ocupando lugar, solo
+que no seran comprables sus entradas. Los que ya compraron entradas a esa funcion, en su sector de "Mis peliculas" van a poder
+ver esa pelicula. 
+Los que estaban comprando, si no pagaron, se les sacara de la pagina. a su home y el mensaje
+Flujo principal:
 
-REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
-
-### FUNCIONALIDAD *Visualizar peliculas mas vistas*
-Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
-
-REGLA DE NEGOCIOS DE ALEX:
-    1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
-    2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
-
-### FUNCIONALIDAD *Buscador* ESTADO: POR HACER
+### *Buscador* ESTADO: POR HACER
 El listado de peliculas tiene incorporado un buscador
 
 Flujo: 
@@ -96,7 +89,7 @@ Flujo:
 Flujo alternativo
 -Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
 
-### FUNCIONALIDAD *Filtraciones por genero*
+### *Filtraciones por genero* ESTADO: POR HACER
 Los usuarios pueden filtrar peliculas por genero.
 
 Flujo:
@@ -108,7 +101,8 @@ Flujo:
 Flujo alternativo: 
 -Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
 
-### *Proximas peliculas*
+
+### *Proximas peliculas* ESTADO: POR HACER
 El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
 a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
 Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no estara en la seccion de "Proximamente"
@@ -128,6 +122,17 @@ Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no
 Regla de negocio de Alex:
     1. Las peliculas tienen tambien formatos disponibles y idiomas disponibles.
 
+### *Crear Funcion*
+Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
+Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
+Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
+Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
+No puede haber dos funciones en una sala al mismo tiempo.
+El tiempo minimo entre funciones es de media hora.
+
+### *Entradas*
+El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
+
 
 ### *Escanear codigoQR*
 Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
@@ -141,7 +146,7 @@ Las ultimas 3 filas, las R, S, T filas son para VIP.
 Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
 El admin gestiona el precio de las butacas VIP.
 Cada tipo de butaca debe estar marcada de forma diferente. 
- 
+
 ### FUNCIONALIDAD *Crear producto candy*
 
     * Como administrador quiero poder crear productos para el sector candy
@@ -157,16 +162,6 @@ El dueño define un valor de puntos, por formato, a entradas.
 Los puntos no son transmisibles a otros usuarios.
 Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
 
-### *Crear Funcion*
-Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
-Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
-Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
-Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
-No puede haber dos funciones en una sala al mismo tiempo.
-El tiempo minimo entre funciones es de media hora.
-
-### *Entradas*
-El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
 
 ### *Compra*
 El cliente podra sacar muchas entradas asociadas a dicha compra. 
@@ -268,6 +263,30 @@ Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en 
 Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
 Aparecen en pantalla principal
 
+## Funcionalidades luego del proceso del flujo de compra de entradas
+
+### FUNCIONALIDAD *crear Reseñas*
+El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
+comentario corto.
+
+REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
+REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
+
+### FUNCIONALIDAD *ver reseñas de peliculas*
+El usuario puede ver reseñas ANTES de sacar la entradas
+
+### FUNCIONALIDAD *puntuacion promedio de peliculas*
+Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
+
+REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
+
+### FUNCIONALIDAD *Visualizar peliculas mas vistas*
+Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
+
+REGLA DE NEGOCIOS DE ALEX:
+    1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
+    2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
+
 ### *cancelar entrada*
 Una entrada puede ser cancelada 2 horas antes de inicio de funcion, y se da una forma de devolucion dependiendo la forma de abono.
 La entrada no puede ser validada antes de 2 horas de inico de funcion para evitar la validacion de entrada, que registra los puntos, y que luego intenten cancelar la funcion.
@@ -300,3 +319,8 @@ El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles
 ### *Grafico estadistico*
 El admin tiene que saber cual las peliculas mas vistas, por semana y por mes y visualizarlo en graficos.
 El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
+
+## Funcionalidades a debatir
+
+### *Modificar pelicula*
+Se podria modificar los datos de una pelicula, su nombre, sinopsis, formatos disponible y demas
