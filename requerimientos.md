@@ -91,7 +91,7 @@ Flujo:
 Flujo alternativo
 -Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
 
-### *Filtraciones por genero* ESTADO: POR HACER
+### *Filtraciones por genero* ESTADO: COMPLETADO
 Los usuarios pueden filtrar peliculas por genero.
 
 Flujo:
@@ -124,7 +124,7 @@ Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no
 Regla de negocio de Alex:
     1. Las peliculas tienen tambien formatos disponibles y idiomas disponibles.
 
-### *Crear Funcion*
+### *Crear Funcion* ESTADO: POR HACER
 Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
 Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
 Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
