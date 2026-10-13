@@ -5,25 +5,29 @@ import { PeliculaGeneroService } from './pelicula-genero.service';
 import { PeliculaFormatoService } from './pelicula-formato.service';
 import { PeliculaIdiomaService } from './pelicula-idioma.service';
 import { StorageService } from '../supabase/storage.service';
-import { GeneroPeliculaEnum } from '../../enums/genero-pelicula.enum';
-import { TipoFormatoEnum } from '../../enums/tipo-formato.enum';
-import { IdiomaEnum } from '../../enums/idioma.enum';
+import { RealtimeChannel } from '@supabase/supabase-js';
 @Service()
 export class PeliculaService {
+
     private readonly peliculaGeneroS = inject(PeliculaGeneroService);
     private readonly peliculaFormatoS = inject(PeliculaFormatoService);
     private readonly peliculaIdiomaS = inject(PeliculaIdiomaService);
     private readonly storageS = inject(StorageService);
     private readonly nombreTablaPeliculas = "peliculas";
+
+    private supabaseService = inject(SupabaseService).Supabase;
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
+    
+
     public async getPelis():Promise<PeliculaVisualizacion[]|null>{
         
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL}, 
             ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`).overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+            ${this.peliculaIdiomaS.idiomasSQL}`).order("nombre",{ascending:true}).
+            overrideTypes<PeliculaVisualizacion[], {merge:false}>();
 
         if(error){
             console.error(error.message);
@@ -96,7 +100,26 @@ export class PeliculaService {
         await this.peliculaIdiomaS.crear(idPelicula, idiomas);
     }
 
-    public async desactivar(){
+    public async actualizarActividad(idPelicula:string,estaEnCartelera:boolean):Promise<boolean>{
+        const {error} = await this.tablaPeliculas.update({esta_en_cartelera:estaEnCartelera}).eq("id",idPelicula);
+        if(error){
+            console.log(error.message);
+            return false;
+        }
+        return true
+    }
+    public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
+        return this.supabaseService.channel('update-peliculas')
+            .on('postgres_changes',
+                { event: 'UPDATE', schema: 'public', table: this.nombreTablaPeliculas },
+                () => callback()
+        ).subscribe();
+}
+    public desuscribirse(canal: RealtimeChannel){
+        this.supabaseService.removeChannel(canal);
+    }
 
+    ngOnInit(){
+        
     }
 }

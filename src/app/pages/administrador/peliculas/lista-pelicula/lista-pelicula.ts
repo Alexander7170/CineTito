@@ -4,6 +4,7 @@ import { signal } from '@angular/core';
 import { PeliculaVisualizacion } from '../../../../models/pelicula.model';
 import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe, EstaEnCarteleraPipe} from '../../../../pipes';
 import { DatePipe } from '@angular/common';
+import { RealtimeChannel } from '@supabase/supabase-js';
 @Component({
   imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, EstaEnCarteleraPipe],
   selector: 'app-lista-pelicula',
@@ -12,14 +13,30 @@ import { DatePipe } from '@angular/common';
 })
 export class ListaPelicula {
   protected isLoading = signal(false);
-  private readonly peliculaS = inject(PeliculaService);
+  private readonly peliculaService = inject(PeliculaService);
   protected peliculas = signal<PeliculaVisualizacion[]|null>(null); 
+  protected canalRealTime:RealtimeChannel| null = null
 
   async ngOnInit(){
     this.isLoading.set(true);
-    const data = await this.peliculaS.getPelis();
-    this.peliculas.set(data);
+    this.canalRealTime = this.peliculaService.suscribirseAPeliculas(()=>this.actualizarPeliculas());
+    await this.actualizarPeliculas();
     this.isLoading.set(false);
+  }
+
+  ngOnDestroy(){
+    if(this.canalRealTime){
+      this.peliculaService.desuscribirse(this.canalRealTime);
+      this.canalRealTime = null;
+    }  
+  }
+
+  protected async actualizarPeliculas ():Promise<void>{
+    this.peliculas.set(await this.peliculaService.getPelis());
+  }
+  protected async actualizarEstadoPeliculaSeleccionada(idPelicula:string, estadoPelicula: boolean){
+    await this.peliculaService.actualizarActividad(idPelicula, estadoPelicula);
+    await this.actualizarPeliculas();
   }
 
 }

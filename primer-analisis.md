@@ -69,7 +69,7 @@ Flujo principal:
     -1 Administrador accede a lista de peliculas
     -2 administrador ve todas las peliculas, con todos sus datos cargados
 
-### *desactivar/activar pelicula en cartelera* Estado:POR HACER
+### *desactivar/activar pelicula en cartelera* Estado:EN REVISION
 Como administrador quiero desactivar una pelicula para que no aparesca en cartelera
 Como administrador quiero activar una pelicula para que aparesca en cartelera
 
@@ -78,6 +78,8 @@ que no seran comprables sus entradas. Los que ya compraron entradas a esa funcio
 ver esa pelicula. 
 Los que estaban comprando, si no pagaron, se les sacara de la pagina. a su home y el mensaje
 Flujo principal:
+
+
 
 ### *Buscador* ESTADO: POR HACER
 El listado de peliculas tiene incorporado un buscador

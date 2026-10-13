@@ -74,8 +74,11 @@
     color: var(--color-gris);
     line-height: 1.4;
 }
-
-
+.col-cartelera{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 15px;
+}
 .col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
     white-space: nowrap;
 }

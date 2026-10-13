@@ -26,7 +26,14 @@
                 <td class="cuerpo-celda col-duracion">{{ peli.duracion | duracion }}</td>
                 <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacionPipe }}</td>
                 <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
-                <td class="cuerpo-celda col-cartelera">{{peli.esta_en_cartelera|estaEnCartelera}}</td>
+                <td class="cuerpo-celda col-cartelera"><span>{{peli.esta_en_cartelera|estaEnCartelera}}</span>
+                    @if(peli.esta_en_cartelera){
+                    <button class="tito-btn-peligro" (click)="actualizarEstadoPeliculaSeleccionada(peli.id,false)">Sacar de cartelera</button>
+                    }
+                    @else{
+                        <button class="tito-btn-primario" (click)="actualizarEstadoPeliculaSeleccionada(peli.id, true)">Poner en cartelera</button>
+                    }
+                </td>
                 <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
                 <td class="cuerpo-celda col-formatos">{{ peli.tipo_formato.join(', ') }}</td>
                 <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
