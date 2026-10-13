@@ -16,7 +16,7 @@ export enum GeneroPeliculaEnum {
     ACCION = "ACCION"
 }
 export const generoPeliculaTexto: Record<GeneroPeliculaEnum, String> = {
-    TERROR: "Terro",
+    TERROR: "Terror",
     HORROR: "Horror",
     SUSPENSO: "Suspenso",
     MISTERIO: "Misterio",

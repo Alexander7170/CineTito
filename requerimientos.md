@@ -81,7 +81,7 @@ Flujo principal:
 
 
 
-### *Buscador* ESTADO: POR HACER
+### *Buscador* ESTADO: COMPLETADO
 El listado de peliculas tiene incorporado un buscador
 
 Flujo: 

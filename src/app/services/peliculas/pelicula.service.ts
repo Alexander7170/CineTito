@@ -33,12 +33,7 @@ export class PeliculaService {
             console.error(error.message);
             return null;
         }
-        if(!data){
-            console.log("Data es null")
-            return null;
-        }
-        console.log(data);
-        return data;
+        return data!;
 
     }
 
@@ -53,16 +48,20 @@ export class PeliculaService {
         return data as PeliculaModel;
     }
 
-    public async getCartelera():Promise<PeliculaModel[]|null>{
+    public async getCartelera():Promise<PeliculaVisualizacion[]|null>{
         
-        const {data, error} = await this.tablaPeliculas.select("*").eq("esta_en_cartelera",true);
+        const {data,error} = await this.tablaPeliculas.select(
+            `*,
+            ${this.peliculaGeneroS.generosSQL}, 
+            ${this.peliculaFormatoS.formatosSQL},
+            ${this.peliculaIdiomaS.idiomasSQL}`).eq("esta_en_cartelera",true).order("nombre",{ascending:true}).
+            overrideTypes<PeliculaVisualizacion[], {merge:false}>();
 
         if(error){
             console.error(error.message);
-            return null
+            return null;
         }
-        
-        return data as PeliculaModel[];
+        return data!;
     }
     
     /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
