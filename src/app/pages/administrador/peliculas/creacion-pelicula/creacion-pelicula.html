@@ -125,16 +125,19 @@
 
     <!-- PIE: CARTELERA + ENVIAR -->
     <div class="formulario-pie">
-        <div class="cartelera" [class.activa]="formularioPeli.controls.estaOculto.value">
-            <mat-checkbox class="tito-form-checkbox" formControlName="estaOculto">Está en cartelera</mat-checkbox>
-            <p class="cartelera-ayuda">
-                @if(formularioPeli.controls.estaOculto.value){
-                    Los clientes van a ver esta película en la cartelera.
-                }
-                @else {
-                    La película queda oculta: los clientes no la van a ver.
-                }
-            </p>
+        <div class="cartelera" [class.activa]="formularioPeli.controls.estado.value">
+
+            <mat-form-field class="tito-form-campo">
+
+                <mat-label class="tito-form-label">Estado de la pelicula</mat-label>
+                <mat-select class="tito-form-input" panelClass="tito-form-panel">
+                    @for(estado of estados|keyvalue; track estado){
+                        <mat-option [value]="estado.key">{{estado.value}}</mat-option>
+                    }
+                </mat-select>
+                <mat-error>Campo obligatorio</mat-error>
+
+            </mat-form-field>
         </div>
         <input class="tito-btn-primario btn-enviar" type="submit" (click)="crearPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Creando...' : 'Crear película'">
     </div>

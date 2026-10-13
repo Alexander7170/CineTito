@@ -1,4 +1,5 @@
 import { ClasificacionPeliculasEnum } from "../enums/clasificacion-peliculas.enum";
+import { EstadoPeliculaEnum } from "../enums/estado-pelicula.enum";
 import { GeneroPeliculaEnum } from "../enums/genero-pelicula.enum";
 import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
@@ -10,7 +11,7 @@ export interface PeliculaModel {
     duracion: number,
     clasificacion: ClasificacionPeliculasEnum
     url_img: string,
-    esta_en_cartelera: boolean,
+    estado_pelicula:EstadoPeliculaEnum
     fecha_estreno: string,
 }
 
@@ -21,7 +22,7 @@ export interface PeliculaCreacion {
     duracion: number,
     clasificacion: ClasificacionPeliculasEnum
     file: File,
-    esta_en_cartelera:boolean,
+    estado_pelicula: EstadoPeliculaEnum,
     fecha_estreno: string,
     generos: GeneroPeliculaEnum[],
     idiomas: IdiomaEnum[],
@@ -32,7 +33,6 @@ export interface PeliculaVisualizacion extends PeliculaModel{
     genero: GeneroPeliculaEnum[],
     idioma: IdiomaEnum[],
     tipo_formato: TipoFormatoEnum[],
-
 }
 
 export interface PeliculaModificacion {
@@ -42,7 +42,7 @@ export interface PeliculaModificacion {
     duracion?: number,
     clasificacion?: ClasificacionPeliculasEnum
     file?: File,
-    esta_en_cartelera?:boolean,
+    estado_pelicula?: EstadoPeliculaEnum,
     fecha_estreno?: string,
     generos?: GeneroPeliculaEnum[],
     idiomas?: IdiomaEnum[],

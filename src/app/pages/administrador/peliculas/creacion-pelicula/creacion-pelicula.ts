@@ -16,6 +16,7 @@ import { KeyValuePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import { fechaPasada } from '../../../../validaciones/fechaPasada';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
+import { EstadoPeliculaEnum } from '../../../../enums/estado-pelicula.enum';
 @Component({
   imports: [ɵInternalFormsSharedModule, MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule, MatDialogContent, KeyValuePipe],
   selector: 'app-creacion-pelicula',
@@ -31,6 +32,7 @@ export class CreacionPelicula {
   protected generos = generoPeliculaTexto;
   protected idiomas = idiomasTextos;
   protected formatos = TipoFormatoEnum;
+  protected estados = EstadoPeliculaEnum;
 
   protected fb = inject(FormBuilder);
   protected isLoading = signal(false);
@@ -42,7 +44,7 @@ export class CreacionPelicula {
     sinopsis:["", Validators.required],
     fechaEstreno: ["", [Validators.required, fechaPasada]],
     duracion:[null as number|null, [Validators.required, Validators.min(1), numeroEntero]],
-    estaOculto: [false, Validators.required],
+    estado: [null as EstadoPeliculaEnum|null, Validators.required],
     file: [null as File|null, Validators.required],
     clasificacion:[null as ClasificacionPeliculasEnum|null, Validators.required],
     generos: [[] as GeneroPeliculaEnum[], Validators.required],
@@ -55,7 +57,6 @@ export class CreacionPelicula {
 
     if(this.formularioPeli.invalid) {
       this.formularioPeli.markAllAsTouched();
-      console.log("ENTRO")
     }
     else{
       const controles = this.formularioPeli.controls
@@ -64,7 +65,7 @@ export class CreacionPelicula {
         sinopsis: controles.sinopsis.value!,
         duracion: controles.duracion.value!,
         clasificacion: controles.clasificacion.value!,
-        esta_en_cartelera: controles.estaOculto.value!,
+        estado_pelicula: controles.estado.value!,
         fecha_estreno: controles.fechaEstreno.value!,
         generos: controles.generos.value!,
         idiomas: controles.idiomas.value!,

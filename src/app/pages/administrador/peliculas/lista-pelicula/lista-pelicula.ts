@@ -2,11 +2,11 @@ import { Component, inject } from '@angular/core';
 import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
 import { signal } from '@angular/core';
 import { PeliculaVisualizacion } from '../../../../models/pelicula.model';
-import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe, EstaEnCarteleraPipe} from '../../../../pipes';
+import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe, EstaEnCarteleraPipe, EstadoPeliculaPipe} from '../../../../pipes';
 import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
 @Component({
-  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, EstaEnCarteleraPipe],
+  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, EstaEnCarteleraPipe, EstadoPeliculaPipe],
   selector: 'app-lista-pelicula',
   styleUrl: './lista-pelicula.scss',
   templateUrl: './lista-pelicula.html',
