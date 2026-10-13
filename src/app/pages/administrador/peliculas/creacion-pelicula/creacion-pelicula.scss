@@ -1,5 +1,186 @@
-.formulario{
+// Solo se usan las variables de color de styles.scss (nada de colores fijos aca)
+
+:host {
+    display: block;
+    padding: 24px 16px 48px;
+}
+
+// Tarjeta que contiene todo el formulario
+.formulario {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px;
     display: flex;
     flex-flow: column nowrap;
-    gap: 30px;
+    gap: 28px;
+    background-color: var(--color-purpura);
+    border: 1px solid color-mix(in srgb, var(--color-celeste) 25%, transparent);
+    border-radius: 16px;
+    color: var(--color-crema);
+}
+
+.formulario-titulo {
+    font-size: 1.5rem;
+    color: var(--color-celeste);
+}
+
+// Cada bloque del formulario (informacion, clasificacion, poster)
+.seccion {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px;
+}
+
+.seccion-titulo {
+    padding-bottom: 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-gris);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-celeste) 20%, transparent);
+}
+
+// Fila de campos: con wrap, si no entran se bajan solos (eso lo hace responsive)
+.fila {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 4px 16px;
+
+    // flex: crecer | encoger | ancho base. Cada campo mide minimo ~200px y crece hasta llenar la fila
+    mat-form-field {
+        flex: 1 1 200px;
+        min-width: 0;
+    }
+    // El nombre ocupa el doble que duracion y fecha
+    .campo-ancho {
+        flex-grow: 2;
+    }
+    // Ocupa toda la fila (sinopsis)
+    .campo-completo {
+        flex-basis: 100%;
+    }
+}
+
+textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+// Poster: vista previa + boton
+.campo-img {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+.poster-preview {
+    width: 140px;
+    aspect-ratio: 2 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--color-azul-marino);
+    border: 2px dashed color-mix(in srgb, var(--color-celeste) 40%, transparent);
+    border-radius: 12px;
+    color: var(--color-gris);
+    font-size: 0.85rem;
+
+    &.con-imagen {
+        border-style: solid;
+        border-color: var(--color-azul);
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.poster-acciones {
+    flex: 1 1 200px;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.poster-ayuda {
+    font-size: 0.9rem;
+    color: var(--color-gris);
+}
+
+// El label no es un boton real, asi que el hover de .tito-btn-primario (:enabled) no lo afecta
+.btn-poster:hover {
+    background-color: var(--btn-primario-hover-bg);
+}
+
+// Pie: checkbox a la izquierda, boton a la derecha
+.formulario-pie {
+    padding-top: 20px;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--color-celeste) 20%, transparent);
+}
+
+// Recuadro de "Está en cartelera": gris/azul si esta oculta, verde si esta en cartelera
+.cartelera {
+    flex: 1 1 280px;
+    padding: 12px 16px 12px 8px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+    background-color: var(--color-azul-marino);
+    border: 1px solid var(--color-azul);
+    border-left: 4px solid var(--color-gris);
+    border-radius: 10px;
+    transition: border-color 0.2s, background-color 0.2s;
+
+    &.activa {
+        background-color: var(--color-verde-oscuro);
+        border-color: var(--color-verde);
+    }
+}
+
+.cartelera-ayuda {
+    padding-left: 40px; // alinea el texto con el label del checkbox (despues del cuadradito)
+    font-size: 0.8rem;
+    color: var(--color-gris);
+
+    .activa & {
+        color: var(--color-verde);
+    }
+}
+
+.btn-enviar {
+    min-width: 180px;
+}
+
+// CELULARES
+@media (max-width: 600px) {
+    :host {
+        padding: 16px 12px 32px;
+    }
+    .formulario {
+        padding: 20px 16px;
+        gap: 24px;
+    }
+    .campo-img {
+        justify-content: center;
+    }
+    .poster-acciones {
+        align-items: center;
+        text-align: center;
+    }
+    .formulario-pie {
+        flex-flow: column nowrap;
+        align-items: stretch;
+    }
+    .btn-enviar {
+        width: 100%;
+    }
 }

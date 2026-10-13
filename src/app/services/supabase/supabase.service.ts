@@ -6,12 +6,11 @@ export class SupabaseService {
 
     private supabase: SupabaseClient;
 
-constructor() {
-    this.supabase = createClient(environment.SUPABASE_URL, environment.SUPABASE_KEY);
-    console.log(this.supabase);
-};
+    constructor() {
+        this.supabase = createClient(environment.SUPABASE_URL, environment.SUPABASE_KEY);
+    };
 
-public get Supabase(): SupabaseClient{
-    return this.supabase;
-};
+    public get Supabase(): SupabaseClient{
+        return this.supabase;
+    };
 }

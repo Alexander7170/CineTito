@@ -1,1 +1,31 @@
-<p>cartelera works!</p>
+<section class="cartelera">
+    
+    <h2>Cartelera</h2>
+    <div class="peliculas">
+        @if(this.cartelera()?.length === 0){
+            <p class="txt-cartelera-vacia">No nay ningun producto en cartelera</p>
+        }
+        @else{
+            @for(pelicula of this.cartelera(); track pelicula){
+            
+            <button class="tito-btn pelicula">
+
+                <div class="contain-img">
+                    <img [src]="pelicula.url_img" alt="Poster pelicula">
+                </div>
+
+                <div class="contain-datos">
+                    <span class="nombre">{{pelicula.nombre}}</span>
+                    
+                    <div class="datos-extras">
+                        <span class="dato-extra">{{pelicula.clasificacion|clasificacionPipe}}</span>
+                        <span class="dato-extra">{{pelicula.duracion |duracion}}</span>
+                    </div>
+
+                </div>
+
+            </button>
+            }
+        }
+    </div>
+</section>

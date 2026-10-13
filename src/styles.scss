@@ -27,6 +27,8 @@ html {
     sans-serif;
 }
 :root {
+
+
   // PALETA DE COLORES
   --color-azul-marino: #0d2d50;
   --color-azul: #3744ac;
@@ -82,13 +84,6 @@ html {
   --btn-deshabilitado-bg: var(--color-gris);
   --btn-deshabilitado-color: var(--color-azul-marino);
 
-  // Inputs
-  --input-borde: var(--color-celeste);
-  --input-bg: var(--color-azul-marino);
-  --input-color: var(--color-crema);
-  --input-placeholder-color: var(--color-gris);
-  --input-focus-borde: var(--color-crema);
-  --input-error-borde: var(--color-rojo);
 
   // Cards
   --card-borde: var(--color-celeste);
@@ -119,6 +114,188 @@ html {
   background-color: var(--pagina-bg);
   color: var(--pagina-color);
 }
+
+// =================================================================================
+// FORMULARIOS DE ANGULAR MATERIAL
+// ---------------------------------------------------------------------------------
+// Todos los mat-form-field usan appearance 'outline' (se configura en app.config.ts).
+//
+// COMO FUNCIONA:
+// Material no toma los colores/tamaños de CSS comun (color, font-size...). Usa "tokens":
+// variables CSS propias que se cambian con los mixins `mat.<componente>-overrides((...))`.
+// Cada linea `nombre-del-token: valor` cambia UNA cosa. Para cambiar algo, cambias solo esa linea.
+//
+// COMO LEER EL NOMBRE DE UN TOKEN:
+//   outlined-...  -> estilo 'outline' (el que usamos). Los 'filled-...' son del otro estilo, no aplican.
+//   hover-...     -> cuando el mouse esta encima
+//   focus-...     -> cuando el campo esta seleccionado (el usuario esta escribiendo)
+//   error-...     -> cuando el campo es invalido (tocado y con error)
+//   disabled-...  -> cuando el campo esta deshabilitado
+//
+// color-mix(in srgb, COLOR X%, transparent) = el mismo COLOR con X% de opacidad
+// =================================================================================
+
+// Va en <mat-form-field>: tamaño, fondo, borde y los mat-select que tenga adentro
+.tito-form-campo {
+  // mat.form-field-overrides -> tokens de <mat-form-field>
+  @include mat.form-field-overrides((
+    // TAMAÑOS (por defecto Material usa 56px de alto y letra de 16px)
+    container-height: 46px,                // alto del campo
+    container-vertical-padding: 10px,      // espacio arriba/abajo del texto dentro del campo
+    container-text-size: 0.95rem,         // tamaño del texto que escribe el usuario
+    outlined-label-text-size: 0.95rem,    // tamaño del label cuando esta dentro del campo
+    subscript-text-size: 0.75rem,          // tamaño del texto de abajo (mat-error)
+
+    // BORDE
+    outlined-outline-color: var(--color-azul),                                  // normal
+    outlined-hover-outline-color: var(--color-celeste),                         // mouse encima
+    outlined-focus-outline-color: var(--color-celeste),                         // seleccionado
+    outlined-disabled-outline-color: color-mix(in srgb, var(--color-gris) 30%, transparent), // deshabilitado
+    // BORDE cuando el campo es invalido
+    outlined-error-outline-color: color-mix(in srgb, var(--color-rojo) 60%, transparent),
+    outlined-error-hover-outline-color: var(--color-rojo),
+    outlined-error-focus-outline-color: var(--color-rojo),
+  ));
+
+  // mat.select-overrides -> tokens de <mat-select> (el texto elegido y la flechita)
+  @include mat.select-overrides((
+    trigger-text-size: 0.875rem,                                                // tamaño del texto elegido
+    enabled-trigger-text-color: var(--color-crema),                             // texto elegido
+    disabled-trigger-text-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
+    placeholder-text-color: var(--color-gris),                                  // placeholder del select
+    enabled-arrow-color: var(--color-gris),                                     // flechita normal
+    focused-arrow-color: var(--color-celeste),                                  // flechita con el select abierto
+    invalid-arrow-color: var(--color-rojo),                                     // flechita si es invalido
+    disabled-arrow-color: color-mix(in srgb, var(--color-gris) 40%, transparent),
+  ));
+
+  // FONDO. El estilo 'outline' no tiene token de fondo, asi que se pinta a mano.
+  // .mat-mdc-text-field-wrapper = la "caja" interna de Material (lo que se ve como el campo)
+  .mat-mdc-text-field-wrapper {
+    background-color: var(--color-azul-marino);
+    transition: background-color 0.2s;
+  }
+  // .mat-form-field-invalid = clase que Material le pone al campo cuando es invalido y fue tocado
+  // Fondo rojo vino suavizado: 45% vino + 55% azul marino
+  &.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+    background-color: color-mix(in srgb, var(--color-rojo-oscuro) 45%, var(--color-azul-marino));
+  }
+  // .mat-form-field-disabled = clase que Material le pone al campo deshabilitado
+  &.mat-form-field-disabled .mat-mdc-text-field-wrapper {
+    background-color: color-mix(in srgb, var(--color-azul-marino) 50%, transparent);
+  }
+}
+
+// Va en <input matInput> / <textarea matInput>: texto, cursor y placeholder
+.tito-form-input {
+  @include mat.form-field-overrides((
+    outlined-input-text-color: var(--color-crema),                                           // texto escrito
+    outlined-disabled-input-text-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
+    outlined-input-text-placeholder-color: color-mix(in srgb, var(--color-gris) 70%, transparent),
+    outlined-caret-color: var(--color-celeste),                                              // cursor (la rayita que titila)
+    outlined-error-caret-color: var(--color-rojo),                                           // cursor si es invalido
+  ));
+  // ::-webkit-calendar-picker-indicator = el iconito del calendario del <input type="date">.
+  // Es negro por defecto: invert(1) lo da vuelta a blanco.
+  &::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.6;
+    cursor: pointer;
+  }
+}
+
+// Va en <mat-label>. Material pinta el label desde un elemento que ENVUELVE al mat-label,
+// por eso aca no sirven los tokens: se pinta directo segun el estado del campo.
+// & = este mismo elemento (.tito-form-label). Ej: ".mdc-text-field--focused &" = el label de un campo seleccionado.
+// .mdc-text-field--focused / --invalid / --disabled = clases que Material pone en la caja segun su estado
+.tito-form-label {
+  color: var(--color-gris);                                     // normal
+
+  .mdc-text-field:not(.mdc-text-field--disabled):hover & {
+    color: var(--color-crema);                                  // mouse encima
+  }
+  .mdc-text-field--focused & {
+    color: var(--color-celeste);                                // seleccionado
+  }
+  // Campo invalido
+  .mdc-text-field--invalid & {
+    color: color-mix(in srgb, var(--color-rojo) 80%, transparent);
+  }
+  .mdc-text-field--invalid:hover &,
+  .mdc-text-field--invalid.mdc-text-field--focused & {
+    color: var(--color-rojo);
+  }
+  // Campo deshabilitado
+  .mdc-text-field--disabled & {
+    color: color-mix(in srgb, var(--color-gris) 50%, transparent);
+  }
+}
+
+// Va en <mat-error>: texto del mensaje de error
+.tito-form-error {
+  @include mat.form-field-overrides((
+    error-text-color: var(--color-rojo),
+  ));
+}
+
+// Va en <mat-checkbox>: texto, cuadradito y tilde
+// "state-layer" = el circulito transparente que aparece alrededor del cuadradito al pasar el mouse / hacer clic
+.tito-form-checkbox {
+  // mat.checkbox-overrides -> tokens de <mat-checkbox>
+  @include mat.checkbox-overrides((
+    label-text-size: 0.95rem,
+    label-text-color: var(--color-crema),
+    disabled-label-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
+    // Sin tildar
+    unselected-icon-color: var(--color-gris),                   // borde del cuadradito
+    unselected-hover-icon-color: var(--color-celeste),
+    unselected-focus-icon-color: var(--color-celeste),
+    unselected-hover-state-layer-color: var(--color-celeste),
+    unselected-focus-state-layer-color: var(--color-celeste),
+    unselected-pressed-state-layer-color: var(--color-celeste),
+    // Tildado
+    selected-icon-color: var(--color-verde),                    // relleno del cuadradito
+    selected-hover-icon-color: var(--color-verde),
+    selected-focus-icon-color: var(--color-verde),
+    selected-pressed-icon-color: var(--color-verde),
+    selected-checkmark-color: var(--color-verde-oscuro),        // el tilde ✓
+    selected-hover-state-layer-color: var(--color-verde),
+    selected-focus-state-layer-color: var(--color-verde),
+    selected-pressed-state-layer-color: var(--color-verde),
+    // Deshabilitado
+    disabled-unselected-icon-color: color-mix(in srgb, var(--color-gris) 40%, transparent),
+    disabled-selected-icon-color: color-mix(in srgb, var(--color-gris) 40%, transparent),
+    disabled-selected-checkmark-color: var(--color-azul-marino),
+  ));
+}
+
+// Va en el panelClass de <mat-select>: la lista desplegable de opciones.
+// Material la dibuja FUERA del formulario (en un "overlay" al final del <body>),
+// por eso no hereda nada del formulario y necesita su propia clase.
+.tito-form-panel {
+  @include mat.select-overrides((
+    panel-background-color: var(--color-azul-marino),           // fondo de la lista
+  ));
+  // mat.option-overrides -> tokens de cada <mat-option>
+  @include mat.option-overrides((
+    label-text-size: 0.875rem,
+    label-text-color: var(--color-crema),                       // texto de la opcion
+    selected-state-label-text-color: var(--color-celeste),      // texto de la opcion elegida
+    selected-state-layer-color: var(--color-purpura),           // fondo de la opcion elegida
+    hover-state-layer-color: color-mix(in srgb, var(--color-azul) 50%, transparent), // fondo con mouse encima
+    focus-state-layer-color: color-mix(in srgb, var(--color-azul) 50%, transparent), // fondo al moverse con el teclado
+  ));
+  // mat.pseudo-checkbox-overrides -> los cuadraditos que aparecen en los select "multiple"
+  // full = cuadradito con relleno (select multiple) / minimal = solo el tilde (select simple)
+  @include mat.pseudo-checkbox-overrides((
+    full-unselected-icon-color: var(--color-gris),
+    full-selected-icon-color: var(--color-celeste),
+    full-selected-checkmark-color: var(--color-azul-marino),
+    minimal-selected-checkmark-color: var(--color-celeste),
+  ));
+  border: 1px solid var(--color-azul);
+}
+
 .tito-card {
   background-color: var(--card-bg);
   color: var(--card-color);
@@ -127,17 +304,10 @@ html {
   padding: 24px;
 }
 
+// COLORES DE BOTONES USADOS EN DIFERENTES PANTALLAS PERSONALIZADOS. 
 .tito-btn {
-  background-color: var(--btn-bg);
-  color: var(--btn-color);
-  border: 1px solid var(--btn-borde);
   cursor: pointer;
-  font-size: 1rem;
-
   &:disabled {
-    background-color: var(--btn-deshabilitado-bg);
-    color: var(--btn-deshabilitado-color);
-    border-color: var(--btn-deshabilitado-borde);
     cursor: not-allowed;
   }
 }
@@ -174,6 +344,13 @@ html {
   &:hover:enabled {
     background-color: var(--btn-primario-hover-bg);
   }
+}
+.tito-btn-submit{
+
+}
+
+.tito-btn-subnav{
+
 }
 
 .tito-btn-secundario {
