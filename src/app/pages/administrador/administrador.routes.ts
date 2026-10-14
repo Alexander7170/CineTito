@@ -7,18 +7,21 @@ export const RUTAS_ADMINISTRADOR: Routes =[
     },
     {
         path: "peliculas",
-        loadComponent: () => import("./peliculas/peliculas").then(m=>m.Peliculas),
-        children: [
+        children:[
             {
-                path: "crear",
+                path: "",
+                loadComponent: () => import("./peliculas/peliculas").then(m=>m.Peliculas),
+            },
+            {
+                path: "creacion",
                 loadComponent: () => import("./peliculas/creacion-pelicula/creacion-pelicula").then(m=>m.CreacionPelicula),
             },
             {
-                path: "",
-                loadComponent: () => import("./peliculas/lista-pelicula/lista-pelicula").then(m=>m.ListaPelicula),
-            },
-            
+                path:"modificacion/:id",
+                loadComponent:()=> import("./peliculas/modificacion-pelicula/modificacion-pelicula").then(m=>m.ModificacionPelicula)
+            }
         ]
+        
     },
     {
         path: "funciones",

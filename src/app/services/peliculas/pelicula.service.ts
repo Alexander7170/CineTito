@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { PeliculaCreacion, PeliculaModel, PeliculaVisualizacion } from '../../models/pelicula.model';
+import { PeliculaCreacion, PeliculaModel, PeliculaModificacion, PeliculaVisualizacion } from '../../models/pelicula.model';
 import { SupabaseService } from '../supabase/supabase.service';
 import { PeliculaGeneroService } from './pelicula-genero.service';
 import { PeliculaFormatoService } from './pelicula-formato.service';
@@ -37,15 +37,16 @@ export class PeliculaService {
 
     }
 
-    public async getPorID(id:string):Promise<PeliculaModel | null>{
+    public async getPorID(id:string):Promise<PeliculaVisualizacion|null>{
 
-        const {data, error} = await this.tablaPeliculas.select("*").eq("id",id).single();
-
+        const {data,error} = await this.tablaPeliculas.select(
+            `*,${this.peliculaGeneroS.generosSQL}, ${this.peliculaFormatoS.formatosSQL},${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).
+            single().overrideTypes<PeliculaVisualizacion, {merge:false}>()
         if(error){
             console.error(error.message);
             return null;
         }
-        return data as PeliculaModel;
+        return data;
     }
 
     public async getCartelera():Promise<PeliculaVisualizacion[]|null>{
@@ -107,6 +108,17 @@ export class PeliculaService {
         }
         return true
     }
+
+    public async modificarPelicula(peliculaModificacion: PeliculaModificacion):Promise<void>{
+        console.log(peliculaModificacion.estado_pelicula)
+        const {error} = await this.tablaPeliculas.update(peliculaModificacion).eq("id",peliculaModificacion.id);
+        if(error){
+            console.log(error.message);
+            return ;
+        }
+        console.log("Pelicula modificada con exito")
+    }
+
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
         return this.supabaseService.channel('update-peliculas')
             .on('postgres_changes',

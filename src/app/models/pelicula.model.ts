@@ -12,18 +12,12 @@ export interface PeliculaModel {
     clasificacion: ClasificacionPeliculasEnum
     url_img: string,
     estado_pelicula:EstadoPeliculaEnum
-    fecha_estreno: string,
+    fecha_estreno: string|null,
 }
 
 /* Los datos necesarios y en el formato necesario para la creacion de una pelicula */
-export interface PeliculaCreacion {
-    nombre: string,
-    sinopsis: string,
-    duracion: number,
-    clasificacion: ClasificacionPeliculasEnum
+export interface PeliculaCreacion extends Omit<PeliculaModel, "id"|"url_img">{
     file: File,
-    estado_pelicula: EstadoPeliculaEnum,
-    fecha_estreno: string,
     generos: GeneroPeliculaEnum[],
     idiomas: IdiomaEnum[],
     formatos: TipoFormatoEnum[]
@@ -37,16 +31,9 @@ export interface PeliculaVisualizacion extends PeliculaModel{
 
 export interface PeliculaModificacion {
     id:string
-    nombre?: string,
-    sinopsis?: string,
-    duracion?: number,
-    clasificacion?: ClasificacionPeliculasEnum
-    file?: File,
     estado_pelicula?: EstadoPeliculaEnum,
-    fecha_estreno?: string,
-    generos?: GeneroPeliculaEnum[],
-    idiomas?: IdiomaEnum[],
-    formatos?: TipoFormatoEnum[]
+    fecha_estreno: string|null,
+
 }
 
 export interface PeliculaFormatoModel{

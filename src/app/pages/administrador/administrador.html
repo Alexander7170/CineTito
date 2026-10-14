@@ -1,17 +1,10 @@
-<div class="divididor">
-
 <nav>
     <app-btn-nav-home></app-btn-nav-home>
     <button class="tito-btn-nav" (click)="irAPeliculas()">PELICULAS</button>
-    <button class="tito-btn-nav" (click)="irAFunciones()" > FUNCIONES</button>
-    <button class="tito-btn-nav" (click)="irAEmpleados()"> EMPLEADOS </button>
-    <button class="tito-btn-nav" (click)="irACandyBar()"> CANDY BAR</button>
     <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
 </nav>
-<div class="contenedor">
-    <router-outlet></router-outlet>
-</div>
-</div>
+<router-outlet></router-outlet>
+
 
 
 

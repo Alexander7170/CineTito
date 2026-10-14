@@ -1,8 +1,52 @@
-<div class="container-peliculas">
-<h1 class="container-titulo">Gestiona tus peliculas</h1>
-<div class="container-navegacion">
-    <a routerLink="." class="tito-btn-primario "> Tus Peliculas</a>
-    <a routerLink="crear" class="tito-btn-primario"> Panel de creacion</a>
-</div>
-</div>
-<router-outlet></router-outlet>
+@if(isLoading()){
+    <p>Esta cargando...</p>
+}
+@else{
+    <div class="container-tabla-peliculas">
+        <div class="barra-acciones">
+            <button class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</button>
+        </div>
+        <div class="scroll-tabla">
+        <table class="tabla-peliculas">
+            <thead class="tabla-cabecera">
+                <tr class="cabecera-fila">
+                <th class="cabecera-celda col-poster">Póster</th>
+                <th class="cabecera-celda col-nombre">Nombre</th>
+                <th class="cabecera-celda col-sinopsis">Sinopsis</th>
+                <th class="cabecera-celda col-duracion">Duración</th>
+                <th class="cabecera-celda col-clasificacion">Clasificación</th>
+                <th class="cabecera-celda col-estreno">Estreno</th>
+                <th class="cabecera-celda col-cartelera">En cartelera</th>
+                <th class="cabecera-celda col-generos">Géneros</th>
+                <th class="cabecera-celda col-formatos">Formatos</th>
+                <th class="cabecera-celda col-idiomas">Idiomas</th>
+                <th class="cabecera-celda col-acciones">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="tabla-cuerpo">
+                @for (peli of peliculas(); track peli.id) {
+                <tr class="cuerpo-fila">
+                    <td class="cuerpo-celda col-poster"><img [src]="peli.url_img" [alt]="peli.nombre" /></td>
+                    <td class="cuerpo-celda col-nombre">{{ peli.nombre }}</td>
+                    <td class="cuerpo-celda col-sinopsis">{{ peli.sinopsis | sinopsis }}</td>
+                    <td class="cuerpo-celda col-duracion">{{ peli.duracion | duracion }}</td>
+                    <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacionPipe }}</td>
+                    <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
+                    <td class="cuerpo-celda col-cartelera">{{peli.estado_pelicula|estadoPelicula}}</td>
+                    <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
+                    <td class="cuerpo-celda col-formatos">{{ peli.tipo_formato.join(', ') }}</td>
+                    <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
+                    <td class="cuerpo-celda col-acciones">
+                        <button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"+ peli.id> Editar</button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr class="cuerpo-fila">
+                    <td colspan="11" class="cuerpo-celda tabla-vacia">No hay películas cargadas.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    </div>
+}

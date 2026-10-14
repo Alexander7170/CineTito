@@ -13,14 +13,12 @@ export class Administrador {
   protected irAPeliculas():void{
     this.router.navigateByUrl("administrador/peliculas")
   }
+  /*
   protected irAFunciones():void{
-    this.router.navigateByUrl("/peliculas")
-  }
-  protected irAEmpleados():void{
     this.router.navigateByUrl("/peliculas")
   }
   protected irACandyBar():void{
     this.router.navigateByUrl("/peliculas")
-  }
+  }*/
 
 }
