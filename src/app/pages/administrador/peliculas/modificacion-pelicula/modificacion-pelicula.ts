@@ -11,7 +11,6 @@ import { KeyValuePipe } from '@angular/common';
 import { fechaPasada } from '../../../../validaciones/fechaPasada';
 import { signal } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, FormField, ReactiveFormsModule],
   selector: 'app-modificacion-pelicula',
@@ -30,7 +29,7 @@ export class ModificacionPelicula {
 
   protected formularioEdicion = this.fb.group({
     estado:[null as EstadoPeliculaEnum|null, Validators.required],
-    fechaEstreno:[{ value: null as string | null, disabled: true}, [Validators.required, fechaPasada]]
+    fechaEstreno:[null as string | null, [Validators.required]]
   })
 
   
@@ -46,7 +45,7 @@ export class ModificacionPelicula {
     const peliculaModificada:PeliculaModificacion = {
       id:this.peliculaAEditar!.id,
       estado_pelicula: estado,
-      fecha_estreno: fechaEstreno
+      fecha_estreno: fechaEstreno!
     }
     await this.peliculaS.modificarPelicula(peliculaModificada);
     this.salir();
@@ -72,17 +71,5 @@ export class ModificacionPelicula {
     this.formularioEdicion.controls.estado.setValue(this.peliculaAEditar.estado_pelicula);
     this.formularioEdicion.controls.fechaEstreno.setValue(this.peliculaAEditar.fecha_estreno);
     this.isLoading.set(false);
-  }
-
-  constructor (){
-    this.formularioEdicion.controls.estado.valueChanges.pipe(takeUntilDestroyed())
-        .subscribe((estado) => {
-            const fecha = this.formularioEdicion.controls.fechaEstreno;
-            if (estado === EstadoPeliculaEnum.PROXIMAMENTE) {
-                fecha.enable();
-            } else {
-                fecha.disable();
-            }
-    });
   }
 }

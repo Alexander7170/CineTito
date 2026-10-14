@@ -12,7 +12,7 @@ export interface PeliculaModel {
     clasificacion: ClasificacionPeliculasEnum
     url_img: string,
     estado_pelicula:EstadoPeliculaEnum
-    fecha_estreno: string|null,
+    fecha_estreno: string,
 }
 
 /* Los datos necesarios y en el formato necesario para la creacion de una pelicula */
@@ -32,7 +32,7 @@ export interface PeliculaVisualizacion extends PeliculaModel{
 export interface PeliculaModificacion {
     id:string
     estado_pelicula?: EstadoPeliculaEnum,
-    fecha_estreno: string|null,
+    fecha_estreno: string,
 
 }
 

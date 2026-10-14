@@ -6,7 +6,6 @@ import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
 import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
 import { ClasificacionPeliculasEnum } from '../../../../enums/clasificacion-peliculas.enum';
 import { PeliculaCreacion } from '../../../../models/pelicula.model';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatFormField } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
@@ -55,21 +54,8 @@ export class CreacionPelicula {
     generos: [[] as GeneroPeliculaEnum[], Validators.required],
     idiomas: [[] as IdiomaEnum[], Validators.required],
     formatos:[[] as TipoFormatoEnum[], Validators.required],
-    fechaEstreno: [{ value: null as string | null, disabled: true}, [Validators.required ,fechaPasada]],
+    fechaEstreno: [null as string | null, [Validators.required, fechaPasada]],
   })
-
-  constructor (){
-    this.formularioPeli.controls.estado.valueChanges.pipe(takeUntilDestroyed())
-        .subscribe((estado) => {
-            const fecha = this.formularioPeli.controls.fechaEstreno;
-            if (estado === EstadoPeliculaEnum.PROXIMAMENTE) {
-                fecha.enable();
-            } else {
-                fecha.reset();
-                fecha.disable();
-            }
-        });
-  }
 
   protected async crearPelicula(): Promise<void>{
     this.isLoading.set(true);
