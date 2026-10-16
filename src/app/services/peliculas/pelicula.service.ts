@@ -6,6 +6,7 @@ import { PeliculaFormatoService } from './pelicula-formato.service';
 import { PeliculaIdiomaService } from './pelicula-idioma.service';
 import { StorageService } from '../supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import { EstadoPeliculaEnum } from '../../enums/estado-pelicula.enum';
 @Service()
 export class PeliculaService {
 
@@ -19,29 +20,25 @@ export class PeliculaService {
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
     
-
     public async getPelis():Promise<PeliculaVisualizacion[]|null>{
-        
-        const {data,error} = await this.tablaPeliculas.select(
-            `*,
-            ${this.peliculaGeneroS.generosSQL}, 
-            ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`).order("nombre",{ascending:true}).
-            overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA, EstadoPeliculaEnum.OCULTO, EstadoPeliculaEnum.PROXIMAMENTE]);
+    }
 
-        if(error){
-            console.error(error.message);
-            return null;
-        }
-        return data!;
+    public async getPeliculasProximamente():Promise<PeliculaVisualizacion[]|null>{
+        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.PROXIMAMENTE]);
+    }
 
+    public async getCartelera():Promise<PeliculaVisualizacion[]|null>{
+        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA]);
     }
 
     public async getPorID(id:string):Promise<PeliculaVisualizacion|null>{
-
         const {data,error} = await this.tablaPeliculas.select(
-            `*,${this.peliculaGeneroS.generosSQL}, ${this.peliculaFormatoS.formatosSQL},${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).
-            single().overrideTypes<PeliculaVisualizacion, {merge:false}>()
+            `*,
+            ${this.peliculaGeneroS.generosSQL},
+            ${this.peliculaFormatoS.formatosSQL},
+            ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).single()
+            .overrideTypes<PeliculaVisualizacion, {merge:false}>()
         if(error){
             console.error(error.message);
             return null;
@@ -49,21 +46,21 @@ export class PeliculaService {
         return data;
     }
 
-    public async getCartelera():Promise<PeliculaVisualizacion[]|null>{
-        
+    private async getPeliculasPorEstados(estados: EstadoPeliculaEnum[]):Promise<PeliculaVisualizacion[]|null>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL}, 
             ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`).eq("esta_en_cartelera",true).order("nombre",{ascending:true}).
-            overrideTypes<PeliculaVisualizacion[], {merge:false}>();
-
+            ${this.peliculaIdiomaS.idiomasSQL}`).in("estado_pelicula",estados).order("nombre",{ascending:true})
+            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
         if(error){
             console.error(error.message);
-            return null;
+            return null
         }
-        return data!;
+        return data
     }
+
+    
     
     /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
 
@@ -125,7 +122,8 @@ export class PeliculaService {
                 { event: 'UPDATE', schema: 'public', table: this.nombreTablaPeliculas },
                 () => callback()
         ).subscribe();
-}
+    }
+
     public desuscribirse(canal: RealtimeChannel){
         this.supabaseService.removeChannel(canal);
     }

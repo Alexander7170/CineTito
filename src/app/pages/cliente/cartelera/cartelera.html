@@ -20,10 +20,10 @@
             @if(isLoading()){
                 <p class="txt-cartelera-vacia">Cargando cartelera</p>
             }
-            @else if(this.cartelera()!.length === 0){
+            @else if(cartelera()!.length === 0){
                 <p class="txt-cartelera-vacia">No se encuentra disponible ninguna pelicula por el momento</p>
             }
-            @else if(this.carteleraConFiltros().length === 0){
+            @else if(carteleraConFiltros().length === 0){
                 <p class="txt-cartelera-vacia">No se encontraron coincidencias</p>
             }
             @else{

@@ -14,7 +14,7 @@ import { clasificacionPeliculaTextos } from '../../../../enums/clasificacion-pel
 import { generoPeliculaTexto } from '../../../../enums/genero-pelicula.enum';
 import { KeyValuePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
-import { fechaPasada } from '../../../../validaciones/fechaPasada';
+import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
 import { EstadoPeliculaEnum, EstadoPeliculaTextos } from '../../../../enums/estado-pelicula.enum';
 import { Router } from '@angular/router';
@@ -54,7 +54,7 @@ export class CreacionPelicula {
     generos: [[] as GeneroPeliculaEnum[], Validators.required],
     idiomas: [[] as IdiomaEnum[], Validators.required],
     formatos:[[] as TipoFormatoEnum[], Validators.required],
-    fechaEstreno: [null as string | null, [Validators.required, fechaPasada]],
+    fechaEstreno: [null as string | null, [Validators.required, fechaProximamentePasada]],
   })
 
   protected async crearPelicula(): Promise<void>{

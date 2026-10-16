@@ -8,7 +8,7 @@ import { MatInput } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { KeyValuePipe } from '@angular/common';
-import { fechaPasada } from '../../../../validaciones/fechaPasada';
+import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
 import { signal } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 @Component({
@@ -27,10 +27,12 @@ export class ModificacionPelicula {
   protected isLoading = signal(false);
   protected fb = inject(FormBuilder);
 
-  protected formularioEdicion = this.fb.group({
-    estado:[null as EstadoPeliculaEnum|null, Validators.required],
-    fechaEstreno:[null as string | null, [Validators.required]]
-  })
+  protected formularioEdicion = this.fb.group(
+    {
+      estado:[null as EstadoPeliculaEnum|null, Validators.required],
+      fechaEstreno:[null as string | null, Validators.required]
+    },
+    {validators: fechaProximamentePasada})
 
   
   public async modificarPelicula():Promise<void>{
@@ -57,15 +59,18 @@ export class ModificacionPelicula {
   }
 
   async ngOnInit(){
+    
     this.isLoading.set(true);
     const id = this.route.snapshot.paramMap.get('id');
     if(!id){
       console.error("El id no puede ser null");
+      this.isLoading.set(false);
       return ;
     }
     this.peliculaAEditar = await this.peliculaS.getPorID(id);
     if(!this.peliculaAEditar){
       console.error("La pelicula no puede ser null");
+      this.isLoading.set(false);
       return;
     }
     this.formularioEdicion.controls.estado.setValue(this.peliculaAEditar.estado_pelicula);
