@@ -1,0 +1,57 @@
+.titulo{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+
+.tabla-formatos{
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    // Sin esto cada celda tiene su propio borde y queda un espacio entre celdas
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--color-azul);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    background-color: var(--card-bg);
+    color: var(--card-color);
+}
+
+.campo{
+    padding: 14px 18px;
+    text-align: center;
+}
+
+.campo-encabezado{
+    background-color: var(--color-negro);
+    color: var(--color-celeste);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--color-celeste);
+}
+
+.campo-cuerpo{
+    font-size: 16px;
+    border-bottom: 1px solid var(--color-azul);
+}
+
+.cuerpo-fila{
+    transition: background-color 0.2s;
+
+    // Filas pares con otro fondo, para que se lean mejor
+    &:nth-child(even){
+        background-color: color-mix(in srgb, var(--color-azul-marino) 40%, transparent);
+    }
+
+    &:hover{
+        background-color: var(--color-azul);
+    }
+
+    // La ultima fila no necesita linea abajo, ya esta el borde de la tabla
+    &:last-child .campo-cuerpo{
+        border-bottom: none;
+    }
+}

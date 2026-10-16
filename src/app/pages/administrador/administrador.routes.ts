@@ -27,6 +27,11 @@ export const RUTAS_ADMINISTRADOR: Routes =[
         ]
         
     },
+
+    {
+        path: "valores-formatos",
+        loadComponent:()=>import("./valores-formatos/valores-formatos").then(m=>m.ValoresFormatos)
+    },
     
     {
         path: "candy",
