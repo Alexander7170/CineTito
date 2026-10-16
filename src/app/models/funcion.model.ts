@@ -11,3 +11,8 @@ export interface FuncionModel {
     fecha_inicio: string
 
 }
+
+
+export interface FuncionCreacionDTO extends Omit<FuncionModel,"id">{
+    
+}

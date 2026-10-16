@@ -19,14 +19,15 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             {
                 path:"modificacion/:id",
                 loadComponent:()=> import("./peliculas/modificacion-pelicula/modificacion-pelicula").then(m=>m.ModificacionPelicula)
-            }
+            },
+            {
+                path: "funciones/:id",
+                loadComponent: () => import("./peliculas/funciones/funciones").then(m=>m.Funciones)
+            },
         ]
         
     },
-    {
-        path: "funciones",
-        loadComponent: () => import("./funciones/funciones").then(m=>m.Funciones)
-    },
+    
     {
         path: "candy",
         loadComponent: () => import("./gestion-candy/gestion-candy").then(m=>m.GestionCandy)

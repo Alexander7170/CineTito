@@ -38,6 +38,7 @@
                     <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
                     <td class="cuerpo-celda col-acciones">
                         <button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"> Editar</button>
+                        <button class="tito-btn-secundario btn-accion" [routerLink]="[`funciones/`,peli.id]">Ver sus funciones</button>
                     </td>
                 </tr>
                 } @empty {
