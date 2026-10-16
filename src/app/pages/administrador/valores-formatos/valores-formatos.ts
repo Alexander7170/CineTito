@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormatoService } from '../../../services/formato.service';
 import { FormatoModel } from '../../../models/formato.model';
-
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-valores-formatos',
   styleUrl: './valores-formatos.scss',
   templateUrl: './valores-formatos.html',

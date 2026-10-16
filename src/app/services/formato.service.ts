@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
 import { FormatoModel } from '../models/formato.model';
+import { TipoFormatoEnum } from '../enums/tipo-formato.enum';
 
 @Service()
 export class FormatoService {
@@ -16,6 +17,13 @@ export class FormatoService {
             throw new Error(error.message);
         }
         return data as FormatoModel[];
+    }
+
+    public async getDatosFormato(formato: TipoFormatoEnum):Promise<FormatoModel>{
+        
+        throw new Error("NO IMPLEMENTADO TODAVIA");
+
+
     }
 
 }

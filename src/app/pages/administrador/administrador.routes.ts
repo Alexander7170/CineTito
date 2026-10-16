@@ -30,7 +30,17 @@ export const RUTAS_ADMINISTRADOR: Routes =[
 
     {
         path: "valores-formatos",
-        loadComponent:()=>import("./valores-formatos/valores-formatos").then(m=>m.ValoresFormatos)
+        children: [
+            {
+                path:"",
+                loadComponent:()=>import("./valores-formatos/valores-formatos").then(m=>m.ValoresFormatos),
+            },
+
+            {
+                path:"modificacion/:formato",
+                loadComponent: ()=> import("./valores-formatos/modificacion-formatos/modificacion-formatos").then(m=>m.ModificacionFormatos)
+            }
+        ]
     },
     
     {

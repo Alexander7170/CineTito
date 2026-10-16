@@ -25,7 +25,7 @@
                     <td class="campo campo-cuerpo">{{formato.tipo}}</td>
                     <td class="campo campo-cuerpo">${{formato.precio}}</td>
                     <td class="campo campo-cuerpo">{{formato.puntos}}</td>
-                    <td class="campo campo-cuerpo"><button class="tito-btn-secundario">Modificar</button></td>
+                    <td class="campo campo-cuerpo"><button class="tito-btn-secundario" [routerLink]="[`modificacion/`,formato.tipo]">Modificar</button></td>
                 </tr>
             }
         </tbody>
