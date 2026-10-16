@@ -41,6 +41,8 @@ Flujo principal:
     -2. Sistema desloguea al usuario
     -3. Sistema redirige al home del anonimo
 
+# Modulo peliculas
+
 ### *Crear Peliculas* Estado: EN REVISION
 Como administrador quiero crear una pelicula para usarla en funciones.
 
@@ -59,8 +61,6 @@ Flujo principal:
 Alternativo:
 Ninguna pelicula en catalogo. Se muestra un mensaje en su lugar.
 
-## 11/10
-
 ### *Ver peliculas para el admin* Estado: COMPLETADO
 Como administrador quiero ver todas las peliculas cargadas.
 
@@ -68,15 +68,14 @@ Flujo principal:
     -1 Administrador accede a lista de peliculas
     -2 administrador ve todas las peliculas, con todos sus datos cargados
 
-### *desactivar/activar pelicula en cartelera* Estado:EN REVISION
-Como administrador quiero desactivar una pelicula para que no aparesca en cartelera
-Como administrador quiero activar una pelicula para que aparesca en cartelera
+### *Modificar estado pelicula y su fecha estreno* Estado:COMPLETADO
+Como administrador quiero Modificar el estado de una pelicula a en cartelera
+Como administrador quiero Modificar el la fecha de estreno de una pelicula proximamente
 
-Regla de alex: Las peliculas que fueron desactivadas de cartelera y tenian funciones, las funciones seguiran ocupando lugar, solo
+Regla de alex: Las peliculas que fueron cambiadas de cartelera a oculto y tenian funciones, las funciones seguiran ocupando lugar, solo
 que no seran comprables sus entradas. Los que ya compraron entradas a esa funcion, en su sector de "Mis peliculas" van a poder
 ver esa pelicula. 
 Los que estaban comprando, si no pagaron, se les sacara de la pagina. a su home y el mensaje
-Flujo principal:
 
 
 ### *Buscador* ESTADO: COMPLETADO
@@ -102,7 +101,7 @@ Flujo alternativo:
 -Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
 
 
-### *Proximas peliculas* ESTADO: POR HACER
+### *Proximas peliculas* ESTADO: COMPLETADO
 Como administrador quiero definir una pelicula como "proximamente" para que aparesca en el sector de "Proximamente" visible para los usuarios
 Como cliente quiero visualizar las peliculas proximamente a estrenarse con su fecha de estreno
 
@@ -114,35 +113,62 @@ Flujo:
 -5. Administrador guarda cambios.
 -6. Cliente registrado entra a sector de "Proximamente"
 -7. Cliente registado visualiza todos las peliculas proximamente a estrenarse, con su fecha de estreno.
--8. Sistema cambia la pelicula a "En cartelera" cuando la fecha de la pelicula sea pasada y este en "Proximamente".
 
-El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
-a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
+### *Automatizar pasaje de peliculas Proximamente a En cartelera*: Estado: POR HACER
+Las peliculas con estado "Proximamente" se deben pasar automaticamente a estado "En cartelera" cuando la fecha de estreno sea el dia de hoy
 
-### *Suscripcion a peliculas proximas*
+### *Suscripcion a peliculas proximas* Estado: POR HACER
 Como cliente registrado quiero suscribirme a peliculas que estan en proximamente y recibir notificacion cuando este disponible para comprar entradas.
 Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
 
-Flujo:
--1. Cliente registrado presiona el boton de suscripcion
--2. Sistema avisa que se a suscrito.
--3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada. 
+### *Las peliculas deben mostrar su puntuacion*
 
-### *Crear Funcion* ESTADO: POR HACER
-Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
+
+# Modulo funciones
+
+
+Regla de negocio: No puede haber funciones antes de que pase media hora de que terminó la función anterior en esa sala.
+
+queremos que la asignación de salas sea automática y que bajo ningún término dos funciones sean en la misma
+sala al mismo tiempo, claramente. Por ejemplo, yo quiero que una película se proyecte los lunes, martes y viernes a las 18hs. En qué
+sala se mostrarán se debería asignar automático por el sistema, que ninguna película se esté proyectando en ese horario.
+
+### *Crear una Funcion* ESTADO: POR HACER
+Como administrador quiero crear una funcion para una pelicula, en un horario, en una fecha, en un formato, en un idioma.
+
+Flujo: 
+-1. Administrador entra a panel de creacion de funciones
+-2. Administrador elige crear una funcion
+-5. Administrador seleeciona una pelicula de la lista de peliculas
+-6. Administrador elige un formato de la lista de formatos disponibles de esa pelicula
+-7. Administrador elige un idioma de la lista de idiomas dispobles de esa pelicula
+-8. Administrador elige una fecha
+-9. Administrador elige el horario de inicio de la funcion.
+-10. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
+-11. Sistema crea la funcion.
+
+Flujo alternativo: 
+
+No hay sala disponible: Mostrar mensaje si la sala no esta disponible EN ESE horario
+
+
 Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
 Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
 Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
 No puede haber dos funciones en una sala al mismo tiempo.
 El tiempo minimo entre funciones es de media hora.
 
-### *Funciones y plantillas de función*
+Flujo:
+-1. Cliente registrado presiona el boton de suscripcion
+-2. Sistema avisa que se a suscrito.
+-3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada. 
+
+### *Crear muchas funciones*
 el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
 para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
 Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
 Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
 Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
-
 
 ### *Funcionalidad butacas*
 son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
@@ -160,8 +186,6 @@ El cliente podran sacar una entrada, reservar una sola butaca en una funcion a u
 Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
 Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
 administradores pueden desactivar salas activarlas o modificarlas.
-
-
 
 ### FUNCIONALIDAD *Crear producto candy*
 
@@ -305,7 +329,7 @@ El sistema genera el PDF de la entrada y se lo envia al cliente.
 ### *Historial de compras*
 Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
 De cada pelicula, podran ver el poster, la calificacion propia y el comentario
-
+www
 ### *Informes*
 El admin puede crear informes de facturacion por dia, cuantas entradas se vendiaron ese dia
 
