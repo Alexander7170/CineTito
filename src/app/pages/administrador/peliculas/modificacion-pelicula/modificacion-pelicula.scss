@@ -1,0 +1,76 @@
+// Mismo estilo que creacion-pelicula, pero mas angosto porque tiene pocos campos
+// Solo se usan las variables de color de styles.scss (nada de colores fijos aca)
+
+:host {
+    display: block;
+    padding: 24px 16px 48px;
+}
+
+.cargando {
+    text-align: center;
+    color: var(--color-gris);
+}
+
+// Tarjeta que contiene todo el formulario
+.formulario {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 24px;
+    background-color: var(--color-purpura);
+    border: 1px solid color-mix(in srgb, var(--color-celeste) 25%, transparent);
+    border-radius: 16px;
+    color: var(--color-crema);
+}
+
+.formulario-titulo {
+    font-size: 1.5rem;
+    color: var(--color-celeste);
+}
+
+// Fila de campos: con wrap, si no entran se bajan solos
+.fila {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 4px 16px;
+
+    mat-form-field {
+        flex: 1 1 200px;
+        min-width: 0;
+    }
+}
+
+// Pie: linea arriba, botones a los costados
+.formulario-pie {
+    padding-top: 20px;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--color-celeste) 20%, transparent);
+}
+
+.btn-enviar {
+    min-width: 180px;
+}
+
+// CELULARES
+@media (max-width: 600px) {
+    :host {
+        padding: 16px 12px 32px;
+    }
+    .formulario {
+        padding: 20px 16px;
+    }
+    // Botones uno debajo del otro, a todo el ancho (guardar arriba)
+    .formulario-pie {
+        flex-flow: column-reverse nowrap;
+        align-items: stretch;
+    }
+    .btn-enviar {
+        width: 100%;
+    }
+}

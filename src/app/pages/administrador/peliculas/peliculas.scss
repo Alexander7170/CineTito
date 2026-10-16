@@ -1,16 +1,135 @@
-.container-peliculas{
+// Ocupa el espacio que le deja <app-peliculas> (ver peliculas.scss)
+:host {
     display: flex;
     flex-flow: column nowrap;
-    align-items: center;
-    gap: 20px;
-    .container-navegacion{
-        display: flex;
-        flex-flow: row wrap;
-        gap:40px;
-    }
-    button{
-        padding: 10px 60px;
-    }
-
+    flex: 1;
+    min-height: 0;
 }
 
+// El contenedor NO scrollea: es una columna con la barra arriba y la tabla abajo.
+// Asi el boton queda siempre visible sin necesidad de sticky.
+.container-tabla-peliculas{
+    display: flex;
+    flex-flow: column nowrap;
+    margin: 24px;
+    min-height: 0; // se achica hasta entrar en la pantalla (en vez del viejo max-height: 80vh)
+    overflow: hidden; // recorta las esquinas con el border-radius
+    border: 1px solid var(--color-azul);
+    border-radius: 12px;
+
+    .barra-acciones {
+        flex-shrink: 0; // no se achica cuando la tabla es larga
+        display: flex;
+        justify-content: flex-end;
+        padding: 5px 18px;
+        background-color: var(--color-purpura);
+        border-bottom: 1px solid var(--color-azul);
+    }
+
+    .btn-crear{
+        font-size: 0.8rem;
+    }
+
+    // Solo esta parte scrollea, por eso el thead sticky (top: 0) se pega aca
+    .scroll-tabla {
+        flex: 1;
+        min-height: 0; // permite que el hijo flex se achique y aparezca el scroll
+        overflow: auto;
+    }
+
+    .tabla-peliculas {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+        color: var(--color-crema);
+    }
+}
+
+.cabecera-celda, .cuerpo-celda {
+    padding: 10px 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+// <thead> -> <tr> -> <th>: los titulos de las columnas
+// Encabezado fijo arriba al scrollear la tabla
+// (z-index para que los posters no le pasen por encima)
+.cabecera-celda{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-purpura);
+    color: var(--color-celeste);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+// <tbody> -> <tr>: una fila por pelicula
+.cuerpo-fila {
+    border-top: 1px solid color-mix(in srgb, var(--color-azul) 50%, transparent);
+    transition: background-color 0.2s;
+
+    // Filas alternadas (cebra) para seguir mejor cada pelicula
+    &:nth-child(even) {
+        background-color: color-mix(in srgb, var(--color-purpura) 35%, transparent);
+    }
+    &:hover {
+        background-color: color-mix(in srgb, var(--color-azul) 45%, transparent);
+    }
+}
+
+.cuerpo-celda.col-poster {
+    width: 64px;
+    img {
+        display: block;
+        width: 48px;
+        height: 72px; // proporcion 2:3 de un poster
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--color-azul);
+    }
+}
+
+.cuerpo-celda.col-nombre {
+    min-width: 140px;
+    max-width: 190px;
+    font-weight: bold;
+    color: var(--color-celeste);
+}
+
+.cuerpo-celda.col-sinopsis {
+    color: var(--color-gris);
+    line-height: 1.4;
+    max-width: 190px;
+}
+.col-cartelera .contenedor{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 15px;
+}
+.col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
+    white-space: nowrap;
+}
+.col-acciones {
+    white-space: nowrap;
+    .btn-accion {
+        font-size: 0.8rem;
+    }
+}
+.col-clasificacion, .col-cartelera {
+    text-align: center;
+}
+
+.cuerpo-celda.col-generos, .cuerpo-celda.col-formatos, .cuerpo-celda.col-idiomas {
+    min-width: 120px;
+    white-space: pre-line;
+    line-height: 1.4;
+}
+
+.tabla-vacia {
+    padding: 40px;
+    text-align: center;
+    color: var(--color-gris);
+}

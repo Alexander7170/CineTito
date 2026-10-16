@@ -24,7 +24,31 @@
     color: var(--color-celeste);
 }
 
-// Cada bloque del formulario (informacion, clasificacion, poster)
+// DATOS PRINCIPALES: 2 columnas
+// 1fr = la columna de datos ocupa todo el espacio que sobra / auto = la del poster mide lo que su contenido
+.seccion-datos-principales {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+}
+
+// Columna 1: nombre arriba, sinopsis abajo, ambos a todo el ancho
+.columna-datos {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 15px;
+    min-width: 0;
+}
+
+// Columna 2: poster arriba, boton y ayuda abajo, todo centrado
+.columna-poster {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 16px;
+}
+
 .seccion {
     display: flex;
     flex-flow: column nowrap;
@@ -61,21 +85,15 @@
     }
 }
 
+
 textarea {
     resize: vertical;
     min-height: 96px;
 }
 
 // Poster: vista previa + boton
-.campo-img {
-    display: flex;
-    flex-flow: row wrap;
-    align-items: center;
-    gap: 24px;
-}
-
 .poster-preview {
-    width: 140px;
+    width: 250px;
     aspect-ratio: 2 / 3;
     display: flex;
     justify-content: center;
@@ -99,15 +117,15 @@ textarea {
 }
 
 .poster-acciones {
-    flex: 1 1 200px;
     display: flex;
     flex-flow: column nowrap;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
 }
 
 .poster-ayuda {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--color-gris);
 }
 
@@ -169,12 +187,9 @@ textarea {
         padding: 20px 16px;
         gap: 24px;
     }
-    .campo-img {
-        justify-content: center;
-    }
-    .poster-acciones {
-        align-items: center;
-        text-align: center;
+    // Una sola columna: el poster se baja debajo de la sinopsis
+    .seccion-datos-principales {
+        grid-template-columns: 1fr;
     }
     .formulario-pie {
         flex-flow: column nowrap;

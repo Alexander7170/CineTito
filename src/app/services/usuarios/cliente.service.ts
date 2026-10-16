@@ -16,21 +16,14 @@ export class ClienteService {
     private readonly authS = inject(AuthService); 
     
     public async crear(userCreacion: DatosCreacionCliente):Promise<void>{
-        
-        if(!userCreacion){
-            console.error(`Parametro incorrecto`);
-            return;
-        }
+
         // Paso 1: Registrar usuario en tabla Auth
         const authModel: AuthModel =
         {
-            mail:userCreacion.mail,
-            contrasenia: userCreacion.mail
+            email:userCreacion.mail,
+            password: userCreacion.mail
         };
         const idUserAuth = await this.authS.registrar(authModel);
-        if(!idUserAuth){
-            return;
-        }
 
         // Paso 2: Registrar usuario en tabla Usuarios
         const usuarioNuevo:UsuarioModel =
@@ -57,13 +50,7 @@ export class ClienteService {
         const {data, error} = await this.tabla.insert(clienteNuevo).select().single();
 
         if(error){
-            console.error(error.message);
-            return
-        }
-
-        if(!data){
-            console.error("No se hizo la insercion del cliente");
-            return;
+            throw new Error(error.message);
         }
         
         // Paso 4: Loguear al usuario al sistema, redirige a su home

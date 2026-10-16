@@ -1,1 +1,39 @@
-<p>proximamente works!</p>
+
+
+    <section class="proximamente">
+        <h2 class="titulo">Proximamente</h2>
+        <div class="peliculas">
+            @if(isLoading()){
+                <p class="txt-cartelera-vacia">Cargando peliculas proximamente</p>
+            }
+            @else if(peliculasProximamente()?.length === 0){
+                <p class="txt-cartelera-vacia">No se encuentra disponible ninguna pelicula por el momento</p>
+            }
+            @else{
+                @for(pelicula of peliculasProximamente(); track pelicula.id){
+
+                <button class="tito-btn pelicula">
+
+                    <div class="contain-img">
+                        <img class="img" [src]="pelicula.url_img" alt="Poster pelicula">
+                    </div>
+
+                    <div class="contain-datos">
+                        <span class="nombre">{{pelicula.nombre}}</span>
+                        
+                        <div class="datos-extras">
+                            <span class="dato-extra">{{pelicula.clasificacion|clasificacionPipe}}</span>
+                            <span class="dato-extra">{{pelicula.duracion |duracion}}</span>
+                        </div>
+
+                        <div class="fecha-estreno">
+                            <span class="dato-extra">Se estrena el {{pelicula.fecha_estreno|date: "dd/MM/yyyy"}}</span>
+                        </div>
+
+                    </div>
+
+                </button>
+                }
+            }
+        </div>
+    </section>

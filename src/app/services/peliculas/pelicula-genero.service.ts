@@ -16,8 +16,7 @@ export class PeliculaGeneroService {
             }));
         const { error} = await this.tablaPeliculaGeneros.insert(datosInserciones);
         if(error){
-            console.error(error.message);
-            return;
+            throw Error(error.message);
         }
         console.log("Generos de pelicula insertados")
     }

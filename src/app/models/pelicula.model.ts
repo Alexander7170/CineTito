@@ -1,4 +1,5 @@
 import { ClasificacionPeliculasEnum } from "../enums/clasificacion-peliculas.enum";
+import { EstadoPeliculaEnum } from "../enums/estado-pelicula.enum";
 import { GeneroPeliculaEnum } from "../enums/genero-pelicula.enum";
 import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
@@ -10,43 +11,30 @@ export interface PeliculaModel {
     duracion: number,
     clasificacion: ClasificacionPeliculasEnum
     url_img: string,
-    esta_en_cartelera: boolean,
+    estado_pelicula:EstadoPeliculaEnum
     fecha_estreno: string,
 }
 
 /* Los datos necesarios y en el formato necesario para la creacion de una pelicula */
-export interface PeliculaCreacion {
-    nombre: string,
-    sinopsis: string,
-    duracion: number,
-    clasificacion: ClasificacionPeliculasEnum
+export interface PeliculaCreacion extends Omit<PeliculaModel, "id"|"url_img">{
     file: File,
-    esta_en_cartelera:boolean,
-    fecha_estreno: string,
     generos: GeneroPeliculaEnum[],
     idiomas: IdiomaEnum[],
-    formatos: TipoFormatoEnum[]
+    formatos: TipoFormatoEnum[],
+    url_img?:string
 }
 
 export interface PeliculaVisualizacion extends PeliculaModel{
     genero: GeneroPeliculaEnum[],
     idioma: IdiomaEnum[],
     tipo_formato: TipoFormatoEnum[],
-
 }
 
 export interface PeliculaModificacion {
     id:string
-    nombre?: string,
-    sinopsis?: string,
-    duracion?: number,
-    clasificacion?: ClasificacionPeliculasEnum
-    file?: File,
-    esta_en_cartelera?:boolean,
-    fecha_estreno?: string,
-    generos?: GeneroPeliculaEnum[],
-    idiomas?: IdiomaEnum[],
-    formatos?: TipoFormatoEnum[]
+    estado_pelicula?: EstadoPeliculaEnum,
+    fecha_estreno: string,
+
 }
 
 export interface PeliculaFormatoModel{

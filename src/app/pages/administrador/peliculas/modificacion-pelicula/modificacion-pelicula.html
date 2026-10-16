@@ -1,0 +1,36 @@
+@if(isLoading()){
+    <p class="cargando">Cargando película...</p>
+}
+@else{
+    <form class="formulario" [formGroup]="formularioEdicion">
+        <h2 class="formulario-titulo">Modificar película</h2>
+
+        <div class="fila">
+            <mat-form-field class="tito-form-campo">
+                <mat-label class="tito-form-label">Estado de la pelicula</mat-label>
+                <mat-select formControlName="estado" panelClass="tito-form-panel">
+                    @for(estado of estados|keyvalue; track estado){
+                        <mat-option [value]="estado.key">{{estado.value}}</mat-option>
+                    }
+                </mat-select>
+                <mat-error class="tito-form-error">Campo obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="tito-form-campo">
+                <mat-label class="tito-form-label">Fecha de estreno</mat-label>
+                <input class="tito-form-input" matInput type="date" formControlName="fechaEstreno">
+                <mat-error class="tito-form-error">Campo obligatorio</mat-error>
+                
+            </mat-form-field>
+            @if(formularioEdicion.hasError("fechaPasada")){
+                    <p class="txt-logica-error">La fecha de la pelicula NO puede ser una fecha pasada y ademas que la pelicula se estrene proximamente</p>
+                }
+        </div>
+
+        <!-- PIE: cancelar a la izquierda, guardar a la derecha -->
+        <div class="formulario-pie">
+            <input class="tito-btn-secundario" type="button" (click)="salir()" value="Cancelar">
+            <input class="tito-btn-primario btn-enviar" type="submit" (click)="modificarPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Modificando...' : 'Guardar cambios'">
+        </div>
+    </form>
+}

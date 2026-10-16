@@ -1,108 +1,72 @@
-<form class="formulario" [formGroup]="formularioPeli">
     <h2 class="formulario-titulo">Nueva película</h2>
+<form class="formulario" [formGroup]="formularioPeli">
 
-    <!-- DATOS PRINCIPALES -->
-    <section class="seccion">
-        <h3 class="seccion-titulo">Información general</h3>
-
-        <div class="fila">
-            <mat-form-field class="tito-form-campo campo-ancho">
+    <section class="seccion-datos-principales">
+        <div class="columna-datos">
+            <mat-form-field class="tito-form-campo">
                 <mat-label class="tito-form-label">Nombre</mat-label>
                 <input class="tito-form-input" matInput type="text" formControlName="nombre" placeholder="Nombre de la película">
                 <mat-error class="tito-form-error">Campo requerido</mat-error>
             </mat-form-field>
 
             <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Duración en minutos</mat-label>
-                <input class="tito-form-input" matInput type="number" formControlName="duracion" placeholder="Ej: 120">
-                <mat-error class="tito-form-error">
-                    @if(formularioPeli.controls.duracion.hasError("required")){
-                        Campo obligatorio
-                    }
-                    @else if(formularioPeli.controls.duracion.hasError("min")){
-                        No puede ser negativo o 0
-                    }
-                    @else if (formularioPeli.controls.duracion.hasError("numeroEntero")){
-                        Debe ser un número entero
-                    }
-                </mat-error>
-            </mat-form-field>
-
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Fecha de estreno</mat-label>
-                <input class="tito-form-input" matInput type="date" formControlName="fechaEstreno">
-                <mat-error class="tito-form-error">
-                    @if(formularioPeli.controls.fechaEstreno.hasError("required")){
-                        Campo obligatorio
-                    }
-                    @else if(formularioPeli.controls.fechaEstreno.hasError("fechaPasada")){
-                        No puedes poner una fecha pasada
-                    }
-                </mat-error>
-            </mat-form-field>
-        </div>
-
-        <div class="fila">
-            <mat-form-field class="tito-form-campo campo-completo">
                 <mat-label class="tito-form-label">Sinopsis</mat-label>
-                <textarea class="tito-form-input" matInput rows="4" formControlName="sinopsis" placeholder="¿De qué trata la película?"></textarea>
-                <mat-error class="tito-form-error">Campo requerido</mat-error>
-            </mat-form-field>
-        </div>
-    </section>
-
-    <!-- CLASIFICACION, FORMATOS, IDIOMAS Y GENEROS -->
-    <section class="seccion">
-        <h3 class="seccion-titulo">Clasificación y formatos</h3>
-
-        <div class="fila">
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Clasificación</mat-label>
-                <mat-select formControlName="clasificacion" panelClass="tito-form-panel">
-                    @for(clasificacion of clasificaciones|keyvalue; track clasificacion){
-                        <mat-option [value]="clasificacion.key">{{clasificacion.value}}</mat-option>
-                    }
-                </mat-select>
+                <textarea class="tito-form-input" matInput rows="8" formControlName="sinopsis" placeholder="¿De qué trata la película?"></textarea>
                 <mat-error class="tito-form-error">Campo requerido</mat-error>
             </mat-form-field>
 
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Formatos</mat-label>
-                <mat-select formControlName="formatos" multiple panelClass="tito-form-panel">
-                    @for(formato of formatos|keyvalue; track formato){
-                        <mat-option [value]="formato.value">{{formato.value}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error class="tito-form-error">Elige al menos un formato</mat-error>
-            </mat-form-field>
+            <div class="fila">
+                <mat-form-field class="tito-form-campo">
+                    <mat-label class="tito-form-label">Duración en minutos</mat-label>
+                    <input class="tito-form-input" matInput type="number" formControlName="duracion" placeholder="Ej: 120">
+                    <mat-error class="tito-form-error">
+                        @if(formularioPeli.controls.duracion.hasError("required")){
+                            Campo obligatorio
+                        }
+                        @else if(formularioPeli.controls.duracion.hasError("min")){
+                            No puede ser negativo o 0
+                        }
+                        @else if (formularioPeli.controls.duracion.hasError("numeroEntero")){
+                            Debe ser un número entero
+                        }
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="tito-form-campo">
+                    <mat-label class="tito-form-label">Clasificación</mat-label>
+                    <mat-select formControlName="clasificacion" panelClass="tito-form-panel">
+                        @for(clasificacion of clasificaciones|keyvalue; track clasificacion){
+                            <mat-option [value]="clasificacion.key">{{clasificacion.value}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error class="tito-form-error">Campo requerido</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="fila">
+                <mat-form-field class="tito-form-campo">
+                    <mat-label class="tito-form-label">Formatos</mat-label>
+                    <mat-select formControlName="formatos" multiple panelClass="tito-form-panel">
+                        @for(formato of formatos|keyvalue; track formato){
+                            <mat-option [value]="formato.value">{{formato.value}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error class="tito-form-error">Elige al menos un formato</mat-error>
+                </mat-form-field>
 
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Idiomas permitidos</mat-label>
-                <mat-select formControlName="idiomas" multiple panelClass="tito-form-panel">
-                    @for(idioma of idiomas|keyvalue; track idioma){
-                        <mat-option [value]="idioma.key">{{idioma.value}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error class="tito-form-error">Elige al menos un idioma</mat-error>
-            </mat-form-field>
-
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Géneros</mat-label>
-                <mat-select formControlName="generos" multiple panelClass="tito-form-panel">
-                    @for(genero of generos|keyvalue; track genero){
-                        <mat-option [value]="genero.key">{{genero.value}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error class="tito-form-error">Elige al menos un género</mat-error>
-            </mat-form-field>
+                <mat-form-field class="tito-form-campo">
+                    <mat-label class="tito-form-label">Idiomas permitidos</mat-label>
+                    <mat-select formControlName="idiomas" multiple panelClass="tito-form-panel">
+                        @for(idioma of idiomas|keyvalue; track idioma){
+                            <mat-option [value]="idioma.key">{{idioma.value}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error class="tito-form-error">Elige al menos un idioma</mat-error>
+                </mat-form-field>
+            </div>
+            
         </div>
-    </section>
+        <div class="columna-poster">
+            <p class="poster-ayuda">Imagen vertical (JPG o PNG)</p>
 
-    <!-- POSTER -->
-    <section class="seccion">
-        <h3 class="seccion-titulo">Póster</h3>
-
-        <div class="campo-img">
             <div class="poster-preview" [class.con-imagen]="urlImagenPrevia()">
                 @if(urlImagenPrevia()){
                     <img [src]="urlImagenPrevia()" alt="Póster de la película">
@@ -111,31 +75,52 @@
                     <span>Sin póster</span>
                 }
             </div>
-
             <div class="poster-acciones">
-                <p class="poster-ayuda">Elegí una imagen vertical (JPG o PNG).</p>
                 <label class="tito-btn-primario btn-poster" for="btn-elegir-img">{{urlImagenPrevia() ? "Cambiar póster" : "Elegir póster"}}</label>
                 <input id="btn-elegir-img" accept="image/*" type="file" (change)="elegioArchivo($event)" hidden>
                 @if(formularioPeli.controls.file.hasError("required") && formularioPeli.controls.file.touched){
                     <mat-error class="tito-form-error">Elige una imagen</mat-error>
                 }
             </div>
+            
         </div>
     </section>
 
-    <!-- PIE: CARTELERA + ENVIAR -->
-    <div class="formulario-pie">
-        <div class="cartelera" [class.activa]="formularioPeli.controls.estaOculto.value">
-            <mat-checkbox class="tito-form-checkbox" formControlName="estaOculto">Está en cartelera</mat-checkbox>
-            <p class="cartelera-ayuda">
-                @if(formularioPeli.controls.estaOculto.value){
-                    Los clientes van a ver esta película en la cartelera.
+    <mat-form-field class="tito-form-campo">
+        <mat-label class="tito-form-label">Géneros</mat-label>
+        <mat-select formControlName="generos" multiple panelClass="tito-form-panel">
+            @for(genero of generos|keyvalue; track genero){
+                <mat-option [value]="genero.key">{{genero.value}}</mat-option>
+            }
+        </mat-select>
+        <mat-error class="tito-form-error">Elige al menos un género</mat-error>
+    </mat-form-field>
+    
+    <div class="fila" [class.activa]="formularioPeli.controls.estado.value">
+
+        <mat-form-field class="tito-form-campo">
+
+            <mat-label class="tito-form-label">Estado de la pelicula</mat-label>
+            <mat-select formControlName="estado" class="tito-form-input" panelClass="tito-form-panel" (selectionChange)="cambioEstado()">
+                @for(estado of estados|keyvalue; track estado){
+                    <mat-option [value]="estado.key">{{estado.value}}</mat-option>
                 }
-                @else {
-                    La película queda oculta: los clientes no la van a ver.
-                }
-            </p>
-        </div>
-        <input class="tito-btn-primario btn-enviar" type="submit" (click)="crearPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Creando...' : 'Crear película'">
+            </mat-select>
+            <mat-error class="tito-form-error">Campo obligatorio</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field class="tito-form-campo">
+            <mat-label class="tito-form-label">Fecha de estreno</mat-label>
+            <input class="tito-form-input" matInput type="date" formControlName="fechaEstreno">
+            <mat-error class="tito-form-error"> Campo obligatorio</mat-error>
+        </mat-form-field>
+        
     </div>
+    @if(formularioPeli.hasError("fechaPasada")){
+            <p>No puedes poner una fecha pasada</p>
+        }
+        <input class="tito-btn-primario btn-enviar" type="submit" (click)="crearPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Creando...' : 'Crear película'">
+        <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
+    
 </form>

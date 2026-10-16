@@ -3,7 +3,7 @@
 ## Etapa 1
 Funcionalidades principales antes del flujo de compra de entradas
 
-### *Registrarse* Estado: COMPLETADO
+### *Registrarse* Estado: EN REVISION
 Como cliente quiero poder registrarme para obtener los beneficios y guardar mis compras
 
 Flujo principal:
@@ -41,8 +41,7 @@ Flujo principal:
     -2. Sistema desloguea al usuario
     -3. Sistema redirige al home del anonimo
 
-
-### *Crear Peliculas* Estado: COMPLETADO
+### *Crear Peliculas* Estado: EN REVISION
 Como administrador quiero crear una pelicula para usarla en funciones.
 
 Flujo:
@@ -80,8 +79,7 @@ Los que estaban comprando, si no pagaron, se les sacara de la pagina. a su home 
 Flujo principal:
 
 
-
-### *Buscador* ESTADO: POR HACER
+### *Buscador* ESTADO: COMPLETADO
 El listado de peliculas tiene incorporado un buscador
 
 Flujo: 
@@ -91,7 +89,7 @@ Flujo:
 Flujo alternativo
 -Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
 
-### *Filtraciones por genero* ESTADO: POR HACER
+### *Filtraciones por genero* ESTADO: COMPLETADO
 Los usuarios pueden filtrar peliculas por genero.
 
 Flujo:
@@ -105,32 +103,54 @@ Flujo alternativo:
 
 
 ### *Proximas peliculas* ESTADO: POR HACER
+Como administrador quiero definir una pelicula como "proximamente" para que aparesca en el sector de "Proximamente" visible para los usuarios
+Como cliente quiero visualizar las peliculas proximamente a estrenarse con su fecha de estreno
+
+Flujo: 
+-1. Administrador elige que la pelicula estara en estado "proximamente"
+-2. Admministrador elige una fecha para decidir cuando esa pelicula pasara a cartelera
+-3. Sistema verifica formato fecha correcta
+-4. Sistema verifica fecha no pasada.
+-5. Administrador guarda cambios.
+-6. Cliente registrado entra a sector de "Proximamente"
+-7. Cliente registado visualiza todos las peliculas proximamente a estrenarse, con su fecha de estreno.
+-8. Sistema cambia la pelicula a "En cartelera" cuando la fecha de la pelicula sea pasada y este en "Proximamente".
+
 El administrador puede crear peliculas y definir una fecha de estreno, esta pelicula aparecera en cartelera como "Proximamente" y permitira
 a los usuarios poder suscribirse a esta pelicula y saber cuando la peli este disponible a comprar.
-Una vez que la peli se estrene, se sacara a todas las personas suscritas y ya no estara en la seccion de "Proximamente"
 
+### *Suscripcion a peliculas proximas*
+Como cliente registrado quiero suscribirme a peliculas que estan en proximamente y recibir notificacion cuando este disponible para comprar entradas.
+Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
 
-#### Caso de uso:
-    Flujo principal:
+Flujo:
+-1. Cliente registrado presiona el boton de suscripcion
+-2. Sistema avisa que se a suscrito.
+-3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada. 
 
-    -1. Administrador ingresa nombre, sinopsis, imagen, formatos disponibles, idioma disponible, activo, generos, duracion, clasificacion
-    -2. Sistema verifica campos con formatos correctos.
-    -3. Sistema  crea pelicula y avisa al usuario lo hecho
-
-    Flujo alternativo:
-    Fomatos incorrectis: Sistema avisa los formatos incorrectos
-    
-
-Regla de negocio de Alex:
-    1. Las peliculas tienen tambien formatos disponibles y idiomas disponibles.
-
-### *Crear Funcion*
+### *Crear Funcion* ESTADO: POR HACER
 Los administradores podran crear funciones manualmente, es decir, podran elegir un horario especico, en una sala, elegir una peli, un formato y un idioma.
 Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
 Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
 Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
 No puede haber dos funciones en una sala al mismo tiempo.
 El tiempo minimo entre funciones es de media hora.
+
+### *Funciones y plantillas de función*
+el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
+para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
+Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
+Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
+Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
+
+
+### *Funcionalidad butacas*
+son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
+La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
+Las ultimas 3 filas, las R, S, T filas son para VIP.
+Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
+El admin gestiona el precio de las butacas VIP.
+Cada tipo de butaca debe estar marcada de forma diferente. 
 
 ### *Entradas*
 El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
@@ -141,13 +161,7 @@ Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
 Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
 administradores pueden desactivar salas activarlas o modificarlas.
 
-### *Funcionalidad butacas*
-son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
-La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
-Las ultimas 3 filas, las R, S, T filas son para VIP.
-Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
-El admin gestiona el precio de las butacas VIP.
-Cada tipo de butaca debe estar marcada de forma diferente. 
+
 
 ### FUNCIONALIDAD *Crear producto candy*
 
@@ -196,22 +210,6 @@ Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es
 Si no cumple la edad, no podra comprar la entradas.
 Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
 Si es un usuario anonimo, tambien se le avisara el limite de edad. 
-
-## 30/9 - 04/10
-
-### *Funciones y plantillas de función*
-el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
-para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
-Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
-Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
-Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
-
-
-### *Suscripcion a peliculas proximas*
-Los usuarios pueden suscribirse a peliculas que se extrenaran proximamente. 
-Los usuario recibiran notificaion en cuento la peli este disponible entradas a una funcion con esa peli
-Los usuarios pueden ver a que peliculas estan suscritos.
-Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
 
 ### *Preventa*
 La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales

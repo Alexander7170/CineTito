@@ -29,8 +29,8 @@ export class FormLogin {
     this.isLoading.set(true);
     const usuario: AuthModel = 
     {
-      mail: this.formulario.value.mail!,
-      contrasenia: this.formulario.value.contrasenia!
+      email: this.formulario.value.mail!,
+      password: this.formulario.value.contrasenia!
     }
     const datosCorrecto = await this.authService.loguear(usuario);
     if(datosCorrecto){
