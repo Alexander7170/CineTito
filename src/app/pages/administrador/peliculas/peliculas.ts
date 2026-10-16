@@ -18,11 +18,22 @@ export class Peliculas {
   protected peliculas = signal<PeliculaVisualizacion[]|null>(null); 
   protected canalRealTime:RealtimeChannel| null = null
 
+
+  protected async actualizarPeliculas ():Promise<void>{
+
+    this.peliculas.set(await this.peliculaService.getPelis());
+  }
+
   async ngOnInit(){
-    this.isLoading.set(true);
+    
     this.canalRealTime = this.peliculaService.suscribirseAPeliculas(()=>this.actualizarPeliculas());
-    await this.actualizarPeliculas();
+    try {
+      this.isLoading.set(true);
+      await this.actualizarPeliculas();
+    } finally {
     this.isLoading.set(false);
+    }
+
   }
 
   ngOnDestroy(){
@@ -30,14 +41,6 @@ export class Peliculas {
       this.peliculaService.desuscribirse(this.canalRealTime);
       this.canalRealTime = null;
     }  
-  }
-
-  protected async actualizarPeliculas ():Promise<void>{
-    this.peliculas.set(await this.peliculaService.getPelis());
-  }
-  protected async actualizarEstadoPeliculaSeleccionada(idPelicula:string, estadoPelicula: boolean){
-    await this.peliculaService.actualizarActividad(idPelicula, estadoPelicula);
-    await this.actualizarPeliculas();
   }
 
 }

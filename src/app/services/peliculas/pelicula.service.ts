@@ -19,20 +19,20 @@ export class PeliculaService {
     private supabaseService = inject(SupabaseService).Supabase;
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
-    
-    public async getPelis():Promise<PeliculaVisualizacion[]|null>{
+
+    public async getPelis():Promise<PeliculaVisualizacion[]>{
         return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA, EstadoPeliculaEnum.OCULTO, EstadoPeliculaEnum.PROXIMAMENTE]);
     }
 
-    public async getPeliculasProximamente():Promise<PeliculaVisualizacion[]|null>{
+    public async getPeliculasProximamente():Promise<PeliculaVisualizacion[]>{
         return await this.getPeliculasPorEstados([EstadoPeliculaEnum.PROXIMAMENTE]);
     }
 
-    public async getCartelera():Promise<PeliculaVisualizacion[]|null>{
+    public async getCartelera():Promise<PeliculaVisualizacion[]>{
         return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA]);
     }
 
-    public async getPorID(id:string):Promise<PeliculaVisualizacion|null>{
+    public async getPorID(id:string):Promise<PeliculaVisualizacion>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL},
@@ -40,13 +40,12 @@ export class PeliculaService {
             ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).single()
             .overrideTypes<PeliculaVisualizacion, {merge:false}>()
         if(error){
-            console.error(error.message);
-            return null;
+            throw new Error(error.message);
         }
         return data;
     }
 
-    private async getPeliculasPorEstados(estados: EstadoPeliculaEnum[]):Promise<PeliculaVisualizacion[]|null>{
+    private async getPeliculasPorEstados(estados: EstadoPeliculaEnum[]):Promise<PeliculaVisualizacion[]>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL}, 
@@ -54,38 +53,25 @@ export class PeliculaService {
             ${this.peliculaIdiomaS.idiomasSQL}`).in("estado_pelicula",estados).order("nombre",{ascending:true})
             .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
         if(error){
-            console.error(error.message);
-            return null
+            throw new Error(error.message);
         }
         return data
     }
-
     
     
     /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
 
     public async crear(peliculaACrear: PeliculaCreacion):Promise<void>{
 
-        if(!peliculaACrear){
-            console.error("El parametro es invalido");
-            return;
-        }
-        const {file, generos, idiomas, formatos, ...datosExtras} = peliculaACrear;
+        const {file, generos, idiomas, formatos, ...peliculaModel} = peliculaACrear;
         
         // Insercion y obtencion de la URL imagen
-        const urlIMG = await this.storageS.subirPosterPelicula(file);
-        if(!urlIMG){
-            return;
-        }
-        const {data, error} = await this.tablaPeliculas.insert({...datosExtras, url_img:urlIMG}).select("*").single();
+        peliculaModel.url_img = await this.storageS.subirPosterPelicula(file);
+        
+        const {data, error} = await this.tablaPeliculas.insert({...peliculaModel}).select("*").single();
 
         if(error){
-            console.error(error.message);
-            return;
-        }
-        if(!data){
-            console.error("La data del insert es invalida");
-            return;
+            throw new Error(error.message);
         }
 
         console.log("Pelicula insertada");
@@ -97,38 +83,24 @@ export class PeliculaService {
         await this.peliculaIdiomaS.crear(idPelicula, idiomas);
     }
 
-    public async actualizarActividad(idPelicula:string,estaEnCartelera:boolean):Promise<boolean>{
-        const {error} = await this.tablaPeliculas.update({esta_en_cartelera:estaEnCartelera}).eq("id",idPelicula);
-        if(error){
-            console.log(error.message);
-            return false;
-        }
-        return true
-    }
-
     public async modificarPelicula(peliculaModificacion: PeliculaModificacion):Promise<void>{
-        console.log(peliculaModificacion.estado_pelicula)
+
         const {error} = await this.tablaPeliculas.update(peliculaModificacion).eq("id",peliculaModificacion.id);
         if(error){
-            console.log(error.message);
-            return ;
+            throw Error(error.message);
         }
+        
         console.log("Pelicula modificada con exito")
+
     }
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
-        return this.supabaseService.channel('update-peliculas')
-            .on('postgres_changes',
+        return this.supabaseService.channel('update-peliculas').on('postgres_changes',
                 { event: 'UPDATE', schema: 'public', table: this.nombreTablaPeliculas },
-                () => callback()
-        ).subscribe();
+                () => callback()).subscribe();
     }
 
     public desuscribirse(canal: RealtimeChannel){
         this.supabaseService.removeChannel(canal);
-    }
-
-    ngOnInit(){
-        
     }
 }

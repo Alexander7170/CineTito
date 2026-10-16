@@ -10,16 +10,14 @@ export class UsuarioService {
     private readonly nombreTablaUsuario = "usuarios";
     private readonly tablaUsuario = inject(SupabaseService).Supabase.from(this.nombreTablaUsuario);
     
-    // Mejorar esta funcion
-    public async getUsuarioPorId(id: string): Promise<UsuarioModel|null>{
+
+    
+    public async getUsuarioPorId(id: string): Promise<UsuarioModel>{
+
         const {data, error} = await this.tablaUsuario.select("*").eq("id",id).single();
+        
         if(error){
-            console.error(error);
-            return null;
-        }
-        if(!data){
-            console.error("No se encontro ningun usuario con ese id");
-            return null;
+            throw new Error(error.message);
         }
         const usuario:UsuarioModel = 
         {
@@ -31,24 +29,18 @@ export class UsuarioService {
         } 
         return usuario;
     }
+
     
     public async crear(usuario: UsuarioModel):Promise<void>{
         
         const {data,error} = await this.tablaUsuario.insert(usuario).select("id").single();
 
         if(error){
-            console.error(error.message);
-            return;
+            throw new Error(error.message);
         }
-        if(!data){
-            console.error("No se inserto ningun usuario");
-            return ;
-        }
-        else{
-            console.log(`Usuario creado con exito ${data}`)
-            usuario.id = data.id;
-        } 
+        console.log(`Usuario creado con exito ${data}`)
     }
+
 
     public async estaMailOcupado(mail:string):Promise<boolean>{ 
         if(!mail){
@@ -57,7 +49,7 @@ export class UsuarioService {
         const {data, error} = await this.tablaUsuario.select("mail").eq("mail",mail);
 
         if(error){
-            console.error(error.message);
+            throw new Error(error.message);
         }
         return data!.length === 1;
     }

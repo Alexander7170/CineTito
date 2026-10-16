@@ -20,7 +20,8 @@ export interface PeliculaCreacion extends Omit<PeliculaModel, "id"|"url_img">{
     file: File,
     generos: GeneroPeliculaEnum[],
     idiomas: IdiomaEnum[],
-    formatos: TipoFormatoEnum[]
+    formatos: TipoFormatoEnum[],
+    url_img?:string
 }
 
 export interface PeliculaVisualizacion extends PeliculaModel{

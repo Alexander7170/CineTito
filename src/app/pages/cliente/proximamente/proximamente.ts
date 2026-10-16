@@ -18,17 +18,26 @@ export class Proximamente {
   protected isLoading = signal(false);
   private canal: RealtimeChannel|null = null
 
+
   private async cargarPeliculasProximamente(): Promise<void>{
-    this.isLoading.set(true);
-    const resultado = await this.peliculaS.getPeliculasProximamente();
-    this.peliculasProximamente.set(resultado);
-    this.isLoading.set(false);
+    
+    try{
+      this.isLoading.set(true);
+      const resultado = await this.peliculaS.getPeliculasProximamente();
+      this.peliculasProximamente.set(resultado);
+    }
+    finally{
+      this.isLoading.set(false);
+    }
+    
   }
+
 
   async ngOnInit(){
     this.canal = this.peliculaS.suscribirseAPeliculas(()=>this.cargarPeliculasProximamente());
     await this.cargarPeliculasProximamente();
   }
+
 
   ngOnDestroy(){
     if(this.canal){

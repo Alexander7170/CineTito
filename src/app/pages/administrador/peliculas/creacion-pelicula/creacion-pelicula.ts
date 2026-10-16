@@ -32,11 +32,11 @@ export class CreacionPelicula {
   private readonly peliculaS = inject(PeliculaService);
   private router = inject(Router)
 
-  protected clasificaciones = clasificacionPeliculaTextos;
-  protected generos = generoPeliculaTexto;
-  protected idiomas = idiomasTextos;
-  protected formatos = TipoFormatoEnum;
-  protected estados = EstadoPeliculaTextos;
+  protected readonly clasificaciones = clasificacionPeliculaTextos;
+  protected readonly generos = generoPeliculaTexto;
+  protected readonly idiomas = idiomasTextos;
+  protected readonly formatos = TipoFormatoEnum;
+  protected readonly estados = EstadoPeliculaTextos;
 
   protected fb = inject(FormBuilder);
   protected isLoading = signal(false);
@@ -54,34 +54,57 @@ export class CreacionPelicula {
     generos: [[] as GeneroPeliculaEnum[], Validators.required],
     idiomas: [[] as IdiomaEnum[], Validators.required],
     formatos:[[] as TipoFormatoEnum[], Validators.required],
-    fechaEstreno: [null as string | null, [Validators.required, fechaProximamentePasada]],
-  })
+    fechaEstreno: [null as string | null, Validators.required],
+  },{validators:fechaProximamentePasada})
 
   protected async crearPelicula(): Promise<void>{
-    this.isLoading.set(true);
 
     if(this.formularioPeli.invalid) {
       this.formularioPeli.markAllAsTouched();
+      return ;
     }
-    else{
-      const controles = this.formularioPeli.controls
-      const pelicula: PeliculaCreacion = {
-        nombre: controles.nombre.value!,
-        sinopsis: controles.sinopsis.value!,
-        duracion: controles.duracion.value!,
-        clasificacion: controles.clasificacion.value!,
-        estado_pelicula: controles.estado.value!,
-        fecha_estreno: controles.fechaEstreno.value!,
-        generos: controles.generos.value!,
-        idiomas: controles.idiomas.value!,
-        formatos: controles.formatos.value!,
-        file: controles.file.value!
-      }
+
+    const controles = this.formularioPeli.controls
+
+    const pelicula: PeliculaCreacion = {
+      nombre: controles.nombre.value!,
+      sinopsis: controles.sinopsis.value!,
+      duracion: controles.duracion.value!,
+      clasificacion: controles.clasificacion.value!,
+      estado_pelicula: controles.estado.value!,
+      fecha_estreno: controles.fechaEstreno.value!,
+      generos: controles.generos.value!,
+      idiomas: controles.idiomas.value!,
+      formatos: controles.formatos.value!,
+      file: controles.file.value!
+    }
+
+    try{
+      this.isLoading.set(true);
       await this.peliculaS.crear(pelicula);
+    }
+    finally{
+      this.isLoading.set(false);
       this.salir();
     }
-    this.isLoading.set(false);
   }
+
+  protected cambioEstado():void{
+    const controles = this.formularioPeli.controls;
+    if (controles.estado.value === EstadoPeliculaEnum.EN_CARTELERA) {
+        controles.fechaEstreno.setValue(this.hoyTexto());
+        controles.fechaEstreno.disable();
+    }
+    else {
+      controles.fechaEstreno.enable();
+    }
+}
+
+  private hoyTexto(): string {
+    const hoy = new Date();
+    return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+}
+
   /* Metodo que se ejecuta cada vez que el usuario elige un archivo, */
   protected elegioArchivo(e: Event){
     const files = (e.target as HTMLInputElement).files!

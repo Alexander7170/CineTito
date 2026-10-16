@@ -35,46 +35,55 @@ export class ModificacionPelicula {
     {validators: fechaProximamentePasada})
 
   
-  public async modificarPelicula():Promise<void>{
+  protected async modificarPelicula():Promise<void>{
     
     if(this.formularioEdicion.invalid){
-      console.error("Formulario invalido");
+      this.formularioEdicion.markAllAsTouched();
       return ;
     }
-    const estado = this.formularioEdicion.controls.estado.value!;
-    const fechaEstreno = this.formularioEdicion.controls.fechaEstreno.value;
-    console.log(estado);
+
     const peliculaModificada:PeliculaModificacion = {
       id:this.peliculaAEditar!.id,
-      estado_pelicula: estado,
-      fecha_estreno: fechaEstreno!
+      estado_pelicula: this.formularioEdicion.controls.estado.value!,
+      fecha_estreno: this.formularioEdicion.controls.fechaEstreno.value!
     }
-    await this.peliculaS.modificarPelicula(peliculaModificada);
-    this.salir();
+
+    try{
+      this.isLoading.set(true);
+      await this.peliculaS.modificarPelicula(peliculaModificada);
+    }
+    finally{
+      this.isLoading.set(false);
+      this.salir();
+    }
+
   }
 
+  private async setearPeliAEditar(id:string):Promise<void>{
+
+    try{
+      this.isLoading.set(true);
+      this.peliculaAEditar = await this.peliculaS.getPorID(id);
+      this.formularioEdicion.controls.estado.setValue(this.peliculaAEditar.estado_pelicula);
+      this.formularioEdicion.controls.fechaEstreno.setValue(this.peliculaAEditar.fecha_estreno);
+    }
+    finally{
+      this.isLoading.set(false);
+    }
+
+  }
 
   public salir(){
     this.router.navigateByUrl("administrador/peliculas");
   }
 
   async ngOnInit(){
-    
-    this.isLoading.set(true);
+
+    //Se obtiene el parametro de la ruta
     const id = this.route.snapshot.paramMap.get('id');
     if(!id){
-      console.error("El id no puede ser null");
-      this.isLoading.set(false);
-      return ;
+      throw new Error("El id no puede ser null")
     }
-    this.peliculaAEditar = await this.peliculaS.getPorID(id);
-    if(!this.peliculaAEditar){
-      console.error("La pelicula no puede ser null");
-      this.isLoading.set(false);
-      return;
-    }
-    this.formularioEdicion.controls.estado.setValue(this.peliculaAEditar.estado_pelicula);
-    this.formularioEdicion.controls.fechaEstreno.setValue(this.peliculaAEditar.fecha_estreno);
-    this.isLoading.set(false);
+    await this.setearPeliAEditar(id);    
   }
 }

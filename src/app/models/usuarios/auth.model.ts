@@ -1,5 +1,5 @@
 
 export interface AuthModel {
-    mail: string,
-    contrasenia: string
+    email: string,
+    password: string
 }

@@ -11,11 +11,6 @@ export class PeliculaFormatoService {
 
     public async crear(idPelicula:string, formatos:TipoFormatoEnum[]):Promise<void>{
         
-        if(!idPelicula || !formatos){
-            console.error(`parametros incorrectos`)
-            return ;
-        }
-
         const datosInserciones:PeliculaFormatoModel[] = formatos.map((item) =>(
             {
                 id_pelicula: idPelicula,
@@ -25,8 +20,7 @@ export class PeliculaFormatoService {
         ))
         const {error} = await this.tablaPeliculaFormato.insert(datosInserciones);
         if(error){
-            console.error(error.message);
-            return;
+            throw Error(error.message);
         }
         console.log("Formatos de pelicula insertados");
     }

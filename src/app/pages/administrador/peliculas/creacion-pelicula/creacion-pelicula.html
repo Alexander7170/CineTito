@@ -101,7 +101,7 @@
         <mat-form-field class="tito-form-campo">
 
             <mat-label class="tito-form-label">Estado de la pelicula</mat-label>
-            <mat-select formControlName="estado" class="tito-form-input" panelClass="tito-form-panel">
+            <mat-select formControlName="estado" class="tito-form-input" panelClass="tito-form-panel" (selectionChange)="cambioEstado()">
                 @for(estado of estados|keyvalue; track estado){
                     <mat-option [value]="estado.key">{{estado.value}}</mat-option>
                 }
@@ -113,17 +113,13 @@
         <mat-form-field class="tito-form-campo">
             <mat-label class="tito-form-label">Fecha de estreno</mat-label>
             <input class="tito-form-input" matInput type="date" formControlName="fechaEstreno">
-            <mat-error class="tito-form-error">
-                @if(formularioPeli.controls.fechaEstreno.hasError("required")){
-                    Campo obligatorio
-                }
-                @else if(formularioPeli.controls.fechaEstreno.hasError("fechaPasada")){
-                    No puedes poner una fecha pasada
-                }
-            </mat-error>
+            <mat-error class="tito-form-error"> Campo obligatorio</mat-error>
         </mat-form-field>
+        
     </div>
-    
+    @if(formularioPeli.hasError("fechaPasada")){
+            <p>No puedes poner una fecha pasada</p>
+        }
         <input class="tito-btn-primario btn-enviar" type="submit" (click)="crearPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Creando...' : 'Crear película'">
         <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
     

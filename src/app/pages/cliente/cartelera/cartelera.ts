@@ -18,7 +18,7 @@ import { KeyValuePipe } from '@angular/common';
 })
 export class Cartelera {
 
-  private readonly peliculaS = inject(PeliculaService);
+  private readonly peliculaService = inject(PeliculaService);
   
   protected readonly isLoading = signal(false);
   protected readonly generos = generoPeliculaTexto
@@ -31,13 +31,20 @@ export class Cartelera {
 
   private canalRealTime: RealtimeChannel|null = null
   
+
   protected async actualizarCartelera(){
+
     this.isLoading.set(true);
-    this.cartelera.set(await this.peliculaS.getCartelera())
-    this.isLoading.set(false);
+    try{
+      this.cartelera.set(await this.peliculaService.getCartelera())
+    }
+    finally{
+      this.isLoading.set(false);
+    }
   }
 
   protected filtrarPeliculas():PeliculaVisualizacion[]{
+    
     const cartelera = this.cartelera();
     if(!cartelera){
       return [];
@@ -47,19 +54,20 @@ export class Cartelera {
     const generosAFiltrar = this.generosElegidos();
 
     if(generosAFiltrar.length === 0){
-        return cartelera.filter((pelicula)=> pelicula.nombre.toLowerCase().includes(nombreAFiltrar))
+        return cartelera.filter((p)=> p.nombre.toLowerCase().includes(nombreAFiltrar))
     }
-    return cartelera.filter((pelicula)=> pelicula.nombre.toLowerCase().includes(nombreAFiltrar) && pelicula.genero.some(g=>generosAFiltrar.includes(g)))
+    return cartelera.filter((p)=> p.nombre.toLowerCase().includes(nombreAFiltrar) && p.genero.some(g=>generosAFiltrar.includes(g)))
 
   }
 
   async ngOnInit(){
     await this.actualizarCartelera();
-    this.canalRealTime = this.peliculaS.suscribirseAPeliculas(() =>this.actualizarCartelera());
+    this.canalRealTime = this.peliculaService.suscribirseAPeliculas(() =>this.actualizarCartelera());
   }
+
   ngOnDestroy(){
     if(this.canalRealTime){
-      this.peliculaS.desuscribirse(this.canalRealTime);
+      this.peliculaService.desuscribirse(this.canalRealTime);
       this.canalRealTime = null
     }
   }

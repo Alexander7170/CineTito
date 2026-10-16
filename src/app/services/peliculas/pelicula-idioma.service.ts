@@ -17,8 +17,7 @@ export class PeliculaIdiomaService {
             }));
         const {error} = await this.tablaPeliculaIdioma.insert(datosInserciones);
         if(error){
-            console.error(error.message);
-            return;
+            throw Error(error.message);
         }
         console.log("Idiomas de peliculas insertados ");
     }
@@ -26,10 +25,4 @@ export class PeliculaIdiomaService {
     public get idiomasSQL():string{
         return `...${this.nombreTablaPeliculaIdioma}(idioma)`
     }
-
-    public delete(idiomasDePelicula: PeliculaIdiomasModel[]){
-    }
-    public update(idPelicula:string, idiomas:IdiomaEnum[]){
-    }
-
 }
