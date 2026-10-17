@@ -124,6 +124,7 @@ Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos auto
 ### *Las peliculas deben mostrar su puntuacion*
 
 
+
 # Modulo funciones
 
 
@@ -132,6 +133,12 @@ Regla de negocio: No puede haber funciones antes de que pase media hora de que t
 queremos que la asignación de salas sea automática y que bajo ningún término dos funciones sean en la misma
 sala al mismo tiempo, claramente. Por ejemplo, yo quiero que una película se proyecte los lunes, martes y viernes a las 18hs. En qué
 sala se mostrarán se debería asignar automático por el sistema, que ninguna película se esté proyectando en ese horario.
+
+### *Visualizar formatos* ESTADO: COMPLETADO
+Los administradores pueden visualizar todos los formatos con su respectivo precio y puntos
+
+### *Modificar formatos* ESTADO: COMPLETADO
+Los administradores pueden modificar el precio y los puntos de un formato.
 
 ### *Crear una Funcion* ESTADO: POR HACER
 Como administrador quiero crear una funcion para una pelicula, en un horario, en una fecha, en un formato, en un idioma.
@@ -161,7 +168,8 @@ El tiempo minimo entre funciones es de media hora.
 Flujo:
 -1. Cliente registrado presiona el boton de suscripcion
 -2. Sistema avisa que se a suscrito.
--3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada. 
+-3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada.
+
 
 ### *Crear muchas funciones*
 el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
@@ -329,7 +337,7 @@ El sistema genera el PDF de la entrada y se lo envia al cliente.
 ### *Historial de compras*
 Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
 De cada pelicula, podran ver el poster, la calificacion propia y el comentario
-www
+
 ### *Informes*
 El admin puede crear informes de facturacion por dia, cuantas entradas se vendiaron ese dia
 

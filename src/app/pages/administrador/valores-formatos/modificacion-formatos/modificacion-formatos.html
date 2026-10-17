@@ -2,8 +2,46 @@
 
 <form [formGroup]="formModificacionFormato" class="formulario">
 
-    <mat-form-field class="mat-form-campo campo">
-        <mat-label class="mat-form-label label">Tipo</mat-label>
-        <input matInput class="mat-form-input" type="text" formControlName="tipoFormato">
+    <mat-form-field class="tito-form-campo campo">
+        <mat-label class="tito-form-label label">Tipo</mat-label>
+        <input matInput class="tito-form-input" type="text" formControlName="tipoFormato">
     </mat-form-field>
+
+    <mat-form-field class="tito-form-campo campo" >
+        
+        <mat-label class="tito-form-label label">Precio</mat-label>
+        <input matInput class="tito-form-input" type="number" formControlName="precio">
+        <span matTextPrefix>$ </span>
+        <mat-error class="tito-form-error error">
+            @if(controlesFormulario.precio.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.precio.hasError("min")){
+                No puede ser negativo
+            }
+        </mat-error>
+    
+    </mat-form-field>
+
+    <mat-form-field class="tito-form-campo campo">
+        <mat-label class="tito-form-label label">Puntos</mat-label>
+        <input matInput class="tito-form-input" type="number" formControlName="puntos">
+
+        <mat-error class="tito-form-error">
+            
+            @if(controlesFormulario.puntos.hasError("min")){
+                No pueden ser negativos.
+            }
+            @else if(controlesFormulario.puntos.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.puntos.hasError("numeroEntero")){
+                Debe ser un numero entero
+            }
+
+        </mat-error>
+    </mat-form-field>
+
+    <input type="submit" (click)="guardarModificacion()" class="tito-btn-primario">
+    <button type="button" (click)="salir()"  class="tito-btn-secundario">Cancelar</button>
 </form>

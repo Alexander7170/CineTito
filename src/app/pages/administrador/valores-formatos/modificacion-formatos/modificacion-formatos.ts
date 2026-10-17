@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { FormatoService } from '../../../../services/formato.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormatoModel } from '../../../../models/formato.model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { numeroEntero } from '../../../../validaciones/numeroEntero';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput],
   selector: 'app-modificacion-formatos',
@@ -17,23 +18,54 @@ export class ModificacionFormatos {
   private readonly formatoService = inject(FormatoService);
   protected isLoading = signal(false);
   private route = inject(ActivatedRoute);
-
   private fb = inject(FormBuilder);
+  private router = inject(Router);
   protected formModificacionFormato = this.fb.group(
     {
-      tipoFormato: ["",Validators.required],
+      tipoFormato: [null as null|TipoFormatoEnum,Validators.required],
       precio: [null as number|null, [Validators.required, Validators.min(0)]],
-      puntos: [null as number|null, [Validators.required, Validators.min(0)]]
+      puntos: [null as number|null, [Validators.required, Validators.min(0),numeroEntero]]
     })
-  
-  private setDatosFormulario(formatoModel: FormatoModel){
-    
-    const controles = this.formModificacionFormato.controls;
+  protected controlesFormulario = this.formModificacionFormato.controls;
 
-    controles.precio.setValue(formatoModel.precio);
-    controles.puntos.setValue(formatoModel.puntos);
-    controles.tipoFormato.setValue(formatoModel.tipo);
+  private setDatosFormulario(formatoModel: FormatoModel){
+
+    this.controlesFormulario.precio.setValue(formatoModel.precio);
+    this.controlesFormulario.puntos.setValue(formatoModel.puntos);
+    this.controlesFormulario.tipoFormato.setValue(formatoModel.tipo);
   }
+
+
+  protected async guardarModificacion(){
+    
+    if(this.formModificacionFormato.invalid){
+      this.formModificacionFormato.markAsTouched;
+      return;
+    }
+    this.isLoading.set(true);
+
+    const formatoModificado:FormatoModel = 
+      {
+        tipo: this.controlesFormulario.tipoFormato.value!,
+        precio: this.controlesFormulario.precio.value!,
+        puntos: this.controlesFormulario.puntos.value!
+      }
+    try{
+      await this.formatoService.modificarFormato(formatoModificado);
+      this.salir()
+    }
+    finally{
+      this.isLoading.set(false)
+    }
+    
+    
+  }
+
+
+  protected salir(){
+    this.router.navigateByUrl("administrador/valores-formatos")
+  }
+
 
   async ngOnInit(){
 

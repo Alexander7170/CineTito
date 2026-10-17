@@ -20,10 +20,26 @@ export class FormatoService {
     }
 
     public async getDatosFormato(formato: TipoFormatoEnum):Promise<FormatoModel>{
-        
-        throw new Error("NO IMPLEMENTADO TODAVIA");
 
+        const {data,error} = await this.table.select("*").eq("tipo",formato).single();
+        
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data as FormatoModel;
 
     }
 
+
+    public async modificarFormato(formatoAModificar: FormatoModel):Promise<void>{
+
+        const {tipo, ...demasDatos} = formatoAModificar;
+        
+        const {error} = await this.table.update(demasDatos).eq("tipo",tipo);
+
+        if(error){
+            throw new Error(error.message);
+        }
+    }
 }
