@@ -91,7 +91,6 @@ export class PeliculaService {
         }
         
         console.log("Pelicula modificada con exito")
-
     }
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {

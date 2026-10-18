@@ -4,8 +4,14 @@ import { IdiomaEnum,idiomasTextos } from '../enums/idioma.enum';
   name: 'idioma',
 })
 export class IdiomaPipe implements PipeTransform {
-  transform(value: IdiomaEnum[], ...args: unknown[]): string {
-    let resultado = value.map((idioma)=>{return idiomasTextos[idioma]});
-    return resultado.join("\n");
+  transform(value: IdiomaEnum[]|IdiomaEnum, ...args: unknown[]): string {
+
+    if(Array.isArray(value)){
+      let resultado = value.map((idioma)=>{return idiomasTextos[idioma]});
+      return resultado.join("\n");
+    }
+    return idiomasTextos[value];
+    
+    
   }
 }

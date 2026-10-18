@@ -24,6 +24,7 @@ export const RUTAS_ADMINISTRADOR: Routes =[
                 path: "funciones/:id",
                 loadComponent: () => import("./peliculas/funciones/funciones").then(m=>m.Funciones)
             },
+            
         ]
         
     },
