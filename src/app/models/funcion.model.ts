@@ -13,11 +13,13 @@ export interface FuncionModel {
 }
 
 
-export interface FuncionCreacionDTO extends Omit<FuncionModel,"id">{
-    
+export interface FuncionCreacionDTO extends Omit<FuncionModel,"id"|"id_sala"|"fecha_inicio">{
+    id_sala?:string
+    fecha_inicio:string
+    fechaFinDate: Date
 }
 
 export interface FuncionVisualizacion extends Omit<FuncionModel, "id_sala"|"id_pelicula">{
-    numero:string,
-    pelicula:PeliculaVisualizacion
+    numero:number,
+    pelicula:PeliculaVisualizacion,
 }

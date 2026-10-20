@@ -112,10 +112,23 @@
 .col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
     white-space: nowrap;
 }
+.btn-crear, .btn-accion {
+    display: inline-block;
+    border-width: 1px;
+    border-style: solid;
+    text-align: center;
+    white-space: nowrap;
+}
+
+// Los dos botones uno abajo del otro y del mismo ancho.
+// display: block en los <a> (y no flex en el <td>, porque el td dejaria de ser celda de tabla)
 .col-acciones {
-    white-space: pre-line;
     .btn-accion {
+        display: block;
         font-size: 0.8rem;
+    }
+    .btn-accion + .btn-accion {
+        margin-top: 6px; // separacion entre los dos botones
     }
 }
 .col-clasificacion, .col-cartelera {

@@ -22,19 +22,21 @@ export class ModificacionPelicula {
   private router = inject(Router);
   private peliculaS = inject(PeliculaService);
   protected estados = EstadoPeliculaTextos;
-  private peliculaAEditar:null|PeliculaVisualizacion = null
 
   protected isLoading = signal(false);
+  protected isIdInvalid = signal(false);
   protected fb = inject(FormBuilder);
 
   protected formularioEdicion = this.fb.group(
     {
+      idPelicula:["", Validators.required],
       estado:[null as EstadoPeliculaEnum|null, Validators.required],
       fechaEstreno:[null as string | null, Validators.required]
-    },
-    {validators: fechaProximamentePasada})
+    },{validators: fechaProximamentePasada})
 
+  protected controles = this.formularioEdicion.controls;
   
+
   protected async modificarPelicula():Promise<void>{
     
     if(this.formularioEdicion.invalid){
@@ -43,7 +45,7 @@ export class ModificacionPelicula {
     }
 
     const peliculaModificada:PeliculaModificacion = {
-      id:this.peliculaAEditar!.id,
+      id:this.controles.idPelicula.value!,
       estado_pelicula: this.formularioEdicion.controls.estado.value!,
       fecha_estreno: this.formularioEdicion.controls.fechaEstreno.value!
     }
@@ -51,31 +53,19 @@ export class ModificacionPelicula {
     try{
       this.isLoading.set(true);
       await this.peliculaS.modificarPelicula(peliculaModificada);
-    }
-    finally{
-      this.isLoading.set(false);
       this.salir();
     }
-
-  }
-
-  private async setearPeliAEditar(id:string):Promise<void>{
-
-    try{
-      this.isLoading.set(true);
-      this.peliculaAEditar = await this.peliculaS.getPorID(id);
-      this.formularioEdicion.controls.estado.setValue(this.peliculaAEditar.estado_pelicula);
-      this.formularioEdicion.controls.fechaEstreno.setValue(this.peliculaAEditar.fecha_estreno);
-    }
     finally{
       this.isLoading.set(false);
     }
-
+    
   }
+
 
   public salir(){
     this.router.navigateByUrl("administrador/peliculas");
   }
+
 
   async ngOnInit(){
 
@@ -84,6 +74,22 @@ export class ModificacionPelicula {
     if(!id){
       throw new Error("El id no puede ser null")
     }
-    await this.setearPeliAEditar(id);    
+
+    try{
+
+      const pelicula = await this.peliculaS.getPorID(id);
+
+      if(!pelicula){
+        this.isIdInvalid.set(true);
+        return ;
+      }
+
+      this.controles.idPelicula.setValue(pelicula.id);
+      this.controles.estado.setValue(pelicula.estado_pelicula);
+      this.controles.fechaEstreno.setValue(pelicula.fecha_estreno);
+    }
+    finally{
+      this.isLoading.set(false);
+    }  
   }
 }

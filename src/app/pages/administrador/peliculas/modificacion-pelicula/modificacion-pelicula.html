@@ -1,5 +1,8 @@
 @if(isLoading()){
-    <p class="cargando">Cargando película...</p>
+    <h1 class="cargando">Cargando película...</h1>
+}
+@else if(isIdInvalid()){
+    <h1 class="titulo"> Error, pagina inexistente</h1>
 }
 @else{
     <form class="formulario" [formGroup]="formularioEdicion">
@@ -34,3 +37,5 @@
         </div>
     </form>
 }
+
+

@@ -7,3 +7,4 @@ export enum DiasSemanaEnum {
     SABADO = "SABADO",
     DOMINGO = "DOMINGO"
 }
+

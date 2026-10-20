@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
-import { FuncionService } from '../../../../services/funcion.service';
+import { FuncionService } from '../../../services/funcion.service';
 import { ActivatedRoute } from '@angular/router';
-import { PeliculaVisualizacion } from '../../../../models/pelicula.model';
-import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
-import { FuncionVisualizacion } from '../../../../models/funcion.model';
-import { HorarioPipe, IdiomaPipe } from '../../../../pipes/';
+import { PeliculaVisualizacion } from '../../../models/pelicula.model';
+import { PeliculaService } from '../../../services/peliculas/pelicula.service';
+import { FuncionVisualizacion } from '../../../models/funcion.model';
+import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -24,19 +24,11 @@ export class Funciones {
   protected pelicula = signal<PeliculaVisualizacion|null>(null);
   protected isLoading = signal(false);
 
-
-  async ngOnInit(){
-    
-    const idPelicula = this.route.snapshot.paramMap.get("id");
-
-    if(!idPelicula){
-      throw new Error("El id de la pelicula no puede ser null");
-    }
-    
+  async ngOnInit(){    
     try{
       this.isLoading.set(true)
-      this.pelicula.set(await this.peliculaService.getPorID(idPelicula));
-      this.funciones.set(await this.funcionService.getFuncionesPorPeli(this.pelicula()!));
+      this.funciones.set(await this.funcionService.getFunciones());
+      console.log(this.funciones()![0].pelicula);
     }
     finally{
       this.isLoading.set(false);

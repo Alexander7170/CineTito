@@ -15,7 +15,6 @@ export class PeliculaService {
     private readonly peliculaIdiomaS = inject(PeliculaIdiomaService);
     private readonly storageS = inject(StorageService);
     private readonly nombreTablaPeliculas = "peliculas";
-
     private supabaseService = inject(SupabaseService).Supabase;
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
@@ -31,8 +30,12 @@ export class PeliculaService {
     public async getCartelera():Promise<PeliculaVisualizacion[]>{
         return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA]);
     }
+    public async getPeliculasNoOcultas():Promise<PeliculaVisualizacion[]>{
+        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA, EstadoPeliculaEnum.PROXIMAMENTE]);
+    }
 
-    public async getPorID(id:string):Promise<PeliculaVisualizacion>{
+
+    public async getPorID(id:string):Promise<PeliculaVisualizacion|null>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL},
@@ -102,4 +105,6 @@ export class PeliculaService {
     public desuscribirse(canal: RealtimeChannel){
         this.supabaseService.removeChannel(canal);
     }
+
+
 }

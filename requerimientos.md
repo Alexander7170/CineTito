@@ -140,19 +140,20 @@ Los administradores pueden visualizar todos los formatos con su respectivo preci
 ### *Modificar formatos* ESTADO: COMPLETADO
 Los administradores pueden modificar el precio y los puntos de un formato.
 
-### *Crear una Funcion* ESTADO: POR HACER
+
+### *Ver funciones de peli como Admin* ESTADO:COMPLETADO
+Los administradores pueden ver todas las funciones de una pelicula y a partir de alli. Poder crear una funcion con esa peli
+
+### *Crear una Funcion* ESTADO: COMPLETADO
 Como administrador quiero crear una funcion para una pelicula, en un horario, en una fecha, en un formato, en un idioma.
 
 Flujo: 
--1. Administrador entra a panel de creacion de funciones
--2. Administrador elige crear una funcion
--5. Administrador seleeciona una pelicula de la lista de peliculas
--6. Administrador elige un formato de la lista de formatos disponibles de esa pelicula
--7. Administrador elige un idioma de la lista de idiomas dispobles de esa pelicula
--8. Administrador elige una fecha
--9. Administrador elige el horario de inicio de la funcion.
--10. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
--11. Sistema crea la funcion.
+-1. Administrador elige un formato de la lista de formatos disponibles de esa pelicula
+-2. Administrador elige un idioma de la lista de idiomas dispobles de esa pelicula
+-3. Administrador elige una fecha
+-4. Administrador elige el horario de inicio de la funcion.
+-5. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
+-6. Sistema crea la funcion.
 
 Flujo alternativo: 
 

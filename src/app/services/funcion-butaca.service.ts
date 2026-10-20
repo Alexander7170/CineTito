@@ -31,4 +31,26 @@ export class FuncionButacaService {
 
         console.log("Las butacas de las funciones fueron creadas  ");
     }
+
+    public async crearFunciones(idFunciones: string[]):Promise<void>{
+
+        const butacas = await this.butacaService.selectAllButacas();
+
+        const funcionesButacas: FuncionButacaModel[] = butacas.flatMap((b) =>
+            idFunciones.map((id) => ({
+                id_butaca: b.id,
+                id_funcion: id,
+                estado: EstadoButacaEnum.DISPONIBLE,
+            }))
+        );
+
+        const {error} = await this.table.insert(funcionesButacas);
+        
+        if(error){
+            throw new Error(error.message);
+        }
+
+        console.log("Las butacas de las funciones fueron creadas  ");
+
+    }
 }

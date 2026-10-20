@@ -11,6 +11,7 @@ h1{
 // Contenedor del boton + la tabla: define el ancho y el centrado de los dos,
 // asi el boton queda alineado con el borde derecho de la tabla
 .section-funciones{
+    
     display: flex;
     flex-flow: column nowrap;
     gap: 12px; // espacio entre el boton y la tabla

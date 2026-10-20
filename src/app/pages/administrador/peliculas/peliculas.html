@@ -4,7 +4,7 @@
 @else{
     <div class="container-tabla-peliculas">
         <div class="barra-acciones">
-            <button class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</button>
+            <a class="tito-btn-primario btn-accion" routerLink="creacion">Crear película</a>
         </div>
         <div class="scroll-tabla">
         <table class="tabla-peliculas">
@@ -37,8 +37,10 @@
                     <td class="cuerpo-celda col-formatos">{{ peli.tipo_formato.join(', ') }}</td>
                     <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
                     <td class="cuerpo-celda col-acciones">
-                        <button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"> Editar</button>
-                        <button class="tito-btn-secundario btn-accion" [routerLink]="[`funciones/`,peli.id]">Ver sus funciones</button>
+                        <div class="botones-acciones">
+                            <a class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"> Editar</a>
+                            <a class="tito-btn-secundario btn-accion" [routerLink]="[`../funciones/`]">Ver sus funciones</a>
+                        </div> 
                     </td>
                 </tr>
                 } @empty {
