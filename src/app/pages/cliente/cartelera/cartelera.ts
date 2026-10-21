@@ -1,17 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PeliculaService } from '../../../services/peliculas/pelicula.service';
 import { PeliculaVisualizacion } from '../../../models/pelicula.model';
-import { ClasificacionPipe } from '../../../pipes/clasificacion.pipe';
-import { DuracionPipe } from '../../../pipes/duracion-pipe';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInput } from '@angular/material/input';
 import { MatFormField } from '@angular/material/select';
-import { GeneroPeliculaEnum, generoPeliculaTexto } from '../../../enums/genero-pelicula.enum';
+import { GeneroPeliculaEnum } from '../../../enums/genero-pelicula.enum';
 import { KeyValuePipe } from '@angular/common';
+import { TarjetaPelicula } from '../../../components/tarjeta-pelicula/tarjeta-pelicula';
+import { GeneroPipe } from '../../../pipes';
 @Component({
-  imports: [ClasificacionPipe, DuracionPipe, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe],
+  imports: [TarjetaPelicula, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe],
   selector: 'app-cartelera',
   styleUrl: './cartelera.scss',
   templateUrl: './cartelera.html',
@@ -21,7 +21,7 @@ export class Cartelera {
   private readonly peliculaService = inject(PeliculaService);
   
   protected readonly isLoading = signal(false);
-  protected readonly generos = generoPeliculaTexto
+  protected readonly generos = Object.values(GeneroPeliculaEnum)
 
   protected textoBuscado = signal("");
   protected generosElegidos = signal<GeneroPeliculaEnum[]>([]);

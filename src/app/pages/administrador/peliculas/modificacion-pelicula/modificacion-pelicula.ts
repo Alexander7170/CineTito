@@ -1,9 +1,9 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PeliculaModificacion, PeliculaVisualizacion } from '../../../../models/pelicula.model';
-import { EstadoPeliculaEnum, EstadoPeliculaTextos } from '../../../../enums/estado-pelicula.enum';
+import { PeliculaModificacion } from '../../../../models/pelicula.model';
+import { EstadoPeliculaEnum } from '../../../../enums/estado-pelicula.enum';
 import { MatInput } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,8 +12,9 @@ import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
 import { signal } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import { Cargando } from '../../../../components/cargando/cargando';
+import { EstadoPeliculaPipe } from '../../../../pipes';
 @Component({
-  imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, FormField, ReactiveFormsModule, Cargando],
+  imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, ReactiveFormsModule, Cargando, EstadoPeliculaPipe],
   selector: 'app-modificacion-pelicula',
   styleUrl: './modificacion-pelicula.scss',
   templateUrl: './modificacion-pelicula.html',
@@ -22,7 +23,7 @@ export class ModificacionPelicula {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private peliculaS = inject(PeliculaService);
-  protected estados = EstadoPeliculaTextos;
+  protected estados = Object.values(EstadoPeliculaEnum);
 
   protected isLoading = signal(false);
   protected isIdInvalid = signal(false);

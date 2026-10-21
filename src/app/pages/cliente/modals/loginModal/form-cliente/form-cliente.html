@@ -1,9 +1,9 @@
 <form class="form" [formGroup]="formCliente">
     <div class="fila">
-        <mat-form-field class="campo">
-            <mat-label class="label">Nombre</mat-label>
-            <input class="input" type="text" formControlName="nombre" matInput >
-            <mat-error class="txt-error">El nombre es obligatorio</mat-error>
+        <mat-form-field>
+            <mat-label>Nombre</mat-label>
+            <input type="text" formControlName="nombre" matInput >
+            <mat-error>El nombre es obligatorio</mat-error>
         
         </mat-form-field>
 
@@ -17,8 +17,8 @@
         <mat-form-field>
             <mat-label>Color ojos</mat-label>
             <mat-select formControlName="colorOjos">
-                @for(colorOjo of coloresOjos |keyvalue; track colorOjo){
-                    <mat-option  [value]="colorOjo.key">{{colorOjo.value}}</mat-option>
+                @for(colorOjo of coloresOjos; track colorOjo){
+                    <mat-option [value]="colorOjo">{{colorOjo|colorOjos}}</mat-option>
                 }
             </mat-select>
             <mat-error>El color de ojos es obligatorio</mat-error>
@@ -27,8 +27,8 @@
         <mat-form-field>
             <mat-label>Tipo sangre</mat-label>
             <mat-select formControlName="tipoSangre">
-                @for(tipo of tipoSangre |keyvalue; track tipo){
-                    <mat-option [value]="tipo.key">{{tipo.value}}</mat-option>
+                @for(tipo of tipoSangre; track tipo){
+                    <mat-option [value]="tipo">{{tipo|tipoSangre}}</mat-option>
                 }
             </mat-select>
         </mat-form-field>

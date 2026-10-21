@@ -2,11 +2,10 @@ import { Component, inject } from '@angular/core';
 import { PeliculaService } from '../../../services/peliculas/pelicula.service';
 import { PeliculaVisualizacion } from '../../../models/pelicula.model';
 import { signal } from '@angular/core';
-import { ClasificacionPipe, DuracionPipe } from '../../../pipes';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { DatePipe } from '@angular/common';
+import { TarjetaPelicula } from '../../../components/tarjeta-pelicula/tarjeta-pelicula';
 @Component({
-  imports: [ClasificacionPipe, DuracionPipe, DatePipe],
+  imports: [TarjetaPelicula],
   selector: 'app-proximamente',
   styleUrl: './proximamente.scss',
   templateUrl: './proximamente.html',

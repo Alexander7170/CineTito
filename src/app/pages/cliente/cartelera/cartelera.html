@@ -1,21 +1,22 @@
-<mat-form-field class="tito-form-campo">
-    <mat-label class="tito-form-label" >Buscador</mat-label>
-    <input (input)="textoBuscado.set($any($event.target).value)" class="tito-form-input" matInput type="search" placeholder="Nombre de la pelicula">
-</mat-form-field>
+<section class="cartelera">
+        <h1 class="titulo">Cartelera</h1>
 
-<mat-form-field class="tito-form-campo">
-    <mat-label class="tito-form-label">Genero</mat-label>
-    <mat-select multiple panelClass="tito-form-panel" [(value)]="generosElegidos">
-        @for(genero of generos|keyvalue; track genero.key){
-            <mat-option [value]="genero.key">{{genero.value}}</mat-option>
-        }
-    </mat-select>
-    <mat-hint>Selecciona los generos que te gustaria ver</mat-hint>
-</mat-form-field>
+        <div class="filtros">
+            <mat-form-field>
+                <mat-label>Buscador</mat-label>
+                <input (input)="textoBuscado.set($any($event.target).value)" matInput type="search" placeholder="Nombre de la pelicula">
+            </mat-form-field>
 
+            <mat-form-field>
+                <mat-label>Genero</mat-label>
+                <mat-select multiple panelClass="tito-form-panel" [(value)]="generosElegidos">
+                    @for(genero of generos; track genero){
+                        <mat-option [value]="genero">{{genero|genero}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
 
-    <section class="cartelera">
-        <h2>Cartelera</h2>
         <div class="peliculas">
             @if(isLoading()){
                 <p class="txt-cartelera-vacia">Cargando cartelera</p>
@@ -28,25 +29,8 @@
             }
             @else{
                 @for(pelicula of carteleraConFiltros(); track pelicula.id){
-                
-                <button class="tito-btn pelicula">
-
-                    <div class="contain-img">
-                        <img [src]="pelicula.url_img" alt="Poster pelicula">
-                    </div>
-
-                    <div class="contain-datos">
-                        <span class="nombre">{{pelicula.nombre}}</span>
-                        
-                        <div class="datos-extras">
-                            <span class="dato-extra">{{pelicula.clasificacion|clasificacionPipe}}</span>
-                            <span class="dato-extra">{{pelicula.duracion |duracion}}</span>
-                        </div>
-
-                    </div>
-
-                </button>
+                    <app-tarjeta-pelicula [pelicula]="pelicula"/>
                 }
             }
         </div>
-    </section>
+</section>

@@ -13,8 +13,4 @@ export const RUTAS_CLIENTES: Routes = [
         path: "proximamente",
         loadComponent: () => import("./proximamente/proximamente").then(m => m.Proximamente)
     },
-    {
-        path: "mis-compras",
-        loadComponent: () => import("./mis-compras/mis-compras").then(m => m.MisCompras)
-    },
 ]

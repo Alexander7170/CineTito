@@ -27,12 +27,12 @@ export const routes: Routes = [
         canActivate: [esRolUsuarioGuard],
         loadChildren:()=>import ("./pages/cliente/cliente.routes").then(m => m.RUTAS_CLIENTES)
     }, 
-    {
+    /*{
         path:"perfil",
         data:{rolPermitidos: [RolUsuarioEnum.CLIENTE]},
         canActivate:[esRolUsuarioGuard],
         loadComponent: ()=>import("./pages/cliente/perfil/perfil").then(m =>m.Perfil)
-    },
+    },*/
     {
         path: "**",
         redirectTo:"cliente/home"

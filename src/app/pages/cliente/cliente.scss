@@ -1,4 +1,14 @@
+// sticky solo funciona dentro de su contenedor: el host tiene que ser un bloque que envuelva toda la pagina
+:host{
+    display: block;
+}
+
 .container-navegacion{
+    // Queda pegado arriba de la pantalla al hacer scroll
+    position: sticky;
+    top: 0;
+    // Por encima de las tarjetas (su hover usa transform y si no pasarian por arriba del nav)
+    z-index: 10;
     display: flex;
     align-items: center;
     padding: 10px 0;

@@ -6,8 +6,6 @@
         <a class="tito-btn-nav" routerLink="/cliente/cartelera" routerLinkActive="tito-activo">Cartelera</a>
         <a class="tito-btn-nav" routerLink="/cliente/proximamente" routerLinkActive="tito-activo">Próximamente</a>
         @if (authService.rolUser === RolUsuarioEnum.CLIENTE) {
-            <a class="tito-btn-nav" routerLink="/cliente/mis-compras" routerLinkActive="tito-activo">Mis compras</a>
-            <a class="tito-btn-nav" routerLink="/perfil" routerLinkActive="tito-activo">Perfil</a>
             <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
         } @else {
             <button class="tito-btn-nav" (click)="clickIniciarSesion()">Ingresar a la app</button>

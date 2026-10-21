@@ -35,8 +35,8 @@
                     <mat-form-field>
                         <mat-label>Clasificación</mat-label>
                         <mat-select formControlName="clasificacion" panelClass="tito-form-panel">
-                            @for(clasificacion of clasificaciones|keyvalue; track clasificacion){
-                                <mat-option [value]="clasificacion.key">{{clasificacion.value}}</mat-option>
+                            @for(clasificacion of clasificaciones; track clasificacion){
+                                <mat-option [value]="clasificacion">{{clasificacion|clasificacionPipe}}</mat-option>
                             }
                         </mat-select>
                         <mat-error>Campo requerido</mat-error>
@@ -56,8 +56,8 @@
                     <mat-form-field>
                         <mat-label>Idiomas permitidos</mat-label>
                         <mat-select formControlName="idiomas" multiple panelClass="tito-form-panel">
-                            @for(idioma of idiomas|keyvalue; track idioma){
-                                <mat-option [value]="idioma.key">{{idioma.value}}</mat-option>
+                            @for(idioma of idiomas; track idioma){
+                                <mat-option [value]="idioma">{{idioma|idioma}}</mat-option>
                             }
                         </mat-select>
                         <mat-error>Elige al menos un idioma</mat-error>
@@ -90,8 +90,8 @@
         <mat-form-field>
             <mat-label>Géneros</mat-label>
             <mat-select formControlName="generos" multiple panelClass="tito-form-panel">
-                @for(genero of generos|keyvalue; track genero){
-                    <mat-option [value]="genero.key">{{genero.value}}</mat-option>
+                @for(genero of generos; track genero){
+                    <mat-option [value]="genero">{{genero|genero}}</mat-option>
                 }
             </mat-select>
             <mat-error>Elige al menos un género</mat-error>
@@ -103,8 +103,8 @@
 
                 <mat-label>Estado de la pelicula</mat-label>
                 <mat-select formControlName="estado" panelClass="tito-form-panel" (selectionChange)="cambioEstado()">
-                    @for(estado of estados|keyvalue; track estado){
-                        <mat-option [value]="estado.key">{{estado.value}}</mat-option>
+                    @for(estado of estados; track estado){
+                        <mat-option [value]="estado">{{estado|estadoPelicula}}</mat-option>
                     }
                 </mat-select>
                 <mat-error>Campo obligatorio</mat-error>

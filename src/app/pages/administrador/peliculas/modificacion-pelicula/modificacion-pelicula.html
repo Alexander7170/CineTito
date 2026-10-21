@@ -12,8 +12,8 @@
             <mat-form-field>
                 <mat-label>Estado de la pelicula</mat-label>
                 <mat-select formControlName="estado" panelClass="tito-form-panel">
-                    @for(estado of estados|keyvalue; track estado){
-                        <mat-option [value]="estado.key">{{estado.value}}</mat-option>
+                    @for(estado of estados; track estado){
+                        <mat-option [value]="estado">{{estado|estadoPelicula}}</mat-option>
                     }
                 </mat-select>
                 <mat-error>Campo obligatorio</mat-error>

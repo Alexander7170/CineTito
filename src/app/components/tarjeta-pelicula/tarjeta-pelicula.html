@@ -1,0 +1,28 @@
+<a class="tito-btn pelicula" routerLink="">
+
+    <div class="pelicula-img">
+        <img class="img" [src]="pelicula().url_img" [alt]="'Póster de ' + pelicula().nombre">
+    </div>
+
+    <div class="pelicula-datos">
+
+        <span class="pelicula-nombre">{{pelicula().nombre}}</span>
+
+        <div class="fila">
+            <span class="dato">{{pelicula().clasificacion|clasificacionPipe}}</span>
+            <span class="dato">{{pelicula().duracion|duracion}}</span>
+        </div>
+
+        <div class="fila">
+            @for(genero of pelicula().genero; track genero){
+                <span class="genero">{{genero|genero}}</span>
+            }
+        </div>
+
+        @if(mostrarEstreno()){
+            <span class="fecha-estreno">Se estrena el {{pelicula().fecha_estreno|date: "dd/MM/yyyy"}}</span>
+        }
+
+    </div>
+
+</a>

@@ -1,0 +1,104 @@
+// :host = la etiqueta <app-tarjeta-pelicula>. Es la que queda dentro del contenedor flex de la pagina,
+// por eso el tamaño de la tarjeta (flex) va aca y no en el <a>.
+:host{
+    flex: 0 1 240px;
+    display: flex;
+}
+
+.pelicula{
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    padding: 0;
+    text-align: left;
+    // Es un <a>: sin subrayado
+    text-decoration: none;
+    background-color: var(--card-bg);
+    color: var(--card-color);
+    border: 1px solid var(--color-azul);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    // Recorta la imagen para que respete las esquinas redondeadas de la tarjeta
+    overflow: hidden;
+    // Hace que el cambio del hover sea suave en vez de instantaneo
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+
+    &:hover{
+        // Sube la tarjeta 6px
+        transform: translateY(-6px);
+        border-color: var(--color-celeste);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.pelicula-img{
+    width: 100%;
+    aspect-ratio: 2 / 3;// Todos los posters con la misma proporcion sin importar el tamaño de la imagen original
+    .img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+// Nombre, chips, generos y estreno uno debajo del otro
+.pelicula-datos{
+    flex: 1 1 0;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 10px;
+    padding: 14px 16px 16px;
+}
+
+// El nombre ocupa como maximo 2 renglones (si es mas largo termina en "...")
+// y como minimo 2, asi todas las tarjetas de una fila miden lo mismo
+.pelicula-nombre{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    line-height: 1.3;
+    min-height: calc(1.3em * 2);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-crema);
+}
+
+// Fila de chips: si no entran todos, se bajan al renglon siguiente
+.fila{
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+// Clasificacion y duracion: chip con borde celeste
+.dato{
+    padding: 4px 10px;
+    border: 1px solid var(--color-celeste);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-celeste);
+}
+
+// Generos: chip mas chico y suave, para que no compita con clasificacion y duracion
+.genero{
+    padding: 2px 8px;
+    border-radius: 20px;
+    background-color: color-mix(in srgb, var(--color-celeste) 15%, transparent);
+    font-size: 12px;
+    color: var(--color-crema);
+}
+
+// Fecha de estreno: siempre abajo de todo (margin-top: auto), separada con una linea
+.fecha-estreno{
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-azul);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-amarillo);
+}
