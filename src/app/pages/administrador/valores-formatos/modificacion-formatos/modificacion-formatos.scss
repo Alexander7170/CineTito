@@ -8,12 +8,12 @@
 }
 
 // El formulario se ve como una .tito-card (mismas variables --card-*),
-// pero sin tocar el html. Grilla de 2 columnas: los campos ocupan las dos
-// y los botones quedan uno al lado del otro abajo.
+// pero sin tocar el html. Columna con flex: los campos uno debajo del otro
+// y la .fila con los botones uno al lado del otro abajo.
 .formulario{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 16px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
     width: 90%;
     max-width: 480px;
     margin: 0 auto 30px;
@@ -26,8 +26,16 @@
 }
 
 .campo{
-    grid-column: 1 / -1;
     width: 100%;
+}
+
+// Botones uno al lado del otro, repartiendo el ancho en partes iguales
+.fila{
+    display: flex;
+    gap: 16px;
+    > *{
+        flex: 1 1 0;
+    }
 }
 
 // Los colores, hover y radio vienen de styles.scss.
@@ -40,3 +48,4 @@
     margin-top: 8px;
     font-weight: 700;
 }
+

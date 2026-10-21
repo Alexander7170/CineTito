@@ -1,18 +1,24 @@
-<h1 class="titulo">Modificacion de Formatos </h1>
+<h1 class="titulo">Modificacion de Formatos</h1>
+
+@if(isLoading()){
+    <app-cargando></app-cargando>
+}
+
+@else{
 
 <form [formGroup]="formModificacionFormato" class="formulario">
 
-    <mat-form-field class="tito-form-campo campo">
-        <mat-label class="tito-form-label label">Tipo</mat-label>
-        <input matInput class="tito-form-input" type="text" formControlName="tipoFormato">
+    <mat-form-field class="campo">
+        <mat-label>Tipo</mat-label>
+        <input matInput type="text" formControlName="tipoFormato">
     </mat-form-field>
 
-    <mat-form-field class="tito-form-campo campo" >
+    <mat-form-field class="campo" >
         
-        <mat-label class="tito-form-label label">Precio</mat-label>
-        <input matInput class="tito-form-input" type="number" formControlName="precio">
+        <mat-label>Precio</mat-label>
+        <input matInput type="number" formControlName="precio">
         <span matTextPrefix>$ </span>
-        <mat-error class="tito-form-error error">
+        <mat-error>
             @if(controlesFormulario.precio.hasError("required")){
                 El campo es obligatorio
             }
@@ -23,11 +29,11 @@
     
     </mat-form-field>
 
-    <mat-form-field class="tito-form-campo campo">
-        <mat-label class="tito-form-label label">Puntos</mat-label>
-        <input matInput class="tito-form-input" type="number" formControlName="puntos">
+    <mat-form-field class="campo">
+        <mat-label>Puntos</mat-label>
+        <input matInput type="number" formControlName="puntos">
 
-        <mat-error class="tito-form-error">
+        <mat-error>
             
             @if(controlesFormulario.puntos.hasError("min")){
                 No pueden ser negativos.
@@ -42,6 +48,18 @@
         </mat-error>
     </mat-form-field>
 
-    <input type="submit" (click)="guardarModificacion()" class="tito-btn-primario">
-    <button type="button" (click)="salir()"  class="tito-btn-secundario">Cancelar</button>
+    <div class="fila">
+        @if(isUpdating()){
+            <app-cargando></app-cargando>
+        }
+        @else{
+            <input type="submit" (click)="guardarModificacion()" class="tito-btn-primario">
+            <button type="button" (click)="salir()"  class="tito-btn-secundario">Cancelar</button>
+        }
+    </div>
+    
 </form>
+
+}
+
+

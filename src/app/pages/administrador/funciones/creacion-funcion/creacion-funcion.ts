@@ -14,8 +14,9 @@ import { IdiomaPipe } from '../../../../pipes';
 import { FuncionCreacionDTO } from '../../../../models/funcion.model';
 import { FuncionSinSalaError } from '../../../../erroresPropios/FuncionSinSala';
 import { getFechaFin } from '../../../../utils/calcularFechaFin';
+import { Cargando } from '../../../../components/cargando/cargando';
 @Component({
-  imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe],
+  imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe, Cargando],
   selector: 'app-creacion-funcion',
   styleUrl: './creacion-funcion.scss',
   templateUrl: './creacion-funcion.html',

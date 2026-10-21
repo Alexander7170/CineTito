@@ -7,9 +7,10 @@ import { FuncionVisualizacion } from '../../../models/funcion.model';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Cargando } from '../../../components/cargando/cargando';
 
 @Component({
-  imports: [HorarioPipe, DatePipe, IdiomaPipe, RouterLink],
+  imports: [HorarioPipe, DatePipe, IdiomaPipe, RouterLink, Cargando],
   selector: 'app-funciones',
   styleUrl: './funciones.scss',
   templateUrl: './funciones.html',

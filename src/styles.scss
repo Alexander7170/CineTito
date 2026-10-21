@@ -27,8 +27,6 @@ html {
     sans-serif;
 }
 :root {
-
-
   // PALETA DE COLORES
   --color-azul-marino: #0d2d50;
   --color-azul: #3744ac;
@@ -84,7 +82,6 @@ html {
   --btn-deshabilitado-bg: var(--color-gris);
   --btn-deshabilitado-color: var(--color-azul-marino);
 
-
   // Cards
   --card-borde: var(--color-celeste);
   --card-bg: var(--color-purpura);
@@ -135,8 +132,10 @@ html {
 // color-mix(in srgb, COLOR X%, transparent) = el mismo COLOR con X% de opacidad
 // =================================================================================
 
-// Va en <mat-form-field>: tamaño, fondo, borde y los mat-select que tenga adentro
-.tito-form-campo {
+// Se aplica a TODOS los <mat-form-field>: tamaño, fondo, borde y los mat-select que tenga adentro.
+// .mat-mdc-form-field = clase que Material le pone solo a cada <mat-form-field>, no hace falta agregar ninguna clase en el html.
+// Si un campo tiene que verse distinto, se le pone una clase propia con sus overrides y le gana a esto.
+.mat-mdc-form-field {
   // mat.form-field-overrides -> tokens de <mat-form-field>
   @include mat.form-field-overrides((
     // TAMAÑOS (por defecto Material usa 56px de alto y letra de 16px)
@@ -186,8 +185,9 @@ html {
   }
 }
 
-// Va en <input matInput> / <textarea matInput>: texto, cursor y placeholder
-.tito-form-input {
+// Se aplica a TODOS los <input matInput> / <textarea matInput>: texto, cursor y placeholder.
+// .mat-mdc-input-element = clase que Material le pone solo a cada elemento con matInput.
+.mat-mdc-input-element {
   @include mat.form-field-overrides((
     outlined-input-text-color: var(--color-crema),                                           // texto escrito
     outlined-disabled-input-text-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
@@ -206,9 +206,10 @@ html {
 
 // Va en <mat-label>. Material pinta el label desde un elemento que ENVUELVE al mat-label,
 // por eso aca no sirven los tokens: se pinta directo segun el estado del campo.
-// & = este mismo elemento (.tito-form-label). Ej: ".mdc-text-field--focused &" = el label de un campo seleccionado.
+// Se aplica a TODOS los <mat-label>. Material no le pone ninguna clase propia, por eso se usa la etiqueta.
+// & = este mismo elemento (mat-label). Ej: ".mdc-text-field--focused &" = el label de un campo seleccionado.
 // .mdc-text-field--focused / --invalid / --disabled = clases que Material pone en la caja segun su estado
-.tito-form-label {
+mat-label {
   color: var(--color-gris);                                     // normal
 
   .mdc-text-field:not(.mdc-text-field--disabled):hover & {
@@ -231,8 +232,9 @@ html {
   }
 }
 
-// Va en <mat-error>: texto del mensaje de error
-.tito-form-error {
+// Se aplica a TODOS los <mat-error>: texto del mensaje de error.
+// .mat-mdc-form-field-error = clase que Material le pone solo a cada <mat-error>.
+.mat-mdc-form-field-error {
   @include mat.form-field-overrides((
     error-text-color: var(--color-rojo),
   ));

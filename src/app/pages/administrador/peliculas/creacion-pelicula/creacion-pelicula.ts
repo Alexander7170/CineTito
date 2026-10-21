@@ -18,10 +18,11 @@ import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
 import { EstadoPeliculaEnum, EstadoPeliculaTextos } from '../../../../enums/estado-pelicula.enum';
 import { Router } from '@angular/router';
+import { Cargando } from '../../../../components/cargando/cargando';
 
 
 @Component({
-  imports: [ɵInternalFormsSharedModule, MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule, MatDialogContent, KeyValuePipe],
+  imports: [ɵInternalFormsSharedModule, MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, KeyValuePipe],
   selector: 'app-creacion-pelicula',
   styleUrl: './creacion-pelicula.scss',
   templateUrl: './creacion-pelicula.html',

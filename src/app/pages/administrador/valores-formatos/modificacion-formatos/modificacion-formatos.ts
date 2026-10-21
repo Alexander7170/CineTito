@@ -7,8 +7,9 @@ import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
+import { Cargando } from '../../../../components/cargando/cargando';
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
   selector: 'app-modificacion-formatos',
   styleUrl: './modificacion-formatos.scss',
   templateUrl: './modificacion-formatos.html',
@@ -16,7 +17,10 @@ import { numeroEntero } from '../../../../validaciones/numeroEntero';
 export class ModificacionFormatos {
   
   private readonly formatoService = inject(FormatoService);
+
   protected isLoading = signal(false);
+  protected isUpdating = signal(false);
+
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
   private router = inject(Router);
@@ -27,6 +31,7 @@ export class ModificacionFormatos {
       puntos: [null as number|null, [Validators.required, Validators.min(0),numeroEntero]]
     })
   protected controlesFormulario = this.formModificacionFormato.controls;
+
 
   private setDatosFormulario(formatoModel: FormatoModel){
 
@@ -42,23 +47,19 @@ export class ModificacionFormatos {
       this.formModificacionFormato.markAsTouched;
       return;
     }
-    this.isLoading.set(true);
-
-    const formatoModificado:FormatoModel = 
-      {
+    const formatoModificado:FormatoModel = {
         tipo: this.controlesFormulario.tipoFormato.value!,
         precio: this.controlesFormulario.precio.value!,
-        puntos: this.controlesFormulario.puntos.value!
-      }
+        puntos: this.controlesFormulario.puntos.value!}
+
     try{
+      this.isUpdating.set(true);
       await this.formatoService.modificarFormato(formatoModificado);
       this.salir()
     }
     finally{
-      this.isLoading.set(false)
+      this.isUpdating.set(false);
     }
-    
-    
   }
 
 

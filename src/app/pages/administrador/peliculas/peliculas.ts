@@ -6,8 +6,9 @@ import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe, 
 import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { RouterLink } from '@angular/router';
+import { Cargando } from '../../../components/cargando/cargando';
 @Component({
-  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, RouterLink, EstadoPeliculaPipe],
+  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, RouterLink, EstadoPeliculaPipe, Cargando],
   selector: 'app-peliculas',
   styleUrl: './peliculas.scss',
   templateUrl: './peliculas.html',

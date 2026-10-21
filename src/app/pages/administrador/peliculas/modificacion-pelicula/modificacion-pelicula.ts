@@ -11,8 +11,9 @@ import { KeyValuePipe } from '@angular/common';
 import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
 import { signal } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
+import { Cargando } from '../../../../components/cargando/cargando';
 @Component({
-  imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, FormField, ReactiveFormsModule],
+  imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, FormField, ReactiveFormsModule, Cargando],
   selector: 'app-modificacion-pelicula',
   styleUrl: './modificacion-pelicula.scss',
   templateUrl: './modificacion-pelicula.html',
@@ -76,7 +77,7 @@ export class ModificacionPelicula {
     }
 
     try{
-
+      this.isLoading.set(true);
       const pelicula = await this.peliculaS.getPorID(id);
 
       if(!pelicula){
