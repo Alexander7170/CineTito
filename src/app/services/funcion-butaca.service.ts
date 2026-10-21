@@ -11,28 +11,8 @@ export class FuncionButacaService {
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
     private readonly butacaService = inject(ButacaService);
 
-    public async crear(idFuncion: string):Promise<void>{
-        
-        const butacas = await this.butacaService.selectAllButacas();
 
-        const funcionesButacas:FuncionButacaModel[] = butacas.map((b)=>{
-            return {
-                    id_butaca: b.id,
-                    id_funcion: idFuncion,
-                    estado: EstadoButacaEnum.DISPONIBLE
-                    }
-        })
-
-        const {error} = await this.table.insert(funcionesButacas);
-        
-        if(error){
-            throw new Error(error.message);
-        }
-
-        console.log("Las butacas de las funciones fueron creadas  ");
-    }
-
-    public async crearFunciones(idFunciones: string[]):Promise<void>{
+    public async crear(idFunciones: string[]):Promise<void>{
 
         const butacas = await this.butacaService.selectAllButacas();
 

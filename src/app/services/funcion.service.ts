@@ -6,6 +6,7 @@ import { PeliculaService } from './peliculas/pelicula.service';
 import { PeliculaVisualizacion } from '../models/pelicula.model';
 import { SalaService } from './sala.service';
 import { FuncionSinSalaError } from '../erroresPropios/FuncionSinSala';
+import { getFechaFin } from '../utils/calcularFechaFin';
 
 @Service()
 export class FuncionService {
@@ -32,25 +33,8 @@ export class FuncionService {
         }
         console.log("funciones creadas");
         const idFunciones = data.map((f) =>f.id);
-        await this.funcionButacaService.crearFunciones(idFunciones);
-        
+        await this.funcionButacaService.crear(idFunciones);
     }
-
-    public async crearUnaFuncion(funcionDTO:FuncionCreacionDTO): Promise<void>{
-        
-        await this.asignarSalasAFunciones([funcionDTO]);
-        
-        const {fechaFinDate, ...dataCreacion} = funcionDTO
-
-        const {data, error} = await this.table.insert(dataCreacion).select("id").single();
-
-        if(error){
-            throw new Error(error.message);
-        }
-        console.log("Funcion creada con exito");
-        await this.funcionButacaService.crear(data.id);
-    }
-
     private async asignarSalasAFunciones(funcionesCreacion: FuncionCreacionDTO[]):Promise<void>{
         
         const salas = await this.salaService.getSalas();
@@ -67,9 +51,8 @@ export class FuncionService {
                 for (const funcionExistente of funcionesVisualizacion) {
                     
                     const fechaInicioExistente = new Date(funcionExistente.fecha_inicio);
-                    const fechaFinExistente = new Date(fechaInicioExistente);
-                    fechaFinExistente.setMinutes(fechaInicioExistente.getMinutes() + 30 + funcionExistente.pelicula.duracion);
-
+                    const fechaFinExistente = getFechaFin(fechaInicioExistente,funcionExistente.pelicula.duracion)
+                    
                     const seSolapan = funcionNuevaFechaInicio < fechaFinExistente && fechaInicioExistente < funcionNuevaFechaFin;
 
                     if (seSolapan && sala.numero === funcionExistente.numero) {

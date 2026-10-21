@@ -94,8 +94,8 @@
         <mat-form-field class="tito-form-campo campo">
                 <mat-label class="tito-form-label label">Dias de la semana en que se repite</mat-label>
                 <mat-select class="tito-form-input input" panelClass="tito-form-panel" multiple="true" [formControl]="controlsEtapa3.dias">
-                    @for(dia of diasSemana|keyvalue; track dia){
-                        <mat-option [value]="dia.value">{{dia.value|diasSemana}}</mat-option>
+                    @for(dia of diasSemana; track dia.numero){
+                        <mat-option [value]="dia.numero">{{dia.texto}}</mat-option>
                     }
                 </mat-select>
                 <mat-error class="tito-form-error">Elegí al menos un día</mat-error>

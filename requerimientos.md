@@ -1,3 +1,11 @@
+
+Butacas: son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
+La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
+Las ultimas 3 filas, las R, S, T filas son para VIP.
+Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
+El admin gestiona el precio de las butacas VIP.
+Cada tipo de butaca debe estar marcada de forma diferente. 
+
 # LISTA DE FUNCIONALIDADES
 
 ## Etapa 1
@@ -127,7 +135,6 @@ Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos auto
 
 # Modulo funciones
 
-
 Regla de negocio: No puede haber funciones antes de que pase media hora de que terminó la función anterior en esa sala.
 
 queremos que la asignación de salas sea automática y que bajo ningún término dos funciones sean en la misma
@@ -148,44 +155,38 @@ Los administradores pueden ver todas las funciones de una pelicula y a partir de
 Como administrador quiero crear una funcion para una pelicula, en un horario, en una fecha, en un formato, en un idioma.
 
 Flujo: 
--1. Administrador elige un formato de la lista de formatos disponibles de esa pelicula
--2. Administrador elige un idioma de la lista de idiomas dispobles de esa pelicula
--3. Administrador elige una fecha
--4. Administrador elige el horario de inicio de la funcion.
--5. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
--6. Sistema crea la funcion.
+-1. Administrador elige una pelicula de la lista de peliculas
+-2. Administrador elige un formato de la lista de formatos disponibles de esa pelicula
+-3. Administrador elige un idioma de la lista de idiomas dispobles de esa pelicula
+-4. Administrador elige una fecha
+-5. Administrador elige el horario de inicio de la funcion.
+-6. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
+-7. Sistema crea la funcion.
 
 Flujo alternativo: 
 
 No hay sala disponible: Mostrar mensaje si la sala no esta disponible EN ESE horario
-
-
-Depende de la fecha elegida de la funcion, puede mostrarse o no al publico.
-Si la funcion tiene fecha 8 dias despues de la fecha actual entonces se creara una plantilla de funcion, la cual puede ser modificada o eliminada.
-Si la funcion esta dentro de 8 dias, entonces se creara dicha funcion y no podra ser modificada (Se puede cancelar pero eso es otro requerimiento distinto no obligatorio)
-No puede haber dos funciones en una sala al mismo tiempo.
-El tiempo minimo entre funciones es de media hora.
 
 Flujo:
 -1. Cliente registrado presiona el boton de suscripcion
 -2. Sistema avisa que se a suscrito.
 -3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada.
 
+### *Crear muchas funciones* ESTADO: COMPLETADO
 
-### *Crear muchas funciones*
-el administrador debe poder crear un comando que genere plantillas de funciones, fijas, repetitivas y consistentes, hacia el futuro
-para que luego dentro de los proximos 8 dias(fecha actual + 7 dias adelante) esas plantillas de funciones se conviertan en verdadera funciones.
-Este comando debe verificar si hay solapamiento de plantillas de funcion antes de crear un nuevo comando. 
-Un comando programa que una funcion se muestre en dias determinados de la semana, en un rango de fechas.
-Las plantillas de funciones son modificables y eliminables. Pero una vez que se conviertan en funciones verdaderas, no se podran modificar
+El administrador podra crear muchas funciones a travez de automatizaciones.
+Flujo: 
+-1. Administrador elige una pelicula de la lista de peliculas
+-2. Administrador elige un formato de la lista de formatos disponibles de esa pelicula
+-3. Administrador elige un idioma de la lista de idiomas dispobles de esa pelicula
+-4. Administrador elige un rango de fechas
+-5. Administrador elige un mismo horarios para todas las funciones que se generen
+-6. Administrador elige dias de la semana en la que se generara funciones.
+-7. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
+-8. Sistema crea las funciones.
 
-### *Funcionalidad butacas*
-son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
-La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
-Las ultimas 3 filas, las R, S, T filas son para VIP.
-Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
-El admin gestiona el precio de las butacas VIP.
-Cada tipo de butaca debe estar marcada de forma diferente. 
+### *Ver funciones de pelicula como cliente* ESTADO: POR HACER
+Si una pelicula no tiene funciones, aparecera un mensaje indicandolo.
 
 ### *Entradas*
 El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
@@ -210,7 +211,6 @@ El dueño define un valor de puntos a cada producto de candy.
 El dueño define un valor de puntos, por formato, a entradas.
 Los puntos no son transmisibles a otros usuarios.
 Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
-
 
 ### *Compra*
 El cliente podra sacar muchas entradas asociadas a dicha compra. 
