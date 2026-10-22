@@ -36,7 +36,7 @@
                         <mat-label>Clasificación</mat-label>
                         <mat-select formControlName="clasificacion" panelClass="tito-form-panel">
                             @for(clasificacion of clasificaciones; track clasificacion){
-                                <mat-option [value]="clasificacion">{{clasificacion|clasificacionPipe}}</mat-option>
+                                <mat-option [value]="clasificacion">{{clasificacion|clasificacion}}</mat-option>
                             }
                         </mat-select>
                         <mat-error>Campo requerido</mat-error>

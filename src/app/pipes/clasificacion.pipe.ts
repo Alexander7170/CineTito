@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { ClasificacionPeliculasEnum } from '../enums/clasificacion-peliculas.enum';
 @Pipe({
-  name: 'clasificacionPipe',
+  name: 'clasificacion',
 })
 export class ClasificacionPipe implements PipeTransform {
 

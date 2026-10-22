@@ -1,4 +1,4 @@
-<a class="tito-btn pelicula" routerLink="">
+<a class="tito-btn pelicula" [routerLink]="['/cliente/funciones', pelicula().id]">
 
     <div class="pelicula-img">
         <img class="img" [src]="pelicula().url_img" [alt]="'Póster de ' + pelicula().nombre">
@@ -9,7 +9,7 @@
         <span class="pelicula-nombre">{{pelicula().nombre}}</span>
 
         <div class="fila">
-            <span class="dato">{{pelicula().clasificacion|clasificacionPipe}}</span>
+            <span class="dato">{{pelicula().clasificacion|clasificacion}}</span>
             <span class="dato">{{pelicula().duracion|duracion}}</span>
         </div>
 

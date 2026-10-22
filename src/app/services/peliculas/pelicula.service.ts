@@ -7,6 +7,7 @@ import { PeliculaIdiomaService } from './pelicula-idioma.service';
 import { StorageService } from '../supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { EstadoPeliculaEnum } from '../../enums/estado-pelicula.enum';
+import { IdNoExiste } from '../../erroresPropios/IdNoExiste';
 @Service()
 export class PeliculaService {
 
@@ -35,15 +36,19 @@ export class PeliculaService {
     }
 
 
-    public async getPorID(id:string):Promise<PeliculaVisualizacion|null>{
+    public async getPorID(id:string):Promise<PeliculaVisualizacion>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL},
             ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).single()
+            ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).maybeSingle()
             .overrideTypes<PeliculaVisualizacion, {merge:false}>()
+
         if(error){
             throw new Error(error.message);
+        }
+        if(!data){
+            throw new IdNoExiste();
         }
         return data;
     }

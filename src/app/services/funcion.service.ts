@@ -101,7 +101,7 @@ export class FuncionService {
         
 
     public async getFuncionesPorPeli(pelicula: PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
-        
+
         const {data,error} = await this.table.select(`*, ...salas(numero)`).eq("id_pelicula",pelicula.id)
             .overrideTypes<FuncionVisualizacion[], {merge:false}>();
 
@@ -115,6 +115,30 @@ export class FuncionService {
             });
         
         return funcionVisualizacion;
+    }
+
+    // Funciones de la pelicula desde ahora hasta los proximos 8 dias (hoy + 7), ordenadas por fecha
+    public async getFuncionesCompraPorPeli(pelicula:PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
+
+        const ahora = new Date();
+        const limite = new Date(ahora);
+        limite.setHours(0, 0, 0, 0);            // 00:00 de hoy (hora local)
+        limite.setDate(limite.getDate() + 8);   // 00:00 del 9no dia -> entran hoy y los 7 dias siguientes
+
+        const {data,error} = await this.table.select("*, ...salas(numero)").eq("id_pelicula",pelicula.id)
+            .gte("fecha_inicio", ahora.toISOString())    // solo las que todavia no empezaron
+            .lt("fecha_inicio", limite.toISOString())
+            .order("fecha_inicio")
+            .overrideTypes<FuncionVisualizacion[], {merge:false}>();
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data.map((f)=>{
+            f.pelicula = pelicula;
+            return f;
+        });
     }
 
 }

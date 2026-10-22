@@ -30,7 +30,7 @@
                     <td class="cuerpo-celda col-nombre">{{ peli.nombre }}</td>
                     <td class="cuerpo-celda col-sinopsis">{{ peli.sinopsis | sinopsis }}</td>
                     <td class="cuerpo-celda col-duracion">{{ peli.duracion | duracion }}</td>
-                    <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacionPipe }}</td>
+                    <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacion }}</td>
                     <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
                     <td class="cuerpo-celda col-cartelera">{{peli.estado_pelicula|estadoPelicula}}</td>
                     <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
