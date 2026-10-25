@@ -24,6 +24,7 @@ import { ClasificacionPipe, EstadoPeliculaPipe, GeneroPipe, IdiomaPipe } from '.
   selector: 'app-creacion-pelicula',
   styleUrl: './creacion-pelicula.scss',
   templateUrl: './creacion-pelicula.html',
+  host: { '(document:paste)': 'pegoImagen($event)' },
 })
 
 export class CreacionPelicula {
@@ -110,6 +111,18 @@ export class CreacionPelicula {
     this.formularioPeli.controls.file.setValue(files[0]);
     this.formularioPeli.controls.file.markAsTouched();
     this.urlImagenPrevia.set(URL.createObjectURL(this.formularioPeli.controls.file.value!));
+  }
+
+  /* Metodo que se ejecuta cuando el usuario pega (Ctrl+V) una imagen en la pagina */
+  protected pegoImagen(e: ClipboardEvent){
+    for (const item of e.clipboardData!.items) {
+      if (item.type.startsWith('image/')) {
+        this.formularioPeli.controls.file.setValue(item.getAsFile());
+        this.formularioPeli.controls.file.markAsTouched();
+        this.urlImagenPrevia.set(URL.createObjectURL(this.formularioPeli.controls.file.value!));
+        return;
+      }
+    }
   }
 
   protected salir(){

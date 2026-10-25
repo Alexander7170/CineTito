@@ -17,7 +17,5 @@ export class IdiomaPipe implements PipeTransform {
       return resultado.join("\n");
     }
     return this.idiomasTextos[value];
-    
-    
   }
 }

@@ -54,5 +54,9 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             }
         ]
     },
+    {
+        path:"candy/creacion",
+        loadComponent: ()=>import("./candy/creacion-candy/creacion-candy").then(m=>m.CreacionCandy)
+    }
 
 ] 
