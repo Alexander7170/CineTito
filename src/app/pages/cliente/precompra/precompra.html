@@ -4,7 +4,6 @@
 @else if(isIdNull() || isIdNoExiste()){
     <section class="aviso">
         <p class="aviso-texto">La película que buscás no existe o ya no está disponible.</p>
-        <a class="tito-btn-primario" routerLink="/cliente/cartelera">Ir a cartelera</a>
     </section>
 }
 @else if(pelicula(); as pelicula){
@@ -70,9 +69,21 @@
 
             </div>
 
-            <button type="button" class="tito-btn-primario btn-comprar" [disabled]="!funcionElegida()">
-                {{funcionElegida() ? "Comprar entradas" : "Elegí una función"}}
+            <button class="tito-btn-primario btn-comprar" (click)="comprarEntradas()" [disabled]="!funcionElegida() || isLoadingCompra()">
+                
+                @if(isLoadingCompra()){
+                    Cargando...
+                }
+                @else if(!funcionElegida()){
+                    Elige una funcion primero
+                }
+                @else if(funcionElegida()){
+                    Comprar entradas a las {{funcionElegida()!.fecha_inicio|horario: funcionElegida()!.pelicula.duracion}}
+                }
             </button>
+            @if(!isFuncionDisponible()){
+                <p class="alerta-error">La funcion se encuentra llena</p>
+            }
 
         </aside>
 

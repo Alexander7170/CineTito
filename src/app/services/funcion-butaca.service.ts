@@ -1,16 +1,18 @@
 import { Service, inject } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
-import { FuncionButacaModel } from '../models/funcion-butaca.model';
+import { FuncionButacaModel, FuncionButacaVisualizacion } from '../models/funcion-butaca.model';
 import { ButacaService } from './butaca.service';
-import { EstadoButacaEnum } from '../enums/estado-butaca.enum';
-
+import { EstadiaCompraService } from './estadia-compra.service';
+import { EstadiaVencidaError } from '../erroresPropios/EstadiaVencida';
+import { RealtimeChannel } from '@supabase/supabase-js';
 @Service()
 export class FuncionButacaService {
 
     private readonly tableName = "funcion_butacas";
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
     private readonly butacaService = inject(ButacaService);
-
+    private readonly estadiaCompraService = inject(EstadiaCompraService);
+    private readonly supabaseService = inject(SupabaseService).Supabase
 
     public async crear(idFunciones: string[]):Promise<void>{
 
@@ -20,17 +22,66 @@ export class FuncionButacaService {
             idFunciones.map((id) => ({
                 id_butaca: b.id,
                 id_funcion: id,
-                estado: EstadoButacaEnum.DISPONIBLE,
+                id_estadia_compra: null
             }))
         );
 
         const {error} = await this.table.insert(funcionesButacas);
-        
+
         if(error){
             throw new Error(error.message);
         }
 
-        console.log("Las butacas de las funciones fueron creadas  ");
+    }
+
+    // Solo la reserva si sigue libre, si otro la reservo antes no se pisa
+    public async marcarButacaComoReservada(funcionButaca:FuncionButacaModel):Promise<void>{
+
+        const {error} = await this.table.update(funcionButaca).eq("id_funcion", funcionButaca.id_funcion).eq("id_butaca", funcionButaca.id_butaca)
+            .is("id_estadia_compra", null);
+
+        // 23503: violacion de FK, la estadia ya no existe en estadia_compra (se vencio y se elimino)
+        if(error?.code === "23503"){
+            throw new EstadiaVencidaError();
+        }
+        if(error){
+            throw new Error(error.message);
+        }
+    }
+
+    public async eliminarReserva(funcionButaca: FuncionButacaModel):Promise<void>{
+
+        const {error} = await this.table.update(funcionButaca).eq("id_funcion", funcionButaca.id_funcion).eq("id_butaca", funcionButaca.id_butaca);
+
+        if(error){
+            throw new Error(error.message);
+        }
+    }
+
+    public async getButacasDeFuncion(idFuncion:string):Promise<FuncionButacaVisualizacion[]>{
+
+        // Antes de traer las butacas se eliminan las estadias vencidas, asi se liberan sus butacas
+        await this.estadiaCompraService.eliminarVencidas();
+
+        const {data,error} = await this.table.select("*, butaca:butacas(*), registro_compra_butaca(id_compra)").eq("id_funcion",idFuncion).
+        overrideTypes<FuncionButacaVisualizacion[], {merge:false}>();
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data;
 
     }
+
+    public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
+            return this.supabaseService.channel('canal_actualizar_butacas').on('postgres_changes',
+                    { event: 'UPDATE', schema: 'public', table: this.tableName },
+                    () => callback()).subscribe();
+    }
+
+    public desuscribirse(canal: RealtimeChannel){
+        this.supabaseService.removeChannel(canal);
+    }
+
 }

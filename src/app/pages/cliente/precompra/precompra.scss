@@ -28,8 +28,7 @@
 }
 
 // Las dos columnas usan la misma tarjeta
-.funciones,
-.pelicula-panel{
+.funciones, .pelicula-panel{
     display: flex;
     flex-flow: column nowrap;
     gap: 16px;

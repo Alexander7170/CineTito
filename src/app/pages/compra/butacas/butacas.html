@@ -1,1 +1,82 @@
-<p>butacas works!</p>
+<div class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
+    Tiempo restante: {{tiempoRestante}}
+</div>
+
+@if(isLoadingPage()){
+    <app-cargando mensaje="Cargando butacas..."></app-cargando>
+}
+@else if(isError()){
+    <p class="aviso">La función que buscás no existe o ya no está disponible.</p>
+}
+@else{
+    <section class="sala">
+
+        <div class="pantalla">PANTALLA</div>
+
+        <!-- Si no entra en pantallas chicas, se puede deslizar hacia los costados -->
+        <div class="mapa">
+            <span class="fila-letra"></span>
+            @for(fb of primeraFila; track fb.butaca.id){
+                <span class="columna-numero" [class.pasillo]="fb.butaca.numero_columna === 4 || fb.butaca.numero_columna === 24">{{fb.butaca.numero_columna}}</span>
+            }
+            <span class="fila-letra"></span>
+
+            @for(fb of butacas(); track fb.butaca.id; let i = $index){
+
+                <!-- Cuando cambia la letra empieza una fila nueva: salto de linea + letra -->
+                @if(i === 0 || fb.butaca.letra_fila !== butacas()[i - 1].butaca.letra_fila){
+                    <span class="salto"></span>
+                    <span class="fila-letra">{{fb.butaca.letra_fila}}</span>
+                }
+
+                <!-- Pasillos: filas comunes 4 + 20 + 4 (despues de la 4 y la 24). Fila J (discapacitados) 2 + 10 + 2: columnas 1-2 | 5-14 | 25-26 -->
+                @let col = fb.butaca.numero_columna;
+                @let esMia = fb.id_estadia_compra === idEstadia;
+                @let noDisponible = fb.registro_compra_butaca !== null || (fb.id_estadia_compra !== null && !esMia);
+                <button type="button" class="butaca" (click)="clickButaca(fb)"
+                    [class.vip]="fb.butaca.tipo === 'VIP'"
+                    [class.discapacitados]="fb.butaca.tipo === 'DISCAPACITADOS'"
+                    [class.seleccionada]="esMia"
+                    [class.ocupada]="noDisponible"
+                    [class.pasillo]="fb.butaca.tipo === 'DISCAPACITADOS' ? (col === 2 || col === 14) : (col === 4 || col === 24)"
+                    [disabled]="noDisponible">
+                    @if(fb.butaca.tipo === 'VIP'){
+                        <mat-icon>star</mat-icon>
+                    }
+                    @else if(fb.butaca.tipo === 'DISCAPACITADOS'){
+                        <mat-icon>accessible</mat-icon>
+                    }
+                </button>
+
+                @if($last || fb.butaca.letra_fila !== butacas()[i + 1].butaca.letra_fila){
+                    <span class="fila-letra">{{fb.butaca.letra_fila}}</span>
+                }
+            }
+
+            <span class="salto"></span>
+            <span class="fila-letra"></span>
+            @for(fb of primeraFila; track fb.butaca.id){
+                <span class="columna-numero" [class.pasillo]="fb.butaca.numero_columna === 4 || fb.butaca.numero_columna === 24">{{fb.butaca.numero_columna}}</span>
+            }
+            <span class="fila-letra"></span>
+        </div>
+
+        <div class="referencias">
+            <span class="referencia"><span class="butaca"></span> Disponible</span>
+            <span class="referencia"><span class="butaca vip"><mat-icon>star</mat-icon></span> VIP</span>
+            <span class="referencia"><span class="butaca discapacitados"><mat-icon>accessible</mat-icon></span> Discapacitados</span>
+            <span class="referencia"><span class="butaca seleccionada"></span> Seleccionada</span>
+            <span class="referencia"><span class="butaca ocupada"></span> No disponible</span>
+        </div>
+
+        <div class="acciones">
+            <button type="button" class="tito-btn-secundario btn-volver" (click)="volver()">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <button type="button" class="tito-btn-primario" (click)="continuar()" [disabled]="!tengoButacasSeleccionadas()">
+                Continuar
+            </button>
+        </div>
+
+    </section>
+}

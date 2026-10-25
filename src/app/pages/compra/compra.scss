@@ -1,0 +1,36 @@
+.pasos{
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 12px;
+    width: 95%;
+    max-width: 1200px;
+    margin: 24px auto 0;
+}
+
+.paso{
+    padding: 8px 14px;
+    background-color: var(--color-azul-marino);
+    color: var(--color-gris);
+    border: 1px solid var(--color-azul);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.paso-activo{
+    background-color: var(--color-celeste);
+    border-color: var(--color-celeste);
+    color: var(--color-azul-marino);
+}
+
+.paso-hecho{
+    border-color: var(--color-celeste);
+    color: var(--color-celeste);
+}
+
+.paso-linea{
+    flex: 1 1 0;
+    border-top: 1px solid var(--color-azul);
+}

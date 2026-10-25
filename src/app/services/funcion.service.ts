@@ -13,7 +13,6 @@ export class FuncionService {
 
     private readonly tableName = "funciones";
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
-    private readonly peliculaService = inject(PeliculaService);
     private readonly funcionButacaService = inject(FuncionButacaService);
     private readonly salaService = inject(SalaService);
 
@@ -35,6 +34,8 @@ export class FuncionService {
         const idFunciones = data.map((f) =>f.id);
         await this.funcionButacaService.crear(idFunciones);
     }
+
+
     private async asignarSalasAFunciones(funcionesCreacion: FuncionCreacionDTO[]):Promise<void>{
         
         const salas = await this.salaService.getSalas();
@@ -71,6 +72,7 @@ export class FuncionService {
         }
     }
 
+
     public async getFunciones(): Promise<FuncionVisualizacion[]>{
 
         const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`)
@@ -83,42 +85,50 @@ export class FuncionService {
         return data
     }
 
-    public async getFuncionesDeEseDia(dia: Date):Promise<FuncionVisualizacion[]>{
+
+    public async getFuncionesPorDia(dia: Date):Promise<FuncionVisualizacion[]>{
         const inicioDia = new Date(dia);
         inicioDia.setHours(0, 0, 0, 0);       // 00:00 hora argentina
 
         const finDia = new Date(inicioDia);
         finDia.setDate(finDia.getDate() + 1); // 00:00 del día siguiente
 
-        const { data, error } = await this.table
-            .select("*, ...salas(numero), pelicula:peliculas(*)")
-            .gte("fecha_inicio", inicioDia.toISOString())
-            .lt("fecha_inicio", finDia.toISOString());
+        const { data, error } = await this.table.select("*, ...salas(numero), pelicula:peliculas(*)")
+            .gte("fecha_inicio", inicioDia.toISOString()).lt("fecha_inicio", finDia.toISOString());
 
         if (error) throw error;
         return data;
+    }
+
+    
+    public async getFuncionPorID(id:string):Promise<FuncionVisualizacion>{
+
+        const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`).eq("id",id).maybeSingle<FuncionVisualizacion>()
+        
+        if(error){
+            throw new Error(error.message);
+        }
+        if(!data){
+            throw new Error("No existe un id asi");
+        }
+        return data
+
     }
         
 
     public async getFuncionesPorPeli(pelicula: PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
 
-        const {data,error} = await this.table.select(`*, ...salas(numero)`).eq("id_pelicula",pelicula.id)
+        const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`).eq("id_pelicula",pelicula.id)
             .overrideTypes<FuncionVisualizacion[], {merge:false}>();
 
         if(error){
             throw new Error(error.message);
         }
-
-        const funcionVisualizacion:FuncionVisualizacion[] = data.map((f)=>{
-            f.pelicula = pelicula;
-            return f;
-            });
-        
-        return funcionVisualizacion;
+        return data;
     }
 
     // Funciones de la pelicula desde ahora hasta los proximos 8 dias (hoy + 7), ordenadas por fecha
-    public async getFuncionesCompraPorPeli(pelicula:PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
+    public async getFuncionesHabilesPorPeli(pelicula:PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
 
         const ahora = new Date();
         const limite = new Date(ahora);
@@ -139,6 +149,13 @@ export class FuncionService {
             f.pelicula = pelicula;
             return f;
         });
+    }
+
+
+    public async esFuncionDisponible(idFuncion: string):Promise<boolean>{
+        
+        const butacasDeEsaFuncion = await this.funcionButacaService.getButacasDeFuncion(idFuncion);
+        return  butacasDeEsaFuncion.some(butaca => butaca.registro_compra_butaca === null && butaca.id_estadia_compra === null);
     }
 
 }

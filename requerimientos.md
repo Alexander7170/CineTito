@@ -192,6 +192,18 @@ Si una pelicula no tiene funciones, aparecera un mensaje indicandolo.
 El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
 
 
+### *Butacas tiempo real*
+Los usuario podran visualizar un mapa de la estructura de las butacas.
+Las butacas se distinguiran por el tipo de butaca, si es VIP, discapacitados o normal
+Las butacas se distinguiran por su estado, si esta ocupado, reservado o disponible
+El sistema le reserva automaticamente butacas al cliente, la cantidad de butacas por el numero de entradas compradas. Preferentemente eligira butacas unidas
+El cliente puede cambiar a otras butacas y verificar disponibilidad antes de reservarlas.
+Si la butaca no esta disponible, entonces la pantalla se actualiza (se actualiza el estado de las butacas), muestra mensaje al usuario indicando que las butacas no estan disponibles y 
+el sistema vuelve a redirigir a las mismas butacas elegidas previavente por el sistema.
+Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las que estaban previamente reservadas por el sistema, estaran de nuevo disponible
+Una vez que hizo la compa 
+Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
+
 ### *Escanear codigoQR*
 Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
 Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
@@ -221,17 +233,7 @@ La compra solo se puede validar una vez que no puedan hacer la cancelacion de la
 ### *Validar compra*
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
 
-### *Butacas tiempo real*
-Los usuario podran visualizar un mapa de la estructura de las butacas.
-Las butacas se distinguiran por el tipo de butaca, si es VIP, discapacitados o normal
-Las butacas se distinguiran por su estado, si esta ocupado, reservado o disponible
-El sistema le reserva automaticamente butacas al cliente, la cantidad de butacas por el numero de entradas compradas. Preferentemente eligira butacas unidas
-El cliente puede cambiar a otras butacas y verificar disponibilidad antes de reservarlas.
-Si la butaca no esta disponible, entonces la pantalla se actualiza (se actualiza el estado de las butacas), muestra mensaje al usuario indicando que las butacas no estan disponibles y 
-el sistema vuelve a redirigir a las mismas butacas elegidas previavente por el sistema.
-Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las que estaban previamente reservadas por el sistema, estaran de nuevo disponible
-Una vez que hizo la compa 
-Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
+
 
 ### *Candy compra*
 Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
@@ -277,8 +279,6 @@ Reglas de negocio de Alex:
     2. Una vez consumido el cupon en la compra, no es reembolsable y deja de ser valido.
     3. Se aplican solo para la parte abonada en tarjeta.
 
-
-
 ### FUNCIONALIDAD *Cupon*
 Como usuario mayor de 50 años, quiero usar mi cupon de descuento por ser mayor de edad para reducir el 
 precio de la compra.
@@ -290,11 +290,18 @@ Los cupones no son reembolsables, es decir, se consume al aplicarlo, no vuelve a
 Si la compra es 100% con puntos, el cupón no puede aplicarse. En compras mixtas, el cupón descuenta sobre la parte abonada con credito o tarjeta.
 El administrador puede modificar cupones.
 
-### *Combos*
-El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. Puede modificar el combo o desactivarlo. 
+
+### *Crear combos* ESTADO: POR HACER
+El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
 Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
 Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
 Aparecen en pantalla principal
+
+### *Desactivar/Activar combos* ESTADO: POR HACER
+
+Puede modificar el combo, desactivarlo o activarlo. Los cambios realizados en los combos, los clientes que esten efectuando el combo al momento del pago verificaran si el combo es valido o no.
+ 
+
 
 ## Funcionalidades luego del proceso del flujo de compra de entradas
 

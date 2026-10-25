@@ -1,1 +1,10 @@
-<p>compra works!</p>
+<nav class="pasos">
+    <span class="paso" [class.paso-activo]="pasoActual() === 1" [class.paso-hecho]="pasoActual() > 1">1. Elección de butacas</span>
+    <span class="paso-linea"></span>
+    <span class="paso" [class.paso-activo]="pasoActual() === 2" [class.paso-hecho]="pasoActual() > 2">2. Sector candy</span>
+    <span class="paso-linea"></span>
+    <span class="paso" [class.paso-activo]="pasoActual() === 3">3. Pago</span>
+</nav>
+@if(hayEstadia()){
+    <router-outlet (activate)="actualizarPaso()"></router-outlet>
+}
