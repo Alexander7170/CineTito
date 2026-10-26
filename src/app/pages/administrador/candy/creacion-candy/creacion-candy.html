@@ -1,5 +1,9 @@
-<h2 class="formulario-titulo">Nuevo producto</h2>
 
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <h2 class="formulario-titulo">{{isNewProduct()?`Formulario de creacion de producto candy`: `Formulario de edicion de prodcuto candy`}}</h2>
     <form class="formulario" [formGroup]="formCreacion">
 
         <section class="seccion-datos-principales">
@@ -58,7 +62,13 @@
                             }
                         </mat-error>
                     </mat-form-field>
+
+                    <div class="fila">
+                        <mat-checkbox formControlName="activo">Activo</mat-checkbox>
+                    </div>
                 </div>
+                
+
             </div>
 
             <div class="columna-imagen">
@@ -81,11 +91,19 @@
                 </div>
             </div>
         </section>
-
-        <div class="formulario-pie">
+        @if(isLoadingCreate()){
+            <app-cargando></app-cargando>
+        }
+        @else{
+            <div class="formulario-pie">
             <input class="tito-btn-secundario" type="button" (click)="clickRellenarPrueba()" value="Rellenar formulario:Prueba">
             <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
-            <input class="tito-btn-primario btn-enviar" type="submit" (click)="clickCrearProducto()" [disabled]="isLoadingCreate()" [value]="isLoadingCreate() ? 'Creando...' : 'Crear producto'">
+            <input class="tito-btn-primario btn-enviar" type="submit"
+                (click)="isNewProduct()? clickCrearProducto():clickModificarProducto()"
+                [value]="isNewProduct() ? 'Crear producto' : 'Modificar Producto'">
         </div>
+        }
+        
 
     </form>
+}

@@ -9,7 +9,7 @@ export interface ProductoCandyModel {
     precio:number
     puntos:number
     url_img:string
-
+    activo:boolean
 }
 
 export interface ProductoCandyCreacion extends Omit<ProductoCandyModel, "id"|"url_img">{
@@ -17,3 +17,11 @@ export interface ProductoCandyCreacion extends Omit<ProductoCandyModel, "id"|"ur
     url_img?:string
 }
 
+export interface ProductoCandyUpdateActividad extends Pick<ProductoCandyModel,"activo">{
+
+}
+
+export interface ProductoCandyUpdate extends Omit<ProductoCandyModel, "id"|"url_img">{
+
+    url_img?:string
+}
