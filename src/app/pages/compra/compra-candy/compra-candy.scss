@@ -147,6 +147,10 @@
     flex-flow: row nowrap;
     justify-content: space-between;
     align-items: center;
+
+    .tito-btn-primario:disabled{
+        opacity: 0.5;
+    }
 }
 
 .btn-volver{

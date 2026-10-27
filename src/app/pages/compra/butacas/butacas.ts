@@ -7,11 +7,14 @@ import { FuncionVisualizacion } from '../../../models/funcion.model';
 import { FuncionService } from '../../../services/funcion.service';
 import { Cargando } from '../../../components/cargando/cargando';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { getIdEstadia } from '../../../utils/sessionStorageButacas';
+import { getIdEstadia } from '../../../utils/storage-estadia';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { ModalError } from '../../../components/modal-error/modal-error';
 import { EstadiaVencidaError } from '../../../erroresPropios/EstadiaVencida';
+import { FormatoService } from '../../../services/formato.service';
+import { CompraService } from '../../../services/compra.service';
+import { getCarrito } from '../../../utils/storage-carrito';
 @Component({
   imports: [Cargando, MatIconModule],
   selector: 'app-butacas',
@@ -30,7 +33,13 @@ export class Butacas {
   private funcionButacaService = inject(FuncionButacaService);
   private funcionService = inject(FuncionService);
   private modal = inject(MatDialog);
+  private formatoService = inject(FormatoService);
+  private compraService = inject(CompraService);
   private canal:RealtimeChannel|null = null;
+  protected precioEntrada = signal(0);
+  protected isLoadingPago = signal(false);
+  // Si volvio desde el candy con productos en el carrito, tiene que pagar desde el candy (ahi ve el total completo)
+  protected hayProductosEnCarrito = getCarrito().length > 0;
   // Compra solo muestra este componente cuando el id ya esta guardado
   protected get idEstadia(): string {
     return getIdEstadia()!;
@@ -40,16 +49,39 @@ export class Butacas {
     return this.butacas().filter((b) => b.butaca.letra_fila === this.butacas()[0].butaca.letra_fila);
   }
 
+  protected get butacasSeleccionadas(): FuncionButacaVisualizacion[] {
+    return this.butacas().filter((b) => b.id_estadia_compra === this.idEstadia);
+  }
+
   protected tengoButacasSeleccionadas(): boolean{
-    return this.butacas().some((b) => b.id_estadia_compra === this.idEstadia);
+    return this.butacasSeleccionadas.length > 0;
+  }
+
+  protected get total(): number {
+    return this.butacasSeleccionadas.length * this.precioEntrada();
   }
 
   protected volver(){
     this.router.navigateByUrl(`/cliente/pelicula/${this.funcion()!.pelicula.id}`);
   }
 
-  protected continuar(){
+  protected irACandy(){
     this.router.navigate(['../candy'], {relativeTo: this.route});
+  }
+
+  protected async pagar(){
+    this.isLoadingPago.set(true);
+    try{
+      const idCompra = await this.compraService.confirmarCompra(this.idEstadia, []);
+      this.router.navigateByUrl(`/cliente/compra/${idCompra}`);
+    }
+    catch(error){
+      if(error instanceof EstadiaVencidaError){
+        this.avisarEstadiaVencida();
+        return;
+      }
+      throw error;
+    }
   }
 
   private async actualizarButacas(): Promise<void>{
@@ -128,6 +160,7 @@ export class Butacas {
       this.isError.set(true);
     }
     this.funcion.set(await this.funcionService.getFuncionPorID(id!))
+    this.precioEntrada.set((await this.formatoService.getDatosFormato(this.funcion()!.formato)).precio);
 
     await this.actualizarButacas();
     this.isLoadingPage.set(false);

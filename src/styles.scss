@@ -241,9 +241,10 @@ mat-label {
   ));
 }
 
-// Va en <mat-checkbox>: texto, cuadradito y tilde
+// Se aplica a TODOS los <mat-checkbox>: texto, cuadradito y tilde
+// .mat-mdc-checkbox = clase que Material le pone solo a cada <mat-checkbox>, no hace falta agregar ninguna clase en el html.
 // "state-layer" = el circulito transparente que aparece alrededor del cuadradito al pasar el mouse / hacer clic
-.tito-form-checkbox {
+.mat-mdc-checkbox {
   // mat.checkbox-overrides -> tokens de <mat-checkbox>
   @include mat.checkbox-overrides((
     label-text-size: 0.95rem,
@@ -297,6 +298,26 @@ mat-label {
     minimal-selected-checkmark-color: var(--color-celeste),
   ));
   border: 1px solid var(--color-azul);
+}
+
+// Va en el panelClass de MatSnackBar.open(): aviso de que algo salio bien.
+// Igual que el select, Material lo dibuja en un "overlay" al final del <body>, por eso va aca y no en el componente.
+.tito-snackbar-exito {
+  // mat.snack-bar-overrides -> tokens del snackbar
+  @include mat.snack-bar-overrides((
+    container-color: var(--color-verde-oscuro),                 // fondo
+    container-shape: 12px,                                      // bordes redondeados
+    supporting-text-color: var(--color-verde),                  // texto del mensaje
+    supporting-text-size: 1.1rem,
+    supporting-text-weight: 600,
+  ));
+  // .mat-mdc-snackbar-surface = la cajita del snackbar. Mas ancha y alta que la de Material
+  .mat-mdc-snackbar-surface {
+    min-width: 420px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-verde);
+    border-left-width: 6px;
+  }
 }
 
 .tito-card {

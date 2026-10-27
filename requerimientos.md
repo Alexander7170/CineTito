@@ -185,14 +185,9 @@ Flujo:
 -7. Sistema busca una sala disponible por el inicio de la funcion y la duracion de la pelicula.
 -8. Sistema crea las funciones.
 
-### *Ver funciones de pelicula como cliente* ESTADO: POR HACER
-Si una pelicula no tiene funciones, aparecera un mensaje indicandolo.
+### *Ver funciones de pelicula como cliente* ESTADO: COMPLETADO
 
-### *Entradas*
-El cliente podran sacar una entrada, reservar una sola butaca en una funcion a un precio.
-
-
-### *Butacas tiempo real*
+### *Butacas tiempo real* ESTADO: COMPLETADO
 Los usuario podran visualizar un mapa de la estructura de las butacas.
 Las butacas se distinguiran por el tipo de butaca, si es VIP, discapacitados o normal
 Las butacas se distinguiran por su estado, si esta ocupado, reservado o disponible
@@ -204,17 +199,50 @@ Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las qu
 Una vez que hizo la compa 
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
 
-### *Escanear codigoQR*
-Como empleado quiero escanear codigo QR para validarlo y permitirle entrar.
-Los administradores gestionan empleados, pueden crear empleados o deshabilitarlos
-administradores pueden desactivar salas activarlas o modificarlas.
 
-### FUNCIONALIDAD *Crear producto candy*
+# Modulo Candy
+Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
+que los productos del candy se verifica junto con el codigo QR.
+Los usuarios pueden elige la forma de abono al final de la compra, y alli puede elegir si la compra del candy lo paga con puntos o con otra forma de pago.
+Los administradores gestionan todo lo relacionado con lo candy.
 
-    * Como administrador quiero poder crear productos para el sector candy
-    * Como administrador quiero poder  A cada producto podra asignarle una categoria.
+### *Crear un producto candy* ESTADO:COMPLETADO
 
-### El administrador podra modificar de cada producto su nombre, descripcion, precio y puntos. Tambien puede desactivarlo u activarlo 
+### *Visualizar tabla producto candy* ESTADO: COMPLETADO
+
+### *Modificar producto candy* ESTADO: COMPLETADO
+
+### *Desactivar/activar producto candy* ESTADO: COMPLETADO
+
+### *Visualizar productos disponibles* ESTADO: COMPLETADO
+
+### *Agregar al carrito productos candy* ESTADO: COMPLETADO
+
+## Flujo de compra base
+
+### *Crear una compra* ESTADO: POR HACER
+Los clientes pueden crear una compra luego de que hayan eligido las butacas de una funcion.
+Opcionalmente pueden elegir productos del sector candy y luego generar la compra.
+Regla: La compra es solo un "click" a un boton, no mas que eso.
+
+### *Visualizar compra creada* Estado: POR HACER
+Los clientes pueden visualizar su compra, mostrando el codigo, con su representacion en QR y los datos de la entrada
+y de los productos del sector candy si es que pidio.
+
+### *Generar PDF de la compra* ESTADO: POR HACER
+El sistema genera el PDF de la entrada y los clientes pueden descargarla localmente.
+
+### *Validar compra* ESTADO: POR HACER
+Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
+
+
+## Extras del flujo de compra
+
+### *Resticcion de edad*
+Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es que el cliente esta registrado, que cumpla con la edad requerida para la pelicula.
+Si no cumple la edad, no podra comprar la entradas.
+Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
+Si es un usuario anonimo, tambien se le avisara el limite de edad. 
 
 ### *Puntos*
 Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
@@ -223,39 +251,6 @@ El dueño define un valor de puntos a cada producto de candy.
 El dueño define un valor de puntos, por formato, a entradas.
 Los puntos no son transmisibles a otros usuarios.
 Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
-
-### *Compra*
-El cliente podra sacar muchas entradas asociadas a dicha compra. 
-Tambien la compra en el sector candy se referencia en esta instancia.
-La compra se valida escaneando el codigo QR o ingresando el codigo.
-La compra solo se puede validar una vez que no puedan hacer la cancelacion de la pelicula, es decir, dos horas antes de la funcion.
-
-### *Validar compra*
-Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
-
-
-
-### *Candy compra*
-Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
-que los productos del candy se verifica junto con el codigo QR.
-Los usuarios pueden elige la forma de abono al final de la compra, y alli puede elegir si la compra del candy lo paga con puntos o con otra forma de pago.
-
-### *Resticcion de edad*
-Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es que el cliente esta registrado, que cumpla con la edad requerida para la pelicula.
-Si no cumple la edad, no podra comprar la entradas.
-Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
-Si es un usuario anonimo, tambien se le avisara el limite de edad. 
-
-### *Preventa*
-La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
-El admin configura preventa por pelicula y formato.
-La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
-La preventa se puede comprar con puntos pero el admin no administra puntos especificos para esa pelicula en preventa, toma el valor por defecto del formato de dicha pelicula
-Un usuario registrado puede cancelar la entrada si compro en epoca de preventa y recibir el credito por la plata gastada.
-La entrada en preventa puede usarse en combos disponibles.
-La preventa acepta cupones.
-La compra en preventa reserva puntos.
-
 
 ### FUNCIONALIDAD *Asignacion automatica de cupones primera compra*
 Como usuario quiero usar mi cupon de primera compra en una compra para obtener descuentos.
@@ -303,6 +298,17 @@ Puede modificar el combo, desactivarlo o activarlo. Los cambios realizados en lo
  
 
 
+### *Preventa*
+La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
+El admin configura preventa por pelicula y formato.
+La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
+La preventa se puede comprar con puntos pero el admin no administra puntos especificos para esa pelicula en preventa, toma el valor por defecto del formato de dicha pelicula
+Un usuario registrado puede cancelar la entrada si compro en epoca de preventa y recibir el credito por la plata gastada.
+La entrada en preventa puede usarse en combos disponibles.
+La preventa acepta cupones.
+La compra en preventa reserva puntos.
+
+
 ## Funcionalidades luego del proceso del flujo de compra de entradas
 
 ### FUNCIONALIDAD *crear Reseñas*
@@ -339,9 +345,6 @@ El credito solo se puede utilizar en el cine
 El credito gastado tambien reserva puntos para el cliente.
 Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
 
-### *Generar PDF de entrada*
-El sistema genera el PDF de la entrada y se lo envia al cliente.
-
 ### *Historial de compras*
 Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
 De cada pelicula, podran ver el poster, la calificacion propia y el comentario
@@ -364,3 +367,10 @@ El admin tien que saber el producto de candy con mas ventas, por semana y por me
 
 ### *Modificar pelicula*
 Se podria modificar los datos de una pelicula, su nombre, sinopsis, formatos disponible y demas
+
+
+Arreglos:
+
+- Poner titulo en administrador/pelicula
+- Poner componente "Cargando" en administrador/formatos
+- concatenar evento realtime en peliculas, cuando se inserta una nueva pelicula

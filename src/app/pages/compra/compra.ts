@@ -2,9 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { EstadiaCompraService } from '../../services/estadia-compra.service';
-import { eliminarIdEstadia, getIdEstadia, guardarIdEstadia } from '../../utils/sessionStorageButacas';
+import { eliminarIdEstadia, getIdEstadia, guardarIdEstadia } from '../../utils/storage-estadia';
 import { ModalError } from '../../components/modal-error/modal-error';
-import { eliminarCarrito } from '../../utils/sessionStorageCarrito';
+import { eliminarCarrito } from '../../utils/storage-carrito';
 
 @Component({
   imports: [RouterOutlet],

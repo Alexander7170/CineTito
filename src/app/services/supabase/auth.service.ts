@@ -72,4 +72,13 @@ private async actualizarRolActual(session: Session|null):Promise<void>{
 }
 
 
+public async getIdUsuarioActual():Promise<string|null>{
+
+    const { data, error } = await this.auth.getSession();
+    if(error){
+        throw new Error(error.message);
+    }
+    return data.session? data.session.user.id: null;
+}
+
 }

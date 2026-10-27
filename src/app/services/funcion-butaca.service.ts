@@ -74,6 +74,23 @@ export class FuncionButacaService {
 
     }
 
+    
+    public async getButacasDeEstadia(idEstadia: string):Promise<FuncionButacaVisualizacion[]>{
+
+
+        const {data,error} = await this.table.select("*, butaca:butacas(*), registro_compra_butaca(id_compra)").eq("id_estadia_compra",idEstadia).
+        overrideTypes<FuncionButacaVisualizacion[], {merge:false}>();
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data
+
+    }
+
+    
+
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
             return this.supabaseService.channel('canal_actualizar_butacas').on('postgres_changes',
                     { event: 'UPDATE', schema: 'public', table: this.tableName },

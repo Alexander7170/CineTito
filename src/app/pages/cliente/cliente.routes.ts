@@ -16,5 +16,9 @@ export const RUTAS_CLIENTES: Routes = [
     {
         path:"pelicula/:id",
         loadComponent: () => import("./precompra/precompra").then(m =>m.Precompra)
+    },
+    {
+        path:"compra/:id",
+        loadComponent: () => import("./ver-compra/ver-compra").then(m =>m.VerCompra)
     }
 ]

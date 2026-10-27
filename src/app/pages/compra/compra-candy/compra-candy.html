@@ -21,20 +21,25 @@
             </div>
 
             <aside class="carrito">
-                <h2 class="carrito-titulo">Tu carrito</h2>
-                @for(producto of productosEnCarrito; track producto.id){
+                <h2 class="carrito-titulo">Tu compra</h2>
+                <div class="carrito-item">
+                    <span class="carrito-nombre">Entradas</span>
+                    <span class="carrito-subtotal">$ {{ totalEntradas() }}</span>
+                </div>
+                @for(item of carrito(); track item.idProducto){
+                    @let producto = getProducto(item.idProducto)!;
                     <div class="carrito-item">
                         <span class="carrito-nombre">{{ producto.nombre }}</span>
                         <div class="carrito-cantidad">
                             <button type="button" class="tito-btn-secundario btn-cantidad" (click)="clickRestarDeCarrito(producto)">
                                 <mat-icon>remove</mat-icon>
                             </button>
-                            <span>{{ carrito()[producto.id] }}</span>
+                            <span>{{ item.cantidad }}</span>
                             <button type="button" class="tito-btn-secundario btn-cantidad" (click)="clickAgregarAlCarrito(producto)">
                                 <mat-icon>add</mat-icon>
                             </button>
                         </div>
-                        <span class="carrito-subtotal">$ {{ producto.precio * carrito()[producto.id] }}</span>
+                        <span class="carrito-subtotal">$ {{ producto.precio * item.cantidad }}</span>
                     </div>
                 } @empty {
                     <p class="carrito-vacio">Todavía no agregaste productos.</p>
@@ -47,8 +52,8 @@
             <button type="button" class="tito-btn-secundario btn-volver" (click)="volver()">
                 <mat-icon>arrow_back</mat-icon>
             </button>
-            <button type="button" class="tito-btn-primario" (click)="continuar()">
-                Continuar
+            <button type="button" class="tito-btn-primario" (click)="pagar()" [disabled]="totalEntradas() === 0 || isLoadingPago()">
+                Pagar $ {{ total }}
             </button>
         </div>
 

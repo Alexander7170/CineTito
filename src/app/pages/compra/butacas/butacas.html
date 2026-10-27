@@ -65,13 +65,44 @@
             <span class="referencia"><span class="butaca ocupada"></span> No disponible</span>
         </div>
 
+        <div class="resumen">
+            <h2 class="resumen-titulo">Tu compra</h2>
+            @for(fb of butacasSeleccionadas; track fb.butaca.id){
+                <div class="resumen-item">
+                    <span class="resumen-butaca">
+                        Butaca {{fb.butaca.letra_fila}}{{fb.butaca.numero_columna}}
+                        @if(fb.butaca.tipo === 'VIP'){
+                            <span class="etiqueta-vip">VIP</span>
+                        }
+                    </span>
+                    <span>$ {{precioEntrada()}}</span>
+                </div>
+            } @empty {
+                <p class="resumen-vacio">Elegí tus butacas en el mapa.</p>
+            }
+            <div class="resumen-total">Total: $ {{total}}</div>
+        </div>
+
         <div class="acciones">
             <button type="button" class="tito-btn-secundario btn-volver" (click)="volver()">
                 <mat-icon>arrow_back</mat-icon>
             </button>
-            <button type="button" class="tito-btn-primario" (click)="continuar()" [disabled]="!tengoButacasSeleccionadas()">
-                Continuar
-            </button>
+            <div class="acciones-derecha">
+                @if(hayProductosEnCarrito){
+                    <span class="aviso-carrito">Tenés productos en el carrito: confirmá la compra desde el candy.</span>
+                    <button type="button" class="tito-btn-primario" (click)="irACandy()" [disabled]="!tengoButacasSeleccionadas()">
+                        Ir al candy
+                    </button>
+                }
+                @else{
+                    <button type="button" class="tito-btn-secundario" (click)="irACandy()" [disabled]="!tengoButacasSeleccionadas() || isLoadingPago()">
+                        Elegir candy
+                    </button>
+                    <button type="button" class="tito-btn-primario" (click)="pagar()" [disabled]="!tengoButacasSeleccionadas() || isLoadingPago()">
+                        Pagar $ {{total}}
+                    </button>
+                }
+            </div>
         </div>
 
     </section>

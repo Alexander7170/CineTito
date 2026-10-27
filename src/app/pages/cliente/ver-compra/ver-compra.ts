@@ -1,0 +1,53 @@
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
+import { CompraService } from '../../../services/compra.service';
+import { CompraVisualizacion } from '../../../models/compra.model';
+import { Cargando } from '../../../components/cargando/cargando';
+import { HorarioPipe, IdiomaPipe } from '../../../pipes';
+import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
+import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
+
+@Component({
+  imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink],
+  selector: 'app-ver-compra',
+  styleUrl: './ver-compra.scss',
+  templateUrl: './ver-compra.html',
+})
+export class VerCompra {
+
+  private readonly compraService = inject(CompraService);
+  private readonly route = inject(ActivatedRoute);
+  protected compra = signal<CompraVisualizacion|null>(null);
+  protected isLoadingInit = signal(true);
+  protected isIdNoExiste = signal(false);
+
+  protected get total(): number {
+    const totalEntradas = this.compra()!.registro_compra_butaca.reduce((total, e) => total + e.monto_abonado, 0);
+    const totalCandy = this.compra()!.detalle_compras_candy.reduce((total, d) => total + d.precio_unitario * d.cantidad, 0);
+    return totalEntradas + totalCandy;
+  }
+
+  async ngOnInit(){
+
+    const id = this.route.snapshot.paramMap.get("id");
+
+    if(!id || !esFormatoUUIDCorrecto(id)){
+      this.isIdNoExiste.set(true);
+      this.isLoadingInit.set(false);
+      return;
+    }
+
+    try{
+      this.compra.set(await this.compraService.getCompraPorId(id));
+    }
+    catch(error){
+      if(!(error instanceof IdNoExiste)){
+        throw error;
+      }
+      this.isIdNoExiste.set(true);
+    }
+    this.isLoadingInit.set(false);
+  }
+
+}
