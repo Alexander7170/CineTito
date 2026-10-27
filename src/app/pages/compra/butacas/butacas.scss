@@ -1,24 +1,3 @@
-.temporizador{
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    width: fit-content;
-    margin: 16px auto 0;
-    padding: 8px 20px;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--color-crema);
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-celeste);
-    border-radius: 12px;
-
-    // Ultimo minuto: se resalta
-    &.poco-tiempo{
-        border-color: var(--color-amarillo);
-        color: var(--color-amarillo);
-    }
-}
-
 .aviso{
     margin: 60px auto;
     text-align: center;

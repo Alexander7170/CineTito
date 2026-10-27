@@ -16,12 +16,12 @@ import { Cargando } from '../../../../components/cargando/cargando';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatSelectModule, MatFormFieldModule, CategoriaProductoCandyPipe, MatCheckboxModule, Cargando],
-  selector: 'app-creacion-candy',
-  styleUrl: './creacion-candy.scss',
-  templateUrl: './creacion-candy.html',
+  selector: 'app-form-producto-candy',
+  styleUrl: './form-producto-candy.scss',
+  templateUrl: './form-producto-candy.html',
   host: { '(document:paste)': 'pegoImagen($event)' },
 })
-export class CreacionCandy {
+export class FormProductoCandy {
   private router = inject(Router);
   private productoCandyService = inject(ProductoCandyService);
   private fb = inject(FormBuilder)
@@ -100,7 +100,7 @@ export class CreacionCandy {
       return;
     }
 
-    const productoAModificar: ProductoCandyUpdate = {
+    const camposAEditar: ProductoCandyUpdate = {
       nombre: this.formControls.nombre.value!,
       descripcion: this.formControls.descripcion.value!,
       categoria: this.formControls.categoria.value!,
@@ -111,7 +111,7 @@ export class CreacionCandy {
 
 
     this.isLoadingCreate.set(true);
-    await this.productoCandyService.update(productoAModificar,this.getId()!,this.formControls.file.value, this.urlPrevia());
+    await this.productoCandyService.update(camposAEditar, this.productoAModificar()!.id, this.formControls.file.value, this.productoAModificar()!.url_img);
     this.isLoadingCreate.set(false);
     // El snackbar no se cierra al cambiar de ruta, por eso se puede abrir antes de salir
     this.snackBar.open("Producto modificado con éxito", "", {
@@ -176,6 +176,7 @@ export class CreacionCandy {
     this.formControls.puntos.setValue(producto.puntos);
     this.formControls.activo.setValue(producto.activo);
     this.urlPrevia.set(producto.url_img);
+    this.productoAModificar.set(producto);
     this.formControls.file.setValidators(null);
     this.formControls.file.updateValueAndValidity();
     this.isNewProduct.set(false);

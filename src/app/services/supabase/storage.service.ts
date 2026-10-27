@@ -41,7 +41,8 @@ export class StorageService {
 
     public async eliminarFotoProducto(urlImg: string):Promise<void>{
 
-        const { error } = await this.storage.from('img_productos').remove([urlImg]);
+        const ruta = urlImg.split('/img_productos/')[1];
+        const { error } = await this.storage.from('img_productos').remove([ruta]);
 
         if(error){
             throw new Error(error.message);

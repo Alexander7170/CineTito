@@ -10,5 +10,10 @@ export const routes: Routes = [
         path:"butacas",
         data: {paso: 1},
         loadComponent: ()=>import("./butacas/butacas").then(m =>m.Butacas)
+    },
+    {
+        path:"candy",
+        data: {paso:2},
+        loadComponent: ()=>import("./compra-candy/compra-candy").then(m=>m.CompraCandy)
     }
 ]

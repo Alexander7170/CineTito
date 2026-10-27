@@ -6,5 +6,8 @@
     <span class="paso" [class.paso-activo]="pasoActual() === 3">3. Pago</span>
 </nav>
 @if(hayEstadia()){
+    <div class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
+        Tiempo restante: {{tiempoRestante}}
+    </div>
     <router-outlet (activate)="actualizarPaso()"></router-outlet>
 }

@@ -5,7 +5,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
 import { FuncionVisualizacion } from '../../../models/funcion.model';
 import { FuncionService } from '../../../services/funcion.service';
-import { EstadiaCompraService } from '../../../services/estadia-compra.service';
 import { Cargando } from '../../../components/cargando/cargando';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { getIdEstadia } from '../../../utils/sessionStorageButacas';
@@ -30,11 +29,8 @@ export class Butacas {
   private router = inject(Router);
   private funcionButacaService = inject(FuncionButacaService);
   private funcionService = inject(FuncionService);
-  private estadiaCompraService = inject(EstadiaCompraService);
   private modal = inject(MatDialog);
   private canal:RealtimeChannel|null = null;
-  protected segundosRestantes = signal(0);
-  private intervalo: ReturnType<typeof setInterval> | null = null;
   // Compra solo muestra este componente cuando el id ya esta guardado
   protected get idEstadia(): string {
     return getIdEstadia()!;
@@ -42,31 +38,6 @@ export class Butacas {
 
   protected get primeraFila(): FuncionButacaVisualizacion[] {
     return this.butacas().filter((b) => b.butaca.letra_fila === this.butacas()[0].butaca.letra_fila);
-  }
-
-  // Formato mm:ss para mostrar en pantalla
-  protected get tiempoRestante(): string {
-    const minutos = Math.floor(this.segundosRestantes() / 60);
-    const segundos = this.segundosRestantes() % 60;
-    return `${minutos}:${segundos.toString().padStart(2, '0')}`;
-  }
-
-  private iniciarTemporizador(){
-    this.intervalo = setInterval(() => {
-      this.segundosRestantes.update(s => s - 1);
-      // Al salir de la compra, Compra elimina la estadia y se liberan las butacas
-      if(this.segundosRestantes() <= 0){
-        this.detenerTemporizador();
-        this.volver();
-      }
-    }, 1000);
-  }
-
-  private detenerTemporizador(){
-    if(this.intervalo){
-      clearInterval(this.intervalo);
-      this.intervalo = null;
-    }
   }
 
   protected tengoButacasSeleccionadas(): boolean{
@@ -125,7 +96,6 @@ export class Butacas {
 
   // Perdio su lugar: se le avisa y al cerrar el modal sale de la compra
   private avisarEstadiaVencida(){
-    this.detenerTemporizador();
     this.modal.open(ModalError, {
       disableClose: true,
       data: {titulo: "Tu estadía venció", mensaje: "Se terminó el tiempo para elegir tus butacas y se liberaron."}
@@ -159,23 +129,12 @@ export class Butacas {
     }
     this.funcion.set(await this.funcionService.getFuncionPorID(id!))
 
-    // Si recargo la pagina y su estadia ya se vencio, perdio su lugar
-    const estadia = await this.estadiaCompraService.getEstadiaPorId(this.idEstadia);
-    if(!estadia || new Date(estadia.vigencia) <= new Date()){
-      this.volver();
-      return;
-    }
-    // El temporizador muestra el tiempo que le queda en verdad, no siempre 5 minutos
-    this.segundosRestantes.set(Math.floor((new Date(estadia.vigencia).getTime() - Date.now()) / 1000));
-    this.iniciarTemporizador();
-
     await this.actualizarButacas();
     this.isLoadingPage.set(false);
     this.canal = this.funcionButacaService.suscribirseAPeliculas(()=>this.actualizarButacas());
   }
 
   ngOnDestroy(){
-    this.detenerTemporizador();
     if(this.canal){
       this.funcionButacaService.desuscribirse(this.canal);
     }

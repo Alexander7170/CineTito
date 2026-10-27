@@ -69,6 +69,20 @@ export class ProductoCandyService {
 
     }
 
+
+    public async getAllDisponibles():Promise<ProductoCandyModel[]>{
+
+        const {data,error} = await this.table.select("*").eq("activo",true).order("nombre",{ascending:true});
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data;
+
+    }
+
+
     
     public async getPorID(id:string):Promise<ProductoCandyModel|null>{
 
@@ -84,13 +98,13 @@ export class ProductoCandyService {
     }
 
 
-    public suscribirseAUpdates(callback: ()=>void){
+    public suscribirseACambios(callback: ()=>void){
         return this.supabaseS.channel('cambios-candy').on('postgres_changes',{ event: 'UPDATE', schema: 'public', table: this.tableName },
                 () => callback()).on("postgres_changes",{event:"INSERT", schema:"public", table: this.tableName},
                 () => callback()).subscribe();
     }
 
-    public desuscribirseAUpdates(realTime: RealtimeChannel){
+    public desuscribirseACambios(realTime: RealtimeChannel){
         this.supabaseS.removeChannel(realTime);
     }
 

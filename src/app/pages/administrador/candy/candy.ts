@@ -42,7 +42,7 @@ export class Candy {
     this.isLoadingPage.set(true);
 
     await this.setearProductos();
-    this.canal = this.candyS.suscribirseAUpdates(()=>this.setearProductos());
+    this.canal = this.candyS.suscribirseACambios(()=>this.setearProductos());
 
     this.isLoadingPage.set(false);
 
@@ -50,7 +50,7 @@ export class Candy {
 
   ngOnDestroy(){
     if(this.canal){
-      this.candyS.desuscribirseAUpdates(this.canal);
+      this.candyS.desuscribirseACambios(this.canal);
     }
   }
 
