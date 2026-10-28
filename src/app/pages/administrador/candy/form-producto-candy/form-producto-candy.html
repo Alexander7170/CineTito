@@ -1,0 +1,109 @@
+
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <h2 class="formulario-titulo">{{isNewProduct()?`Formulario de creacion de producto candy`: `Formulario de edicion de prodcuto candy`}}</h2>
+    <form class="formulario" [formGroup]="formCreacion">
+
+        <section class="seccion-datos-principales">
+            <div class="columna-datos">
+                <mat-form-field>
+                    <mat-label>Nombre</mat-label>
+                    <input matInput type="text" formControlName="nombre" placeholder="Nombre del producto">
+                    <mat-error>Campo requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Descripción</mat-label>
+                    <textarea matInput rows="5" formControlName="descripcion" placeholder="¿Qué incluye el producto?"></textarea>
+                    <mat-error>Campo requerido</mat-error>
+                </mat-form-field>
+
+                <div class="fila">
+                    <mat-form-field>
+                        <mat-label>Categoría</mat-label>
+                        <mat-select formControlName="categoria" panelClass="tito-form-panel">
+                            @for(categoria of categorias; track categoria){
+                                <mat-option [value]="categoria">{{categoria|categoriaProductoCandy}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>Campo requerido</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="fila">
+                    <mat-form-field>
+                        <mat-label>Precio</mat-label>
+                        <input matInput type="number" formControlName="precio" placeholder="Ej: 5000">
+                        <mat-error>
+                            @if(formControls.precio.hasError("required")){
+                                Campo obligatorio
+                            }
+                            @else if(formControls.precio.hasError("min")){
+                                No puede ser negativo o 0
+                            }
+                        </mat-error>
+                        
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Valor en puntos</mat-label>
+                        <input matInput type="number" formControlName="puntos" placeholder="Ej: 50">
+                        <mat-error>
+                            @if(formControls.puntos.hasError("required")){
+                                Campo obligatorio
+                            }
+                            @else if(formControls.puntos.hasError("min")){
+                                No puede ser negativo o 0
+                            }
+                            @else if(formControls.puntos.hasError("numeroEntero")){
+                                Debe ser un número entero
+                            }
+                        </mat-error>
+                    </mat-form-field>
+
+                    <div class="fila">
+                        <mat-checkbox formControlName="activo">Activo</mat-checkbox>
+                    </div>
+                </div>
+                
+
+            </div>
+
+            <div class="columna-imagen">
+                <p class="imagen-ayuda">Imagen cuadrada (JPG o PNG)</p>
+
+                <div class="imagen-preview" [class.con-imagen]="urlPrevia()">
+                    @if(urlPrevia()){
+                        <img [src]="urlPrevia()" alt="Imagen del producto">
+                    }
+                    @else {
+                        <span>Sin imagen</span>
+                    }
+                </div>
+                <div class="imagen-acciones">
+                    <label class="tito-btn-primario btn-imagen" for="btn-elegir-img">{{urlPrevia() ? "Cambiar imagen" : "Elegir imagen"}}</label>
+                    <input id="btn-elegir-img" accept="image/*" type="file" (change)="clickElegirImgSistema($event)" hidden>
+                    @if(formControls.file.hasError("required") && formControls.file.touched){
+                        <mat-error>Elige una imagen</mat-error>
+                    }
+                </div>
+            </div>
+        </section>
+        @if(isLoadingCreate()){
+            <app-cargando></app-cargando>
+        }
+        @else{
+            <div class="formulario-pie">
+            <input class="tito-btn-secundario" type="button" (click)="clickRellenarPrueba()" value="Rellenar formulario:Prueba">
+            <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
+            <input class="tito-btn-primario btn-enviar" type="submit"
+                (click)="isNewProduct()? clickCrearProducto():clickModificarProducto()"
+                [value]="isNewProduct() ? 'Crear producto' : 'Modificar Producto'">
+        </div>
+        }
+        
+
+    </form>
+}

@@ -1,0 +1,159 @@
+// Ocupa el espacio que le deja <app-candy> (igual que peliculas.scss)
+:host {
+    display: flex;
+    flex-flow: column nowrap;
+    flex: 1;
+    min-height: 0;
+}
+
+h1{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+// El contenedor NO scrollea: es una columna con la barra arriba y la tabla abajo.
+.container-tabla-candy{
+    display: flex;
+    flex-flow: column nowrap;
+    margin: 24px;
+    min-height: 0;
+    overflow: hidden; // recorta las esquinas con el border-radius
+    border: 1px solid var(--color-azul);
+    border-radius: 12px;
+
+    .barra-acciones {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: flex-end;
+        padding: 5px 18px;
+        background-color: var(--color-purpura);
+        border-bottom: 1px solid var(--color-azul);
+    }
+
+    // Solo esta parte scrollea, por eso el thead sticky (top: 0) se pega aca
+    .scroll-tabla {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .tabla-candy {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+        color: var(--color-crema);
+    }
+}
+
+.cabecera-celda, .cuerpo-celda {
+    padding: 10px 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+// Encabezado fijo arriba al scrollear la tabla
+.cabecera-celda{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-purpura);
+    color: var(--color-celeste);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+// Una fila por producto
+.cuerpo-fila {
+    border-top: 1px solid color-mix(in srgb, var(--color-azul) 50%, transparent);
+    transition: background-color 0.2s;
+
+    &:nth-child(even) {
+        background-color: color-mix(in srgb, var(--color-purpura) 35%, transparent);
+    }
+    &:hover {
+        background-color: color-mix(in srgb, var(--color-azul) 45%, transparent);
+    }
+    // [class.cargando] en el html: la fila del producto que se esta activando/desactivando
+    &.cargando {
+        opacity: 0.5;
+        cursor: progress;
+    }
+}
+
+.cuerpo-celda.col-imagen {
+    width: 72px;
+    img {
+        display: block;
+        width: 56px;
+        height: 56px; // imagen cuadrada para los productos
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--color-azul);
+    }
+}
+
+.cuerpo-celda.col-nombre {
+    min-width: 140px;
+    max-width: 190px;
+    font-weight: bold;
+    color: var(--color-celeste);
+}
+
+.cuerpo-celda.col-descripcion {
+    color: var(--color-gris);
+    line-height: 1.4;
+    max-width: 260px;
+}
+
+.col-categoria, .col-precio, .col-puntos {
+    white-space: nowrap;
+}
+
+.btn-accion {
+    display: inline-block;
+    border-width: 1px;
+    border-style: solid;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+
+// Etiqueta de estado: verde si esta en venta, gris si esta oculto
+.col-activo .estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px; // forma de pastilla
+    border: 1px solid var(--color-verde);
+    background-color: color-mix(in srgb, var(--color-verde) 15%, transparent);
+    color: var(--color-verde);
+    font-weight: bold;
+    white-space: nowrap;
+
+    // [class.oculto] en el html: se agrega cuando producto.activo es false
+    &.oculto {
+        border-color: var(--color-gris);
+        background-color: color-mix(in srgb, var(--color-gris) 15%, transparent);
+        color: var(--color-gris);
+    }
+}
+
+// Los dos botones uno abajo del otro y del mismo ancho (igual que en peliculas.scss)
+.col-acciones {
+    .btn-accion {
+        display: block;
+        width: 100%;
+    }
+    .btn-accion + .btn-accion {
+        margin-top: 6px; // separacion entre los dos botones
+    }
+}
+
+.tabla-vacia {
+    padding: 40px;
+    text-align: center;
+    color: var(--color-gris);
+}

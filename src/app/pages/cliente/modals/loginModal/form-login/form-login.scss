@@ -1,26 +1,37 @@
-.tito-card{
+.form{
     display: flex;
     flex-flow: column nowrap;
-    gap: 16px 20px;
+    gap: 6px;
+
+    .tito-btn-primario{
+        margin-top: 8px;
+
+        &:disabled{
+            opacity: 0.6;
+        }
+    }
 }
 
-label{
-    font-size: 0.9rem;
+// Separado del formulario con una linea
+.accesos-rapidos{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-azul);
 }
 
-button{
-    grid-column: 2;
-    justify-self: start;
-}
-
-h2{
-    text-align: center;
-    margin-bottom: 16px;
+.accesos-titulo{
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--color-gris);
 }
 
 .botones{
     display: flex;
+    flex-flow: row wrap;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }

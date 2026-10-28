@@ -1,0 +1,4 @@
+// sticky solo funciona dentro de su contenedor: el host tiene que ser un bloque que envuelva toda la pagina
+:host{
+    display: block;
+}

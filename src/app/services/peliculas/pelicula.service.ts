@@ -7,6 +7,7 @@ import { PeliculaIdiomaService } from './pelicula-idioma.service';
 import { StorageService } from '../supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { EstadoPeliculaEnum } from '../../enums/estado-pelicula.enum';
+import { IdNoExiste } from '../../erroresPropios/IdNoExiste';
 @Service()
 export class PeliculaService {
 
@@ -15,7 +16,6 @@ export class PeliculaService {
     private readonly peliculaIdiomaS = inject(PeliculaIdiomaService);
     private readonly storageS = inject(StorageService);
     private readonly nombreTablaPeliculas = "peliculas";
-
     private supabaseService = inject(SupabaseService).Supabase;
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
@@ -31,16 +31,24 @@ export class PeliculaService {
     public async getCartelera():Promise<PeliculaVisualizacion[]>{
         return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA]);
     }
+    public async getPeliculasNoOcultas():Promise<PeliculaVisualizacion[]>{
+        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA, EstadoPeliculaEnum.PROXIMAMENTE]);
+    }
+
 
     public async getPorID(id:string):Promise<PeliculaVisualizacion>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL},
             ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).single()
+            ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).maybeSingle()
             .overrideTypes<PeliculaVisualizacion, {merge:false}>()
+
         if(error){
             throw new Error(error.message);
+        }
+        if(!data){
+            throw new IdNoExiste();
         }
         return data;
     }
@@ -91,7 +99,6 @@ export class PeliculaService {
         }
         
         console.log("Pelicula modificada con exito")
-
     }
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
@@ -103,4 +110,6 @@ export class PeliculaService {
     public desuscribirse(canal: RealtimeChannel){
         this.supabaseService.removeChannel(canal);
     }
+
+
 }

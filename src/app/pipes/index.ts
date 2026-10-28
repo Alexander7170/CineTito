@@ -5,3 +5,7 @@ export {GeneroPipe} from "./genero-pipe";
 export {IdiomaPipe} from "./idioma-pipe";
 export {EstaEnCarteleraPipe} from "./esta-en-cartelera-pipe"
 export {EstadoPeliculaPipe}from "./estado-pelicula-pipe"
+export {HorarioPipe} from "./horario-pipe"
+export {TipoSangrePipe} from "./tipo-sangre-pipe"
+export {ColorOjosPipe} from "./color-ojos-pipe"
+export {DiaSemanaPipe} from "./dia-semana-pipe"

@@ -1,0 +1,155 @@
+.aviso{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 20px;
+    margin: 60px auto;
+    padding: 0 16px;
+    text-align: center;
+
+    .aviso-texto{
+        font-size: 18px;
+        color: var(--color-gris);
+    }
+}
+
+.compra{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 24px;
+    width: 95%;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 24px;
+    color: var(--color-crema);
+    background-color: var(--card-bg);
+    border: 1px solid var(--color-azul);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.compra-cabecera{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.compra-exito{
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-verde-azulado);
+}
+
+// El QR tiene fondo blanco propio (los lectores necesitan contraste), se le redondean los bordes para que combine
+.compra-qr{
+    width: 200px;
+    height: 200px;
+    margin: 8px 0;
+    border-radius: 12px;
+}
+
+.compra-codigo-titulo{
+    font-size: 13px;
+    color: var(--color-gris);
+}
+
+.compra-codigo{
+    padding: 8px 20px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-celeste);
+    border: 2px dashed var(--color-celeste);
+    border-radius: 10px;
+}
+
+.compra-ayuda{
+    font-size: 13px;
+    color: var(--color-gris);
+}
+
+// Poster a la izquierda y datos a la derecha. En celulares el poster queda arriba
+.pelicula{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 16px;
+}
+
+.pelicula-poster{
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.pelicula-datos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
+}
+
+.pelicula-nombre{
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.dato{
+    margin: 0;
+    font-size: 14px;
+
+    .dato-tipo{
+        color: var(--color-gris);
+    }
+}
+
+.detalle{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 10px;
+    padding: 16px;
+    background-color: var(--color-azul-marino);
+    border: 1px solid var(--color-celeste);
+    border-radius: 12px;
+}
+
+.detalle-titulo{
+    margin: 4px 0 0;
+    font-size: 16px;
+}
+
+.detalle-item{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.detalle-nombre{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.etiqueta-vip{
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-amarillo-oscuro);
+    background-color: var(--color-amarillo);
+    border-radius: 4px;
+}
+
+.detalle-total{
+    padding-top: 10px;
+    text-align: right;
+    font-weight: 700;
+    color: var(--color-celeste);
+    border-top: 1px solid var(--color-azul);
+}
+
+.btn-inicio{
+    align-self: center;
+    text-decoration: none;
+}

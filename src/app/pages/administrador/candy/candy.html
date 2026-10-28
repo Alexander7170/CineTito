@@ -1,0 +1,54 @@
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <h1 class="titulo">Candy</h1>
+    <div class="container-tabla-candy">
+        <div class="barra-acciones">
+            <a class="tito-btn-primario btn-accion" routerLink="creacion">Crear producto</a>
+        </div>
+        <div class="scroll-tabla">
+        <table class="tabla-candy">
+            <thead class="tabla-cabecera">
+                <tr class="cabecera-fila">
+                <th class="cabecera-celda col-imagen">Imagen</th>
+                <th class="cabecera-celda col-nombre">Nombre</th>
+                <th class="cabecera-celda col-descripcion">Descripción</th>
+                <th class="cabecera-celda col-categoria">Categoría</th>
+                <th class="cabecera-celda col-precio">Precio</th>
+                <th class="cabecera-celda col-puntos">Puntos</th>
+                <th class="cabecera-celda col-activo">Activo</th>
+                <th class="cabecera-celda col-acciones">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="tabla-cuerpo">
+                @for (producto of productosCandy(); track producto.id) {
+                <tr class="cuerpo-fila" [class.cargando]="isLoadingUpdateActividad() === producto.id">
+                    <td class="cuerpo-celda col-imagen"><img [src]="producto.url_img" [alt]="producto.nombre" /></td>
+                    <td class="cuerpo-celda col-nombre">{{ producto.nombre }}</td>
+                    <td class="cuerpo-celda col-descripcion">{{ producto.descripcion }}</td>
+                    <td class="cuerpo-celda col-categoria">{{ producto.categoria | categoriaProductoCandy }}</td>
+                    <td class="cuerpo-celda col-precio">$ {{ producto.precio }}</td>
+                    <td class="cuerpo-celda col-puntos">{{ producto.puntos }}</td>
+                    <td class="cuerpo-celda col-activo">
+                        <span class="estado" [class.oculto]="!producto.activo">{{ producto.activo ? 'En venta' : 'Oculto' }}</span>
+                    </td>
+                    <td class="cuerpo-celda col-acciones">
+                        <div class="botones-acciones">
+                            <button type="button" class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,producto.id]">Editar</button>
+                            <button type="button" class="tito-btn-secundario btn-accion" (click)="clickCambiarActividad(producto)" [disabled]="isLoadingUpdateActividad() === producto.id">
+                                    {{producto.activo?`Ocultar producto en venta`:`Mostrar producto en venta`}}
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                } @empty {
+                <tr class="cuerpo-fila">
+                    <td colspan="8" class="cuerpo-celda tabla-vacia">No hay productos cargados.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    </div>
+}

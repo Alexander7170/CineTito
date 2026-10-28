@@ -1,25 +1,28 @@
 @if(isLoading()){
-    <p class="cargando">Cargando película...</p>
+    <app-cargando></app-cargando>
+}
+@else if(isIdInvalid()){
+    <h1 class="titulo"> Error, pagina inexistente</h1>
 }
 @else{
     <form class="formulario" [formGroup]="formularioEdicion">
         <h2 class="formulario-titulo">Modificar película</h2>
 
         <div class="fila">
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Estado de la pelicula</mat-label>
+            <mat-form-field>
+                <mat-label>Estado de la pelicula</mat-label>
                 <mat-select formControlName="estado" panelClass="tito-form-panel">
-                    @for(estado of estados|keyvalue; track estado){
-                        <mat-option [value]="estado.key">{{estado.value}}</mat-option>
+                    @for(estado of estados; track estado){
+                        <mat-option [value]="estado">{{estado|estadoPelicula}}</mat-option>
                     }
                 </mat-select>
-                <mat-error class="tito-form-error">Campo obligatorio</mat-error>
+                <mat-error>Campo obligatorio</mat-error>
             </mat-form-field>
 
-            <mat-form-field class="tito-form-campo">
-                <mat-label class="tito-form-label">Fecha de estreno</mat-label>
-                <input class="tito-form-input" matInput type="date" formControlName="fechaEstreno">
-                <mat-error class="tito-form-error">Campo obligatorio</mat-error>
+            <mat-form-field>
+                <mat-label>Fecha de estreno</mat-label>
+                <input matInput type="date" formControlName="fechaEstreno">
+                <mat-error>Campo obligatorio</mat-error>
                 
             </mat-form-field>
             @if(formularioEdicion.hasError("fechaPasada")){
@@ -34,3 +37,5 @@
         </div>
     </form>
 }
+
+

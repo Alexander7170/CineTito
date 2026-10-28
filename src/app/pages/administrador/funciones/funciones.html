@@ -1,1 +1,46 @@
-<p>funciones works!</p>
+@if(isLoading()){
+
+    <app-cargando></app-cargando>
+}
+@else{
+    <h1 class="titulo">Funciones</h1>
+    <section class="section-funciones">
+        
+        <a class="tito-btn-primario btn-crear-funcion" routerLink="creacion">Crear Nueva funcion</a>
+
+        <table class="tabla">
+
+            <thead class="tabla-encabezado">
+
+                <tr class="fila-encabezado fila">
+                    <th class="campo-encabezado campo">Fecha</th>
+                    <th class="campo-encabezado campo">Horario</th>
+                    <th class="campo-encabezado campo">Numero sala</th>
+                    <th class="campo-encabezado campo">Pelicula</th>
+                    <th class="campo-encabezado campo">Idioma</th>
+                    <th class="campo-encabezado campo">Formato</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for(funcion of funciones(); track funcion.id){
+                    <tr class="fila-cuerpo fila">
+
+                        
+                        <td class="campo-cuerpo campo">{{funcion.fecha_inicio|date:("dd/MM/yyyy")}}</td>
+                        <td class="campo-cuerpo campo">{{funcion.fecha_inicio|horario:(funcion.pelicula.duracion)}}</td>
+                        <td class="campo-cuerpo campo">{{funcion.numero}}</td>
+                        <td class="campo-cuerpo campo">{{funcion.pelicula.nombre}}</td>
+                        <td class="campo-cuerpo campo">{{funcion.idioma|idioma}}</td>
+                        <td class="campo-cuerpo campo">{{funcion.formato}}</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    </section>
+}

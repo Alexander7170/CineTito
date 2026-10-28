@@ -1,10 +1,10 @@
 @if(isLoading()){
-    <p>Esta cargando...</p>
+    <app-cargando></app-cargando>
 }
 @else{
     <div class="container-tabla-peliculas">
         <div class="barra-acciones">
-            <button class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</button>
+            <a class="tito-btn-primario btn-accion" routerLink="creacion">Crear película</a>
         </div>
         <div class="scroll-tabla">
         <table class="tabla-peliculas">
@@ -30,14 +30,16 @@
                     <td class="cuerpo-celda col-nombre">{{ peli.nombre }}</td>
                     <td class="cuerpo-celda col-sinopsis">{{ peli.sinopsis | sinopsis }}</td>
                     <td class="cuerpo-celda col-duracion">{{ peli.duracion | duracion }}</td>
-                    <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacionPipe }}</td>
+                    <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacion }}</td>
                     <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
                     <td class="cuerpo-celda col-cartelera">{{peli.estado_pelicula|estadoPelicula}}</td>
                     <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
                     <td class="cuerpo-celda col-formatos">{{ peli.tipo_formato.join(', ') }}</td>
                     <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
                     <td class="cuerpo-celda col-acciones">
-                        <button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"> Editar</button>
+                        <div class="botones-acciones">
+                            <a class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"> Editar</a>
+                        </div> 
                     </td>
                 </tr>
                 } @empty {

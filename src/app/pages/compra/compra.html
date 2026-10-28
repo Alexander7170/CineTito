@@ -1,1 +1,11 @@
-<p>compra works!</p>
+<nav class="pasos">
+    <span class="paso" [class.paso-activo]="pasoActual() === 1" [class.paso-hecho]="pasoActual() > 1">1. Elección de butacas</span>
+    <span class="paso-linea"></span>
+    <span class="paso" [class.paso-activo]="pasoActual() === 2">2. Sector candy (opcional)</span>
+</nav>
+@if(hayEstadia()){
+    <div class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
+        Tiempo restante: {{tiempoRestante}}
+    </div>
+    <router-outlet (activate)="actualizarPaso()"></router-outlet>
+}

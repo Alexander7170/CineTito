@@ -1,0 +1,51 @@
+// Mismo titulo que la pantalla de valores-formatos, para que las dos se vean iguales
+.titulo{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+
+// El formulario se ve como una .tito-card (mismas variables --card-*),
+// pero sin tocar el html. Columna con flex: los campos uno debajo del otro
+// y la .fila con los botones uno al lado del otro abajo.
+.formulario{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+    width: 90%;
+    max-width: 480px;
+    margin: 0 auto 30px;
+    padding: 24px;
+    border: 1px solid var(--card-borde);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    color: var(--card-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.campo{
+    width: 100%;
+}
+
+// Botones uno al lado del otro, repartiendo el ancho en partes iguales
+.fila{
+    display: flex;
+    gap: 16px;
+    > *{
+        flex: 1 1 0;
+    }
+}
+
+// Los colores, hover y radio vienen de styles.scss.
+// Aca solo se ajusta el borde (el <button>/<input> trae borde "outset" de 2px por defecto)
+// y se los separa un poco de los campos.
+.tito-btn-primario,
+.tito-btn-secundario{
+    border-style: solid;
+    border-width: 1px;
+    margin-top: 8px;
+    font-weight: 700;
+}
+

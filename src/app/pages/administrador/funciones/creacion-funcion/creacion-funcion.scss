@@ -1,0 +1,36 @@
+// Mismo titulo que las otras pantallas del administrador (funciones, valores-formatos)
+.titulo{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+
+.formulario{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px 0px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 34px;
+    border: 1px solid var(--card-borde);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    color: var(--card-color);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+
+    .campo{
+        width: 100%;
+    }
+    .fila{
+        display: flex;
+        gap: 12px;
+        // Cada hijo parte del ancho de su contenido (auto) y reparte el espacio sobrante
+        > *{
+            flex: 1 1 auto;
+        }
+    }
+
+}

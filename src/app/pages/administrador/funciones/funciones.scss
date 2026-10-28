@@ -1,0 +1,81 @@
+// El <h1> no tiene clase: se usa el selector de etiqueta (los estilos del componente
+// estan encapsulados, asi que no afecta a otros h1). Mismo titulo que valores-formatos.
+h1{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+
+// Contenedor del boton + la tabla: define el ancho y el centrado de los dos,
+// asi el boton queda alineado con el borde derecho de la tabla
+.section-funciones{
+    
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 12px; // espacio entre el boton y la tabla
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto 30px;
+
+    // Los colores y el hover vienen de .tito-btn-primario (styles.scss)
+    .btn-crear-funcion{
+        align-self: flex-end; // a la esquina derecha (flex-start = izquierda)
+        font-size: 0.8rem; // mismo tamaño que "Crear película"
+    }
+
+    // Tabla con aspecto de card (mismo estilo que la tabla de formatos)
+    .tabla{
+        width: 100%;
+        // separate + spacing 0: necesario para que el border-radius redondee la tabla
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--color-azul);
+        border-radius: 12px;
+        overflow: hidden; // recorta las esquinas de las celdas con el border-radius
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        background-color: var(--card-bg);
+        color: var(--card-color);
+        font-size: 0.9rem;
+    }
+
+    .campo{
+        padding: 12px 16px;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap; // fechas y horarios en una sola linea
+    }
+
+    // <thead> -> <tr> -> <th>: los titulos de las columnas (como en la tabla de peliculas)
+    .campo-encabezado{
+        background-color: var(--color-negro);
+        color: var(--color-celeste);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid var(--color-celeste);
+    }
+
+    .campo-cuerpo{
+        border-bottom: 1px solid color-mix(in srgb, var(--color-azul) 50%, transparent);
+    }
+
+    // <tbody> -> <tr>: una fila por funcion
+    .fila-cuerpo{
+        transition: background-color 0.2s;
+
+        // Filas alternadas (cebra) para seguir mejor cada funcion
+        &:nth-child(even){
+            background-color: color-mix(in srgb, var(--color-azul-marino) 40%, transparent);
+        }
+        &:hover{
+            background-color: color-mix(in srgb, var(--color-azul) 45%, transparent);
+        }
+        // La ultima fila no necesita linea abajo, ya esta el borde de la tabla
+        &:last-child .campo-cuerpo{
+            border-bottom: none;
+        }
+    }
+}

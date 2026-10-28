@@ -1,36 +1,39 @@
 <form class="form" [formGroup]="formCliente">
+
     <div class="fila">
-        <mat-form-field class="campo">
-            <mat-label class="label">Nombre</mat-label>
-            <input class="input" type="text" formControlName="nombre" matInput >
-            <mat-error class="txt-error">El nombre es obligatorio</mat-error>
+        <mat-form-field>
+            <mat-label>Nombre</mat-label>
+            <input type="text" formControlName="nombre" matInput >
+            <mat-error>Campo obligatorio</mat-error>
         
         </mat-form-field>
 
         <mat-form-field>
             <mat-label>Apellido</mat-label>
             <input matInput type="text" formControlName="apellido">
-            <mat-error>El apellido es obligatorio</mat-error>
+            <mat-error>Campo obligatorio</mat-error>
         </mat-form-field>
     </div>
     <div class="fila">
         <mat-form-field>
             <mat-label>Color ojos</mat-label>
             <mat-select formControlName="colorOjos">
-                @for(colorOjo of coloresOjos |keyvalue; track colorOjo){
-                    <mat-option  [value]="colorOjo.key">{{colorOjo.value}}</mat-option>
+                @for(colorOjo of coloresOjos; track colorOjo){
+                    <mat-option [value]="colorOjo">{{colorOjo|colorOjos}}</mat-option>
                 }
             </mat-select>
-            <mat-error>El color de ojos es obligatorio</mat-error>
+            <mat-error>Campo obligatorio</mat-error>
         </mat-form-field>
         
         <mat-form-field>
             <mat-label>Tipo sangre</mat-label>
             <mat-select formControlName="tipoSangre">
-                @for(tipo of tipoSangre |keyvalue; track tipo){
-                    <mat-option [value]="tipo.key">{{tipo.value}}</mat-option>
+                @for(tipo of tipoSangre; track tipo){
+                    <mat-option [value]="tipo">{{tipo|tipoSangre}}</mat-option>
                 }
             </mat-select>
+            <mat-error>Campo obligatorio</mat-error>
+        
         </mat-form-field>
     </div>
 
@@ -55,40 +58,40 @@
         <mat-form-field>
             <mat-label>Fecha nacimiento</mat-label>
             <input matInput type="date" formControlName="fechaNacimiento">
+            <mat-error>Campo obligatorio</mat-error>
         </mat-form-field>
     
     </div>
-    <div class="fila">
-        <mat-form-field>
-            <mat-label> Mail</mat-label>
-            <input matInput type="email" formControlName="mail">
-            <mat-error>
-                @if(formCliente.controls.mail.hasError("required")){
-                    El mail es obligatorio
-                }
-                @else if(formCliente.controls.mail.hasError("email")){
-                    El mail no es valido
-                }
-                @else if(formCliente.controls.mail.hasError("mailOcupado")){
-                    El mail esta ocupado
-                }
-            </mat-error>
-        </mat-form-field>
+    <!-- Mail y contraseña ocupan cada uno una fila completa -->
+    <mat-form-field>
+        <mat-label>Mail</mat-label>
+        <input matInput type="email" formControlName="mail">
+        <mat-error>
+            @if(formCliente.controls.mail.hasError("required")){
+                Campo obligatorio
+            }
+            @else if(formCliente.controls.mail.hasError("email")){
+                El mail no es valido
+            }
+            @else if(formCliente.controls.mail.hasError("mailOcupado")){
+                El mail esta ocupado
+            }
+        </mat-error>
+    </mat-form-field>
 
-        <mat-form-field>
-            <mat-label>Contraseña</mat-label>
-            <input matInput type="password" formControlName="contrasenia">
-            <mat-error>La constraseña es obligatoria</mat-error>
-        </mat-form-field>
-    </div>
+    <mat-form-field>
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="contrasenia">
+        <mat-error>Campo obligatorio</mat-error>
+    </mat-form-field>
+
     @if(isLoading()){
-        <span>Cargando...</span>
+        <app-cargando></app-cargando>
     }
     @else{
-        <input class="tito-btn-primario" type="submit" (click)="crearCliente()" value="Registrarse" [disabled]="formCliente.invalid">
+        <input class="tito-btn-primario btn-registrarse" type="submit" (click)="crearCliente()">
     }
-
-        
+    
 
 </form>
 

@@ -13,6 +13,7 @@ export const routes: Routes = [
         path:"empleado",
         data:{rolesPermitidos: [RolUsuarioEnum.EMPLEADO]},
         canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=>import("./pages/empleado/empleado").then(m=>m.Empleado),
         children:[
             {
                 path:"home",
@@ -26,13 +27,18 @@ export const routes: Routes = [
         loadComponent: ()=> import("./pages/cliente/cliente").then(m=>m.Cliente),
         canActivate: [esRolUsuarioGuard],
         loadChildren:()=>import ("./pages/cliente/cliente.routes").then(m => m.RUTAS_CLIENTES)
-    }, 
+    },
     {
+        path:"compra/:id",
+        loadComponent: ()=>import ("./pages/compra/compra").then(m=>m.Compra),
+        loadChildren:()=>import("./pages/compra/compra.routes").then(m=>m.routes)
+    },
+    /*{
         path:"perfil",
         data:{rolPermitidos: [RolUsuarioEnum.CLIENTE]},
         canActivate:[esRolUsuarioGuard],
         loadComponent: ()=>import("./pages/cliente/perfil/perfil").then(m =>m.Perfil)
-    },
+    },*/
     {
         path: "**",
         redirectTo:"cliente/home"

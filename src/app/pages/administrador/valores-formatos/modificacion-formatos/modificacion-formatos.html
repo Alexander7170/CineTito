@@ -1,0 +1,65 @@
+<h1 class="titulo">Modificacion de Formatos</h1>
+
+@if(isLoading()){
+    <app-cargando></app-cargando>
+}
+
+@else{
+
+<form [formGroup]="formModificacionFormato" class="formulario">
+
+    <mat-form-field class="campo">
+        <mat-label>Tipo</mat-label>
+        <input matInput type="text" formControlName="tipoFormato">
+    </mat-form-field>
+
+    <mat-form-field class="campo" >
+        
+        <mat-label>Precio</mat-label>
+        <input matInput type="number" formControlName="precio">
+        <span matTextPrefix>$ </span>
+        <mat-error>
+            @if(controlesFormulario.precio.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.precio.hasError("min")){
+                No puede ser negativo
+            }
+        </mat-error>
+    
+    </mat-form-field>
+
+    <mat-form-field class="campo">
+        <mat-label>Puntos</mat-label>
+        <input matInput type="number" formControlName="puntos">
+
+        <mat-error>
+            
+            @if(controlesFormulario.puntos.hasError("min")){
+                No pueden ser negativos.
+            }
+            @else if(controlesFormulario.puntos.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.puntos.hasError("numeroEntero")){
+                Debe ser un numero entero
+            }
+
+        </mat-error>
+    </mat-form-field>
+
+    <div class="fila">
+        @if(isUpdating()){
+            <app-cargando></app-cargando>
+        }
+        @else{
+            <input type="submit" (click)="guardarModificacion()" class="tito-btn-primario">
+            <button type="button" (click)="salir()"  class="tito-btn-secundario">Cancelar</button>
+        }
+    </div>
+    
+</form>
+
+}
+
+

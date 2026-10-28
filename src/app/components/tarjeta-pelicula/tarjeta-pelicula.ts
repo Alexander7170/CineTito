@@ -1,0 +1,19 @@
+import { Component, input } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { PeliculaVisualizacion } from '../../models/pelicula.model';
+import { ClasificacionPipe, DuracionPipe, GeneroPipe } from '../../pipes';
+import { RouterLink } from '@angular/router';
+
+
+@Component({
+  imports: [ClasificacionPipe, DuracionPipe, DatePipe,RouterLink, GeneroPipe],
+  selector: 'app-tarjeta-pelicula',
+  styleUrl: './tarjeta-pelicula.scss',
+  templateUrl: './tarjeta-pelicula.html',
+})
+export class TarjetaPelicula {
+  public pelicula = input.required<PeliculaVisualizacion>();
+  // En proximamente se muestra la fecha de estreno, en cartelera no
+  public mostrarEstreno = input(false);
+  // Texto de cada genero (ej: TERROR -> "Terror"), para mostrarlos en la tarjeta
+}

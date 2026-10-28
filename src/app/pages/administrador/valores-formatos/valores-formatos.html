@@ -1,0 +1,36 @@
+
+<h1 class="titulo">Formatos</h1>
+
+@if(isLoading()){
+
+    <h3>Esta cargando...</h3>
+
+}
+@else{
+
+    <table class="tabla-formatos">
+
+        <thead class="tabla-cabezera">
+            <tr class="fila cabezera-fila">
+                <th class="campo campo-encabezado">Formato</th>
+                <th class="campo campo-encabezado">Precio</th>
+                <th class="campo campo-encabezado">Puntos</th>
+                <th class="campo campo-encabezado">Acciones</th>
+            </tr>
+        </thead>
+        
+        <tbody class="tabla-cuerpo">
+            @for(formato of formatos();track formato){
+                <tr class="fila cuerpo-fila">
+                    <td class="campo campo-cuerpo">{{formato.tipo}}</td>
+                    <td class="campo campo-cuerpo">${{formato.precio}}</td>
+                    <td class="campo campo-cuerpo">{{formato.puntos}}</td>
+                    <td class="campo campo-cuerpo"><button class="tito-btn-secundario" [routerLink]="[`modificacion/`,formato.tipo]">Modificar</button></td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+}
+

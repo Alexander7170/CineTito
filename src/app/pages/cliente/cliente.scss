@@ -1,16 +1,4 @@
-.container-navegacion{
-    display: flex;
-    align-items: center;
-    padding: 10px 0;
-    background-color: var(--nav-bg);
-    .card-btn-home{
-        min-height: 70px;
-    }
-    .card-links{
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        margin: 0 auto;
-        gap: 60px;
-    }
+// sticky solo funciona dentro de su contenedor: el host tiene que ser un bloque que envuelva toda la pagina
+:host{
+    display: block;
 }

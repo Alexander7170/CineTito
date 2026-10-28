@@ -1,10 +1,12 @@
 import { Routes } from "@angular/router";
 
 export const RUTAS_ADMINISTRADOR: Routes =[
+    
     {
         path:"home",
         loadComponent:()=>import("./home/home").then(m=>m.Home)
     },
+
     {
         path: "peliculas",
         children:[
@@ -19,16 +21,57 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             {
                 path:"modificacion/:id",
                 loadComponent:()=> import("./peliculas/modificacion-pelicula/modificacion-pelicula").then(m=>m.ModificacionPelicula)
+            },
+        ]
+    },
+
+    {
+        path:"funciones",
+        children: [
+            {
+                path:"",
+                loadComponent: () => import("./funciones/funciones").then(m=>m.Funciones)
+            },
+            {
+                path:"creacion",
+                loadComponent: ()=>import("./funciones/creacion-funcion/creacion-funcion").then(m=>m.CreacionFuncion)
+            }
+
+        ]
+    },
+
+    {
+        path: "valores-formatos",
+        children: [
+            {
+                path:"",
+                loadComponent:()=>import("./valores-formatos/valores-formatos").then(m=>m.ValoresFormatos),
+            },
+
+            {
+                path:"modificacion/:formato",
+                loadComponent: ()=> import("./valores-formatos/modificacion-formatos/modificacion-formatos").then(m=>m.ModificacionFormatos)
             }
         ]
-        
     },
     {
-        path: "funciones",
-        loadComponent: () => import("./funciones/funciones").then(m=>m.Funciones)
-    },
-    {
-        path: "candy",
-        loadComponent: () => import("./gestion-candy/gestion-candy").then(m=>m.GestionCandy)
+        path:"candy",
+        children: [
+            {
+                path:"",
+                loadComponent: ()=>import("./candy/candy").then(m=>m.Candy),
+            },
+            {
+                path:"creacion",
+                loadComponent: ()=>import("./candy/form-producto-candy/form-producto-candy").then(m=>m.FormProductoCandy)
+            },
+            {
+                path:"modificacion/:id",
+                loadComponent: ()=>import("./candy/form-producto-candy/form-producto-candy").then(m=>m.FormProductoCandy)
+            }
+                
+        ]
     }
+    
+
 ] 

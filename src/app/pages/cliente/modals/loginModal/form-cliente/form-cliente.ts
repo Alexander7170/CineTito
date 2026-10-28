@@ -1,26 +1,27 @@
 import { Component, inject, signal } from '@angular/core';
 import { ClienteService } from '../../../../../services/usuarios/cliente.service';
 import { Validators, ReactiveFormsModule, FormBuilder } from '@angular/forms';
-import { ColorOjosEnum, coloresOjosTextos } from '../../../../../enums/color-ojos.enum';
-import { TipoSangreEnum, tiposSangreTexto } from '../../../../../enums/tipo_sangre.enum';
+import { ColorOjosEnum } from '../../../../../enums/color-ojos.enum';
+import { TipoSangreEnum } from '../../../../../enums/tipo_sangre.enum';
 import { DatosCreacionCliente } from '../../../../../models/usuarios/cliente.model';
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
-import { KeyValuePipe } from '@angular/common';
 import { MatDialogRef } from '@angular/material/dialog';
 import { LoginModal } from '../loginModal';
 import { UsuarioService } from '../../../../../services/usuarios/usuario.service';
+import { ColorOjosPipe, TipoSangrePipe } from '../../../../../pipes';
+import { Cargando } from '../../../../../components/cargando/cargando';
 @Component({
-  imports: [KeyValuePipe,ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [ColorOjosPipe, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, Cargando],
   selector: 'app-form-cliente',
   styleUrl: './form-cliente.scss',
   templateUrl: './form-cliente.html',
 })
 export class FormCliente {
   
-  protected coloresOjos = coloresOjosTextos;
-  protected tipoSangre = tiposSangreTexto;
+  protected coloresOjos = Object.values(ColorOjosEnum);
+  protected tipoSangre = Object.values(TipoSangreEnum);
 
   protected formularioInvalido = signal(false);
   protected isLoading = signal(false);
@@ -39,10 +40,15 @@ export class FormCliente {
     fechaNacimiento: ["", Validators.required],
     colorOjos: ["" as ColorOjosEnum, Validators.required],
     tipoSangre: ["" as TipoSangreEnum, Validators.required],
-    diasVacaciones: [1,[Validators.required, Validators.min(0), Validators.max(365)]],
+    diasVacaciones: [null as null|number,[Validators.required, Validators.min(0), Validators.max(365)]],
   })
 
   protected async crearCliente(): Promise<void>{
+    if(this.formCliente.invalid){
+      this.formCliente.markAllAsTouched();
+      return ;
+    }
+
     this.isLoading.set(true);
     const controles = this.formCliente.controls;
 

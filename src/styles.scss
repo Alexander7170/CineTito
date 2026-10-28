@@ -27,8 +27,6 @@ html {
     sans-serif;
 }
 :root {
-
-
   // PALETA DE COLORES
   --color-azul-marino: #0d2d50;
   --color-azul: #3744ac;
@@ -42,6 +40,7 @@ html {
   --color-rojo-oscuro: #3b1623;
   --color-verde: #4fd1a5;
   --color-verde-oscuro: #0f3a3a;
+  --color-verde-azulado: #2ec4b6;
   --color-amarillo: #ffd166;
   --color-amarillo-oscuro: #3d3217;
   --color-gris: #8a93b8;
@@ -83,7 +82,6 @@ html {
   --btn-deshabilitado-borde: var(--color-gris);
   --btn-deshabilitado-bg: var(--color-gris);
   --btn-deshabilitado-color: var(--color-azul-marino);
-
 
   // Cards
   --card-borde: var(--color-celeste);
@@ -135,8 +133,10 @@ html {
 // color-mix(in srgb, COLOR X%, transparent) = el mismo COLOR con X% de opacidad
 // =================================================================================
 
-// Va en <mat-form-field>: tamaño, fondo, borde y los mat-select que tenga adentro
-.tito-form-campo {
+// Se aplica a TODOS los <mat-form-field>: tamaño, fondo, borde y los mat-select que tenga adentro.
+// .mat-mdc-form-field = clase que Material le pone solo a cada <mat-form-field>, no hace falta agregar ninguna clase en el html.
+// Si un campo tiene que verse distinto, se le pone una clase propia con sus overrides y le gana a esto.
+.mat-mdc-form-field {
   // mat.form-field-overrides -> tokens de <mat-form-field>
   @include mat.form-field-overrides((
     // TAMAÑOS (por defecto Material usa 56px de alto y letra de 16px)
@@ -186,8 +186,9 @@ html {
   }
 }
 
-// Va en <input matInput> / <textarea matInput>: texto, cursor y placeholder
-.tito-form-input {
+// Se aplica a TODOS los <input matInput> / <textarea matInput>: texto, cursor y placeholder.
+// .mat-mdc-input-element = clase que Material le pone solo a cada elemento con matInput.
+.mat-mdc-input-element {
   @include mat.form-field-overrides((
     outlined-input-text-color: var(--color-crema),                                           // texto escrito
     outlined-disabled-input-text-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
@@ -206,9 +207,10 @@ html {
 
 // Va en <mat-label>. Material pinta el label desde un elemento que ENVUELVE al mat-label,
 // por eso aca no sirven los tokens: se pinta directo segun el estado del campo.
-// & = este mismo elemento (.tito-form-label). Ej: ".mdc-text-field--focused &" = el label de un campo seleccionado.
+// Se aplica a TODOS los <mat-label>. Material no le pone ninguna clase propia, por eso se usa la etiqueta.
+// & = este mismo elemento (mat-label). Ej: ".mdc-text-field--focused &" = el label de un campo seleccionado.
 // .mdc-text-field--focused / --invalid / --disabled = clases que Material pone en la caja segun su estado
-.tito-form-label {
+mat-label {
   color: var(--color-gris);                                     // normal
 
   .mdc-text-field:not(.mdc-text-field--disabled):hover & {
@@ -231,16 +233,18 @@ html {
   }
 }
 
-// Va en <mat-error>: texto del mensaje de error
-.tito-form-error {
+// Se aplica a TODOS los <mat-error>: texto del mensaje de error.
+// .mat-mdc-form-field-error = clase que Material le pone solo a cada <mat-error>.
+.mat-mdc-form-field-error {
   @include mat.form-field-overrides((
     error-text-color: var(--color-rojo),
   ));
 }
 
-// Va en <mat-checkbox>: texto, cuadradito y tilde
+// Se aplica a TODOS los <mat-checkbox>: texto, cuadradito y tilde
+// .mat-mdc-checkbox = clase que Material le pone solo a cada <mat-checkbox>, no hace falta agregar ninguna clase en el html.
 // "state-layer" = el circulito transparente que aparece alrededor del cuadradito al pasar el mouse / hacer clic
-.tito-form-checkbox {
+.mat-mdc-checkbox {
   // mat.checkbox-overrides -> tokens de <mat-checkbox>
   @include mat.checkbox-overrides((
     label-text-size: 0.95rem,
@@ -296,6 +300,41 @@ html {
   border: 1px solid var(--color-azul);
 }
 
+// Va en el panelClass de MatSnackBar.open(): aviso de que algo salio bien.
+// Igual que el select, Material lo dibuja en un "overlay" al final del <body>, por eso va aca y no en el componente.
+.tito-snackbar-exito {
+  // mat.snack-bar-overrides -> tokens del snackbar
+  @include mat.snack-bar-overrides((
+    container-color: var(--color-verde-oscuro),                 // fondo
+    container-shape: 12px,                                      // bordes redondeados
+    supporting-text-color: var(--color-verde),                  // texto del mensaje
+    supporting-text-size: 1.1rem,
+    supporting-text-weight: 600,
+  ));
+  // .mat-mdc-snackbar-surface = la cajita del snackbar. Mas ancha y alta que la de Material
+  .mat-mdc-snackbar-surface {
+    min-width: 420px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-verde);
+    border-left-width: 6px;
+  }
+}
+
+// Se aplica a TODOS los MatDialog: la caja del modal se ve como las tarjetas de la app (por defecto Material la pinta blanca).
+// mat.dialog-overrides -> tokens del dialog
+html {
+  @include mat.dialog-overrides((
+    container-color: var(--card-bg),          // fondo del modal
+    container-shape: 16px,                    // bordes redondeados
+    container-max-width: 820px,               // ancho maximo (Material usa 560px). Los modales chicos siguen midiendo lo que su contenido
+    supporting-text-color: var(--card-color), // color del texto
+  ));
+}
+// .mat-mdc-dialog-surface = la caja del modal. El borde no tiene token, se pone a mano
+.mat-mdc-dialog-surface {
+  border: 1px solid var(--color-azul);
+}
+
 .tito-card {
   background-color: var(--card-bg);
   color: var(--card-color);
@@ -346,7 +385,7 @@ html {
   }
 }
 .tito-btn-submit{
-
+  
 }
 
 .tito-btn-subnav{

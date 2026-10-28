@@ -1,24 +1,14 @@
-import { Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Router } from '@angular/router';
-import { BtnCerrarSesion, BtnNavHome } from '../../components/buttons';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+import { BtnCerrarSesion } from '../../components/buttons';
+import { Navegacion } from '../../components/navegacion/navegacion';
 @Component({
-  imports: [RouterOutlet, BtnNavHome, BtnCerrarSesion],
+  imports: [RouterOutlet, BtnCerrarSesion, Navegacion, RouterLink, RouterLinkActive],
   selector: 'app-administrador',
   styleUrl: './administrador.scss',
   templateUrl: './administrador.html',
 })
 export class Administrador {
-  private readonly router = inject(Router);
-  protected irAPeliculas():void{
-    this.router.navigateByUrl("administrador/peliculas")
-  }
-  /*
-  protected irAFunciones():void{
-    this.router.navigateByUrl("/peliculas")
-  }
-  protected irACandyBar():void{
-    this.router.navigateByUrl("/peliculas")
-  }*/
 
 }

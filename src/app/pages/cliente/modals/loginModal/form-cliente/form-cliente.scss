@@ -1,10 +1,25 @@
 .form{
     display: flex;
     flex-flow: column nowrap;
-    gap:30px;
+    // Deja lugar para el mensaje de error sin pisar el label flotante de la fila de abajo
+    gap: 16px;
+
+    // Dos campos por fila. En pantallas chicas bajan uno debajo del otro
     .fila{
         display: flex;
-        flex-flow: row nowrap;
-        gap: 13px;
+        flex-flow: row wrap;
+        gap: 0 14px;
+
+        mat-form-field{
+            flex: 1 1 150px;
+        }
+    }
+}
+
+.btn-registrarse{
+    margin-top: 8px;
+
+    &:disabled{
+        opacity: 0.6;
     }
 }

@@ -1,12 +1,8 @@
-<nav>
-    <app-btn-nav-home></app-btn-nav-home>
-    <button class="tito-btn-nav" (click)="irAPeliculas()">PELICULAS</button>
+<app-navegacion>
+    <a class="tito-btn-nav" routerLink="/administrador/peliculas" routerLinkActive="tito-activo">Películas</a>
+    <a class="tito-btn-nav" routerLink="/administrador/funciones" routerLinkActive="tito-activo">Funciones</a>
+    <a class="tito-btn-nav" routerLink="/administrador/valores-formatos" routerLinkActive="tito-activo">Formatos</a>
+    <a class="tito-btn-nav" routerLink="/administrador/candy" routerLinkActive="tito-activo">Candy</a>
     <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
-</nav>
+</app-navegacion>
 <router-outlet></router-outlet>
-
-
-
-
-
-

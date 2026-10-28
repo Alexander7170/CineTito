@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, Validators, ɵInternalFormsSharedModule, ReactiveFormsModule, NonNullableFormBuilder } from '@angular/forms';
+import { FormBuilder, Validators, ɵInternalFormsSharedModule, ReactiveFormsModule } from '@angular/forms';
 import { GeneroPeliculaEnum } from '../../../../enums/genero-pelicula.enum';
-import { IdiomaEnum, idiomasTextos } from '../../../../enums/idioma.enum';
+import { IdiomaEnum } from '../../../../enums/idioma.enum';
 import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
 import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
 import { ClasificacionPeliculasEnum } from '../../../../enums/clasificacion-peliculas.enum';
@@ -9,22 +9,22 @@ import { PeliculaCreacion } from '../../../../models/pelicula.model';
 import { MatFormField } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
-import { MatDialogContent } from '@angular/material/dialog';
-import { clasificacionPeliculaTextos } from '../../../../enums/clasificacion-peliculas.enum';
-import { generoPeliculaTexto } from '../../../../enums/genero-pelicula.enum';
 import { KeyValuePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
-import { EstadoPeliculaEnum, EstadoPeliculaTextos } from '../../../../enums/estado-pelicula.enum';
+import { EstadoPeliculaEnum } from '../../../../enums/estado-pelicula.enum';
 import { Router } from '@angular/router';
+import { Cargando } from '../../../../components/cargando/cargando';
+import { ClasificacionPipe, EstadoPeliculaPipe, GeneroPipe, IdiomaPipe } from '../../../../pipes';
 
 
 @Component({
-  imports: [ɵInternalFormsSharedModule, MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule, MatDialogContent, KeyValuePipe],
+  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, KeyValuePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe, EstadoPeliculaPipe],
   selector: 'app-creacion-pelicula',
   styleUrl: './creacion-pelicula.scss',
   templateUrl: './creacion-pelicula.html',
+  host: { '(document:paste)': 'pegoImagen($event)' },
 })
 
 export class CreacionPelicula {
@@ -32,11 +32,11 @@ export class CreacionPelicula {
   private readonly peliculaS = inject(PeliculaService);
   private router = inject(Router)
 
-  protected readonly clasificaciones = clasificacionPeliculaTextos;
-  protected readonly generos = generoPeliculaTexto;
-  protected readonly idiomas = idiomasTextos;
+  protected readonly clasificaciones = Object.values(ClasificacionPeliculasEnum);
+  protected readonly generos = Object.values(GeneroPeliculaEnum);
+  protected readonly idiomas = Object.values(IdiomaEnum);
   protected readonly formatos = TipoFormatoEnum;
-  protected readonly estados = EstadoPeliculaTextos;
+  protected readonly estados = Object.values(EstadoPeliculaEnum);
 
   protected fb = inject(FormBuilder);
   protected isLoading = signal(false);
@@ -111,6 +111,18 @@ export class CreacionPelicula {
     this.formularioPeli.controls.file.setValue(files[0]);
     this.formularioPeli.controls.file.markAsTouched();
     this.urlImagenPrevia.set(URL.createObjectURL(this.formularioPeli.controls.file.value!));
+  }
+
+  /* Metodo que se ejecuta cuando el usuario pega (Ctrl+V) una imagen en la pagina */
+  protected pegoImagen(e: ClipboardEvent){
+    for (const item of e.clipboardData!.items) {
+      if (item.type.startsWith('image/')) {
+        this.formularioPeli.controls.file.setValue(item.getAsFile());
+        this.formularioPeli.controls.file.markAsTouched();
+        this.urlImagenPrevia.set(URL.createObjectURL(this.formularioPeli.controls.file.value!));
+        return;
+      }
+    }
   }
 
   protected salir(){

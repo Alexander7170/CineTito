@@ -1,0 +1,66 @@
+@if(isLoadingInit()){
+    <app-cargando mensaje="Cargando tu compra..."></app-cargando>
+}
+@else if(isIdNoExiste()){
+    <section class="aviso">
+        <p class="aviso-texto">La compra que buscás no existe.</p>
+        <a class="tito-btn-primario" routerLink="/cliente/home">Volver al inicio</a>
+    </section>
+}
+@else if(compra(); as compra){
+    <!-- Todas las entradas de una compra son de la misma funcion -->
+    @let funcion = compra.registro_compra_butaca[0].funcion_butaca.funcion;
+
+    <section class="compra">
+
+        <div class="compra-cabecera">
+            <span class="compra-exito">¡Compra realizada!</span>
+            <img class="compra-qr" [src]="codigoQR()" [alt]="'Código QR de la compra ' + compra.codigo" />
+            <span class="compra-codigo-titulo">Código de tu compra</span>
+            <span class="compra-codigo">{{compra.codigo}}</span>
+            <span class="compra-ayuda">Presentá el QR o el código en la entrada y en el candy.</span>
+        </div>
+
+        <div class="pelicula">
+            <img class="pelicula-poster" [src]="funcion.pelicula.url_img" [alt]="funcion.pelicula.nombre" />
+            <div class="pelicula-datos">
+                <h2 class="pelicula-nombre">{{funcion.pelicula.nombre}}</h2>
+                <p class="dato"><span class="dato-tipo">Fecha:</span> {{funcion.fecha_inicio | date: "dd/MM/yyyy"}}</p>
+                <p class="dato"><span class="dato-tipo">Horario:</span> {{funcion.fecha_inicio | horario: funcion.pelicula.duracion}}</p>
+                <p class="dato"><span class="dato-tipo">Sala:</span> {{funcion.numero}}</p>
+                <p class="dato"><span class="dato-tipo">Formato:</span> {{funcion.formato}} - {{funcion.idioma | idioma}}</p>
+            </div>
+        </div>
+
+        <div class="detalle">
+            <h3 class="detalle-titulo">Entradas</h3>
+            @for(entrada of compra.registro_compra_butaca; track entrada.id_butaca){
+                @let butaca = entrada.funcion_butaca.butaca;
+                <div class="detalle-item">
+                    <span class="detalle-nombre">
+                        Butaca {{butaca.letra_fila}}{{butaca.numero_columna}}
+                        @if(butaca.tipo === 'VIP'){
+                            <span class="etiqueta-vip">VIP</span>
+                        }
+                    </span>
+                    <span>$ {{entrada.monto_abonado}}</span>
+                </div>
+            }
+
+            @if(compra.detalle_compras_candy.length > 0){
+                <h3 class="detalle-titulo">Candy</h3>
+                @for(detalle of compra.detalle_compras_candy; track detalle.id_producto_candy){
+                    <div class="detalle-item">
+                        <span class="detalle-nombre">{{detalle.producto.nombre}} x{{detalle.cantidad}}</span>
+                        <span>$ {{detalle.precio_unitario * detalle.cantidad}}</span>
+                    </div>
+                }
+            }
+
+            <div class="detalle-total">Total: $ {{total}}</div>
+        </div>
+
+        <a class="tito-btn-primario btn-inicio" routerLink="/cliente/home">Volver al inicio</a>
+
+    </section>
+}
