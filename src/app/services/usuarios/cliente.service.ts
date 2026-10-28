@@ -72,4 +72,17 @@ export class ClienteService {
         return data;
     }
 
+    public async otorgarPuntos(idCliente:string, puntosPorMonto:number):Promise<void>{
+
+        const cliente = await this.getClientePorID(idCliente);
+        const puntos = cliente.puntos + puntosPorMonto;
+        console.log("Puntos a otorgar: " + puntos)
+        const {error} = await this.tabla.update({"puntos":puntos}).eq("id", idCliente);
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+    }
+
 }

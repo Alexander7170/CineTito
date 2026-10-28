@@ -8,6 +8,8 @@ import { CompraService } from '../../../services/compra.service';
 import { CompraVisualizacion } from '../../../models/compra.model';
 import { Cargando } from '../../../components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
+import { ClienteService } from '../../../services/usuarios/cliente.service';
+import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, DatePipe, HorarioPipe, IdiomaPipe],
@@ -20,6 +22,7 @@ export class Home implements OnDestroy {
   private readonly compraService = inject(CompraService);
   private readonly fb = inject(FormBuilder);
   private readonly injector = inject(Injector);
+  private readonly clienteService = inject(ClienteService);
 
   protected isModoQR = signal(false);
   protected isBuscando = signal(false);
@@ -105,8 +108,19 @@ export class Home implements OnDestroy {
 
   protected async validarCompra(){
 
+    const compra = this.compra()
+    if(!compra){
+      throw new Error("Compra es null");
+    }
+
     this.isValidando.set(true);
-    await this.compraService.validarCompra(this.compra()!.id);
+    await this.compraService.validarCompra(compra.id);
+
+    if(compra.id_cliente){
+      console.log("Se intento otorgar puntos")
+      await this.clienteService.otorgarPuntos(compra.id_cliente, calcularTotalCompra(compra))
+    }
+    
     // Se limpian los datos y queda solo el mensaje de exito
     this.limpiar();
     this.isValidada.set(true);

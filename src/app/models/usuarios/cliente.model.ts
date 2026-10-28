@@ -17,6 +17,7 @@ export interface ClienteModelVisualizacion extends ClienteModel{
     mail:string
 }
 
+
 // Esta interface representa TODOS LOS DATOS necesarios para la creacion de un cliente
 
 export interface DatosCreacionCliente{

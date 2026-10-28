@@ -6,7 +6,6 @@ export interface DetalleCompraCandyModel {
     id_producto_candy:string,
     cantidad: number
     precio_unitario:number
-    puntos_abonados:number
 
 }
 

@@ -147,5 +147,4 @@ export class CompraService {
             throw new Error(error.message);
         }
     }
-
 }

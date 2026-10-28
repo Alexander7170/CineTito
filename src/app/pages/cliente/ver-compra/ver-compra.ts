@@ -9,6 +9,7 @@ import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
 import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
 import { generarCodigoQR } from '../../../utils/manejadorQR';
 import { descargarPDFCompra } from '../../../utils/manejadorPDF';
+import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink],
@@ -27,9 +28,7 @@ export class VerCompra {
   protected codigoQR = signal('');
 
   protected get total(): number {
-    const totalEntradas = this.compra()!.entradas.reduce((total, e) => total + e.monto_abonado, 0);
-    const totalCandy = this.compra()!.detalle_compras_candy.reduce((total, d) => total + d.precio_unitario * d.cantidad, 0);
-    return totalEntradas + totalCandy;
+    return calcularTotalCompra(this.compra()!);
   }
 
   protected async descargarPDF(){
