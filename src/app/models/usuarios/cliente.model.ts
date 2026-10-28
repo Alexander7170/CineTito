@@ -1,6 +1,5 @@
 import { ColorOjosEnum } from "../../enums/color-ojos.enum"
 import { TipoSangreEnum } from "../../enums/tipo_sangre.enum"
-import { UsuarioModel } from "./usuario.model"
 
 export interface ClienteModel {
     id: string
@@ -10,6 +9,12 @@ export interface ClienteModel {
     dias_vacaciones: number
     credito: number
     puntos:number
+}
+
+export interface ClienteModelVisualizacion extends ClienteModel{
+    nombre:string,
+    apellido:string,
+    mail:string
 }
 
 // Esta interface representa TODOS LOS DATOS necesarios para la creacion de un cliente

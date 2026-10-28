@@ -1,0 +1,82 @@
+.perfil{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 24px;
+    width: 95%;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 24px;
+    color: var(--color-crema);
+    background-color: var(--card-bg);
+    border: 1px solid var(--color-azul);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.perfil-cabecera{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.perfil-nombre{
+    margin: 0;
+    font-size: 24px;
+}
+
+.perfil-mail{
+    font-size: 14px;
+    color: var(--color-gris);
+}
+
+// Un recuadro al lado del otro. En celulares bajan uno debajo del otro
+.saldos{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 16px;
+}
+
+.saldo{
+    flex: 1 1 200px;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 4px;
+    padding: 16px;
+    background-color: var(--color-azul-marino);
+    border: 1px solid var(--color-celeste);
+    border-radius: 12px;
+}
+
+.saldo-valor{
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-celeste);
+}
+
+.saldo-tipo{
+    font-size: 13px;
+    color: var(--color-gris);
+}
+
+.datos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 10px;
+}
+
+.datos-titulo{
+    margin: 0;
+    font-size: 16px;
+}
+
+.dato{
+    margin: 0;
+    font-size: 14px;
+
+    .dato-tipo{
+        color: var(--color-gris);
+    }
+}

@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { DatosCreacionCliente, ClienteModel } from '../../models/usuarios/cliente.model';
+import { DatosCreacionCliente, ClienteModel, ClienteModelVisualizacion } from '../../models/usuarios/cliente.model';
 import { SupabaseService } from '../supabase/supabase.service';
 import { inject } from '@angular/core';
 import { UsuarioService } from './usuario.service';
@@ -59,9 +59,9 @@ export class ClienteService {
         this.authS.loguear(authModel);
     }
 
-    public async getClientePorID(id:string):Promise<ClienteModel>{
+    public async getClientePorID(id:string):Promise<ClienteModelVisualizacion>{
 
-        const {data, error} = await this.tabla.select("*").eq("id",id).single();
+        const {data, error} = await this.tabla.select("*, ...usuarios(nombre, apellido, mail)").eq("id",id).single<ClienteModelVisualizacion>();
 
         if(error){
             throw new Error(error.message);
@@ -70,7 +70,6 @@ export class ClienteService {
             throw new IdNoExiste();
         }
         return data;
-
     }
 
 }

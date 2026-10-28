@@ -10,8 +10,6 @@ export class UsuarioService {
     private readonly nombreTablaUsuario = "usuarios";
     private readonly tablaUsuario = inject(SupabaseService).Supabase.from(this.nombreTablaUsuario);
     
-
-    
     public async getUsuarioPorId(id: string): Promise<UsuarioModel>{
 
         const {data, error} = await this.tablaUsuario.select("*").eq("id",id).single();

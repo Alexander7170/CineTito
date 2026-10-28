@@ -1,5 +1,6 @@
 import { Routes } from "@angular/router";
-
+import { RolUsuarioEnum } from "../../enums/rol-usuario.enum";
+import { esRolUsuarioGuard } from "../../guards/es-rol-usuario-guard";
 export const RUTAS_CLIENTES: Routes = [
     {
         path: "home",
@@ -20,5 +21,11 @@ export const RUTAS_CLIENTES: Routes = [
     {
         path:"compra/:id",
         loadComponent: () => import("./ver-compra/ver-compra").then(m =>m.VerCompra)
-    }
+    },
+    {
+        path:"mi-perfil",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=> import("./mi-perfil/mi-perfil").then(m=>m.MiPerfil),
+    },
 ]

@@ -35,12 +35,6 @@ export const routes: Routes = [
         loadComponent: ()=>import ("./pages/compra/compra").then(m=>m.Compra),
         loadChildren:()=>import("./pages/compra/compra.routes").then(m=>m.routes)
     },
-    /*{
-        path:"perfil",
-        data:{rolPermitidos: [RolUsuarioEnum.CLIENTE]},
-        canActivate:[esRolUsuarioGuard],
-        loadComponent: ()=>import("./pages/cliente/perfil/perfil").then(m =>m.Perfil)
-    },*/
     {
         path: "**",
         redirectTo:"cliente/home"
