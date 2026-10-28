@@ -9,7 +9,7 @@
 }
 @else if(compra(); as compra){
     <!-- Todas las entradas de una compra son de la misma funcion -->
-    @let funcion = compra.registro_compra_butaca[0].funcion_butaca.funcion;
+    @let funcion = compra.entradas[0].funcion_butaca.funcion;
 
     <section class="compra">
 
@@ -34,7 +34,7 @@
 
         <div class="detalle">
             <h3 class="detalle-titulo">Entradas</h3>
-            @for(entrada of compra.registro_compra_butaca; track entrada.id_butaca){
+            @for(entrada of compra.entradas; track entrada.id_butaca){
                 @let butaca = entrada.funcion_butaca.butaca;
                 <div class="detalle-item">
                     <span class="detalle-nombre">
@@ -60,7 +60,10 @@
             <div class="detalle-total">Total: $ {{total}}</div>
         </div>
 
-        <a class="tito-btn-primario btn-inicio" routerLink="/cliente/home">Volver al inicio</a>
+        <div class="acciones">
+            <button type="button" class="tito-btn-primario" (click)="descargarPDF()">Descargar PDF</button>
+            <a class="tito-btn-secundario btn-inicio" routerLink="/cliente/home">Volver al inicio</a>
+        </div>
 
     </section>
 }

@@ -1,9 +1,127 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, inject, Injector, OnDestroy, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { Html5Qrcode } from 'html5-qrcode';
+import { CompraService } from '../../../services/compra.service';
+import { CompraVisualizacion } from '../../../models/compra.model';
+import { Cargando } from '../../../components/cargando/cargando';
+import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, DatePipe, HorarioPipe, IdiomaPipe],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home implements OnDestroy {
+
+  private readonly compraService = inject(CompraService);
+  private readonly fb = inject(FormBuilder);
+  private readonly injector = inject(Injector);
+
+  protected isModoQR = signal(false);
+  protected isBuscando = signal(false);
+  protected isValidando = signal(false);
+  protected isValidada = signal(false);
+  protected mensajeError = signal<string|null>(null);
+  protected compra = signal<CompraVisualizacion|null>(null);
+
+  protected formCodigo = this.fb.group({
+    codigo: ["", Validators.required]
+  });
+  protected controlesFormulario = this.formCodigo.controls;
+
+  private lector: Html5Qrcode|null = null;
+
+  protected async clickModoCodigo(){
+    await this.detenerLector();
+    this.isModoQR.set(false);
+  }
+
+  protected clickModoQR(){
+    this.limpiar();
+    this.isModoQR.set(true);
+    // El div del lector esta dentro de un @if: hay que esperar a que Angular lo dibuje para prender la camara
+    afterNextRender(() => this.iniciarLector(), {injector: this.injector});
+  }
+
+  private async iniciarLector(){
+
+    this.lector = new Html5Qrcode("lector-qr");
+    try{
+      await this.lector.start({facingMode: "environment"}, {fps: 10, qrbox: 220}, (codigo) => this.leerQR(codigo), undefined);
+    }
+    catch{
+      this.lector = null;
+      this.mensajeError.set("No se pudo acceder a la cámara");
+    }
+  }
+
+  // El QR tiene adentro el codigo de la compra
+  private async leerQR(codigo: string){
+
+    // El lector puede leer el mismo QR varias veces antes de frenarse, solo se usa la primera
+    if(!this.lector){
+      return;
+    }
+    await this.detenerLector();
+    this.isModoQR.set(false);
+    this.controlesFormulario.codigo.setValue(codigo);
+    await this.buscarCompra();
+  }
+
+  private async detenerLector(){
+
+    const lector = this.lector;
+    this.lector = null;
+    if(lector?.isScanning){
+      await lector.stop();
+    }
+  }
+
+  protected async buscarCompra(){
+
+    if(this.formCodigo.invalid){
+      this.formCodigo.markAllAsTouched();
+      return;
+    }
+
+    this.mensajeError.set(null);
+    this.compra.set(null);
+    this.isValidada.set(false);
+    this.isBuscando.set(true);
+
+    // Los codigos se generan en mayusculas
+    const codigo = this.controlesFormulario.codigo.value!.trim().toUpperCase();
+    const compra = await this.compraService.getCompraPorCodigo(codigo);
+    if(!compra){
+      this.mensajeError.set(`No existe una compra con el código ${codigo}`);
+    }
+    this.compra.set(compra);
+    this.isBuscando.set(false);
+  }
+
+  protected async validarCompra(){
+
+    this.isValidando.set(true);
+    await this.compraService.validarCompra(this.compra()!.id);
+    // Se limpian los datos y queda solo el mensaje de exito
+    this.limpiar();
+    this.isValidada.set(true);
+    this.isValidando.set(false);
+  }
+
+  protected limpiar(){
+    this.compra.set(null);
+    this.mensajeError.set(null);
+    this.isValidada.set(false);
+    this.formCodigo.reset();
+  }
+
+  async ngOnDestroy(){
+    await this.detenerLector();
+  }
+
+}

@@ -1,14 +1,14 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
-import { RegistroCompraCreacion } from '../models/registro-compra-butaca.model';
+import { EntradaCreacion } from '../models/entrada.model';
 @Service()
-export class RegistroCompraButacaService {
+export class EntradaService {
 
-    private readonly tableName = "registro_compra_butaca"
+    private readonly tableName = "entradas"
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
 
 
-    public async crearRegistros(entradas:RegistroCompraCreacion[], idCompra:string):Promise<void>{
+    public async crearEntradas(entradas:EntradaCreacion[], idCompra:string):Promise<void>{
 
         entradas.forEach(entrada=>entrada.id_compra = idCompra);
 

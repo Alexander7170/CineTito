@@ -28,7 +28,7 @@
                 <!-- Pasillos: filas comunes 4 + 20 + 4 (despues de la 4 y la 24). Fila J (discapacitados) 2 + 10 + 2: columnas 1-2 | 5-14 | 25-26 -->
                 @let col = fb.butaca.numero_columna;
                 @let esMia = fb.id_estadia_compra === idEstadia;
-                @let noDisponible = fb.registro_compra_butaca !== null || (fb.id_estadia_compra !== null && !esMia);
+                @let noDisponible = fb.entrada !== null || (fb.id_estadia_compra !== null && !esMia);
                 <button type="button" class="butaca" (click)="clickButaca(fb)"
                     [class.vip]="fb.butaca.tipo === 'VIP'"
                     [class.discapacitados]="fb.butaca.tipo === 'DISCAPACITADOS'"

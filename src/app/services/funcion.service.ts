@@ -154,8 +154,8 @@ export class FuncionService {
 
     public async esFuncionDisponible(idFuncion: string):Promise<boolean>{
         
-        const butacasDeEsaFuncion = await this.funcionButacaService.getButacasDeFuncion(idFuncion);
-        return  butacasDeEsaFuncion.some(butaca => butaca.registro_compra_butaca === null && butaca.id_estadia_compra === null);
+        const butacasDeEsaFuncion = await this.funcionButacaService.getButacasPorFuncion(idFuncion);
+        return  butacasDeEsaFuncion.some(butaca => butaca.entrada === null && butaca.id_estadia_compra === null);
     }
 
 }

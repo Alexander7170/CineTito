@@ -2,9 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { EstadiaCompraService } from '../../services/estadia-compra.service';
-import { eliminarIdEstadia, getIdEstadia, guardarIdEstadia } from '../../utils/storage-estadia';
+import { limpiarEstadia, getIdEstadia, guardarIdEstadia } from '../../utils/storage-estadia';
 import { ModalError } from '../../components/modal-error/modal-error';
-import { eliminarCarrito } from '../../utils/storage-carrito';
+import { limpiarCarrito } from '../../utils/storage-carrito';
 
 @Component({
   imports: [RouterOutlet],
@@ -88,11 +88,10 @@ export class Compra {
   // Solo se ejecuta cuando sale de la compra, al recargar la pagina no pasa por aca
   async ngOnDestroy(){
     this.detenerTemporizador();
-    eliminarCarrito();
+    limpiarCarrito();
     const idEstadia = getIdEstadia();
     if(idEstadia){
-      eliminarIdEstadia();
-      await this.estadiaCompraService.eliminar(idEstadia);
+      await this.estadiaCompraService.eliminarMiEstadia();
     }
   }
 }

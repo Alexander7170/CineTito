@@ -1,6 +1,10 @@
 import { Service, inject } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
 import { EstadiaCompraModel } from '../models/estadia-compra.model';
+import { getIdEstadia, limpiarEstadia } from '../utils/storage-estadia';
+import { EstadiaVencidaError } from '../erroresPropios/EstadiaVencida';
+import { IdNoExiste } from '../erroresPropios/IdNoExiste';
+
 
 @Service()
 export class EstadiaCompraService {
@@ -20,9 +24,9 @@ export class EstadiaCompraService {
         return data;
     }
 
-    public async getEstadiaPorId(idEstadia: string):Promise<EstadiaCompraModel|null>{
+    public async getEstadiaPorId(id: string):Promise<EstadiaCompraModel|null>{
 
-        const {data,error} = await this.table.select("*").eq("id",idEstadia).maybeSingle<EstadiaCompraModel>();
+        const {data,error} = await this.table.select("*").eq("id",id).maybeSingle<EstadiaCompraModel>();
 
         if(error){
             throw new Error(error.message);
@@ -32,16 +36,21 @@ export class EstadiaCompraService {
     }
 
     // Al eliminar la estadia, supabase pone en null id_estadia_compra de sus butacas (ON DELETE SET NULL)
-    public async eliminar(idEstadia: string):Promise<void>{
+    public async eliminarMiEstadia():Promise<void>{
 
-        const {error} = await this.table.delete().eq("id",idEstadia);
+        const id = getIdEstadia()
+        if(!id){
+            throw new IdNoExiste();
+        }
+        const {error} = await this.table.delete().eq("id",id);
 
         if(error){
             throw new Error(error.message);
         }
+        limpiarEstadia();
     }
 
-    public async eliminarVencidas():Promise<void>{
+    public async eliminarEstadiasVencidas():Promise<void>{
 
         // "now" lo interpreta postgres como la hora del servidor, no la de la PC del usuario
         const {error} = await this.table.delete().lt("vigencia", "now");

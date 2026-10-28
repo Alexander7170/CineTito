@@ -27,7 +27,6 @@ Flujo altenativo:
 Nota:
 - Falta validar la fecha nacimiento antes del dia actual
 - Falta agregar un boton que permita visualizar la constraseña
-- Falta mejorar el estilo visual
 
 ### *Iniciar sesion* Estado: COMPLETADO
 Como usuario registrado quiero poder iniciar sesion para entrar al sistema con 
@@ -51,13 +50,11 @@ Flujo principal:
 
 # Modulo peliculas
 
-### *Crear Peliculas* Estado: EN REVISION
+### *Crear Peliculas* Estado: COMPLETADO
 Como administrador quiero crear una pelicula para usarla en funciones.
 
 Flujo:
 -1. Administrador completa los campos: nombre, sinopsis, restriccion
-
-Nota: No se puede hacer el copy paste de una imagen, solo si esta descargada se puede.
 
 ### *Ver peliculas en cartelera* Estado: COMPLETADO
 Como cliente quiero ver todas las peliculas disponibles en cartelera
@@ -229,69 +226,57 @@ Regla: La compra es solo un "click" a un boton, no mas que eso.
 Los clientes pueden visualizar su compra, mostrando el codigo, con su representacion en QR y los datos de la entrada
 y de los productos del sector candy si es que pidio.
 
-### *Generar PDF de la compra* ESTADO: POR HACER
+### *Generar PDF de la compra* ESTADO: COMPLETADO
 El sistema genera el PDF de la entrada y los clientes pueden descargarla localmente.
 
-### *Validar compra* ESTADO: POR HACER
+### *Validar compra* ESTADO: COMPLETADO
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
 
-## Extras del flujo de compra
+### *Resticcion de edad* ESTADO: POR HACER
+Al mometo de ingresar a ver las butacas de una funcion, se restringuira a los que no cumplen la edad minima.
+Si lo cumplen, se mostrara, junto con la compra un aviso de la clasificacion de la pelicula
+Si son anonimos se dara el aviso como toast, diciendo la clasificacion de la peli si es +13 o +18
 
-### *Resticcion de edad*
-Al momento de pasar a la eleccion de butacas para la funcion, se verifica, si es que el cliente esta registrado, que cumpla con la edad requerida para la pelicula.
-Si no cumple la edad, no podra comprar la entradas.
-Si cumple la edad, al momento del abono de pelicula, se le informara la edad minima requerida para ver la pelicula.
-Si es un usuario anonimo, tambien se le avisara el limite de edad. 
+### *Abonar con puntos* ESTADO: POR HACER
+Los clientes pueden abonar un producto del candy o una entrada por puntos si es que les alcanza.
 
-### *Puntos*
-Los clientes registrados acumularan puntos canjeables por entradas y productos del candy bar.
-1 punto equivale a 1 peso abonado con tajeta o con credito pero solo se otorga los puntos cuando la compra fue validad por el empleado, sino se descarta los puntos.
-El dueño define un valor de puntos a cada producto de candy.
-El dueño define un valor de puntos, por formato, a entradas.
+### *enviar puntos a cliente* ESTADO: POR HACER
+Los empleados al momento de validar la entrada, se enviara los puntos ganados al cliente si esta registrado.
+1 punto equivale a 1 peso abonado con tajeta o con credito.
+Esto se hace para evitar puntos negativos por culpa de la cancelacion de la entrada 
 Los puntos no son transmisibles a otros usuarios.
-Los usuarios registrados pueden ver sus puntos acumulados y el historial de canjes de puntos
 
-### FUNCIONALIDAD *Asignacion automatica de cupones primera compra*
-Como usuario quiero usar mi cupon de primera compra en una compra para obtener descuentos.
-Como administrador quiero modificar el descuento del cupon de primera compra.
-Como sistema quiero darle un cupon de primera compra a los clientes que se hayan registrado para incentivarlos a loguearse.
+### *Ver mis puntos* ESTADO: POR HACER
+Los clientes pueden ver sus propios puntos
 
-Reglas de negocio de Alex:
-    1. No es acumulable con otro cupon
-    2. No es reembolsable el cupon, una vez consumido, deja de ser valido, aun si cancelo la compra
-    3. Aplica solo a tarjeta, no tiene logica que se aplique a credito o puntos.
-    4. Se aplican al final de la compra
+### *Historial de canjes de puntos* ESTADO: POR HACER
+Los clientes pueden ver su historial de canjes que hicieron con sus puntos.
+Detalla en que gastaron sus puntos.
 
-### FUNCIONALIDAD *Modificacion de descuento de cupon primera compra*
+### *Asignar cupones primera compra* ESTADO: POR HACER
+Los clientes reciben automaticamente un cupon de "Primera compra" solo al registrarse la primera vez.
+El cupon se efectua siempre en la primera compra, lo apliques o no. (¿Obligar al usuario a aplicarlo ?)
 
+### *Aplicar un cupon* ESTADO: POR HACER
+Los usuarios pueden aplicar cupones a una compra, la cual hara un respectivo descuento.
+No acumulables. Aplican al final de la compra. Solo tarjetas, no credito ni puntos
+No reembolsables
 
-### FUNCIONALIDAD *Aplicar cupon en una compra*
-Como cliente registrado quiero aplicar un cupon en el precio final de una compra para obtener descuentos.
+### *Modificar descuentos cupones* ESTADO: POR HACER
+Los administradores pueden modificar el nivel de descuento de los cupones
 
-Reglas de negocio de Alex:
-    1. Se aplica un solo cupon por compra
-    2. Una vez consumido el cupon en la compra, no es reembolsable y deja de ser valido.
-    3. Se aplican solo para la parte abonada en tarjeta.
-
-### FUNCIONALIDAD *Cupon*
-Como usuario mayor de 50 años, quiero usar mi cupon de descuento por ser mayor de edad para reducir el 
-precio de la compra.
-Como adminis
-
-Existen dos tipos de cupones, el que se aplica en la primera compra del cliente y a los clientes mayores de 50 años.
-Los cupones no son acumulables, es decir, se elige un solo cupon de los disponibles
-Los cupones no son reembolsables, es decir, se consume al aplicarlo, no vuelve al cancelar.
-Si la compra es 100% con puntos, el cupón no puede aplicarse. En compras mixtas, el cupón descuenta sobre la parte abonada con credito o tarjeta.
-El administrador puede modificar cupones.
+### *Generar cupones mayor edad* ESTADO: POR HACER
+Los administradores pueden generar nuevos cupones a todos las personas mayores de 50 años.
+Estos cupones son acumulativos, un cliente pueden tener varios cupones de mayor edad a la vez.
 
 
-### *Crear combos* ESTADO: POR HACER
+### *Crear combos* 
 El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
 Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
 Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
 Aparecen en pantalla principal
 
-### *Desactivar/Activar combos* ESTADO: POR HACER
+### *Desactivar/Activar combos* 
 
 Puede modificar el combo, desactivarlo o activarlo. Los cambios realizados en los combos, los clientes que esten efectuando el combo al momento del pago verificaran si el combo es valido o no.
  
@@ -305,25 +290,24 @@ La entrada en preventa puede usarse en combos disponibles.
 La preventa acepta cupones.
 La compra en preventa reserva puntos.
 
-
 ## Funcionalidades luego del proceso del flujo de compra de entradas
 
-### FUNCIONALIDAD *crear Reseñas*
+### *crear Reseñas*
 El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
 comentario corto.
 
 REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
 REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
 
-### FUNCIONALIDAD *ver reseñas de peliculas*
+### *ver reseñas de peliculas*
 El usuario puede ver reseñas ANTES de sacar la entradas
 
-### FUNCIONALIDAD *puntuacion promedio de peliculas*
+### *puntuacion promedio de peliculas*
 Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
 
 REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
 
-### FUNCIONALIDAD *Visualizar peliculas mas vistas*
+### *Visualizar peliculas mas vistas*
 Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
 
 REGLA DE NEGOCIOS DE ALEX:
@@ -364,7 +348,6 @@ El admin tien que saber el producto de candy con mas ventas, por semana y por me
 
 ### *Modificar pelicula*
 Se podria modificar los datos de una pelicula, su nombre, sinopsis, formatos disponible y demas
-
 
 Arreglos:
 

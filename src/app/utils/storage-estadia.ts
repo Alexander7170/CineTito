@@ -9,6 +9,6 @@ export function getIdEstadia():string|null{
     return sessionStorage.getItem(key);
 }
 
-export function eliminarIdEstadia(){
+export function limpiarEstadia(){
     sessionStorage.removeItem(key);
 }

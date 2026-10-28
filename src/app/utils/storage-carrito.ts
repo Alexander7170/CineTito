@@ -11,6 +11,6 @@ export function getCarrito():ProductoCarritoModel[]{
     return JSON.parse(sessionStorage.getItem(key) ?? "[]");
 }
 
-export function eliminarCarrito(){
+export function limpiarCarrito(){
     sessionStorage.removeItem(key);
 }

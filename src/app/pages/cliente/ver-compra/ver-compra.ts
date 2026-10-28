@@ -8,6 +8,7 @@ import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
 import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
 import { generarCodigoQR } from '../../../utils/manejadorQR';
+import { descargarPDFCompra } from '../../../utils/manejadorPDF';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink],
@@ -26,9 +27,13 @@ export class VerCompra {
   protected codigoQR = signal('');
 
   protected get total(): number {
-    const totalEntradas = this.compra()!.registro_compra_butaca.reduce((total, e) => total + e.monto_abonado, 0);
+    const totalEntradas = this.compra()!.entradas.reduce((total, e) => total + e.monto_abonado, 0);
     const totalCandy = this.compra()!.detalle_compras_candy.reduce((total, d) => total + d.precio_unitario * d.cantidad, 0);
     return totalEntradas + totalCandy;
+  }
+
+  protected async descargarPDF(){
+    await descargarPDFCompra(this.compra()!, this.total);
   }
 
   async ngOnInit(){

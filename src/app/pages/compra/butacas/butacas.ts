@@ -72,7 +72,7 @@ export class Butacas {
   protected async pagar(){
     this.isLoadingPago.set(true);
     try{
-      const idCompra = await this.compraService.confirmarCompra(this.idEstadia, []);
+      const idCompra = await this.compraService.confirmarCompra([]);
       this.router.navigateByUrl(`/cliente/compra/${idCompra}`);
     }
     catch(error){
@@ -85,7 +85,7 @@ export class Butacas {
   }
 
   private async actualizarButacas(): Promise<void>{
-    const butacas = await this.funcionButacaService.getButacasDeFuncion(this.funcion()!.id);
+    const butacas = await this.funcionButacaService.getButacasPorFuncion(this.funcion()!.id);
     // Ordenadas por fila y columna: el mapa arma cada fila en el orden en que vienen
     butacas.sort((a, b) => a.butaca.letra_fila.localeCompare(b.butaca.letra_fila) || a.butaca.numero_columna - b.butaca.numero_columna);
     this.butacas.set(butacas);

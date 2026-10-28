@@ -1,5 +1,6 @@
 import { ButacaModel } from "./butaca.model"
-import { RegistroCompraButacaModel } from "./registro-compra-butaca.model"
+import { EntradaModel } from "./entrada.model"
+import { FormatoModel } from "./formato.model"
 
 export interface FuncionButacaModel {
     id_butaca:string
@@ -7,8 +8,15 @@ export interface FuncionButacaModel {
     id_estadia_compra: null|string
 }
 
-// Si registro_compra_butaca no es null, la butaca ya esta comprada
+// Si entrada no es null, la butaca ya esta comprada
 export interface FuncionButacaVisualizacion extends Omit<FuncionButacaModel, "id_butaca">{
     butaca: ButacaModel
-    registro_compra_butaca: Pick<RegistroCompraButacaModel, "id_compra"> | null
+    entrada: Pick<EntradaModel, "id_compra"> | null
+}
+
+// El precio se trae a traves de funciones -> formatos
+export interface FuncionButacaConPrecio extends FuncionButacaModel {
+    funcion: {
+        formato: Pick<FormatoModel, "precio">
+    }
 }

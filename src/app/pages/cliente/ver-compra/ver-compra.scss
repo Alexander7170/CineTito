@@ -149,7 +149,22 @@
     border-top: 1px solid var(--color-azul);
 }
 
+// Botones uno al lado del otro, centrados. En celulares bajan uno debajo del otro
+.acciones{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+// El <button> trae borde "outset" de 2px por defecto
+.tito-btn-primario,
+.tito-btn-secundario{
+    border-style: solid;
+    border-width: 1px;
+    font-weight: 700;
+}
+
 .btn-inicio{
-    align-self: center;
     text-decoration: none;
 }

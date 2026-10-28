@@ -100,7 +100,7 @@ export class CompraCandy {
   protected async pagar(){
     this.isLoadingPago.set(true);
     try{
-      const idCompra = await this.compraService.confirmarCompra(this.idEstadia, this.carrito());
+      const idCompra = await this.compraService.confirmarCompra( this.carrito());
       this.router.navigateByUrl(`/cliente/compra/${idCompra}`);
     }
     catch(error){
@@ -120,7 +120,7 @@ export class CompraCandy {
     // Si recargo la pagina, recupera lo que ya tenia en el carrito
     this.carrito.set(getCarrito());
     await this.setearProductos();
-    const entradas = await this.compraService.armarEntradas(this.idEstadia);
+    const entradas = await this.compraService.getMisEntradas();
     this.totalEntradas.set(entradas.reduce((total, e) => total + e.monto_abonado, 0));
     this.canal = this.candyS.suscribirseACambios(()=>this.setearProductos());
     this.isLoadingPage.set(false);

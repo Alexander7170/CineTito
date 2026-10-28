@@ -1,6 +1,6 @@
 import { Service, inject } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
-import { FuncionButacaModel, FuncionButacaVisualizacion } from '../models/funcion-butaca.model';
+import { FuncionButacaConPrecio, FuncionButacaModel, FuncionButacaVisualizacion } from '../models/funcion-butaca.model';
 import { ButacaService } from './butaca.service';
 import { EstadiaCompraService } from './estadia-compra.service';
 import { EstadiaVencidaError } from '../erroresPropios/EstadiaVencida';
@@ -13,6 +13,7 @@ export class FuncionButacaService {
     private readonly butacaService = inject(ButacaService);
     private readonly estadiaCompraService = inject(EstadiaCompraService);
     private readonly supabaseService = inject(SupabaseService).Supabase
+
 
     public async crear(idFunciones: string[]):Promise<void>{
 
@@ -31,7 +32,6 @@ export class FuncionButacaService {
         if(error){
             throw new Error(error.message);
         }
-
     }
 
     // Solo la reserva si sigue libre, si otro la reservo antes no se pisa
@@ -58,35 +58,30 @@ export class FuncionButacaService {
         }
     }
 
-    public async getButacasDeFuncion(idFuncion:string):Promise<FuncionButacaVisualizacion[]>{
+    public async getButacasPorFuncion(idFuncion:string):Promise<FuncionButacaVisualizacion[]>{
 
         // Antes de traer las butacas se eliminan las estadias vencidas, asi se liberan sus butacas
-        await this.estadiaCompraService.eliminarVencidas();
+        await this.estadiaCompraService.eliminarEstadiasVencidas();
 
-        const {data,error} = await this.table.select("*, butaca:butacas(*), registro_compra_butaca(id_compra)").eq("id_funcion",idFuncion).
+        const {data,error} = await this.table.select("*, butaca:butacas(*), entrada:entradas(id_compra)").eq("id_funcion",idFuncion).
         overrideTypes<FuncionButacaVisualizacion[], {merge:false}>();
 
         if(error){
             throw new Error(error.message);
         }
-
         return data;
-
     }
 
     
-    public async getButacasDeEstadia(idEstadia: string):Promise<FuncionButacaVisualizacion[]>{
+    public async getButacasPorEstadia(idEstadia: string):Promise<FuncionButacaConPrecio[]>{
 
-
-        const {data,error} = await this.table.select("*, butaca:butacas(*), registro_compra_butaca(id_compra)").eq("id_estadia_compra",idEstadia).
-        overrideTypes<FuncionButacaVisualizacion[], {merge:false}>();
+        const {data,error} = await this.table.select("*, funcion:funciones(formato:formatos(precio))").eq("id_estadia_compra",idEstadia).
+        overrideTypes<FuncionButacaConPrecio[], {merge:false}>();
 
         if(error){
             throw new Error(error.message);
         }
-
         return data
-
     }
 
     
@@ -96,6 +91,7 @@ export class FuncionButacaService {
                     { event: 'UPDATE', schema: 'public', table: this.tableName },
                     () => callback()).subscribe();
     }
+    
 
     public desuscribirse(canal: RealtimeChannel){
         this.supabaseService.removeChannel(canal);

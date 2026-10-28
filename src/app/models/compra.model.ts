@@ -1,6 +1,6 @@
 import { EstadoCompraEnum } from "../enums/estado-compra.enum";
 import { ClienteModel } from "./usuarios/cliente.model";
-import { RegistroCompraButacaVisualizacion } from "./registro-compra-butaca.model";
+import { EntradaVisualizacion } from "./entrada.model";
 import { DetalleCompraCandyVisualizacion } from "./detalle-compra-candy.model";
 
 export interface CompraModel {
@@ -24,6 +24,6 @@ export interface CompraConCliente extends Omit<CompraModel, "id">{
 }
 
 export interface CompraVisualizacion extends CompraModel {
-    registro_compra_butaca: RegistroCompraButacaVisualizacion[]
+    entradas: EntradaVisualizacion[]
     detalle_compras_candy: DetalleCompraCandyVisualizacion[]
 }
