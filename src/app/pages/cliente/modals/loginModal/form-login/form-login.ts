@@ -52,6 +52,9 @@ export class FormLogin {
   protected async accederComoCliente() {
     this.setearAccesosRapidos("cliente@cinetito.com", "Cine123!");
   }
+  protected async accederComoClienteMenor13(){
+    this.setearAccesosRapidos("marcos@cine.com", "marcos@cine.com")
+  }
   private async setearAccesosRapidos(mail:string, constrasenia:string){
     this.formulario.controls.mail.setValue(mail);
     this.formulario.controls.contrasenia.setValue(constrasenia);

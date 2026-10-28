@@ -7,6 +7,7 @@ import { AuthService } from '../supabase/auth.service';
 import { UsuarioModel } from '../../models/usuarios/usuario.model';
 import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
 import { AuthModel } from '../../models/usuarios/auth.model';
+import { IdNoExiste } from '../../erroresPropios/IdNoExiste';
 @Service()
 export class ClienteService {
     
@@ -21,7 +22,7 @@ export class ClienteService {
         const authModel: AuthModel =
         {
             email:userCreacion.mail,
-            password: userCreacion.mail
+            password: userCreacion.contrasenia
         };
         const idUserAuth = await this.authS.registrar(authModel);
 
@@ -57,4 +58,19 @@ export class ClienteService {
         console.log(`Cliente insertado: ${data}`)
         this.authS.loguear(authModel);
     }
+
+    public async getClientePorID(id:string):Promise<ClienteModel>{
+
+        const {data, error} = await this.tabla.select("*").eq("id",id).single();
+
+        if(error){
+            throw new Error(error.message);
+        }
+        if(!data){
+            throw new IdNoExiste();
+        }
+        return data;
+
+    }
+
 }

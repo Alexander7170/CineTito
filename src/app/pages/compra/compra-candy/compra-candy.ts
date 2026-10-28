@@ -107,7 +107,7 @@ export class CompraCandy {
       if(error instanceof EstadiaVencidaError){
         this.modal.open(ModalError, {
           disableClose: true,
-          data: {titulo: "Tu estadía venció", mensaje: "Se terminó el tiempo para completar tu compra y se liberaron tus butacas."}
+          data: "Tu estadía venció. Se terminó el tiempo para completar tu compra y se liberaron tus butacas."
         }).afterClosed().subscribe(() => this.router.navigateByUrl('/cliente/home'));
         return;
       }

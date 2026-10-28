@@ -19,7 +19,7 @@ export class ManejadorDeErrores implements ErrorHandler{
 
         modal.open(ModalError, {
             disableClose: true,
-            data: {titulo: "Ocurrió un error inesperado", mensaje: "Te vamos a redirigir al inicio."}
+            data: "Ocurrió un error inesperado. Te vamos a redirigir al inicio."
         }).afterClosed().subscribe(() => {
             const authService = this.injector.get(AuthService);
             this.injector.get(NavegacionService).navegarAHome(authService.rolUser);

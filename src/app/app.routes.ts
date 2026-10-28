@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { esRolUsuarioGuard } from './guards/es-rol-usuario-guard';
 import { RolUsuarioEnum } from './enums/rol-usuario.enum';
+import { mayorEdadGuard } from './guards/mayor-edad-guard';
 export const routes: Routes = [
     {
         path:"administrador",
@@ -30,6 +31,7 @@ export const routes: Routes = [
     },
     {
         path:"compra/:id",
+        canActivate:[mayorEdadGuard],
         loadComponent: ()=>import ("./pages/compra/compra").then(m=>m.Compra),
         loadChildren:()=>import("./pages/compra/compra.routes").then(m=>m.routes)
     },
