@@ -1,16 +1,11 @@
-<nav class="container-navegacion">
-    <div class="card-btn-home">
-        <app-btn-nav-home></app-btn-nav-home>
-    </div>
-    <div class="card-links">
-        <a class="tito-btn-nav" routerLink="/cliente/cartelera" routerLinkActive="tito-activo">Cartelera</a>
-        <a class="tito-btn-nav" routerLink="/cliente/proximamente" routerLinkActive="tito-activo">Próximamente</a>
-        @if (authService.rolUser === RolUsuarioEnum.CLIENTE) {
-            <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
-        } @else {
-            <button class="tito-btn-nav" (click)="clickIniciarSesion()">Ingresar a la app</button>
-        }
-    </div>
-</nav>
+<app-navegacion>
+    <a class="tito-btn-nav" routerLink="/cliente/cartelera" routerLinkActive="tito-activo">Cartelera</a>
+    <a class="tito-btn-nav" routerLink="/cliente/proximamente" routerLinkActive="tito-activo">Próximamente</a>
+    @if (authService.rolUser === RolUsuarioEnum.CLIENTE) {
+        <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
+    } @else {
+        <button class="tito-btn-nav" (click)="clickIniciarSesion()">Ingresar a la app</button>
+    }
+</app-navegacion>
 
 <router-outlet></router-outlet>

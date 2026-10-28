@@ -1,13 +1,14 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
-import { BtnCerrarSesion, BtnNavHome } from '../../components/buttons';
+import { BtnCerrarSesion } from '../../components/buttons';
+import { Navegacion } from '../../components/navegacion/navegacion';
 @Component({
-  imports: [RouterOutlet, BtnNavHome, BtnCerrarSesion, RouterLink],
+  imports: [RouterOutlet, BtnCerrarSesion, Navegacion, RouterLink, RouterLinkActive],
   selector: 'app-administrador',
   styleUrl: './administrador.scss',
   templateUrl: './administrador.html',
 })
 export class Administrador {
-  
+
 }

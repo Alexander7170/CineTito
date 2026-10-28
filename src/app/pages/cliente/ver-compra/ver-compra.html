@@ -15,9 +15,10 @@
 
         <div class="compra-cabecera">
             <span class="compra-exito">¡Compra realizada!</span>
+            <img class="compra-qr" [src]="codigoQR()" [alt]="'Código QR de la compra ' + compra.codigo" />
             <span class="compra-codigo-titulo">Código de tu compra</span>
             <span class="compra-codigo">{{compra.codigo}}</span>
-            <span class="compra-ayuda">Presentá este código en la entrada y en el candy.</span>
+            <span class="compra-ayuda">Presentá el QR o el código en la entrada y en el candy.</span>
         </div>
 
         <div class="pelicula">

@@ -220,12 +220,12 @@ Los administradores gestionan todo lo relacionado con lo candy.
 
 ## Flujo de compra base
 
-### *Crear una compra* ESTADO: POR HACER
+### *Crear una compra* ESTADO: COMPLETADO
 Los clientes pueden crear una compra luego de que hayan eligido las butacas de una funcion.
 Opcionalmente pueden elegir productos del sector candy y luego generar la compra.
 Regla: La compra es solo un "click" a un boton, no mas que eso.
 
-### *Visualizar compra creada* Estado: POR HACER
+### *Visualizar compra creada* Estado: COMPLETADO
 Los clientes pueden visualizar su compra, mostrando el codigo, con su representacion en QR y los datos de la entrada
 y de los productos del sector candy si es que pidio.
 
@@ -234,7 +234,6 @@ El sistema genera el PDF de la entrada y los clientes pueden descargarla localme
 
 ### *Validar compra* ESTADO: POR HACER
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
-
 
 ## Extras del flujo de compra
 
@@ -296,8 +295,6 @@ Aparecen en pantalla principal
 
 Puede modificar el combo, desactivarlo o activarlo. Los cambios realizados en los combos, los clientes que esten efectuando el combo al momento del pago verificaran si el combo es valido o no.
  
-
-
 ### *Preventa*
 La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
 El admin configura preventa por pelicula y formato.

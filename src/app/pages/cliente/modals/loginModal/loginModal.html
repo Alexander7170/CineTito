@@ -1,8 +1,18 @@
 <div class="container-login">
+    <h2 class="titulo">{{ quiereRegistrarse() ? 'Crear cuenta' : 'Iniciar sesión' }}</h2>
+
+    <!-- La opcion elegida se marca con el boton primario -->
     <div class="fila-btns">
-        <button class="tito-btn-primario" (click)="quiereRegistrarse.set(false)"> Tengo cuenta</button>
-        <button class="tito-btn-primario" (click)="quiereRegistrarse.set(true)">No tengo cuenta</button>
+        <button type="button" (click)="quiereRegistrarse.set(false)"
+            [class.tito-btn-primario]="!quiereRegistrarse()" [class.tito-btn-secundario]="quiereRegistrarse()">
+            Tengo cuenta
+        </button>
+        <button type="button" (click)="quiereRegistrarse.set(true)"
+            [class.tito-btn-primario]="quiereRegistrarse()" [class.tito-btn-secundario]="!quiereRegistrarse()">
+            No tengo cuenta
+        </button>
     </div>
+
     @if(quiereRegistrarse()){
         <app-form-cliente></app-form-cliente>
     }

@@ -11,8 +11,9 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { LoginModal } from '../loginModal';
 import { UsuarioService } from '../../../../../services/usuarios/usuario.service';
 import { ColorOjosPipe, TipoSangrePipe } from '../../../../../pipes';
+import { Cargando } from '../../../../../components/cargando/cargando';
 @Component({
-  imports: [ColorOjosPipe, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule],
+  imports: [ColorOjosPipe, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, Cargando],
   selector: 'app-form-cliente',
   styleUrl: './form-cliente.scss',
   templateUrl: './form-cliente.html',
@@ -39,10 +40,15 @@ export class FormCliente {
     fechaNacimiento: ["", Validators.required],
     colorOjos: ["" as ColorOjosEnum, Validators.required],
     tipoSangre: ["" as TipoSangreEnum, Validators.required],
-    diasVacaciones: [1,[Validators.required, Validators.min(0), Validators.max(365)]],
+    diasVacaciones: [null as null|number,[Validators.required, Validators.min(0), Validators.max(365)]],
   })
 
   protected async crearCliente(): Promise<void>{
+    if(this.formCliente.invalid){
+      this.formCliente.markAllAsTouched();
+      return ;
+    }
+
     this.isLoading.set(true);
     const controles = this.formCliente.controls;
 

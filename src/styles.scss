@@ -320,6 +320,21 @@ mat-label {
   }
 }
 
+// Se aplica a TODOS los MatDialog: la caja del modal se ve como las tarjetas de la app (por defecto Material la pinta blanca).
+// mat.dialog-overrides -> tokens del dialog
+html {
+  @include mat.dialog-overrides((
+    container-color: var(--card-bg),          // fondo del modal
+    container-shape: 16px,                    // bordes redondeados
+    container-max-width: 820px,               // ancho maximo (Material usa 560px). Los modales chicos siguen midiendo lo que su contenido
+    supporting-text-color: var(--card-color), // color del texto
+  ));
+}
+// .mat-mdc-dialog-surface = la caja del modal. El borde no tiene token, se pone a mano
+.mat-mdc-dialog-surface {
+  border: 1px solid var(--color-azul);
+}
+
 .tito-card {
   background-color: var(--card-bg);
   color: var(--card-color);

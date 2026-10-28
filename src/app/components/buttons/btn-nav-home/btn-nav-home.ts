@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { NavegacionService } from '../../../services/navegacion.service';
-import { RolUsuarioEnum } from '../../../enums/rol-usuario.enum';
+import { AuthService } from '../../../services/supabase/auth.service';
 
 @Component({
   imports: [],
@@ -10,10 +10,11 @@ import { RolUsuarioEnum } from '../../../enums/rol-usuario.enum';
 })
 export class BtnNavHome {
   private navegacionService = inject(NavegacionService);
-  private rolUsuario: RolUsuarioEnum = RolUsuarioEnum.ANONIMO;
-  
+  private authService = inject(AuthService);
+
+  // Lleva al home del rol actual (admin, empleado o cliente)
   public irAHome(){
-    this.navegacionService.navegarAHome(this.rolUsuario);
+    this.navegacionService.navegarAHome(this.authService.rolUser);
   }
 
 }

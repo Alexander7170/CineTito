@@ -6,11 +6,7 @@
     height: 100dvh;
 }
 
-nav{
+// La barra no se achica: la pagina hija ocupa el resto del alto
+app-navegacion{
     flex-shrink: 0;
-    display: flex; flex-flow: row nowrap;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: var(--card-bg);
-    width: 100%;
 }

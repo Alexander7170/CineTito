@@ -13,6 +13,7 @@ export const routes: Routes = [
         path:"empleado",
         data:{rolesPermitidos: [RolUsuarioEnum.EMPLEADO]},
         canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=>import("./pages/empleado/empleado").then(m=>m.Empleado),
         children:[
             {
                 path:"home",

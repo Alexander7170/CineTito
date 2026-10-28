@@ -4,11 +4,12 @@ import {MatDialogModule, MatDialog} from "@angular/material/dialog"
 import { RouterOutlet } from '@angular/router';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from './../../services/supabase/auth.service';
-import { BtnCerrarSesion, BtnNavHome } from './../../components/buttons';
+import { BtnCerrarSesion } from './../../components/buttons';
+import { Navegacion } from '../../components/navegacion/navegacion';
 import { LoginModal } from './modals/loginModal/loginModal';
 import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
 @Component({
-  imports: [MatDialogModule, RouterOutlet, BtnCerrarSesion, BtnNavHome, RouterLink, RouterLinkActive],
+  imports: [MatDialogModule, RouterOutlet, BtnCerrarSesion, Navegacion, RouterLink, RouterLinkActive],
   selector: 'app-cliente',
   styleUrl: './cliente.scss',
   templateUrl: './cliente.html',

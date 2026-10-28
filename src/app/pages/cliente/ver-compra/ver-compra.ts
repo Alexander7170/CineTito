@@ -7,6 +7,7 @@ import { Cargando } from '../../../components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
 import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
+import { generarCodigoQR } from '../../../utils/manejadorQR';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink],
@@ -21,6 +22,8 @@ export class VerCompra {
   protected compra = signal<CompraVisualizacion|null>(null);
   protected isLoadingInit = signal(true);
   protected isIdNoExiste = signal(false);
+  // Imagen del QR (data URL) generada a partir del codigo de la compra
+  protected codigoQR = signal('');
 
   protected get total(): number {
     const totalEntradas = this.compra()!.registro_compra_butaca.reduce((total, e) => total + e.monto_abonado, 0);
@@ -39,7 +42,9 @@ export class VerCompra {
     }
 
     try{
-      this.compra.set(await this.compraService.getCompraPorId(id));
+      const compra = await this.compraService.getCompraPorId(id);
+      this.compra.set(compra);
+      this.codigoQR.set(await generarCodigoQR(compra.codigo));
     }
     catch(error){
       if(!(error instanceof IdNoExiste)){
