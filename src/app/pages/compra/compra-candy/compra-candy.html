@@ -4,57 +4,33 @@
 @else{
     <section class="compra-candy">
 
-        <div class="contenido">
-            <div class="productos">
-                @for(producto of productosDisponibles(); track producto.id){
-                    <article class="producto">
-                        <img class="producto-img" [src]="producto.url_img" [alt]="producto.nombre" />
-                        <span class="producto-categoria">{{ producto.categoria | categoriaProductoCandy }}</span>
-                        <h3 class="producto-nombre">{{ producto.nombre }}</h3>
-                        <p class="producto-descripcion">{{ producto.descripcion }}</p>
-                        <span class="producto-precio">$ {{ producto.precio }}</span>
-                        <button type="button" class="tito-btn-primario" (click)="clickAgregarAlCarrito(producto)">Agregar</button>
-                    </article>
-                } @empty {
-                    <p class="aviso">No hay productos disponibles.</p>
-                }
-            </div>
-
-            <aside class="carrito">
-                <h2 class="carrito-titulo">Tu compra</h2>
-                <div class="carrito-item">
-                    <span class="carrito-nombre">Entradas</span>
-                    <span class="carrito-subtotal">$ {{ totalEntradas() }}</span>
-                </div>
-                @for(item of carrito(); track item.idProducto){
-                    @let producto = getProducto(item.idProducto)!;
-                    <div class="carrito-item">
-                        <span class="carrito-nombre">{{ producto.nombre }}</span>
-                        <div class="carrito-cantidad">
-                            <button type="button" class="tito-btn-secundario btn-cantidad" (click)="clickRestarDeCarrito(producto)">
-                                <mat-icon>remove</mat-icon>
-                            </button>
-                            <span>{{ item.cantidad }}</span>
-                            <button type="button" class="tito-btn-secundario btn-cantidad" (click)="clickAgregarAlCarrito(producto)">
-                                <mat-icon>add</mat-icon>
-                            </button>
-                        </div>
-                        <span class="carrito-subtotal">$ {{ producto.precio * item.cantidad }}</span>
-                    </div>
-                } @empty {
-                    <p class="carrito-vacio">Todavía no agregaste productos.</p>
-                }
-                <div class="carrito-total">Total: $ {{ total }}</div>
-            </aside>
-        </div>
-
-        <div class="acciones">
+        <div class="encabezado">
             <button type="button" class="tito-btn-secundario btn-volver" (click)="volver()">
                 <mat-icon>arrow_back</mat-icon>
+                Volver a butacas
             </button>
-            <button type="button" class="tito-btn-primario" (click)="pagar()" [disabled]="totalEntradas() === 0 || isLoadingPago()">
-                Pagar $ {{ total }}
-            </button>
+            <h2 class="titulo">Productos candy</h2>
+        </div>
+
+        <div class="productos">
+            @for(producto of compraEnCurso.productos(); track producto.id){
+                <article class="producto">
+                    <img class="producto-img" [src]="producto.url_img" [alt]="producto.nombre" appImagenRespaldo />
+                    <span class="producto-categoria">{{ producto.categoria | categoriaProductoCandy }}</span>
+                    <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+                    <p class="producto-descripcion">{{ producto.descripcion }}</p>
+                    <div class="producto-valores">
+                        <span class="producto-precio">$ {{ producto.precio }}</span>
+                        <span class="producto-puntos">{{ producto.puntos }} pts</span>
+                    </div>
+                    <div class="producto-acciones">
+                        <button type="button" class="tito-btn-primario" (click)="compraEnCurso.sumarProducto(producto)">Comprar</button>
+                        <button type="button" class="tito-btn-secundario" (click)="compraEnCurso.canjearProducto(producto)">Canjear</button>
+                    </div>
+                </article>
+            } @empty {
+                <p class="aviso">No hay productos disponibles.</p>
+            }
         </div>
 
     </section>

@@ -1,23 +1,21 @@
-.aviso{
-    margin: 60px auto;
-    text-align: center;
-    font-size: 18px;
-    color: var(--color-gris);
-}
-
 .sala{
+    // El mapa tiene que entrar siempre a lo ancho: el tamaño de la butaca sale del ancho de la sala (100cqw).
+    // Una fila = 28 butacas + 202px fijos (2 letras, gaps y 2 pasillos). Nunca pasa de 32px
+    container-type: inline-size;
+    --butaca: min(32px, calc((100cqw - 202px) / 28));
     display: flex;
     flex-flow: column nowrap;
     gap: 24px;
-    // Si la sala no entra en el ancho, scroll horizontal
-    overflow-x: auto;
-    width: 95%;
-    max-width: 1200px;
-    margin: 30px auto;
     padding: 24px;
     background-color: var(--card-bg);
     border: 1px solid var(--color-azul);
     border-radius: 16px;
+}
+
+.titulo{
+    font-size: 22px;
+    text-align: center;
+    color: var(--color-crema);
 }
 
 .pantalla{
@@ -40,8 +38,8 @@
     align-items: center;
     // 3px arriba y abajo de cada salto: 6px entre filas
     gap: 3px 4px;
-    // 2 letras (20) + 28 butacas con su gap (32 + 4) + 1 gap mas + 2 pasillos (22) + 2 de margen = 1098px
-    width: 2 * 20px + 28 * (32px + 4px) + 4px + 2 * 22px + 2px;
+    // 2 letras (20) + 28 butacas con su gap (4) + 1 gap mas + 2 pasillos (22) + 2 de margen
+    width: calc(28 * var(--butaca) + 202px);
     margin: 0 auto;
 }
 
@@ -60,7 +58,7 @@
 }
 
 .columna-numero{
-    width: 32px;
+    width: var(--butaca);
     text-align: center;
     font-size: 12px;
     font-weight: 700;
@@ -71,8 +69,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: var(--butaca);
+    height: var(--butaca);
     padding: 0;
     font-size: 12px;
     font-weight: 700;
@@ -87,9 +85,9 @@
     }
 
     mat-icon{
-        width: 22px;
-        height: 22px;
-        font-size: 22px;
+        width: calc(var(--butaca) * 0.7);
+        height: calc(var(--butaca) * 0.7);
+        font-size: calc(var(--butaca) * 0.7);
         opacity: 0.6;
     }
 }
@@ -104,9 +102,9 @@
     color: var(--color-amarillo-oscuro);
 }
 
-// Ocupan el lugar de 2 butacas (32 + 4 + 32), asi las filas J y K miden lo mismo que las demas
+// Ocupan el lugar de 2 butacas (butaca + gap + butaca), asi las filas J y K miden lo mismo que las demas
 .discapacitados{
-    width: 68px;
+    width: calc(2 * var(--butaca) + 4px);
     background-color: var(--color-rojo);
     color: var(--color-rojo-oscuro);
 }
@@ -122,88 +120,6 @@
     color: var(--color-azul-marino);
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-.resumen{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 10px;
-    padding: 16px;
-    color: var(--color-crema);
-    background-color: var(--color-azul-marino);
-    border: 1px solid var(--color-celeste);
-    border-radius: 12px;
-}
-
-.resumen-titulo{
-    margin: 0;
-    font-size: 18px;
-}
-
-.resumen-item{
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-between;
-    font-size: 14px;
-}
-
-.resumen-butaca{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.etiqueta-vip{
-    padding: 1px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--color-amarillo-oscuro);
-    background-color: var(--color-amarillo);
-    border-radius: 4px;
-}
-
-.resumen-vacio{
-    margin: 0;
-    font-size: 14px;
-    color: var(--color-gris);
-}
-
-.resumen-total{
-    padding-top: 10px;
-    text-align: right;
-    font-weight: 700;
-    color: var(--color-celeste);
-    border-top: 1px solid var(--color-azul);
-}
-
-.acciones{
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-
-    button:disabled{
-        opacity: 0.5;
-    }
-}
-
-.acciones-derecha{
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-}
-
-.aviso-carrito{
-    font-size: 13px;
-    color: var(--color-gris);
-}
-
-.btn-volver{
-    display: flex;
-    align-items: center;
 }
 
 .referencias{

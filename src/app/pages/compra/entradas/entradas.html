@@ -1,0 +1,18 @@
+@let formato = compraEnCurso.formato()!;
+
+<section class="entradas">
+    <h2 class="titulo">Tipos de entradas</h2>
+
+    <div class="tipos">
+        <article class="tipo">
+            <span class="tipo-nombre">Entrada {{ formato.tipo }}</span>
+            <span class="tipo-valor">$ {{ formato.precio }}</span>
+            <button type="button" class="tito-btn-primario" (click)="compraEnCurso.sumarEntrada()">Comprar</button>
+        </article>
+        <article class="tipo">
+            <span class="tipo-nombre">Entrada {{ formato.tipo }}</span>
+            <span class="tipo-valor">{{ formato.puntos }} pts</span>
+            <button type="button" class="tito-btn-secundario" (click)="compraEnCurso.canjearEntrada()">Canjear</button>
+        </article>
+    </div>
+</section>

@@ -1,57 +1,113 @@
-.pasos{
+// La compra ocupa justo el alto de la pantalla: la barra y el resumen quedan siempre a la vista
+// y el que scrollea es el contenido de cada paso
+:host{
+    display: flex;
+    flex-flow: column nowrap;
+    height: 100dvh;
+}
+
+// Los dos costados miden lo mismo (flex 1) para que el centro quede centrado de verdad
+.barra-compra{
+    flex: 0 0 auto;
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     width: 95%;
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 24px auto 0;
+    padding: 12px 16px;
+    background-color: var(--nav-bg);
+    border: 1px solid var(--nav-borde);
+    border-radius: 12px;
 }
 
-.paso{
-    padding: 8px 14px;
-    background-color: var(--color-azul-marino);
-    color: var(--color-gris);
-    border: 1px solid var(--color-azul);
-    border-radius: 10px;
-    font-size: 14px;
+.barra-lado{
+    flex: 1 1 0;
+    display: flex;
+}
+
+.barra-derecha{
+    justify-content: flex-end;
+}
+
+.barra-centro{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.titulo{
+    font-size: 24px;
+    color: var(--color-crema);
+}
+
+// El <button> trae borde "outset" por defecto. El icono se achica al tamaño del texto para que queden alineados
+.btn-salir{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-style: solid;
+    border-width: 1px;
     font-weight: 700;
     white-space: nowrap;
-}
 
-.paso-activo{
-    background-color: var(--color-celeste);
-    border-color: var(--color-celeste);
-    color: var(--color-azul-marino);
-}
-
-.paso-hecho{
-    border-color: var(--color-celeste);
-    color: var(--color-celeste);
-}
-
-.paso-linea{
-    flex: 1 1 0;
-    border-top: 1px solid var(--color-azul);
+    mat-icon{
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
 }
 
 .temporizador{
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    width: fit-content;
-    margin: 16px auto 0;
-    padding: 8px 20px;
-    font-size: 16px;
+    padding: 6px 16px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--color-crema);
     background-color: var(--card-bg);
     border: 1px solid var(--color-celeste);
-    border-radius: 12px;
+    border-radius: 10px;
 
-    // Ultimo minuto: se resalta
     &.poco-tiempo{
         border-color: var(--color-amarillo);
         color: var(--color-amarillo);
     }
+}
+
+.puntos{
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--color-crema);
+    border: 1px solid var(--color-celeste);
+    border-radius: 10px;
+    white-space: nowrap;
+
+    strong{
+        color: var(--color-celeste);
+    }
+}
+
+// min-height 0: sin esto el contenido estira la pantalla en vez de scrollear adentro
+.contenido{
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 24px;
+    width: 95%;
+    max-width: 1500px;
+    margin: 24px auto;
+}
+
+// min-width 0: deja que el mapa de butacas se achique y haga scroll en vez de empujar al resumen
+.paso{
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-y: auto;
+}
+
+.resumen{
+    flex: 0 0 380px;
+    display: flex;
 }

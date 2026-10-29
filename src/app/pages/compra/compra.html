@@ -1,11 +1,33 @@
-<nav class="pasos">
-    <span class="paso" [class.paso-activo]="pasoActual() === 1" [class.paso-hecho]="pasoActual() > 1">1. Elección de butacas</span>
-    <span class="paso-linea"></span>
-    <span class="paso" [class.paso-activo]="pasoActual() === 2">2. Sector candy (opcional)</span>
-</nav>
-@if(hayEstadia()){
-    <div class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
-        Tiempo restante: {{tiempoRestante}}
+<header class="barra-compra">
+    <div class="barra-lado">
+        <button type="button" class="tito-btn-secundario btn-salir" (click)="clickSalir()">
+            <mat-icon>logout</mat-icon>
+            Salir
+        </button>
     </div>
-    <router-outlet (activate)="actualizarPaso()"></router-outlet>
+    <div class="barra-centro">
+        <h1 class="titulo">Compra de entradas</h1>
+        @if(hayEstadia()){
+            <span class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
+                Tiempo restante: {{ tiempoRestante }}
+            </span>
+        }
+    </div>
+    <div class="barra-lado barra-derecha">
+        @if(hayEstadia()){
+            <span class="puntos">Puntos disponibles: <strong>{{ compraEnCurso.puntosRestantes }}</strong></span>
+        }
+    </div>
+</header>
+
+@if(hayEstadia()){
+    <div class="contenido">
+        <main class="paso">
+            <router-outlet (activate)="actualizarPaso()"></router-outlet>
+        </main>
+        <app-resumen-compra class="resumen" [paso]="pasoActual()" [isLoadingPago]="isLoadingPago()" (avanzar)="avanzar()"></app-resumen-compra>
+    </div>
+}
+@else{
+    <app-cargando mensaje="Preparando tu compra..."></app-cargando>
 }

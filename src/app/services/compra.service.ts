@@ -15,6 +15,10 @@ import { IdNoExiste } from '../erroresPropios/IdNoExiste';
 import { limpiarCarrito } from '../utils/storage-carrito';
 import { getIdEstadia } from '../utils/storage-estadia';
 import { EstadoCompraEnum } from '../enums/estado-compra.enum';
+import { FuncionButacaConPrecio } from '../models/funcion-butaca.model';
+import { canjeCandyCreacion } from '../models/canje-candy.model';
+import { CanjeCandyService } from './canje-candy.service';
+import { ClienteService } from './usuarios/cliente.service';
 
 @Service()
 export class CompraService {
@@ -27,9 +31,11 @@ export class CompraService {
     private readonly estadiaCompraService = inject(EstadiaCompraService);
     private readonly funcionButacaService = inject(FuncionButacaService);
     private readonly productoCandyService = inject(ProductoCandyService);
+    private readonly canjeCandyService = inject(CanjeCandyService);
+    private readonly clienteService = inject(ClienteService);
 
     // Devuelve el id de la compra creada
-    private async crear(entradas: EntradaCreacion[],productos: DetalleCompraCandyCreacion[]):Promise<string>{
+    private async crear(entradas: EntradaCreacion[],productos: DetalleCompraCandyCreacion[], canjes: canjeCandyCreacion[]):Promise<string>{
 
         if(entradas.length === 0){
             throw new Error("No se puede crear una compra sin entradas");
@@ -50,28 +56,42 @@ export class CompraService {
         if(productos.length > 0){
             await this.detalleCompraCandyService.crear(productos,data.id);
         }
+        if(canjes.length > 0){
+            await this.canjeCandyService.crear(canjes,data.id);
+        }
 
         return data.id;
     }
 
-    public async getMisEntradas():Promise<EntradaCreacion[]>{
-        
+    // Las butacas reservadas en la estadia, con su tipo, precio y puntos
+    public async getMisButacas():Promise<FuncionButacaConPrecio[]>{
+
         const idEstadia = getIdEstadia();
         if(!idEstadia){
             throw new EstadiaVencidaError();
         }
-        const butacas = await this.funcionButacaService.getButacasPorEstadia(idEstadia);
+        return await this.funcionButacaService.getButacasPorEstadia(idEstadia);
+    }
 
-        return butacas.map(b => ({
-            id_butaca: b.id_butaca,
-            id_funcion: b.id_funcion,
-            monto_abonado: b.funcion.formato.precio,
-            puntos_abonados: 0
-        }));
+    // Las primeras cantidadCanje butacas se pagan con los puntos del formato, el resto con plata.
+    // A las VIP canjeadas igual se les cobra el recargo (por ahora 0)
+    public async getMisEntradas(cantidadCanje: number):Promise<EntradaCreacion[]>{
+
+        const butacas = await this.getMisButacas();
+
+        return butacas.map((b, i) => {
+            const esCanje = i < cantidadCanje;
+            return {
+                id_butaca: b.id_butaca,
+                id_funcion: b.id_funcion,
+                monto_abonado: esCanje ? 0 : b.funcion.formato.precio,
+                puntos_abonados: esCanje ? b.funcion.formato.puntos : 0
+            };
+        });
     }
 
     // Arma la compra con lo reservado en la estadia y lo que hay en el carrito, y la crea. Devuelve el id de la compra
-    public async confirmarCompra(carrito: ProductoCarritoModel[]):Promise<string>{
+    public async confirmarCompra(carrito: ProductoCarritoModel[], cantidadEntradasCanje: number):Promise<string>{
         
         const idEstadia = getIdEstadia();
         if(!idEstadia){
@@ -83,24 +103,40 @@ export class CompraService {
             throw new EstadiaVencidaError();
         }
 
-        const entradas = await this.getMisEntradas();
+        const entradas = await this.getMisEntradas(cantidadEntradasCanje);
 
-        // Los precios salen de la base, no del carrito
+        // Los precios y los puntos salen de la base, no del carrito
+        // Lo pagado con plata va a detalle_compras_candy y lo canjeado a canjes_candy
         const productosDisponibles = await this.productoCandyService.getAllDisponibles();
-        const productos: DetalleCompraCandyCreacion[] = carrito.map(item => {
+        const productos: DetalleCompraCandyCreacion[] = [];
+        const canjes: canjeCandyCreacion[] = [];
+        for(const item of carrito){
             const producto = productosDisponibles.find(p => p.id === item.idProducto);
             if(!producto){
                 throw new Error("Un producto del carrito ya no esta disponible");
             }
-            return {
-                id_producto_candy: producto.id,
-                cantidad: item.cantidad,
-                precio_unitario: producto.precio,
-                puntos_abonados: 0
-            };
-        });
+            if(item.cantidad - item.cantidadCanje > 0){
+                productos.push({id_producto_candy: producto.id, cantidad: item.cantidad - item.cantidadCanje, precio_unitario: producto.precio});
+            }
+            if(item.cantidadCanje > 0){
+                canjes.push({id_producto: producto.id, cantidad: item.cantidadCanje, valor_punto_unitario: producto.puntos});
+            }
+        }
 
-        const idCompra = await this.crear(entradas, productos);
+        // Se vuelve a verificar con los puntos de la base que le alcancen
+        const puntosUsados = entradas.reduce((total, e) => total + e.puntos_abonados, 0)
+            + canjes.reduce((total, c) => total + c.valor_punto_unitario * c.cantidad, 0);
+        const idCliente = await this.authService.getIdUsuarioActual();
+        if(puntosUsados > 0){
+            if(!idCliente || (await this.clienteService.getClientePorID(idCliente)).puntos < puntosUsados){
+                throw new Error("No tiene puntos suficientes para los canjes");
+            }
+        }
+
+        const idCompra = await this.crear(entradas, productos, canjes);
+        if(puntosUsados > 0){
+            await this.clienteService.otorgarPuntos(idCliente!, -puntosUsados);
+        }
         limpiarCarrito();
         await this.estadiaCompraService.eliminarMiEstadia();
 

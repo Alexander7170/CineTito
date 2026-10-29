@@ -14,9 +14,10 @@ export interface FuncionButacaVisualizacion extends Omit<FuncionButacaModel, "id
     entrada: Pick<EntradaModel, "id_compra"> | null
 }
 
-// El precio se trae a traves de funciones -> formatos
+// El precio y los puntos se traen a traves de funciones -> formatos
 export interface FuncionButacaConPrecio extends FuncionButacaModel {
+    butaca: ButacaModel
     funcion: {
-        formato: Pick<FormatoModel, "precio">
+        formato: Pick<FormatoModel, "precio"|"puntos">
     }
 }

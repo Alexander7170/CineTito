@@ -2,12 +2,21 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { EstadiaCompraService } from '../../services/estadia-compra.service';
-import { limpiarEstadia, getIdEstadia, guardarIdEstadia } from '../../utils/storage-estadia';
+import { getIdEstadia, guardarIdEstadia } from '../../utils/storage-estadia';
 import { ModalError } from '../../components/modal-error/modal-error';
 import { limpiarCarrito } from '../../utils/storage-carrito';
+import { limpiarEntradas } from '../../utils/storage-entradas';
+import { MatIconModule } from '@angular/material/icon';
+import { ModalConfirmacion } from '../../components/modal-confirmacion/modal-confirmacion';
+import { Cargando } from '../../components/cargando/cargando';
+import { CompraEnCursoService } from '../../services/compra-en-curso.service';
+import { CompraService } from '../../services/compra.service';
+import { EstadiaVencidaError } from '../../erroresPropios/EstadiaVencida';
+import { ResumenCompra } from './components/resumen-compra/resumen-compra';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MatIconModule, Cargando, ResumenCompra],
+  providers: [CompraEnCursoService],
   selector: 'app-compra',
   styleUrl: './compra.scss',
   templateUrl: './compra.html',
@@ -17,10 +26,13 @@ export class Compra {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private estadiaCompraService = inject(EstadiaCompraService);
+  private compraService = inject(CompraService);
+  protected compraEnCurso = inject(CompraEnCursoService);
   private modal = inject(MatDialog);
   protected pasoActual = signal(1);
-  // Los pasos se muestran recien cuando la estadia esta guardada
+  // Los pasos se muestran recien cuando la estadia y los datos de la compra estan cargados
   protected hayEstadia = signal(false);
+  protected isLoadingPago = signal(false);
   protected segundosRestantes = signal(0);
   private intervalo: ReturnType<typeof setInterval> | null = null;
   private vigencia = 0;
@@ -35,6 +47,33 @@ export class Compra {
   // Cada ruta hija dice en su data que paso es (ver compra.routes.ts)
   protected actualizarPaso(){
     this.pasoActual.set(this.route.firstChild?.snapshot.data['paso']);
+  }
+
+  protected avanzar(){
+    if(this.pasoActual() === 1){
+      this.router.navigate(['butacas'], {relativeTo: this.route});
+    }
+    else if(this.pasoActual() === 2){
+      this.router.navigate(['candy'], {relativeTo: this.route});
+    }
+    else{
+      this.pagar();
+    }
+  }
+
+  private async pagar(){
+    this.isLoadingPago.set(true);
+    try{
+      const idCompra = await this.compraService.confirmarCompra(this.compraEnCurso.carrito(), this.compraEnCurso.entradasCanje());
+      this.router.navigateByUrl(`/cliente/compra/${idCompra}`);
+    }
+    catch(error){
+      if(error instanceof EstadiaVencidaError){
+        this.avisarEstadiaVencida();
+        return;
+      }
+      throw error;
+    }
   }
 
   private iniciarTemporizador(){
@@ -60,7 +99,19 @@ export class Compra {
     this.router.navigateByUrl('/cliente/home');
   }
 
+  // Salir pierde las butacas y el carrito: se confirma antes
+  protected clickSalir(){
+    this.modal.open(ModalConfirmacion, {
+      data: "¿Querés salir de la compra? Se van a liberar tus butacas y se va a vaciar el carrito."
+    }).afterClosed().subscribe(confirmo => {
+      if(confirmo === true){
+        this.salir();
+      }
+    });
+  }
+
   private avisarEstadiaVencida(){
+    this.detenerTemporizador();
     this.modal.open(ModalError, {
       disableClose: true,
       data: "Tu estadía venció. Se terminó el tiempo para completar tu compra y se liberaron tus butacas."
@@ -78,6 +129,7 @@ export class Compra {
       return;
     }
     guardarIdEstadia(estadia.id);
+    await this.compraEnCurso.inicializar(this.route.snapshot.paramMap.get('id')!);
     // El temporizador muestra el tiempo que le queda en verdad, no siempre 5 minutos
     this.vigencia = new Date(estadia.vigencia).getTime();
     this.segundosRestantes.set(Math.floor((this.vigencia - Date.now()) / 1000));
@@ -89,6 +141,7 @@ export class Compra {
   async ngOnDestroy(){
     this.detenerTemporizador();
     limpiarCarrito();
+    limpiarEntradas();
     const idEstadia = getIdEstadia();
     if(idEstadia){
       await this.estadiaCompraService.eliminarMiEstadia();
