@@ -35,9 +35,17 @@
     <span class="accesos-titulo">Accesos rápidos</span>
     <div class="botones">
         <button type="button" class="tito-btn-secundario" (click)="accederComoAdmin()">Administrador</button>
-        <button type="button" class="tito-btn-secundario" (click)="accederComoCliente()">Cliente</button>
-        <button type="button" class="tito-btn-secundario" (click)="accederComoClienteMenor13()">Cliente menor de 13 años</button>
         <button type="button" class="tito-btn-secundario" (click)="accederComoEmpleado()">Empleado</button>
+    </div>
 
+    <span class="accesos-titulo">Clientes por edad</span>
+    <div class="botones">
+        <button type="button" class="tito-btn-secundario" (click)="accederComoClienteMenor13()">11 años</button>
+        <button type="button" class="tito-btn-secundario" (click)="accederComoCliente17()">17 años</button>
+        <button type="button" class="tito-btn-secundario" (click)="accederComoCliente18()">18 años</button>
+        <button type="button" class="tito-btn-secundario" (click)="accederComoCliente19()">19 años</button>
+        <button type="button" class="tito-btn-secundario" (click)="accederComoCliente20()">20 años</button>
+        <button type="button" class="tito-btn-secundario" (click)="accederComoCliente21()">21 años</button>
+        <button type="button" class="tito-btn-secundario" (click)="accederComoClienteMayorDe50()">56 años</button>
     </div>
 </section>

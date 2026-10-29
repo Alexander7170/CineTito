@@ -28,4 +28,22 @@ export const RUTAS_CLIENTES: Routes = [
         canActivate: [esRolUsuarioGuard],
         loadComponent: ()=> import("./mi-perfil/mi-perfil").then(m=>m.MiPerfil),
     },
+    {
+        path:"historial-canjes",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=> import("./historial-canjes/historial-canjes").then(m=>m.HistorialCanjes),
+    },
+    {
+        path:"mis-compras",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=> import("./mis-compras/mis-compras").then(m=>m.MisCompras),
+    },
+    {
+        path:"mis-peliculas",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=> import("./mis-peliculas/mis-peliculas").then(m=>m.MisPeliculas),
+    },
 ]

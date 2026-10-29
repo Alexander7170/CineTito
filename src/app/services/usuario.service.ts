@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
-import { UsuarioModel } from "./../../models/usuarios/usuario.model";
-import { SupabaseService } from './../supabase/supabase.service';
-import { AuthService } from '../supabase/auth.service';
-import { AuthModel } from '../../models/usuarios/auth.model';
+import { UsuarioModel } from "../models/usuarios/usuario.model";
+import { SupabaseService } from './supabase/supabase.service';
+import { AuthService } from './supabase/auth.service';
+import { AuthModel } from '../models/usuarios/auth.model';
 
 @Service()
 export class UsuarioService {

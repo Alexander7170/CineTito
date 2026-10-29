@@ -2,6 +2,7 @@ import { jsPDF } from 'jspdf';
 import { CompraVisualizacion } from '../models/compra.model';
 import { generarCodigoQR } from './manejadorQR';
 import { HorarioPipe, IdiomaPipe } from '../pipes';
+import { calcularPuntosCompra } from './calcularPuntosCompra';
 
 // Arma el PDF de la compra (QR, codigo y datos) y lo descarga en la PC del usuario
 // Las medidas estan en milimetros, la hoja es A4 (210 x 297)
@@ -59,10 +60,10 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
         const butaca = entrada.funcion_butaca.butaca;
         bajar(7);
         pdf.text(`Butaca ${butaca.letra_fila}${butaca.numero_columna}${butaca.tipo === "VIP" ? " (VIP)" : ""}`, 20, y);
-        pdf.text(`$ ${entrada.monto_abonado}`, 190, y, { align: "right" });
+        pdf.text(entrada.puntos_abonados > 0 ? `${entrada.puntos_abonados} pts` : `$ ${entrada.monto_abonado}`, 190, y, { align: "right" });
     }
 
-    if(compra.detalle_compras_candy.length > 0){
+    if(compra.detalle_compras_candy.length > 0 || compra.canjes_candy.length > 0){
         bajar(12);
         pdf.setFontSize(14);
         pdf.text("Candy", 20, y);
@@ -72,6 +73,11 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
             pdf.text(`${detalle.producto.nombre} x${detalle.cantidad}`, 20, y);
             pdf.text(`$ ${detalle.precio_unitario * detalle.cantidad}`, 190, y, { align: "right" });
         }
+        for(const canje of compra.canjes_candy){
+            bajar(7);
+            pdf.text(`${canje.producto.nombre} x${canje.cantidad}`, 20, y);
+            pdf.text(`${canje.valor_punto_unitario * canje.cantidad} pts`, 190, y, { align: "right" });
+        }
     }
 
     bajar(5);
@@ -79,6 +85,11 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
     bajar(8);
     pdf.setFontSize(14);
     pdf.text(`Total: $ ${total}`, 190, y, { align: "right" });
+    const totalPuntos = calcularPuntosCompra(compra);
+    if(totalPuntos > 0){
+        bajar(8);
+        pdf.text(`Total puntos: ${totalPuntos} pts`, 190, y, { align: "right" });
+    }
 
     pdf.save(`compra-${compra.codigo}.pdf`);
 }

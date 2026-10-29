@@ -7,12 +7,14 @@ import { RealtimeChannel } from '@supabase/supabase-js';
 import { getIdEstadia } from '../../../utils/storage-estadia';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { SnackBarService } from '../../../services/snack-bar.service';
 import { ModalError } from '../../../components/modal-error/modal-error';
 import { EstadiaVencidaError } from '../../../erroresPropios/EstadiaVencida';
 import { CompraEnCursoService } from '../../../services/compra-en-curso.service';
+import { TipoButacaEnum } from '../../../enums/tipo-butaca.enum';
+import { TipoButacaPipe } from '../../../pipes';
 @Component({
-  imports: [Cargando, MatIconModule],
+  imports: [Cargando, MatIconModule, TipoButacaPipe],
   selector: 'app-butacas',
   styleUrl: './butacas.scss',
   templateUrl: './butacas.html',
@@ -21,11 +23,12 @@ export class Butacas {
 
   protected isLoadingPage = signal(false)
   protected butacas = signal<FuncionButacaVisualizacion[]>([]);
+  protected readonly tipoButacaEnum = TipoButacaEnum;
   private router = inject(Router);
   private funcionButacaService = inject(FuncionButacaService);
   private compraEnCurso = inject(CompraEnCursoService);
   private modal = inject(MatDialog);
-  private snackBar = inject(MatSnackBar);
+  private snackBar = inject(SnackBarService);
   private canal:RealtimeChannel|null = null;
   // Compra solo muestra este componente cuando el id ya esta guardado
   protected get idEstadia(): string {
@@ -71,10 +74,7 @@ export class Butacas {
 
     // Una butaca por entrada
     if(this.compraEnCurso.butacasElegidas().length >= this.compraEnCurso.totalEntradas){
-      this.snackBar.open(`Ya elegiste las ${this.compraEnCurso.totalEntradas} butacas de tus entradas`, "", {
-        duration: 3000,
-        panelClass: "tito-snackbar-error"
-      });
+      this.snackBar.error(`Ya elegiste las ${this.compraEnCurso.totalEntradas} butacas de tus entradas`);
       return;
     }
 

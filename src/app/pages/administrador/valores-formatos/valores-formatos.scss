@@ -1,15 +1,31 @@
+// Dos columnas una al lado de la otra; si no entran (pantallas chicas) se apilan
+.contenedor{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    width: 95%;
+    max-width: 1300px;
+    margin: 0 auto 30px;
+}
+
+.columna{
+    flex: 1 1 480px;
+    max-width: 620px;
+}
+
 .titulo{
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 700;
     color: var(--color-crema);
     text-align: center;
-    margin: 30px 0 24px;
+    margin: 24px 0 16px;
 }
 
 .tabla-formatos{
-    width: 90%;
-    max-width: 800px;
-    margin: 0 auto 30px;
+    width: 100%;
+    margin: 0 0 8px;
     // Sin esto cada celda tiene su propio borde y queda un espacio entre celdas
     border-collapse: separate;
     border-spacing: 0;
@@ -31,6 +47,16 @@
     font-weight: 700;
     text-transform: uppercase;
     border-bottom: 2px solid var(--color-celeste);
+}
+
+// Botones de una celda uno debajo del otro, con el mismo ancho
+.acciones{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 6px;
+    width: fit-content;
+    margin: 0 auto;
 }
 
 .campo-cuerpo{

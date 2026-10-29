@@ -1,22 +1,31 @@
 import { Service } from '@angular/core';
-import { DatosCreacionCliente, ClienteModel, ClienteModelVisualizacion } from '../../models/usuarios/cliente.model';
-import { SupabaseService } from '../supabase/supabase.service';
+import { DatosCreacionCliente, ClienteModel, ClienteModelVisualizacion } from '../models/usuarios/cliente.model';
+import { SupabaseService } from './supabase/supabase.service';
 import { inject } from '@angular/core';
 import { UsuarioService } from './usuario.service';
-import { AuthService } from '../supabase/auth.service';
-import { UsuarioModel } from '../../models/usuarios/usuario.model';
-import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
-import { AuthModel } from '../../models/usuarios/auth.model';
-import { IdNoExiste } from '../../erroresPropios/IdNoExiste';
+import { AuthService } from './supabase/auth.service';
+import { UsuarioModel } from '../models/usuarios/usuario.model';
+import { RolUsuarioEnum } from '../enums/rol-usuario.enum';
+import { AuthModel } from '../models/usuarios/auth.model';
+import { IdNoExiste } from '../erroresPropios/IdNoExiste';
+import { MailOcupado } from '../erroresPropios/MailOcupado';
+import { CuponesDeClientesServices } from './cupones-de-clientes.services';
 @Service()
 export class ClienteService {
     
     private readonly nombreTabla = "clientes";
     private readonly tabla = inject(SupabaseService).Supabase.from(this.nombreTabla);
     private readonly usuarioS = inject(UsuarioService)
-    private readonly authS = inject(AuthService); 
-    
+    private readonly authS = inject(AuthService);
+    private readonly cuponesDeClientesS = inject(CuponesDeClientesServices);
+
     public async crear(userCreacion: DatosCreacionCliente):Promise<void>{
+
+        // Paso 0: Verificar mal
+        const estaOcupadoMail = await this.usuarioS.estaMailOcupado(userCreacion.mail);
+        if(estaOcupadoMail){
+            throw new MailOcupado();
+        }
 
         // Paso 1: Registrar usuario en tabla Auth
         const authModel: AuthModel =
@@ -54,8 +63,10 @@ export class ClienteService {
             throw new Error(error.message);
         }
         
-        // Paso 4: Loguear al usuario al sistema, redirige a su home
-        console.log(`Cliente insertado: ${data}`)
+        // Paso 4: Asignar cupon de primera compra
+        await this.cuponesDeClientesS.crearCuponPrimeraCompra(idUserAuth);
+
+        // Paso 5: Loguear al usuario al sistema, redirige a su home
         this.authS.loguear(authModel);
     }
 
@@ -72,10 +83,10 @@ export class ClienteService {
         return data;
     }
 
-    public async otorgarPuntos(idCliente:string, puntosPorMonto:number):Promise<void>{
+    public async updatePuntos(idCliente:string, puntosASumarORestar:number):Promise<void>{
 
         const cliente = await this.getClientePorID(idCliente);
-        const puntos = cliente.puntos + puntosPorMonto;
+        const puntos = cliente.puntos + puntosASumarORestar;
         console.log("Puntos a otorgar: " + puntos)
         const {error} = await this.tabla.update({"puntos":puntos}).eq("id", idCliente);
 
@@ -83,6 +94,23 @@ export class ClienteService {
             throw new Error(error.message);
         }
 
+    }
+
+    // Mismo criterio que mayorEdadGuard: nacio en la fecha de hoy hace 50 años o antes
+    public async getClientesMayor50():Promise<ClienteModelVisualizacion[]>{
+
+        const fechaLimite = new Date();
+        fechaLimite.setFullYear(fechaLimite.getFullYear() - 50);
+        const fechaLimiteTexto = `${fechaLimite.getFullYear()}-${String(fechaLimite.getMonth() + 1).padStart(2, '0')}-${String(fechaLimite.getDate()).padStart(2, '0')}`;
+
+        const {data, error} = await this.tabla.select("*, ...usuarios(nombre, apellido, mail)")
+            .lte("fecha_nacimiento", fechaLimiteTexto)
+            .overrideTypes<ClienteModelVisualizacion[], {merge: false}>();
+
+        if(error){
+            throw new Error(error.message);
+        }
+        return data;
     }
 
 }

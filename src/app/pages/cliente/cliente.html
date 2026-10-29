@@ -2,6 +2,8 @@
     <a class="tito-btn-nav" routerLink="cartelera" routerLinkActive="tito-activo">Cartelera</a>
     <a class="tito-btn-nav" routerLink="proximamente" routerLinkActive="tito-activo">Próximamente</a>
     @if (authService.rolUser === RolUsuarioEnum.CLIENTE) {
+        <a class="tito-btn-nav" routerLink="mis-compras" routerLinkActive="tito-activo">Mis compras</a>
+        <a class="tito-btn-nav" routerLink="mis-peliculas" routerLinkActive="tito-activo">Mis películas</a>
         <a class="tito-btn-nav" routerLink="mi-perfil" routerLinkActive="tito-activo">Mi perfil</a>
         <app-btn-cerrar-sesion></app-btn-cerrar-sesion>
     } @else {

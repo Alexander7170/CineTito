@@ -57,9 +57,9 @@
         </div>
 
         <div class="referencias">
-            <span class="referencia"><span class="butaca"></span> Disponible</span>
-            <span class="referencia"><span class="butaca vip"><mat-icon>star</mat-icon></span> VIP</span>
-            <span class="referencia"><span class="butaca discapacitados"><mat-icon>accessible</mat-icon></span> Discapacitados</span>
+            <span class="referencia"><span class="butaca"></span> {{tipoButacaEnum.ESTANDAR | tipoButaca}}</span>
+            <span class="referencia"><span class="butaca vip"><mat-icon>star</mat-icon></span> {{tipoButacaEnum.VIP | tipoButaca}}</span>
+            <span class="referencia"><span class="butaca discapacitados"><mat-icon>accessible</mat-icon></span> {{tipoButacaEnum.DISCAPACITADOS | tipoButaca}}</span>
             <span class="referencia"><span class="butaca seleccionada"></span> Seleccionada</span>
             <span class="referencia"><span class="butaca ocupada"></span> No disponible</span>
         </div>

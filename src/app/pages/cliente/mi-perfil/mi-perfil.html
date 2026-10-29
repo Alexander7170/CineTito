@@ -21,12 +21,29 @@
             </div>
         </div>
 
-        <div class="datos">
-            <h3 class="datos-titulo">Mis datos</h3>
-            <p class="dato"><span class="dato-tipo">Fecha de nacimiento:</span> {{cliente.fecha_nacimiento | date: "dd/MM/yyyy"}}</p>
-            <p class="dato"><span class="dato-tipo">Color de ojos:</span> {{cliente.color_ojos | colorOjos}}</p>
-            <p class="dato"><span class="dato-tipo">Tipo de sangre:</span> {{cliente.tipo_sangre | tipoSangre}}</p>
-            <p class="dato"><span class="dato-tipo">Días de vacaciones por año:</span> {{cliente.dias_vacaciones}}</p>
+        <div class="secciones">
+
+            <div class="datos">
+                <h3 class="datos-titulo">Datos personales</h3>
+                <p class="dato"><span class="dato-tipo">Fecha de nacimiento:</span> {{cliente.fecha_nacimiento | date: "dd/MM/yyyy"}}</p>
+                <p class="dato"><span class="dato-tipo">Color de ojos:</span> {{cliente.color_ojos | colorOjos}}</p>
+                <p class="dato"><span class="dato-tipo">Tipo de sangre:</span> {{cliente.tipo_sangre | tipoSangre}}</p>
+                <p class="dato"><span class="dato-tipo">Días de vacaciones por año:</span> {{cliente.dias_vacaciones}}</p>
+            </div>
+
+            <div class="datos">
+                <h3 class="datos-titulo">Cupones disponibles</h3>
+                @for(cupon of cupones(); track cupon.tipo_cupon){
+                    <div class="cupon">
+                        <span class="cupon-nombre">{{cupon.tipo_cupon | tipoCupon}} <span class="cupon-descuento">{{cupon.cupon.descuento}}% OFF</span></span>
+                        <span class="cupon-cantidad">x{{cupon.cantidad}}</span>
+                    </div>
+                }
+                @empty{
+                    <p class="dato dato-tipo">Sin cupones</p>
+                }
+            </div>
+
         </div>
 
     </section>

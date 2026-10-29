@@ -8,7 +8,7 @@ import { CompraService } from '../../../services/compra.service';
 import { CompraVisualizacion } from '../../../models/compra.model';
 import { Cargando } from '../../../components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
-import { ClienteService } from '../../../services/usuarios/cliente.service';
+import { ClienteService } from '../../../services/cliente.service';
 import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
 
 @Component({
@@ -37,6 +37,20 @@ export class Home implements OnDestroy {
   protected controlesFormulario = this.formCodigo.controls;
 
   private lector: Html5Qrcode|null = null;
+
+  // Al empleado solo le importa cuanto entregar: lo comprado y lo canjeado del mismo producto van en una sola fila
+  protected get candyAEntregar(): {nombre: string, cantidad: number}[] {
+    const compra = this.compra()!;
+    const candy = new Map<string, {nombre: string, cantidad: number}>();
+    for(const detalle of compra.detalle_compras_candy){
+      candy.set(detalle.id_producto_candy, {nombre: detalle.producto.nombre, cantidad: detalle.cantidad});
+    }
+    for(const canje of compra.canjes_candy){
+      const cantidadComprada = candy.get(canje.id_producto)?.cantidad ?? 0;
+      candy.set(canje.id_producto, {nombre: canje.producto.nombre, cantidad: cantidadComprada + canje.cantidad});
+    }
+    return [...candy.values()];
+  }
 
   protected async clickModoCodigo(){
     await this.detenerLector();
@@ -118,7 +132,7 @@ export class Home implements OnDestroy {
 
     if(compra.id_cliente){
       console.log("Se intento otorgar puntos")
-      await this.clienteService.otorgarPuntos(compra.id_cliente, calcularTotalCompra(compra))
+      await this.clienteService.updatePuntos(compra.id_cliente, calcularTotalCompra(compra))
     }
     
     // Se limpian los datos y queda solo el mensaje de exito

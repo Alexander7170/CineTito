@@ -61,7 +61,18 @@
     color: var(--color-gris);
 }
 
+// Datos personales y cupones uno al lado del otro, separados por una linea.
+// En celulares bajan uno debajo del otro
+.secciones{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-azul);
+}
+
 .datos{
+    flex: 1 1 260px;
     display: flex;
     flex-flow: column nowrap;
     gap: 10px;
@@ -75,8 +86,30 @@
 .dato{
     margin: 0;
     font-size: 14px;
+}
 
-    .dato-tipo{
-        color: var(--color-gris);
-    }
+.dato-tipo{
+    color: var(--color-gris);
+}
+
+.cupon{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--color-azul-marino);
+    border: 1px dashed var(--color-celeste);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.cupon-descuento{
+    margin-left: 6px;
+    font-size: 12px;
+    color: var(--color-gris);
+}
+
+.cupon-cantidad{
+    font-weight: 700;
+    color: var(--color-celeste);
 }

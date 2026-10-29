@@ -43,11 +43,16 @@
                             <span class="etiqueta-vip">VIP</span>
                         }
                     </span>
-                    <span>$ {{entrada.monto_abonado}}</span>
+                    @if(entrada.puntos_abonados > 0){
+                        <span>{{entrada.puntos_abonados}} pts</span>
+                    }
+                    @else{
+                        <span>$ {{entrada.monto_abonado}}</span>
+                    }
                 </div>
             }
 
-            @if(compra.detalle_compras_candy.length > 0){
+            @if(compra.detalle_compras_candy.length > 0 || compra.canjes_candy.length > 0){
                 <h3 class="detalle-titulo">Candy</h3>
                 @for(detalle of compra.detalle_compras_candy; track detalle.id_producto_candy){
                     <div class="detalle-item">
@@ -55,9 +60,18 @@
                         <span>$ {{detalle.precio_unitario * detalle.cantidad}}</span>
                     </div>
                 }
+                @for(canje of compra.canjes_candy; track canje.id_producto){
+                    <div class="detalle-item">
+                        <span class="detalle-nombre">{{canje.producto.nombre}} x{{canje.cantidad}}</span>
+                        <span>{{canje.valor_punto_unitario * canje.cantidad}} pts</span>
+                    </div>
+                }
             }
 
             <div class="detalle-total">Total: $ {{total}}</div>
+            @if(totalPuntos > 0){
+                <div class="detalle-total">Total puntos: {{totalPuntos}} pts</div>
+            }
         </div>
 
         <div class="acciones">

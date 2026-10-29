@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { ClienteService } from '../../../../../services/usuarios/cliente.service';
+import { ClienteService } from '../../../../../services/cliente.service';
 import { Validators, ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { ColorOjosEnum } from '../../../../../enums/color-ojos.enum';
 import { TipoSangreEnum } from '../../../../../enums/tipo_sangre.enum';
@@ -7,12 +7,13 @@ import { DatosCreacionCliente } from '../../../../../models/usuarios/cliente.mod
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { ModalInformacion } from '../../../../../components/modal-informacion/modal-informacion';
 import { LoginModal } from '../loginModal';
-import { UsuarioService } from '../../../../../services/usuarios/usuario.service';
+import { UsuarioService } from '../../../../../services/usuario.service';
 import { ColorOjosPipe, TipoSangrePipe } from '../../../../../pipes';
 import { Cargando } from '../../../../../components/cargando/cargando';
-@Component({
+import { MailOcupado } from '../../../../../erroresPropios/MailOcupado';@Component({
   imports: [ColorOjosPipe, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, Cargando],
   selector: 'app-form-cliente',
   styleUrl: './form-cliente.scss',
@@ -20,16 +21,18 @@ import { Cargando } from '../../../../../components/cargando/cargando';
 })
 export class FormCliente {
   
+  private clienteS = inject(ClienteService)
+
   protected coloresOjos = Object.values(ColorOjosEnum);
   protected tipoSangre = Object.values(TipoSangreEnum);
-
+  protected isError = signal<string|null>(null);
   protected formularioInvalido = signal(false);
   protected isLoading = signal(false);
   protected mailOcupado = signal(false);
   private modalActual = inject(MatDialogRef<LoginModal>);
+  private modal = inject(MatDialog);
   
-  private clienteS = inject(ClienteService)
-  private usuarioS = inject(UsuarioService);
+  
 
   private fb = inject(FormBuilder);
   protected formCliente = this.fb.group({
@@ -42,36 +45,45 @@ export class FormCliente {
     tipoSangre: ["" as TipoSangreEnum, Validators.required],
     diasVacaciones: [null as null|number,[Validators.required, Validators.min(0), Validators.max(365)]],
   })
+  protected controls = this.formCliente.controls;
 
   protected async crearCliente(): Promise<void>{
+
+    const clienteNuevo:DatosCreacionCliente = 
+    {
+      nombre:this.controls.nombre.value!,
+      apellido: this.controls.apellido.value!,
+      mail: this.controls.mail.value!,
+      contrasenia: this.controls.contrasenia.value!,
+      fecha_nacimiento: this.controls.fechaNacimiento.value!,
+      color_ojos: this.controls.colorOjos.value!,
+      tipo_sangre: this.controls.tipoSangre.value!,
+      dias_vacaciones: this.controls.diasVacaciones.value!
+    }
+    
+
     if(this.formCliente.invalid){
       this.formCliente.markAllAsTouched();
       return ;
     }
-
-    this.isLoading.set(true);
-    const controles = this.formCliente.controls;
-
-    const clienteNuevo:DatosCreacionCliente = 
-    {
-      nombre:controles.nombre.value!,
-      apellido: controles.apellido.value!,
-      mail: controles.mail.value!,
-      contrasenia: controles.contrasenia.value!,
-      fecha_nacimiento: controles.fechaNacimiento.value!,
-      color_ojos: controles.colorOjos.value!,
-      tipo_sangre: controles.tipoSangre.value!,
-      dias_vacaciones: controles.diasVacaciones.value!
-    }
-    this.mailOcupado.set(await this.usuarioS.estaMailOcupado(clienteNuevo.mail));
-    
-    if(!this.mailOcupado()){  
+    try{
+      this.isLoading.set(true);
       await this.clienteS.crear(clienteNuevo);
       this.modalActual.close()
+      this.modal.open(ModalInformacion, {data: "¡Te registraste correctamente! Te regalamos un cupón de descuento para tu primera compra."});
     }
-    controles.mail.setErrors({mailOcupado: true})
-    controles.mail.markAsTouched;
-    this.isLoading.set(false);
+    catch(error){
+      if(error instanceof MailOcupado){
+        this.controls.mail.setErrors({mailOcupado: true})
+        this.controls.mail.markAsTouched;
+      }
+      else{
+        throw error;
+      }
+    }
+    finally{
+      this.isLoading.set(false);
+    }
   }
 
 

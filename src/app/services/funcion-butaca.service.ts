@@ -5,6 +5,7 @@ import { ButacaService } from './butaca.service';
 import { EstadiaCompraService } from './estadia-compra.service';
 import { EstadiaVencidaError } from '../erroresPropios/EstadiaVencida';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import { getIdEstadia } from '../utils/storage-estadia';
 @Service()
 export class FuncionButacaService {
 
@@ -84,7 +85,14 @@ export class FuncionButacaService {
         return data
     }
 
-    
+    public async getButacasPorMiEstadia(){
+        const idEstadia = getIdEstadia();
+        if(!idEstadia){
+            throw new EstadiaVencidaError();
+        }
+        return await this.getButacasPorEstadia(idEstadia);
+    }
+
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
             return this.supabaseService.channel('canal_actualizar_butacas').on('postgres_changes',

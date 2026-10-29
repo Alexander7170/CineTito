@@ -10,6 +10,7 @@ import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
 import { generarCodigoQR } from '../../../utils/manejadorQR';
 import { descargarPDFCompra } from '../../../utils/manejadorPDF';
 import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
+import { calcularPuntosCompra } from '../../../utils/calcularPuntosCompra';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink],
@@ -29,6 +30,10 @@ export class VerCompra {
 
   protected get total(): number {
     return calcularTotalCompra(this.compra()!);
+  }
+
+  protected get totalPuntos(): number {
+    return calcularPuntosCompra(this.compra()!);
   }
 
   protected async descargarPDF(){

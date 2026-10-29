@@ -19,8 +19,11 @@
     gap: 8px;
 }
 
+// Ancho fijo: con un porcentaje el modal se ensanchaba hasta que los botones de accesos rapidos
+// entraban en una sola fila. max-width: en pantallas chicas no se sale del modal
 app-form-login{
-    width: min(400px, 100%);
+    width: 400px;
+    max-width: 100%;
 }
 
 // Ancho fijo para que entren dos columnas. max-width: en pantallas chicas no se sale del modal

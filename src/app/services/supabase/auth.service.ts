@@ -1,7 +1,7 @@
 import { Service, inject, signal} from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { NavegacionService } from '../navegacion.service';
-import { UsuarioService } from './../usuarios/usuario.service';
+import { UsuarioService } from '../usuario.service';
 import { AuthModel } from '../../models/usuarios/auth.model';
 import { RolUsuarioEnum } from '../../enums/rol-usuario.enum';
 import { Session } from '@supabase/supabase-js';

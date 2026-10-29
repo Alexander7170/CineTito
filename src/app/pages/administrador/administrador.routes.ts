@@ -51,6 +51,14 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             {
                 path:"modificacion/:formato",
                 loadComponent: ()=> import("./valores-formatos/modificacion-formatos/modificacion-formatos").then(m=>m.ModificacionFormatos)
+            },
+            {
+                path:"modificacion-recargo-vip",
+                loadComponent: ()=> import("./valores-formatos/modificacion-recargo-vip/modificacion-recargo-vip").then(m=>m.ModificacionRecargoVip)
+            },
+            {
+                path:"modificacion-cupon/:cupon",
+                loadComponent: ()=> import("./valores-formatos/modificacion-cupon/modificacion-cupon").then(m=>m.ModificacionCupon)
             }
         ]
     },

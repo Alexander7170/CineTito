@@ -1,4 +1,4 @@
- import { inject, Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
 import { CompraCreacion, CompraVisualizacion } from '../models/compra.model';
 import { AuthService } from './supabase/auth.service';
@@ -18,7 +18,7 @@ import { EstadoCompraEnum } from '../enums/estado-compra.enum';
 import { FuncionButacaConPrecio } from '../models/funcion-butaca.model';
 import { canjeCandyCreacion } from '../models/canje-candy.model';
 import { CanjeCandyService } from './canje-candy.service';
-import { ClienteService } from './usuarios/cliente.service';
+import { ClienteService } from './cliente.service';
 
 @Service()
 export class CompraService {
@@ -33,7 +33,11 @@ export class CompraService {
     private readonly productoCandyService = inject(ProductoCandyService);
     private readonly canjeCandyService = inject(CanjeCandyService);
     private readonly clienteService = inject(ClienteService);
-
+    // La butaca y la funcion se traen a traves de funcion_butacas
+    private readonly selectVisualizacion = `*,
+            entradas(*, funcion_butaca:funcion_butacas(butaca:butacas(*), funcion:funciones(*, ...salas(numero), pelicula:peliculas(*)))),
+            detalle_compras_candy(*, producto:productos_candy(*)),
+            canjes_candy(*, producto:productos_candy(*))`;
     // Devuelve el id de la compra creada
     private async crear(entradas: EntradaCreacion[],productos: DetalleCompraCandyCreacion[], canjes: canjeCandyCreacion[]):Promise<string>{
 
@@ -63,21 +67,11 @@ export class CompraService {
         return data.id;
     }
 
-    // Las butacas reservadas en la estadia, con su tipo, precio y puntos
-    public async getMisButacas():Promise<FuncionButacaConPrecio[]>{
-
-        const idEstadia = getIdEstadia();
-        if(!idEstadia){
-            throw new EstadiaVencidaError();
-        }
-        return await this.funcionButacaService.getButacasPorEstadia(idEstadia);
-    }
-
     // Las primeras cantidadCanje butacas se pagan con los puntos del formato, el resto con plata.
     // A las VIP canjeadas igual se les cobra el recargo (por ahora 0)
     public async getMisEntradas(cantidadCanje: number):Promise<EntradaCreacion[]>{
 
-        const butacas = await this.getMisButacas();
+        const butacas = await this.funcionButacaService.getButacasPorMiEstadia();
 
         return butacas.map((b, i) => {
             const esCanje = i < cantidadCanje;
@@ -135,7 +129,7 @@ export class CompraService {
 
         const idCompra = await this.crear(entradas, productos, canjes);
         if(puntosUsados > 0){
-            await this.clienteService.otorgarPuntos(idCliente!, -puntosUsados);
+            await this.clienteService.updatePuntos(idCliente!, -puntosUsados);
         }
         limpiarCarrito();
         await this.estadiaCompraService.eliminarMiEstadia();
@@ -143,15 +137,10 @@ export class CompraService {
         return idCompra;
     }
 
-    // La butaca y la funcion se traen a traves de funcion_butacas
-    private readonly selectVisualizacion = `*,
-            entradas(*, funcion_butaca:funcion_butacas(butaca:butacas(*), funcion:funciones(*, ...salas(numero), pelicula:peliculas(*)))),
-            detalle_compras_candy(*, producto:productos_candy(*))`;
 
     public async getCompraPorId(id: string):Promise<CompraVisualizacion>{
 
         const {data,error} = await this.table.select(this.selectVisualizacion).eq("id", id).maybeSingle<CompraVisualizacion>();
-
         if(error){
             throw new Error(error.message);
         }
@@ -173,11 +162,11 @@ export class CompraService {
         return data;
     }
 
-    // Solo se valida si sigue abonada, una compra validada/cancelada/expirada no se pisa
+    
     public async validarCompra(id: string):Promise<void>{
 
         const {error} = await this.table.update({estado_compra: EstadoCompraEnum.VALIDADA}).eq("id", id)
-            .eq("estado_compra", EstadoCompraEnum.ABONADA);
+            .eq("estado_compra", EstadoCompraEnum.ABONADA); // Solo se valida si sigue abonada, una compra validada/cancelada/expirada no se pisa
 
         if(error){
             throw new Error(error.message);

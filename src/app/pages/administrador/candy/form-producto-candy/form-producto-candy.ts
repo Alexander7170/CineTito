@@ -9,7 +9,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ProductoCandyCreacion, ProductoCandyModel, ProductoCandyUpdate } from '../../../../models/producto-candy.model';
 import { CategoriaProductoCandyPipe } from '../../../../pipes/categoria-producto-candy-pipe';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { SnackBarService } from '../../../../services/snack-bar.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { esFormatoUUIDCorrecto } from '../../../../utils/verificarFormatoUUID';
 import { Cargando } from '../../../../components/cargando/cargando';
@@ -25,7 +25,7 @@ export class FormProductoCandy {
   private router = inject(Router);
   private productoCandyService = inject(ProductoCandyService);
   private fb = inject(FormBuilder)
-  private snackBar = inject(MatSnackBar);
+  private snackBar = inject(SnackBarService);
   private route = inject(ActivatedRoute);
 
   protected categorias = Object.values(CategoriaProductoCandyEnum);
@@ -84,12 +84,7 @@ export class FormProductoCandy {
     this.isLoadingCreate.set(true);
     await this.productoCandyService.crear(productoACrear)
     this.isLoadingCreate.set(false);
-    // El snackbar no se cierra al cambiar de ruta, por eso se puede abrir antes de salir
-    this.snackBar.open("Producto creado con éxito", "", {
-      duration: 3000,
-      verticalPosition: "top",
-      panelClass: "tito-snackbar-exito"
-    });
+    this.snackBar.exito("Producto creado con éxito");
     this.salir();
   }
 
@@ -113,12 +108,7 @@ export class FormProductoCandy {
     this.isLoadingCreate.set(true);
     await this.productoCandyService.update(camposAEditar, this.productoAModificar()!.id, this.formControls.file.value, this.productoAModificar()!.url_img);
     this.isLoadingCreate.set(false);
-    // El snackbar no se cierra al cambiar de ruta, por eso se puede abrir antes de salir
-    this.snackBar.open("Producto modificado con éxito", "", {
-      duration: 3000,
-      verticalPosition: "top",
-      panelClass: "tito-snackbar-exito"
-    });
+    this.snackBar.exito("Producto modificado con éxito");
     this.salir();
   }
 

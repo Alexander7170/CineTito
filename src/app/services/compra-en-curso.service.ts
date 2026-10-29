@@ -1,5 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { SnackBarService } from './snack-bar.service';
 import { FuncionVisualizacion } from '../models/funcion.model';
 import { FormatoModel } from '../models/formato.model';
 import { ButacaModel } from '../models/butaca.model';
@@ -11,9 +11,10 @@ import { FormatoService } from './formato.service';
 import { ProductoCandyService } from './producto-candy.service';
 import { CompraService } from './compra.service';
 import { AuthService } from './supabase/auth.service';
-import { ClienteService } from './usuarios/cliente.service';
+import { ClienteService } from './cliente.service';
 import { getCarrito, guardarCarrito } from '../utils/storage-carrito';
 import { getEntradas, guardarEntradas } from '../utils/storage-entradas';
+import { FuncionButacaService } from './funcion-butaca.service';
 
 // Se provee en el componente Compra: nace al entrar a la compra y se destruye al salir
 @Service({autoProvided: false})
@@ -23,9 +24,10 @@ export class CompraEnCursoService {
     private readonly formatoService = inject(FormatoService);
     private readonly productoCandyService = inject(ProductoCandyService);
     private readonly compraService = inject(CompraService);
+    private readonly funcionButacaService = inject(FuncionButacaService);
     private readonly authService = inject(AuthService);
     private readonly clienteService = inject(ClienteService);
-    private readonly snackBar = inject(MatSnackBar);
+    private readonly snackBar = inject(SnackBarService);
 
     public readonly funcion = signal<FuncionVisualizacion|null>(null);
     public readonly formato = signal<FormatoModel|null>(null);
@@ -60,7 +62,7 @@ export class CompraEnCursoService {
 
         this.funcion.set(await this.funcionService.getFuncionPorID(idFuncion));
         this.formato.set(await this.formatoService.getDatosFormato(this.funcion()!.formato));
-        this.butacasElegidas.set((await this.compraService.getMisButacas()).map(b => b.butaca));
+        this.butacasElegidas.set((await this.funcionButacaService.getButacasPorMiEstadia()).map(b => b.butaca));
         const entradas = getEntradas();
         this.entradasEfectivo.set(entradas.efectivo);
         this.entradasCanje.set(entradas.canje);
@@ -85,10 +87,7 @@ export class CompraEnCursoService {
 
     private alcanzanPuntos(puntos: number): boolean {
         if(this.puntosRestantes < puntos){
-            this.snackBar.open("No tenés puntos suficientes para canjearlo", "", {
-                duration: 3000,
-                panelClass: "tito-snackbar-error"
-            });
+            this.snackBar.error("No tenés puntos suficientes para canjearlo");
             return false;
         }
         return true;

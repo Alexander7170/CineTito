@@ -1,0 +1,69 @@
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatInput } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { CuponService } from '../../../../services/cupon.service';
+import { TipoCuponesEnum } from '../../../../enums/tipo-cupones.enum';
+import { Cargando } from '../../../../components/cargando/cargando';
+import { TipoCuponPipe } from '../../../../pipes';
+@Component({
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, TipoCuponPipe],
+  selector: 'app-modificacion-cupon',
+  styleUrl: './modificacion-cupon.scss',
+  templateUrl: './modificacion-cupon.html',
+})
+export class ModificacionCupon {
+
+  private readonly cuponService = inject(CuponService);
+
+  protected isLoading = signal(true);
+  protected isUpdating = signal(false);
+  protected tipoCupon = signal<TipoCuponesEnum|null>(null);
+
+  private route = inject(ActivatedRoute);
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  protected formModificacionCupon = this.fb.group(
+    {
+      descuento: [null as number|null, [Validators.required, Validators.min(0), Validators.max(100)]]
+    })
+  protected controlesFormulario = this.formModificacionCupon.controls;
+
+
+  protected async guardarModificacion(){
+
+    if(this.formModificacionCupon.invalid){
+      this.formModificacionCupon.markAllAsTouched();
+      return;
+    }
+
+    this.isUpdating.set(true);
+    await this.cuponService.updateDescuentoCupon(this.tipoCupon()!, this.controlesFormulario.descuento.value!);
+    this.salir();
+  }
+
+
+  protected salir(){
+    this.router.navigateByUrl("administrador/valores-formatos")
+  }
+
+
+  async ngOnInit(){
+
+    const cuponDelURL = this.route.snapshot.paramMap.get('cupon');
+
+    if(!cuponDelURL){
+      throw new Error("El cupon no puede ser null");
+    }
+
+    if(!Object.values(TipoCuponesEnum).includes(cuponDelURL as TipoCuponesEnum)){
+      throw new Error("No es un tipo de cupon valido");
+    }
+
+    const cupon = await this.cuponService.getCuponPorTipo(cuponDelURL as TipoCuponesEnum);
+    this.tipoCupon.set(cupon.tipo);
+    this.controlesFormulario.descuento.setValue(cupon.descuento);
+    this.isLoading.set(false);
+  }
+}

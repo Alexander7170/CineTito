@@ -232,22 +232,22 @@ El sistema genera el PDF de la entrada y los clientes pueden descargarla localme
 ### *Validar compra* ESTADO: COMPLETADO
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
 
-### *Resticcion de edad* ESTADO: POR HACER
+### *Resticcion de edad* ESTADO: COMPLETADO
 Al mometo de ingresar a ver las butacas de una funcion, se restringuira a los que no cumplen la edad minima.
 Si lo cumplen, se mostrara, junto con la compra un aviso de la clasificacion de la pelicula
 Si son anonimos se dara el aviso como toast, diciendo la clasificacion de la peli si es +13 o +18
 
-### *Abonar con puntos* ESTADO: POR HACER
+### *Abonar con puntos* ESTADO: COMPLETADO
 Los clientes pueden abonar un producto del candy o una entrada por puntos si es que les alcanza.
 
-### *enviar puntos a cliente* ESTADO: POR HACER
+### *enviar puntos a cliente* ESTADO: COMPLETADO
 Los empleados al momento de validar la entrada, se enviara los puntos ganados al cliente si esta registrado.
 1 punto equivale a 1 peso abonado con tajeta o con credito.
 Esto se hace para evitar puntos negativos por culpa de la cancelacion de la entrada 
 Los puntos no son transmisibles a otros usuarios.
 
-### *Ver mis puntos* ESTADO: POR HACER
-Los clientes pueden ver sus propios puntos
+### *Ver mis puntos* ESTADO: COMPLETADO
+Los clientes pueden ver sus propios puntos en "Mi perfil" y al momento de la compra
 
 ### *Historial de canjes de puntos* ESTADO: POR HACER
 Los clientes pueden ver su historial de canjes que hicieron con sus puntos.
@@ -270,27 +270,19 @@ Los administradores pueden generar nuevos cupones a todos las personas mayores d
 Estos cupones son acumulativos, un cliente pueden tener varios cupones de mayor edad a la vez.
 
 
-### *Crear combos* 
+### *Recargar entradas por Butaca VIP* ESTADO: POR HACER
+
+
+### *Crear combos*  ESTADO: POR HACER
 El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
 Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
 Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
 Aparecen en pantalla principal
 
-### *Desactivar/Activar combos* 
+### *Desactivar/Activar combos*  ESTADO: POR HACER
 
 Puede modificar el combo, desactivarlo o activarlo. Los cambios realizados en los combos, los clientes que esten efectuando el combo al momento del pago verificaran si el combo es valido o no.
- 
-### *Preventa*
-La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
-El admin configura preventa por pelicula y formato.
-La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
-La preventa se puede comprar con puntos pero el admin no administra puntos especificos para esa pelicula en preventa, toma el valor por defecto del formato de dicha pelicula
-Un usuario registrado puede cancelar la entrada si compro en epoca de preventa y recibir el credito por la plata gastada.
-La entrada en preventa puede usarse en combos disponibles.
-La preventa acepta cupones.
-La compra en preventa reserva puntos.
 
-## Funcionalidades luego del proceso del flujo de compra de entradas
 
 ### *crear Reseñas*
 El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
@@ -313,6 +305,18 @@ Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
 REGLA DE NEGOCIOS DE ALEX:
     1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
     2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
+
+
+### *Preventa*
+La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
+El admin configura preventa por pelicula y formato.
+La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
+La preventa se puede comprar con puntos pero el admin no administra puntos especificos para esa pelicula en preventa, toma el valor por defecto del formato de dicha pelicula
+Un usuario registrado puede cancelar la entrada si compro en epoca de preventa y recibir el credito por la plata gastada.
+La entrada en preventa puede usarse en combos disponibles.
+La preventa acepta cupones.
+La compra en preventa reserva puntos.
+
 
 ### *cancelar entrada*
 Una entrada puede ser cancelada 2 horas antes de inicio de funcion, y se da una forma de devolucion dependiendo la forma de abono.

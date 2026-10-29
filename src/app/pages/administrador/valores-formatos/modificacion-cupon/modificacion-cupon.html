@@ -1,0 +1,44 @@
+<h1 class="titulo">Modificacion de Cupon</h1>
+
+@if(isLoading()){
+    <app-cargando></app-cargando>
+}
+
+@else{
+
+<form [formGroup]="formModificacionCupon" class="formulario">
+
+    <p class="tipo">{{tipoCupon()! | tipoCupon}}</p>
+
+    <mat-form-field class="campo">
+
+        <mat-label>Descuento</mat-label>
+        <input matInput type="number" formControlName="descuento">
+        <span matTextSuffix>%</span>
+        <mat-error>
+            @if(controlesFormulario.descuento.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.descuento.hasError("min")){
+                No puede ser negativo
+            }
+            @else if(controlesFormulario.descuento.hasError("max")){
+                No puede ser mayor a 100
+            }
+        </mat-error>
+
+    </mat-form-field>
+
+    <div class="fila">
+        @if(isUpdating()){
+            <app-cargando></app-cargando>
+        }
+        @else{
+            <input type="submit" (click)="guardarModificacion()" class="tito-btn-primario">
+            <button type="button" (click)="salir()"  class="tito-btn-secundario">Cancelar</button>
+        }
+    </div>
+
+</form>
+
+}

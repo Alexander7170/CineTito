@@ -1,3 +1,5 @@
+import { ProductoCandyModel } from "./producto-candy.model"
+
 export interface CanjeCandyModel {
 
     id_compra:string,
@@ -9,4 +11,8 @@ export interface CanjeCandyModel {
 
 export interface canjeCandyCreacion extends Omit<CanjeCandyModel, "id_compra">{
     id_compra?:string
+}
+
+export interface CanjeCandyVisualizacion extends CanjeCandyModel {
+    producto: ProductoCandyModel
 }

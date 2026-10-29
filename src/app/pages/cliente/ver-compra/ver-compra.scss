@@ -147,6 +147,12 @@
     font-weight: 700;
     color: var(--color-celeste);
     border-top: 1px solid var(--color-azul);
+
+    // El total de puntos va pegado debajo del de plata, sin otra linea
+    & + .detalle-total{
+        padding-top: 0;
+        border-top: none;
+    }
 }
 
 // Botones uno al lado del otro, centrados. En celulares bajan uno debajo del otro
