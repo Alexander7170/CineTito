@@ -95,7 +95,7 @@ export class FuncionButacaService {
 
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
-            return this.supabaseService.channel('canal_actualizar_butacas').on('postgres_changes',
+            return this.supabaseService.channel(`canal_actualizar_butacas-${crypto.randomUUID()}`).on('postgres_changes',
                     { event: 'UPDATE', schema: 'public', table: this.tableName },
                     () => callback()).subscribe();
     }

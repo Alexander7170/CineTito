@@ -1,0 +1,72 @@
+.titulo{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+
+.historial{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px;
+    width: 95%;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.canje{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 10px;
+    padding: 16px 20px;
+    color: var(--color-crema);
+    background-color: var(--card-bg);
+    border: 1px solid var(--color-azul);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+// Fecha a la izquierda y codigo a la derecha. En celulares el codigo baja
+.canje-cabecera{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-azul);
+}
+
+.canje-fecha{
+    font-weight: 700;
+}
+
+.canje-codigo{
+    font-size: 13px;
+    color: var(--color-gris);
+}
+
+.canje-titulo{
+    margin: 4px 0 0;
+    font-size: 16px;
+}
+
+.canje-item{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.canje-puntos{
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--color-celeste);
+}
+
+.sin-canjes{
+    text-align: center;
+    font-size: 18px;
+    color: var(--color-gris);
+}

@@ -7,6 +7,7 @@ import { Cargando } from '../../../components/cargando/cargando';
 import { ColorOjosPipe, TipoCuponPipe, TipoSangrePipe } from '../../../pipes';
 import { CuponesDeClientesServices } from '../../../services/cupones-de-clientes.services';
 import { CuponesDeClientesVisualizacion } from '../../../models/cupones-de-clientes.model';
+import { CompraService } from '../../../services/compra.service';
 
 @Component({
   imports: [Cargando, DatePipe, ColorOjosPipe, TipoSangrePipe, TipoCuponPipe],
@@ -17,7 +18,9 @@ import { CuponesDeClientesVisualizacion } from '../../../models/cupones-de-clien
 export class MiPerfil {
 
   private readonly clienteService = inject(ClienteService);
+  private readonly compraService = inject(CompraService);
   private readonly authService = inject(AuthService);
+
   private readonly cuponesDeClientesService = inject(CuponesDeClientesServices);
   protected cliente = signal<ClienteModelVisualizacion|null>(null);
   protected cupones = signal<CuponesDeClientesVisualizacion[]>([]);

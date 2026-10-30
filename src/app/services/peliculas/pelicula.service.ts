@@ -102,7 +102,7 @@ export class PeliculaService {
     }
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
-        return this.supabaseService.channel('update-peliculas').on('postgres_changes',
+        return this.supabaseService.channel(`update-peliculas-${crypto.randomUUID()}`).on('postgres_changes',
                 { event: 'UPDATE', schema: 'public', table: this.nombreTablaPeliculas },
                 () => callback()).subscribe();
     }

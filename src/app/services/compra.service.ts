@@ -151,6 +151,17 @@ export class CompraService {
         return data;
     }
 
+    public async getComprasPorCliente(idCliente: string): Promise<CompraVisualizacion[]> {
+    
+        const { data, error } = await this.table.select(this.selectVisualizacion).eq("id_cliente", idCliente).order("created_at", { ascending: false });
+        
+        if(error){
+            throw new Error(error.message);
+        }
+        return data;
+
+    }
+
     public async getCompraPorCodigo(codigo: string):Promise<CompraVisualizacion|null>{
 
         const {data,error} = await this.table.select(this.selectVisualizacion).eq("codigo", codigo).maybeSingle<CompraVisualizacion>();

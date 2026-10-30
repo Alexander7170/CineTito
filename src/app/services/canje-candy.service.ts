@@ -8,7 +8,6 @@ export class CanjeCandyService {
     private readonly tableName = "canjes_candy"
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
 
-
     public async crear(comprasCandyPuntos: canjeCandyCreacion[], idCompra:string):Promise<void>{
 
         comprasCandyPuntos.forEach(producto =>producto.id_compra = idCompra);

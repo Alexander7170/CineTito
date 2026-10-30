@@ -1,1 +1,45 @@
-<h2>Historial de canjes</h2>
+@if(isLoadingInit()){
+    <app-cargando mensaje="Cargando tus canjes..."></app-cargando>
+}
+@else{
+    <h1 class="titulo">Mis canjes</h1>
+
+    <section class="historial">
+        @for(compra of compras(); track compra.id){
+            <div class="canje">
+
+                <div class="canje-cabecera">
+                    <span class="canje-fecha">{{compra.created_at | date: "dd/MM/yyyy HH:mm"}}</span>
+                    <span class="canje-codigo">Compra {{compra.codigo}}</span>
+                </div>
+
+                @if(compra.entradas.length > 0){
+                    <!-- Todas las entradas de una compra son de la misma funcion -->
+                    @let funcion = compra.entradas[0].funcion_butaca.funcion;
+                    <h3 class="canje-titulo">Entradas · {{funcion.pelicula.nombre}}</h3>
+                    @for(entrada of compra.entradas; track entrada.id_butaca){
+                        @let butaca = entrada.funcion_butaca.butaca;
+                        <div class="canje-item">
+                            <span>Butaca {{butaca.letra_fila}}{{butaca.numero_columna}} · {{funcion.fecha_inicio | date: "dd/MM/yyyy HH:mm"}}</span>
+                            <span class="canje-puntos">{{entrada.puntos_abonados}} pts</span>
+                        </div>
+                    }
+                }
+
+                @if(compra.canjes_candy.length > 0){
+                    <h3 class="canje-titulo">Candy</h3>
+                    @for(canje of compra.canjes_candy; track canje.id_producto){
+                        <div class="canje-item">
+                            <span>{{canje.producto.nombre}} x{{canje.cantidad}}</span>
+                            <span class="canje-puntos">{{canje.valor_punto_unitario * canje.cantidad}} pts</span>
+                        </div>
+                    }
+                }
+
+            </div>
+        }
+        @empty{
+            <p class="sin-canjes">Todavía no canjeaste puntos.</p>
+        }
+    </section>
+}
