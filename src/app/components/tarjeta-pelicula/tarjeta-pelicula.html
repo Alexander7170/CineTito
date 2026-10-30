@@ -11,6 +11,12 @@
         <div class="fila">
             <span class="dato">{{pelicula().clasificacion|clasificacion}}</span>
             <span class="dato">{{pelicula().duracion|duracion}}</span>
+            @if(pelicula().promedio !== undefined){
+                <span class="dato promedio">★ {{pelicula().promedio|number:'1.1-1'}}</span>
+            }
+            @else if(!mostrarEstreno()){
+                <span class="dato sin-resenias">Sin reseñas</span>
+            }
         </div>
 
         <div class="fila">

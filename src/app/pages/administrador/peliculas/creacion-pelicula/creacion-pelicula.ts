@@ -16,6 +16,8 @@ import { numeroEntero } from '../../../../validaciones/numeroEntero';
 import { EstadoPeliculaEnum } from '../../../../enums/estado-pelicula.enum';
 import { Router } from '@angular/router';
 import { Cargando } from '../../../../components/cargando/cargando';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 import { ClasificacionPipe, EstadoPeliculaPipe, GeneroPipe, IdiomaPipe } from '../../../../pipes';
 
 
@@ -31,6 +33,7 @@ export class CreacionPelicula {
 
   private readonly peliculaS = inject(PeliculaService);
   private router = inject(Router)
+  private logService = inject(LogService);
 
   protected readonly clasificaciones = Object.values(ClasificacionPeliculasEnum);
   protected readonly generos = Object.values(GeneroPeliculaEnum);
@@ -82,6 +85,7 @@ export class CreacionPelicula {
     try{
       this.isLoading.set(true);
       await this.peliculaS.crear(pelicula);
+      await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estado: ${new EstadoPeliculaPipe().transform(pelicula.estado_pelicula)}`);
     }
     finally{
       this.isLoading.set(false);

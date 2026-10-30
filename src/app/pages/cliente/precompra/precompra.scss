@@ -209,3 +209,62 @@
     background-color: var(--color-celeste);
     color: var(--color-azul-marino);
 }
+
+// Comentarios: debajo de funciones y panel, mismo ancho y misma tarjeta
+.resenias{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 14px;
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 24px;
+    background-color: var(--card-bg);
+    color: var(--card-color);
+    border: 1px solid var(--color-azul);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.resenias-titulo{
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-crema);
+}
+
+.resenias-vacio{
+    color: var(--color-gris);
+}
+
+// Cada comentario separado con una linea, igual que los grupos de funciones
+.resenia{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-azul);
+
+    // Icono y "Usuario anónimo" en la misma linea
+    .resenia-autor{
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--color-celeste);
+    }
+
+    .resenia-comentario{
+        font-size: 14px;
+        font-style: italic;
+        line-height: 1.5;
+        color: var(--color-crema);
+    }
+}
+
+.estrellas{
+    display: flex;
+    font-size: 20px;
+    color: var(--color-amarillo);
+}

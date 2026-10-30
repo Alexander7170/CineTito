@@ -13,6 +13,8 @@ import { signal } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import { Cargando } from '../../../../components/cargando/cargando';
 import { EstadoPeliculaPipe } from '../../../../pipes';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 @Component({
   imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, ReactiveFormsModule, Cargando, EstadoPeliculaPipe],
   selector: 'app-modificacion-pelicula',
@@ -23,7 +25,10 @@ export class ModificacionPelicula {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private peliculaS = inject(PeliculaService);
+  private logService = inject(LogService);
   protected estados = Object.values(EstadoPeliculaEnum);
+  // Solo para el detalle del log
+  private nombrePelicula = "";
 
   protected isLoading = signal(false);
   protected isIdInvalid = signal(false);
@@ -55,6 +60,7 @@ export class ModificacionPelicula {
     try{
       this.isLoading.set(true);
       await this.peliculaS.modificarPelicula(peliculaModificada);
+      await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_PELICULA, `Película: ${this.nombrePelicula} · Estado: ${new EstadoPeliculaPipe().transform(peliculaModificada.estado_pelicula!)} · Estreno: ${peliculaModificada.fecha_estreno}`);
       this.salir();
     }
     finally{
@@ -87,6 +93,7 @@ export class ModificacionPelicula {
       }
 
       this.controles.idPelicula.setValue(pelicula.id);
+      this.nombrePelicula = pelicula.nombre;
       this.controles.estado.setValue(pelicula.estado_pelicula);
       this.controles.fechaEstreno.setValue(pelicula.fecha_estreno);
     }

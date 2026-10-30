@@ -1,1 +1,36 @@
-<p>peliculas-mas-vistas works!</p>
+<section class="mas-vistas">
+    <h2 class="titulo">Las más vistas</h2>
+
+    @if(isLoading()){
+        <app-cargando mensaje="Cargando películas..."></app-cargando>
+    }
+    @else if(masVistas().length === 0){
+        <p class="vacio">Por el momento no hay películas en cartelera</p>
+    }
+    @else{
+        <div class="podio">
+            @for(pelicula of masVistas(); track pelicula.id){
+                <a class="tarjeta" [routerLink]="['/cliente/pelicula', pelicula.id]">
+
+                    <!-- El poster entero, y detras el mismo poster borroso para rellenar los costados -->
+                    <div class="poster">
+                        <img class="poster-fondo" [src]="pelicula.url_img" alt="">
+                        <img class="poster-img" [src]="pelicula.url_img" [alt]="'Póster de ' + pelicula.nombre">
+                        <span class="puesto">#{{$index + 1}}</span>
+                    </div>
+
+                    <div class="datos">
+                        <span class="nombre">{{pelicula.nombre}}</span>
+                        <div class="fila">
+                            <span class="dato">{{pelicula.clasificacion|clasificacion}}</span>
+                            <span class="dato">{{pelicula.duracion|duracion}}</span>
+                            @if(vistasPorPelicula.get(pelicula.id); as vistas){
+                                <span class="dato vistas">{{vistas}} {{vistas === 1 ? 'vista' : 'vistas'}}</span>
+                            }
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</section>

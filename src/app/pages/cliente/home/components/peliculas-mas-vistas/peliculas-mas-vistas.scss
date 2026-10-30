@@ -1,0 +1,131 @@
+.mas-vistas{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px;
+    width: 95%;
+    max-width: 1400px;
+    margin: 24px auto;
+}
+
+.titulo{
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-crema);
+}
+
+.vacio{
+    color: var(--color-gris);
+}
+
+// Las 3 tarjetas una al lado de la otra ocupando todo el ancho. En celulares (wrap) se apilan
+.podio{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 20px;
+}
+
+// Poster arriba (ocupa lo que sobra) y datos abajo
+.tarjeta{
+    flex: 1 1 300px;
+    // Alto de la ventana menos el nav, el titulo y los margenes (~320px), asi entra sin scroll.
+    // min-height evita que en pantallas muy bajas quede aplastada
+    height: calc(100dvh - 320px);
+    min-height: 320px;
+    display: flex;
+    flex-flow: column nowrap;
+    background-color: var(--card-bg);
+    border: 1px solid var(--color-azul);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+
+    &:hover{
+        transform: translateY(-6px);
+        border-color: var(--color-celeste);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+}
+
+// min-height: 0 deja que el poster se achique para que los datos entren en la tarjeta
+.poster{
+    flex: 1 1 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+// Las dos imagenes ocupan todo el recuadro, una encima de la otra
+.poster-fondo, .poster-img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+// Copia borrosa y oscurecida que rellena los costados
+.poster-fondo{
+    object-fit: cover;
+    filter: blur(20px) brightness(0.5);
+    transform: scale(1.1);    // sin esto el blur deja los bordes transparentes
+}
+
+// contain: el poster se ve entero, sin recortes
+.poster-img{
+    object-fit: contain;
+}
+
+// Numero del puesto arriba a la izquierda
+.puesto{
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background-color: var(--color-amarillo);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-azul-marino);
+}
+
+.datos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 10px;
+    padding: 16px 20px 20px;
+}
+
+.nombre{
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-crema);
+}
+
+.fila{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 6px;
+}
+
+// Mismos chips que la tarjeta de pelicula
+.dato{
+    padding: 4px 10px;
+    border: 1px solid var(--color-celeste);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-celeste);
+}
+
+.vistas{
+    border-color: var(--color-amarillo);
+    color: var(--color-amarillo);
+}
+
+// En celulares se apilan, asi que cada una ocupa algo mas de media pantalla
+@media (max-width: 600px){
+    .tarjeta{
+        height: 60dvh;
+    }
+}

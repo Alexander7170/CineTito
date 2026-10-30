@@ -1,1 +1,44 @@
-<h2>Mis compras</h2>
+@if(isLoadingPage()){
+    <app-cargando mensaje="Cargando tus compras..."></app-cargando>
+}
+@else{
+    <h1 class="titulo">Mis compras</h1>
+    <p class="subtitulo">Tus compras pendientes de usar. Presentá el QR en la entrada del cine.</p>
+
+    <section class="compras">
+        @for(compra of misComprasAbonadas(); track compra.id){
+            <!-- Todas las entradas de una compra son de la misma funcion -->
+            @let funcion = compra.entradas[0].funcion_butaca.funcion;
+
+            <div class="compra">
+                <img class="poster" [src]="funcion.pelicula.url_img" [alt]="funcion.pelicula.nombre" />
+
+                <div class="compra-datos">
+                    <h2 class="pelicula-nombre">{{funcion.pelicula.nombre}}</h2>
+                    <p class="dato">{{funcion.fecha_inicio | date: "dd/MM/yyyy"}} · {{funcion.fecha_inicio | horario: funcion.pelicula.duracion}}</p>
+                    <p class="dato">Sala {{funcion.numero}} · {{funcion.formato}} - {{funcion.idioma | idioma}}</p>
+                    <p class="dato">
+                        {{compra.entradas.length}} {{compra.entradas.length === 1 ? 'entrada' : 'entradas'}}
+                        @if(compra.detalle_compras_candy.length > 0 || compra.canjes_candy.length > 0){
+                            · con candy
+                        }
+                    </p>
+
+                    <div class="compra-pie">
+                        <div class="compra-resumen">
+                            <span class="codigo">{{compra.codigo}}</span>
+                            <span class="total">$ {{calcularTotalCompra(compra)}}</span>
+                        </div>
+                        <a class="tito-btn-primario" [routerLink]="['/cliente/compra', compra.id]">Ver compra</a>
+                    </div>
+                </div>
+            </div>
+        }
+        @empty{
+            <div class="sin-compras">
+                <p>No tenés compras pendientes.</p>
+                <a class="tito-btn-primario" routerLink="/cliente/home">Ver cartelera</a>
+            </div>
+        }
+    </section>
+}

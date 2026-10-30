@@ -13,6 +13,8 @@ import { SnackBarService } from '../../../../services/snack-bar.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { esFormatoUUIDCorrecto } from '../../../../utils/verificarFormatoUUID';
 import { Cargando } from '../../../../components/cargando/cargando';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatSelectModule, MatFormFieldModule, CategoriaProductoCandyPipe, MatCheckboxModule, Cargando],
@@ -27,6 +29,7 @@ export class FormProductoCandy {
   private fb = inject(FormBuilder)
   private snackBar = inject(SnackBarService);
   private route = inject(ActivatedRoute);
+  private logService = inject(LogService);
 
   protected categorias = Object.values(CategoriaProductoCandyEnum);
   protected isLoadingPage = signal(false);
@@ -83,6 +86,7 @@ export class FormProductoCandy {
 
     this.isLoadingCreate.set(true);
     await this.productoCandyService.crear(productoACrear)
+    await this.logService.crearMiLog(AccionLogEnum.CREAR_PRODUCTO, `Producto: ${productoACrear.nombre} · $ ${productoACrear.precio} · ${productoACrear.puntos} pts`);
     this.isLoadingCreate.set(false);
     this.snackBar.exito("Producto creado con éxito");
     this.salir();
@@ -107,6 +111,7 @@ export class FormProductoCandy {
 
     this.isLoadingCreate.set(true);
     await this.productoCandyService.update(camposAEditar, this.productoAModificar()!.id, this.formControls.file.value, this.productoAModificar()!.url_img);
+    await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_PRODUCTO, `Producto: ${camposAEditar.nombre} · $ ${camposAEditar.precio} · ${camposAEditar.puntos} pts`);
     this.isLoadingCreate.set(false);
     this.snackBar.exito("Producto modificado con éxito");
     this.salir();

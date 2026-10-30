@@ -1,0 +1,49 @@
+@if(isLoadingPage()){
+    <app-cargando mensaje="Cargando película..."></app-cargando>
+}
+@else if(pelicula(); as pelicula){
+
+    <form class="formulario" [formGroup]="formResenia">
+
+        <!-- Poster a la izquierda, nombre y calificacion a la derecha -->
+        <div class="cabecera">
+            <img class="poster" [src]="pelicula.url_img" [alt]="'Póster de ' + pelicula.nombre">
+
+            <div class="cabecera-datos">
+                <h1 class="titulo">Reseña de {{pelicula.nombre}}</h1>
+
+                <span class="etiqueta">Tu calificación</span>
+                <!-- Se pintan todas las estrellas hasta la elegida: click en la 3 = 3 estrellas -->
+                <div class="estrellas">
+                    @for(estrella of estrellas; track estrella){
+                        <button type="button" class="estrella" (click)="elegirCalificacion(estrella)"
+                            [attr.aria-label]="estrella + ' de 5 estrellas'">
+                            {{ estrella <= formControls.calificacion.value! ? '★' : '☆' }}
+                        </button>
+                    }
+                </div>
+                @if(formControls.calificacion.invalid && formControls.calificacion.touched){
+                    <mat-error>Elegí al menos 1 estrella</mat-error>
+                }
+            </div>
+        </div>
+
+        <mat-form-field>
+            <mat-label>Comentario</mat-label>
+            <textarea matInput rows="4" formControlName="comentario" maxlength="200" placeholder="¿Qué te pareció la película?"></textarea>
+            <mat-hint align="end">{{formControls.comentario.value?.length ?? 0}}/200</mat-hint>
+            <mat-error>Campo requerido</mat-error>
+        </mat-form-field>
+
+        @if(isLoadingCreate()){
+            <app-cargando></app-cargando>
+        }
+        @else{
+            <div class="formulario-pie">
+                <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
+                <input class="tito-btn-primario" type="submit" (click)="clickCrearResenia()" value="Publicar reseña">
+            </div>
+        }
+
+    </form>
+}

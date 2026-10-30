@@ -1,0 +1,58 @@
+.titulo{
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-crema);
+    text-align: center;
+    margin: 30px 0 24px;
+}
+
+.contenedor-tabla{
+    width: 95%;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    overflow-x: auto;
+    background-color: var(--card-bg);
+    border: 1px solid var(--color-azul);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tabla{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: var(--color-crema);
+
+    th, td{
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--color-azul);
+    }
+
+    th{
+        font-size: 15px;
+        color: var(--color-celeste);
+    }
+
+    tbody tr:last-child td{
+        border-bottom: none;
+    }
+}
+
+.fecha, .accion{
+    white-space: nowrap;
+}
+
+.accion{
+    font-weight: 700;
+}
+
+.descripcion{
+    color: var(--color-gris);
+}
+
+.sin-logs{
+    text-align: center;
+    font-size: 16px;
+    color: var(--color-gris);
+}

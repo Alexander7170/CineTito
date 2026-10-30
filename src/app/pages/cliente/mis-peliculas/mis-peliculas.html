@@ -1,1 +1,43 @@
-<h2>Mis películas</h2>
+@if(isLoadingPage()){
+    <app-cargando mensaje="Cargando tus películas..."></app-cargando>
+}
+@else{
+    <h1 class="titulo">Mis películas</h1>
+    <p class="subtitulo">Las películas que ya viste en el cine.</p>
+
+    <section class="peliculas">
+        @for(compra of misPeliculasVistas(); track compra.id){
+            <!-- Todas las entradas de una compra son de la misma funcion -->
+            @let funcion = compra.entradas[0].funcion_butaca.funcion;
+            @let resenia = getMiResenia(funcion.pelicula.id);
+
+            <div class="pelicula">
+                <img class="poster" [src]="funcion.pelicula.url_img" [alt]="funcion.pelicula.nombre" />
+                <div class="pelicula-datos">
+                    <h2 class="pelicula-nombre">{{funcion.pelicula.nombre}}</h2>
+                    <span class="dato">Vista el {{funcion.fecha_inicio | date: "dd/MM/yyyy"}}</span>
+
+                    @if(resenia){
+                        <div class="resenia">
+                            <div class="estrellas" [attr.aria-label]="resenia.calificacion + ' de 5 estrellas'">
+                                @for(estrella of estrellas; track estrella){
+                                    {{ estrella <= resenia.calificacion ? '★' : '☆' }}
+                                }
+                            </div>
+                            <p class="comentario">"{{resenia.comentario}}"</p>
+                        </div>
+                    }
+                    @else{
+                        <a class="tito-btn-primario btn-resenia" [routerLink]="['/cliente/resenia', funcion.pelicula.id]">Dejar reseña</a>
+                    }
+                </div>
+            </div>
+        }
+        @empty{
+            <div class="sin-peliculas">
+                <p>Todavía no viste ninguna película.</p>
+                <a class="tito-btn-primario" routerLink="/cliente/home">Ver cartelera</a>
+            </div>
+        }
+    </section>
+}

@@ -3,6 +3,7 @@ import { EstadoPeliculaEnum } from "../enums/estado-pelicula.enum";
 import { GeneroPeliculaEnum } from "../enums/genero-pelicula.enum";
 import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
+import { ReseniaModel } from "./resenia.model";
 
 export interface PeliculaModel {
     id: string,
@@ -28,6 +29,8 @@ export interface PeliculaVisualizacion extends PeliculaModel{
     genero: GeneroPeliculaEnum[],
     idioma: IdiomaEnum[],
     tipo_formato: TipoFormatoEnum[],
+    resenias?: ReseniaModel[],
+    promedio?: number
 }
 
 export interface PeliculaModificacion {

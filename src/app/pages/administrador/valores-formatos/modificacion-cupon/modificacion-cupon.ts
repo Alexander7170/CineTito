@@ -7,6 +7,8 @@ import { CuponService } from '../../../../services/cupon.service';
 import { TipoCuponesEnum } from '../../../../enums/tipo-cupones.enum';
 import { Cargando } from '../../../../components/cargando/cargando';
 import { TipoCuponPipe } from '../../../../pipes';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, TipoCuponPipe],
   selector: 'app-modificacion-cupon',
@@ -16,6 +18,7 @@ import { TipoCuponPipe } from '../../../../pipes';
 export class ModificacionCupon {
 
   private readonly cuponService = inject(CuponService);
+  private readonly logService = inject(LogService);
 
   protected isLoading = signal(true);
   protected isUpdating = signal(false);
@@ -40,6 +43,7 @@ export class ModificacionCupon {
 
     this.isUpdating.set(true);
     await this.cuponService.updateDescuentoCupon(this.tipoCupon()!, this.controlesFormulario.descuento.value!);
+    await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_CUPON, `Cupón: ${new TipoCuponPipe().transform(this.tipoCupon()!)} ·Descuento: ${this.controlesFormulario.descuento.value}%`);
     this.salir();
   }
 

@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import { CategoriaProductoCandyPipe } from '../../../pipes/categoria-producto-candy-pipe';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { Cargando } from '../../../components/cargando/cargando';
+import { LogService } from '../../../services/log.service';
+import { AccionLogEnum } from '../../../enums/accion-log.enum';
 
 @Component({
   imports: [RouterLink, CategoriaProductoCandyPipe, Cargando],
@@ -15,6 +17,7 @@ import { Cargando } from '../../../components/cargando/cargando';
 export class Candy {
 
   private readonly candyS = inject(ProductoCandyService);
+  private readonly logService = inject(LogService);
   
   
   protected isLoadingPage = signal(false);
@@ -33,6 +36,7 @@ export class Candy {
     const productoUpdate: ProductoCandyUpdateActividad = {activo:!productoCandyModel.activo};
 
     await this.candyS.updateActividad(productoUpdate,productoCandyModel.id);
+    await this.logService.crearMiLog(AccionLogEnum.CAMBIAR_ACTIVIDAD_PRODUCTO, `Producto: ${productoCandyModel.nombre} · ${productoUpdate.activo ? "Activado" : "Desactivado"}`);
     this.isLoadingUpdateActividad.set(null);
     
   }

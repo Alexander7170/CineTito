@@ -8,9 +8,11 @@ import { FuncionVisualizacion } from '../../../models/funcion.model';
 import { ClasificacionPipe, DiaSemanaPipe, DuracionPipe, GeneroPipe, HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { Cargando } from '../../../components/cargando/cargando';
 import { DatePipe } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { ReseniaService } from '../../../services/resenia.service';
 
 @Component({
-  imports: [ClasificacionPipe, GeneroPipe, DuracionPipe, IdiomaPipe, Cargando, DatePipe, DiaSemanaPipe, HorarioPipe, RouterLink],
+  imports: [ClasificacionPipe, GeneroPipe, DuracionPipe, IdiomaPipe, Cargando, DatePipe, DiaSemanaPipe, HorarioPipe, RouterLink, MatIconModule],
   selector: 'app-precompra',
   styleUrl: './precompra.scss',
   templateUrl: './precompra.html',
@@ -20,6 +22,7 @@ export class Precompra {
   
   private readonly funcionService = inject(FuncionService);
   private readonly peliculaService = inject(PeliculaService);
+  private readonly reseniaService = inject(ReseniaService);
   private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router);
   protected pelicula = signal<PeliculaVisualizacion|null>(null);
@@ -30,6 +33,7 @@ export class Precompra {
   protected isLoadingInit = signal(false);
   protected isLoadingCompra = signal(false);
   protected isFuncionDisponible = signal(true);
+  protected readonly estrellas = [1, 2, 3, 4, 5];
 
   // Dias (sin repetir) que tienen funciones, a las 00:00
   protected diasDisponibles = signal<Date[]>([]);
@@ -83,6 +87,7 @@ export class Precompra {
 
       this.isLoadingInit.set(true);
       const pelicula = await this.peliculaService.getPorID(idPelicula);
+      await this.reseniaService.asignarPromediosAPeliculas([pelicula]);
       this.pelicula.set(pelicula);
       const funciones = await this.funcionService.getFuncionesHabilesPorPeli(pelicula);
       this.funcionesDePeli.set(funciones);

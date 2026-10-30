@@ -79,6 +79,10 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             }
                 
         ]
+    },
+    {
+        path:"panel-log",
+        loadComponent: ()=>import("./panel-log/panel-log").then(m=>m.PanelLog),
     }
     
 

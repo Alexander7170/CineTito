@@ -13,6 +13,8 @@ import { TipoCuponesEnum } from '../../../enums/tipo-cupones.enum';
 import { CuponesDeClientesServices } from '../../../services/cupones-de-clientes.services';
 import { ClienteService } from '../../../services/cliente.service';
 import { SnackBarService } from '../../../services/snack-bar.service';
+import { LogService } from '../../../services/log.service';
+import { AccionLogEnum } from '../../../enums/accion-log.enum';
 @Component({
   imports: [RouterLink,Cargando,TipoButacaPipe,TipoCuponPipe],
   selector: 'app-valores-formatos',
@@ -27,6 +29,7 @@ export class ValoresFormatos {
   private readonly cuponClienteService = inject(CuponesDeClientesServices);
   private readonly clienteService = inject(ClienteService);
   private readonly snackBar = inject(SnackBarService);
+  private readonly logService = inject(LogService);
 
   protected tipoCupones = TipoCuponesEnum
   protected isLoading = signal(true);
@@ -64,6 +67,7 @@ export class ValoresFormatos {
     }
 
     await this.cuponClienteService.crearCuponMayorEdad(ids);
+    await this.logService.crearMiLog(AccionLogEnum.GENERAR_CUPONES_MAYORES_50, `Clientes: ${ids.length}`);
     this.isLoadingGeneracionCupon.set(false);
     this.snackBar.exito(`Se generaron cupones para ${ids.length} clientes mayores de 50 años`);
   }

@@ -10,6 +10,8 @@ import { Cargando } from '../../../components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { ClienteService } from '../../../services/cliente.service';
 import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
+import { LogService } from '../../../services/log.service';
+import { AccionLogEnum } from '../../../enums/accion-log.enum';
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, DatePipe, HorarioPipe, IdiomaPipe],
@@ -20,10 +22,11 @@ import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
 export class Home implements OnDestroy {
 
   private readonly compraService = inject(CompraService);
+  private readonly clienteService = inject(ClienteService);
+  private readonly logService = inject(LogService);
+
   private readonly fb = inject(FormBuilder);
   private readonly injector = inject(Injector);
-  private readonly clienteService = inject(ClienteService);
-
   protected isModoQR = signal(false);
   protected isBuscando = signal(false);
   protected isValidando = signal(false);
@@ -120,6 +123,7 @@ export class Home implements OnDestroy {
     this.isBuscando.set(false);
   }
 
+  
   protected async validarCompra(){
 
     const compra = this.compra()
@@ -129,7 +133,7 @@ export class Home implements OnDestroy {
 
     this.isValidando.set(true);
     await this.compraService.validarCompra(compra.id);
-
+    await this.logService.crearMiLog(AccionLogEnum.VALIDAR_COMPRA, `Código: ${compra.codigo}`)
     if(compra.id_cliente){
       console.log("Se intento otorgar puntos")
       await this.clienteService.updatePuntos(compra.id_cliente, calcularTotalCompra(compra))

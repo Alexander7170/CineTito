@@ -88,4 +88,31 @@
         </aside>
 
     </section>
+
+    <section class="resenias">
+        <h2 class="resenias-titulo">Comentarios</h2>
+
+        @for(resenia of pelicula.resenias; track resenia.id_cliente){
+            <div class="resenia">
+                <div class="resenia-autor">
+                    <mat-icon>account_circle</mat-icon>
+                    <span>Usuario anónimo</span>
+                </div>
+
+                <!-- Solo las estrellas que puso: 3 de calificacion = 3 estrellas -->
+                <div class="estrellas" [attr.aria-label]="resenia.calificacion + ' de 5 estrellas'">
+                    @for(estrella of estrellas; track estrella){
+                        @if(estrella <= resenia.calificacion){
+                            ★
+                        }
+                    }
+                </div>
+
+                <p class="resenia-comentario">"{{resenia.comentario}}"</p>
+            </div>
+        }
+        @empty{
+            <p class="resenias-vacio">Sin comentarios</p>
+        }
+    </section>
 }

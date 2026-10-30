@@ -196,8 +196,49 @@ export class CompraService {
             throw new Error(error.message);
         }
         return data;
+    }
+
+    // Una compra debe tener siempre una entrada.
+    public async getCompraPorClientePorEstado(idCliente:string, estado: EstadoCompraEnum):Promise<CompraVisualizacion[]>{
+
+        const {data, error} = await this.table.select(this.selectVisualizacion).eq("id_cliente",idCliente).eq("estado_compra",estado).order("created_at", { ascending: false });
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data;
+    }
+
+
+    public async getCompraPorEstado(estado:EstadoCompraEnum):Promise<CompraVisualizacion[]>{
+
+        const {data,error} = await this.table.select(this.selectVisualizacion).eq("estado_compra",estado);
+        
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data;
 
     }
+
+
+    public async getCompraPorEstadoEntreFechas(estado:EstadoCompraEnum, desde:Date, hasta:Date):Promise<CompraVisualizacion[]>{
+
+        const {data,error} = await this.table.select(this.selectVisualizacion).eq("estado_compra",estado)
+            .gte("created_at", desde.toISOString())
+            .lte("created_at", hasta.toISOString());;
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data;
+
+    }
+
+
 
     public async getCompraPorCodigo(codigo: string):Promise<CompraVisualizacion|null>{
 

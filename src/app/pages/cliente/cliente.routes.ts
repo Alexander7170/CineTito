@@ -46,4 +46,10 @@ export const RUTAS_CLIENTES: Routes = [
         canActivate: [esRolUsuarioGuard],
         loadComponent: ()=> import("./mis-peliculas/mis-peliculas").then(m=>m.MisPeliculas),
     },
+    {
+        path:"resenia/:id",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=> import("./resenia/resenia").then(m=>m.Resenia),
+    },
 ]

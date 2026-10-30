@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseService } from './supabase/supabase.service';
 import { EntradaCreacion } from '../models/entrada.model';
+import { PeliculaVisualizacion } from '../models/pelicula.model';
 @Service()
 export class EntradaService {
 
@@ -19,5 +20,5 @@ export class EntradaService {
         }
 
     }
-
+    
 }

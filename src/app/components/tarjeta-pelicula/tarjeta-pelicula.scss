@@ -84,6 +84,20 @@
     color: var(--color-celeste);
 }
 
+// Promedio de reseñas: mismo chip que .dato pero en amarillo para que resalte
+.promedio{
+    border-color: var(--color-amarillo);
+    color: var(--color-amarillo);
+}
+
+// Sin reseñas: chip apagado, es informacion secundaria
+.sin-resenias{
+    border-color: var(--color-azul);
+    font-weight: 400;
+    color: var(--color-crema);
+    opacity: 0.7;
+}
+
 // Generos: chip mas chico y suave, para que no compita con clasificacion y duracion
 .genero{
     padding: 2px 8px;

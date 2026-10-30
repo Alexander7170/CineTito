@@ -1,0 +1,35 @@
+@if(isLoadingInit()){
+    <app-cargando mensaje="Cargando el log..."></app-cargando>
+}
+@else{
+    <h1 class="titulo">Panel log</h1>
+
+    <!-- En pantallas chicas la tabla scrollea de costado en vez de romper la pagina -->
+    <section class="contenedor-tabla">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Responsable</th>
+                    <th>Acción</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(log of logs(); track log.id){
+                    <tr>
+                        <td class="fecha">{{log.created_at | date: "dd/MM/yyyy HH:mm"}}</td>
+                        <td>{{log.nombre}} {{log.apellido}}</td>
+                        <td class="accion">{{log.accion | accionLog}}</td>
+                        <td class="descripcion">{{log.detalles}}</td>
+                    </tr>
+                }
+                @empty{
+                    <tr>
+                        <td class="sin-logs" colspan="4">Todavía no hay acciones registradas.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+}

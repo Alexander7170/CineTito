@@ -1,12 +1,12 @@
 import { Component, input } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { PeliculaVisualizacion } from '../../models/pelicula.model';
 import { ClasificacionPipe, DuracionPipe, GeneroPipe } from '../../pipes';
 import { RouterLink } from '@angular/router';
 
 
 @Component({
-  imports: [ClasificacionPipe, DuracionPipe, DatePipe,RouterLink, GeneroPipe],
+  imports: [ClasificacionPipe, DuracionPipe, DatePipe, DecimalPipe, RouterLink, GeneroPipe],
   selector: 'app-tarjeta-pelicula',
   styleUrl: './tarjeta-pelicula.scss',
   templateUrl: './tarjeta-pelicula.html',

@@ -10,6 +10,7 @@ import { GeneroPeliculaEnum } from '../../../enums/genero-pelicula.enum';
 import { KeyValuePipe } from '@angular/common';
 import { TarjetaPelicula } from '../../../components/tarjeta-pelicula/tarjeta-pelicula';
 import { GeneroPipe } from '../../../pipes';
+import { ReseniaService } from '../../../services/resenia.service';
 @Component({
   imports: [TarjetaPelicula, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe],
   selector: 'app-cartelera',
@@ -19,7 +20,8 @@ import { GeneroPipe } from '../../../pipes';
 export class Cartelera {
 
   private readonly peliculaService = inject(PeliculaService);
-  
+  private readonly reseniaService = inject(ReseniaService);
+
   protected readonly isLoading = signal(false);
   protected readonly generos = Object.values(GeneroPeliculaEnum)
 
@@ -28,19 +30,17 @@ export class Cartelera {
   protected cartelera = signal<PeliculaVisualizacion[]|null>(null);
 
   protected carteleraConFiltros= computed(()=> this.filtrarPeliculas())
-
   private canalRealTime: RealtimeChannel|null = null
   
 
   protected async actualizarCartelera(){
 
     this.isLoading.set(true);
-    try{
-      this.cartelera.set(await this.peliculaService.getCartelera())
-    }
-    finally{
-      this.isLoading.set(false);
-    }
+    const cartelera = await this.peliculaService.getCartelera();
+    await this.reseniaService.asignarPromediosAPeliculas(cartelera);
+    this.cartelera.set(cartelera);
+    this.isLoading.set(false);
+
   }
 
   protected filtrarPeliculas():PeliculaVisualizacion[]{
@@ -59,6 +59,7 @@ export class Cartelera {
     return cartelera.filter((p)=> p.nombre.toLowerCase().includes(nombreAFiltrar) && p.genero.some(g=>generosAFiltrar.includes(g)))
 
   }
+
 
   async ngOnInit(){
     await this.actualizarCartelera();

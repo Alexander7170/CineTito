@@ -8,6 +8,8 @@ import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
 import { Cargando } from '../../../../components/cargando/cargando';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
   selector: 'app-modificacion-formatos',
@@ -17,6 +19,7 @@ import { Cargando } from '../../../../components/cargando/cargando';
 export class ModificacionFormatos {
   
   private readonly formatoService = inject(FormatoService);
+  private readonly logService = inject(LogService);
 
   protected isLoading = signal(false);
   protected isUpdating = signal(false);
@@ -55,6 +58,7 @@ export class ModificacionFormatos {
     try{
       this.isUpdating.set(true);
       await this.formatoService.modificarFormato(formatoModificado);
+      await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_FORMATO, `Formato: ${formatoModificado.tipo} · $ ${formatoModificado.precio} · ${formatoModificado.puntos} pts`);
       this.salir()
     }
     finally{

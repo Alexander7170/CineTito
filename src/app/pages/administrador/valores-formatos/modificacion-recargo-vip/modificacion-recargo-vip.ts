@@ -5,6 +5,8 @@ import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TipoButacaService } from '../../../../services/tipo-butaca.service';
 import { Cargando } from '../../../../components/cargando/cargando';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
   selector: 'app-modificacion-recargo-vip',
@@ -14,6 +16,7 @@ import { Cargando } from '../../../../components/cargando/cargando';
 export class ModificacionRecargoVip {
 
   private readonly tipoButacaService = inject(TipoButacaService);
+  private readonly logService = inject(LogService);
 
   protected isLoading = signal(false);
   protected isUpdating = signal(false);
@@ -37,6 +40,7 @@ export class ModificacionRecargoVip {
     try{
       this.isUpdating.set(true);
       await this.tipoButacaService.modificarRecargoVIP(this.controlesFormulario.recargo.value!);
+      await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_RECARGO_VIP, `Recargo: $ ${this.controlesFormulario.recargo.value}`);
       this.salir()
     }
     finally{

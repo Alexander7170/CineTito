@@ -15,6 +15,8 @@ import { FuncionCreacionDTO } from '../../../../models/funcion.model';
 import { FuncionSinSalaError } from '../../../../erroresPropios/FuncionSinSala';
 import { getFechaFin } from '../../../../utils/calcularFechaFin';
 import { Cargando } from '../../../../components/cargando/cargando';
+import { LogService } from '../../../../services/log.service';
+import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 @Component({
   imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe, Cargando],
   selector: 'app-creacion-funcion',
@@ -27,6 +29,7 @@ export class CreacionFuncion {
   private peliculaService = inject(PeliculaService);
   private router = inject(Router);
   private fb = inject(FormBuilder)
+  private logService = inject(LogService);
 
   protected peliculas = signal<PeliculaVisualizacion[]|null>(null);
   protected etapaCreacion = signal<number>(1);
@@ -114,6 +117,7 @@ export class CreacionFuncion {
     try{
       this.isLoading.set(true);
       await this.funcionService.crearFunciones([funcion]);
+      await this.logService.crearMiLog(AccionLogEnum.CREAR_FUNCION, `Película: ${pelicula.nombre} · ${funcion.formato} · ${fechaInicio.toLocaleString("es-AR")}`);
       this.salir()
     }
     catch(error){
@@ -140,6 +144,8 @@ export class CreacionFuncion {
     try{
       this.isLoading.set(true);
       await this.funcionService.crearFunciones(funciones);
+      const pelicula = this.controles.etapa1.controls.pelicula.value!;
+      await this.logService.crearMiLog(AccionLogEnum.CREAR_FUNCION, `Película: ${pelicula.nombre} · ${funciones.length} funciones desde ${this.controlsEtapa2.fechaInicio.value} hasta ${this.controlsEtapa3.fechaHasta.value}`);
       this.salir()
     }
     catch(error){
