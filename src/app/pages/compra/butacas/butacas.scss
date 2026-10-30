@@ -12,6 +12,31 @@
     border-radius: 16px;
 }
 
+// Mismo encabezado que el candy: el boton a la izquierda y el titulo centrado
+.encabezado{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+}
+
+.btn-volver{
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-style: solid;
+    border-width: 1px;
+
+    mat-icon{
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+}
+
 .titulo{
     font-size: 22px;
     text-align: center;

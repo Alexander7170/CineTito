@@ -43,8 +43,9 @@
                             <span class="etiqueta-vip">VIP</span>
                         }
                     </span>
+                    <!-- Una VIP canjeada paga el recargo en plata -->
                     @if(entrada.puntos_abonados > 0){
-                        <span>{{entrada.puntos_abonados}} pts</span>
+                        <span>{{entrada.puntos_abonados}} pts{{ entrada.monto_abonado > 0 ? ' + $ ' + entrada.monto_abonado : '' }}</span>
                     }
                     @else{
                         <span>$ {{entrada.monto_abonado}}</span>
@@ -66,6 +67,14 @@
                         <span>{{canje.valor_punto_unitario * canje.cantidad}} pts</span>
                     </div>
                 }
+            }
+
+            @if(compra.tipo_cupon){
+                <h3 class="detalle-titulo">Cupón</h3>
+                <div class="detalle-item">
+                    <span class="detalle-nombre">{{compra.tipo_cupon | tipoCupon}}</span>
+                    <span class="detalle-descuento">−$ {{compra.descuento}}</span>
+                </div>
             }
 
             <div class="detalle-total">Total: $ {{total}}</div>

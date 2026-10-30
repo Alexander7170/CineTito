@@ -9,8 +9,8 @@
     min-height: 0;
     display: flex;
     flex-flow: column nowrap;
-    gap: 12px;
-    padding: 16px;
+    gap: 14px;
+    padding: 20px 24px;
     color: var(--color-crema);
     background-color: var(--color-azul-marino);
     border: 1px solid var(--color-celeste);
@@ -21,6 +21,45 @@
     font-size: 18px;
     text-align: center;
     color: var(--color-celeste);
+}
+
+// Temporizador a la izquierda y puntos a la derecha
+.estado{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.chip{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid var(--color-celeste);
+    border-radius: 10px;
+
+    strong{
+        color: var(--color-celeste);
+    }
+
+    mat-icon{
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+
+    &.poco-tiempo{
+        border-color: var(--color-amarillo);
+        color: var(--color-amarillo);
+    }
+}
+
+// Sin el temporizador al lado, igual queda a la derecha
+.chip-puntos{
+    margin-left: auto;
 }
 
 .secciones{
@@ -189,3 +228,4 @@
         opacity: 0.5;
     }
 }
+

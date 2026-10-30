@@ -1,0 +1,64 @@
+// Mismo formato que modal-confirmacion
+.container-cupones{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 440px;
+    max-width: 100%;
+    padding: 24px;
+    text-align: center;
+
+    h2{
+        margin: 0;
+        color: var(--color-crema);
+    }
+
+    p{
+        margin: 0;
+    }
+}
+
+.opciones{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+    width: 100%;
+}
+
+// El <button> trae borde "outset" de 2px por defecto
+.opcion{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-style: solid;
+    border-width: 1px;
+    font-weight: 700;
+}
+
+.opcion-descuento{
+    color: var(--color-verde-azulado);
+}
+
+.aviso{
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 13px;
+    text-align: left;
+    color: var(--color-amarillo);
+
+    mat-icon{
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+}
+
+.btn-cancelar{
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 32px;
+}

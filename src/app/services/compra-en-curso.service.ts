@@ -15,6 +15,12 @@ import { ClienteService } from './cliente.service';
 import { getCarrito, guardarCarrito } from '../utils/storage-carrito';
 import { getEntradas, guardarEntradas } from '../utils/storage-entradas';
 import { FuncionButacaService } from './funcion-butaca.service';
+import { getIdEstadia } from '../utils/storage-estadia';
+import { CuponesDeClientesServices } from './cupones-de-clientes.services';
+import { CuponesDeClientesVisualizacion } from '../models/cupones-de-clientes.model';
+import { TipoCuponesEnum } from '../enums/tipo-cupones.enum';
+import { TipoButacaService } from './tipo-butaca.service';
+import { TipoButacaEnum } from '../enums/tipo-butaca.enum';
 
 // Se provee en el componente Compra: nace al entrar a la compra y se destruye al salir
 @Service({autoProvided: false})
@@ -28,9 +34,12 @@ export class CompraEnCursoService {
     private readonly authService = inject(AuthService);
     private readonly clienteService = inject(ClienteService);
     private readonly snackBar = inject(SnackBarService);
+    private readonly cuponesDeClientesService = inject(CuponesDeClientesServices);
+    private readonly tipoButacaService = inject(TipoButacaService);
 
     public readonly funcion = signal<FuncionVisualizacion|null>(null);
     public readonly formato = signal<FormatoModel|null>(null);
+    public readonly recargoVip = signal(0);
     // El anonimo queda en 0: puede intentar canjear pero nunca le alcanza
     public readonly puntosCliente = signal(0);
     public readonly entradasEfectivo = signal(0);
@@ -38,6 +47,9 @@ export class CompraEnCursoService {
     public readonly butacasElegidas = signal<ButacaModel[]>([]);
     public readonly productos = signal<ProductoCandyModel[]>([]);
     public readonly carrito = signal<ProductoCarritoModel[]>([]);
+    public readonly cupones = signal<CuponesDeClientesVisualizacion[]>([]);
+    // Lo elige en el modal al pagar. null: no aplica ningun cupon (no son acumulables)
+    public readonly cuponElegido = signal<TipoCuponesEnum|null>(null);
 
     public get totalEntradas(): number {
         return this.entradasEfectivo() + this.entradasCanje();
@@ -45,7 +57,8 @@ export class CompraEnCursoService {
 
     public get totalEfectivo(): number {
         const candy = this.carrito().reduce((total, item) => total + this.getProducto(item.idProducto)!.precio * (item.cantidad - item.cantidadCanje), 0);
-        return this.entradasEfectivo() * this.formato()!.precio + candy;
+        const recargos = this.butacasElegidas().filter(b => b.tipo === TipoButacaEnum.VIP).length * this.recargoVip();
+        return this.entradasEfectivo() * this.formato()!.precio + recargos + candy;
     }
 
     public get totalPuntos(): number {
@@ -62,7 +75,11 @@ export class CompraEnCursoService {
 
         this.funcion.set(await this.funcionService.getFuncionPorID(idFuncion));
         this.formato.set(await this.formatoService.getDatosFormato(this.funcion()!.formato));
-        this.butacasElegidas.set((await this.funcionButacaService.getButacasPorMiEstadia()).map(b => b.butaca));
+        this.recargoVip.set(await this.tipoButacaService.getRecargoVIP());
+        // En la eleccion de entradas todavia no hay estadia ni butacas
+        if(getIdEstadia()){
+            this.butacasElegidas.set((await this.funcionButacaService.getButacasPorMiEstadia()).map(b => b.butaca));
+        }
         const entradas = getEntradas();
         this.entradasEfectivo.set(entradas.efectivo);
         this.entradasCanje.set(entradas.canje);
@@ -71,6 +88,8 @@ export class CompraEnCursoService {
         if(this.authService.rolUser === RolUsuarioEnum.CLIENTE){
             const idCliente = await this.authService.getIdUsuarioActual();
             this.puntosCliente.set((await this.clienteService.getClientePorID(idCliente!)).puntos);
+            const cupones = await this.cuponesDeClientesService.getCuponesPorCliente(idCliente!);
+            this.cupones.set(cupones.filter(cupon => cupon.cantidad > 0));
         }
     }
 

@@ -1,4 +1,5 @@
 import { EstadoCompraEnum } from "../enums/estado-compra.enum";
+import { TipoCuponesEnum } from "../enums/tipo-cupones.enum";
 import { ClienteModel } from "./usuarios/cliente.model";
 import { EntradaVisualizacion } from "./entrada.model";
 import { DetalleCompraCandyVisualizacion } from "./detalle-compra-candy.model";
@@ -11,6 +12,9 @@ export interface CompraModel {
     created_at:string,
     codigo:string,
     estado_compra:EstadoCompraEnum
+    // Cupon usado en la compra y cuanta plata desconto (0 si no uso ninguno)
+    tipo_cupon:TipoCuponesEnum|null
+    descuento:number
 
 }
 

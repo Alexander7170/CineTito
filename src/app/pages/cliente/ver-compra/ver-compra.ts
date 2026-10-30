@@ -4,7 +4,7 @@ import { DatePipe } from '@angular/common';
 import { CompraService } from '../../../services/compra.service';
 import { CompraVisualizacion } from '../../../models/compra.model';
 import { Cargando } from '../../../components/cargando/cargando';
-import { HorarioPipe, IdiomaPipe } from '../../../pipes';
+import { HorarioPipe, IdiomaPipe, TipoCuponPipe } from '../../../pipes';
 import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
 import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
 import { generarCodigoQR } from '../../../utils/manejadorQR';
@@ -13,7 +13,7 @@ import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
 import { calcularPuntosCompra } from '../../../utils/calcularPuntosCompra';
 
 @Component({
-  imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink],
+  imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink, TipoCuponPipe],
   selector: 'app-ver-compra',
   styleUrl: './ver-compra.scss',
   templateUrl: './ver-compra.html',

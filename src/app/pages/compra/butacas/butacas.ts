@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FuncionButacaModel, FuncionButacaVisualizacion } from '../../../models/funcion-butaca.model';
 import { FuncionButacaService } from '../../../services/funcion-butaca.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Cargando } from '../../../components/cargando/cargando';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { getIdEstadia } from '../../../utils/storage-estadia';
@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { SnackBarService } from '../../../services/snack-bar.service';
 import { ModalError } from '../../../components/modal-error/modal-error';
+import { ModalConfirmacion } from '../../../components/modal-confirmacion/modal-confirmacion';
 import { EstadiaVencidaError } from '../../../erroresPropios/EstadiaVencida';
 import { CompraEnCursoService } from '../../../services/compra-en-curso.service';
 import { TipoButacaEnum } from '../../../enums/tipo-butaca.enum';
@@ -25,6 +26,7 @@ export class Butacas {
   protected butacas = signal<FuncionButacaVisualizacion[]>([]);
   protected readonly tipoButacaEnum = TipoButacaEnum;
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private funcionButacaService = inject(FuncionButacaService);
   private compraEnCurso = inject(CompraEnCursoService);
   private modal = inject(MatDialog);
@@ -41,6 +43,17 @@ export class Butacas {
 
   protected volver(){
     this.router.navigateByUrl(`/cliente/pelicula/${this.compraEnCurso.funcion()!.pelicula.id}`);
+  }
+
+  // Compra elimina la estadia al llegar a las entradas
+  protected clickVolverAEntradas(){
+    this.modal.open(ModalConfirmacion, {
+      data: "Si volvés a la elección de entradas, vas a perder tu estadía y se van a liberar tus butacas."
+    }).afterClosed().subscribe(confirmo => {
+      if(confirmo === true){
+        this.router.navigate(['../entradas'], {relativeTo: this.route});
+      }
+    });
   }
 
   private async actualizarButacas(): Promise<void>{

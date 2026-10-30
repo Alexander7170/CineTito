@@ -59,5 +59,35 @@ export class CuponesDeClientesServices {
         }
     }
 
+    // tipoCupon null: no eligio ninguno. El de primera compra se consume igual, lo haya usado o no
+    public async aplicarCupon(id_cliente: string, tipoCupon: TipoCuponesEnum|null):Promise<void>{
+
+        const cupones = await this.getCuponesPorCliente(id_cliente);
+
+        for(const cupon of cupones){
+
+            let cantidadNueva = cupon.cantidad;
+            if(cupon.tipo_cupon === TipoCuponesEnum.PRIMERA_COMPRA){
+                cantidadNueva = 0;
+            }
+            else if(cupon.tipo_cupon === tipoCupon){
+                cantidadNueva = cupon.cantidad - 1;
+            }
+
+            if(cupon.cantidad === 0 || cantidadNueva === cupon.cantidad){
+                continue;
+            }
+
+            // Update y no upsert: el cliente solo puede insertar su cupon de primera compra (RLS)
+            const {error} = await this.table.update({cantidad: cantidadNueva})
+                .eq("id_cliente", id_cliente)
+                .eq("tipo_cupon", cupon.tipo_cupon);
+
+            if(error){
+                throw new Error(error.message);
+            }
+        }
+    }
+
 
 }

@@ -13,6 +13,9 @@ import { CompraEnCursoService } from '../../services/compra-en-curso.service';
 import { CompraService } from '../../services/compra.service';
 import { EstadiaVencidaError } from '../../erroresPropios/EstadiaVencida';
 import { ResumenCompra } from './components/resumen-compra/resumen-compra';
+import { ModalCupones } from './components/modal-cupones/modal-cupones';
+import { CuponesDeClientesVisualizacion } from '../../models/cupones-de-clientes.model';
+import { TipoCuponesEnum } from '../../enums/tipo-cupones.enum';
 
 @Component({
   imports: [RouterOutlet, MatIconModule, Cargando, ResumenCompra],
@@ -30,8 +33,8 @@ export class Compra {
   protected compraEnCurso = inject(CompraEnCursoService);
   private modal = inject(MatDialog);
   protected pasoActual = signal(1);
-  // Los pasos se muestran recien cuando la estadia y los datos de la compra estan cargados
-  protected hayEstadia = signal(false);
+  // Los pasos se muestran recien cuando los datos de la compra estan cargados
+  protected isLoadingInit = signal(true);
   protected isLoadingPago = signal(false);
   protected segundosRestantes = signal(0);
   private intervalo: ReturnType<typeof setInterval> | null = null;
@@ -45,26 +48,53 @@ export class Compra {
   }
 
   // Cada ruta hija dice en su data que paso es (ver compra.routes.ts)
-  protected actualizarPaso(){
+  // Al volver a las entradas se pierde la estadia: se liberan las butacas y el tiempo arranca de nuevo en butacas
+  protected async actualizarPaso(){
     this.pasoActual.set(this.route.firstChild?.snapshot.data['paso']);
+    if(this.pasoActual() === 1 && getIdEstadia()){
+      this.detenerTemporizador();
+      this.compraEnCurso.butacasElegidas.set([]);
+      await this.estadiaCompraService.eliminarMiEstadia();
+    }
   }
 
-  protected avanzar(){
+  // La estadia (y su tiempo) empieza recien cuando va a elegir las butacas
+  protected async avanzar(){
     if(this.pasoActual() === 1){
+      const estadia = await this.estadiaCompraService.crear();
+      guardarIdEstadia(estadia.id);
+      this.iniciarTemporizador(estadia.vigencia);
       this.router.navigate(['butacas'], {relativeTo: this.route});
     }
     else if(this.pasoActual() === 2){
       this.router.navigate(['candy'], {relativeTo: this.route});
     }
     else{
-      this.pagar();
+      this.elegirCuponYPagar();
     }
+  }
+
+  private elegirCuponYPagar(){
+    if(this.compraEnCurso.cupones().length === 0){
+      this.pagar();
+      return;
+    }
+    this.modal.open<ModalCupones, CuponesDeClientesVisualizacion[], TipoCuponesEnum|null>(ModalCupones, {
+      data: this.compraEnCurso.cupones()
+    }).afterClosed().subscribe(tipoCupon => {
+      // undefined: cancelo, sigue en el candy sin pagar
+      if(tipoCupon === undefined){
+        return;
+      }
+      this.compraEnCurso.cuponElegido.set(tipoCupon);
+      this.pagar();
+    });
   }
 
   private async pagar(){
     this.isLoadingPago.set(true);
     try{
-      const idCompra = await this.compraService.confirmarCompra(this.compraEnCurso.carrito(), this.compraEnCurso.entradasCanje());
+      const idCompra = await this.compraService.confirmarCompra(this.compraEnCurso.carrito(), this.compraEnCurso.entradasCanje(), this.compraEnCurso.cuponElegido());
       this.router.navigateByUrl(`/cliente/compra/${idCompra}`);
     }
     catch(error){
@@ -76,7 +106,10 @@ export class Compra {
     }
   }
 
-  private iniciarTemporizador(){
+  // El temporizador muestra el tiempo que le queda en verdad, no siempre 5 minutos
+  private iniciarTemporizador(vigencia: string){
+    this.vigencia = new Date(vigencia).getTime();
+    this.segundosRestantes.set(Math.floor((this.vigencia - Date.now()) / 1000));
     // Se recalcula con la vigencia: con la pestaña oculta el navegador ejecuta el intervalo menos seguido
     this.intervalo = setInterval(() => {
       this.segundosRestantes.set(Math.floor((this.vigencia - Date.now()) / 1000));
@@ -121,20 +154,21 @@ export class Compra {
   async ngOnInit(){
     // Si recargo la pagina ya tiene el id guardado y sigue con la misma estadia
     const idEstadia = getIdEstadia();
-    const estadia = idEstadia ? await this.estadiaCompraService.getEstadiaPorId(idEstadia) : await this.estadiaCompraService.crear();
-
-    // Si recargo la pagina y su estadia ya se vencio, perdio su lugar
-    if(!estadia || new Date(estadia.vigencia) <= new Date()){
-      this.salir();
-      return;
+    if(idEstadia){
+      const estadia = await this.estadiaCompraService.getEstadiaPorId(idEstadia);
+      // Si recargo la pagina y su estadia ya se vencio, perdio su lugar
+      if(!estadia || new Date(estadia.vigencia) <= new Date()){
+        this.salir();
+        return;
+      }
+      this.iniciarTemporizador(estadia.vigencia);
     }
-    guardarIdEstadia(estadia.id);
+    // Sin estadia no puede estar en butacas ni en candy (por ejemplo si entro directo por la URL)
+    else if(this.route.firstChild?.snapshot.data['paso'] > 1){
+      await this.router.navigate(['entradas'], {relativeTo: this.route});
+    }
     await this.compraEnCurso.inicializar(this.route.snapshot.paramMap.get('id')!);
-    // El temporizador muestra el tiempo que le queda en verdad, no siempre 5 minutos
-    this.vigencia = new Date(estadia.vigencia).getTime();
-    this.segundosRestantes.set(Math.floor((this.vigencia - Date.now()) / 1000));
-    this.iniciarTemporizador();
-    this.hayEstadia.set(true);
+    this.isLoadingInit.set(false);
   }
 
   // Solo se ejecuta cuando sale de la compra, al recargar la pagina no pasa por aca

@@ -15,9 +15,9 @@ export class ResumenCompra {
   protected compraEnCurso = inject(CompraEnCursoService);
   public paso = input.required<number>();
   public isLoadingPago = input(false);
+  public tiempoRestante = input.required<string>();
+  public pocoTiempo = input(false);
   public avanzar = output();
-  // Hasta que el recargo VIP se guarde en la base
-  protected readonly recargoVip = 0;
 
   protected get textoBoton(): string {
     if(this.paso() === 1){

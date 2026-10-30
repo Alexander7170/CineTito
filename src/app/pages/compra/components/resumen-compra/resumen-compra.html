@@ -4,6 +4,17 @@
 <aside class="resumen">
     <h2 class="resumen-titulo">Resumen de compra</h2>
 
+    <div class="estado">
+        <!-- En la eleccion de entradas todavia no hay butacas reservadas -->
+        @if(paso() > 1){
+            <span class="chip" [class.poco-tiempo]="pocoTiempo()">
+                <mat-icon>timer</mat-icon>
+                {{ tiempoRestante() }}
+            </span>
+        }
+        <span class="chip chip-puntos">Puntos disponibles: <strong>{{ compraEnCurso.puntosRestantes }}</strong></span>
+    </div>
+
     <div class="secciones">
         <details class="seccion" open>
             <summary>Película</summary>
@@ -74,7 +85,7 @@
                     <span class="butaca-nombre">{{ butaca.letra_fila }}{{ butaca.numero_columna }}</span>
                     <span class="item-detalle">{{ butaca.tipo }}</span>
                     @if(butaca.tipo === 'VIP'){
-                        <span class="subtotal">Recargo $ {{ recargoVip }}</span>
+                        <span class="subtotal">Recargo $ {{ compraEnCurso.recargoVip() }}</span>
                     }
                 </div>
             } @empty {
@@ -129,8 +140,8 @@
                 <p class="vacio">Todavía no agregaste productos.</p>
             }
         </details>
-    </div>
 
+    </div>
     <div class="totales">
         <div class="total">
             <span>Total efectivo</span>

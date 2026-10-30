@@ -5,27 +5,18 @@
             Salir
         </button>
     </div>
-    <div class="barra-centro">
-        <h1 class="titulo">Compra de entradas</h1>
-        @if(hayEstadia()){
-            <span class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
-                Tiempo restante: {{ tiempoRestante }}
-            </span>
-        }
-    </div>
-    <div class="barra-lado barra-derecha">
-        @if(hayEstadia()){
-            <span class="puntos">Puntos disponibles: <strong>{{ compraEnCurso.puntosRestantes }}</strong></span>
-        }
-    </div>
+    <h1 class="titulo">Compra de entradas</h1>
+    <!-- Vacio: mide lo mismo que el lado del boton para que el titulo quede centrado -->
+    <div class="barra-lado"></div>
 </header>
 
-@if(hayEstadia()){
+@if(!isLoadingInit()){
     <div class="contenido">
         <main class="paso">
             <router-outlet (activate)="actualizarPaso()"></router-outlet>
         </main>
-        <app-resumen-compra class="resumen" [paso]="pasoActual()" [isLoadingPago]="isLoadingPago()" (avanzar)="avanzar()"></app-resumen-compra>
+        <app-resumen-compra class="resumen" [paso]="pasoActual()" [isLoadingPago]="isLoadingPago()"
+            [tiempoRestante]="tiempoRestante" [pocoTiempo]="segundosRestantes() <= 60" (avanzar)="avanzar()"></app-resumen-compra>
     </div>
 }
 @else{
