@@ -1,1 +1,48 @@
-<p>home works!</p>
+<section class="estadisticas">
+
+    <div class="cabecera">
+        <h1 class="titulo">Estadísticas</h1>
+
+        <!-- Afecta a todos los graficos de la pagina -->
+        <div class="periodos">
+            <button type="button" class="periodo" [class.periodo-activo]="diasPeriodo() === 7" (click)="elegirPeriodo(7)">Última semana</button>
+            <button type="button" class="periodo" [class.periodo-activo]="diasPeriodo() === 30" (click)="elegirPeriodo(30)">Último mes</button>
+        </div>
+    </div>
+
+    <!-- Un grafico debajo del otro -->
+    <div class="graficos">
+        <div class="tarjeta">
+            <h2 class="tarjeta-titulo">Películas más vistas</h2>
+
+            @if(isLoading()){
+                <p class="aviso">Cargando...</p>
+            }
+            @else if(!hayVistas()){
+                <p class="aviso">No hubo películas vistas en este período</p>
+            }
+
+            <!-- El canvas siempre tiene que existir (no va dentro del @if) porque Chart.js dibuja sobre el.
+                 Mientras carga o si no hay datos, solo se oculta -->
+            <div class="grafico" [class.oculto]="isLoading() || !hayVistas()">
+                <canvas #graficoPeliculas></canvas>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <h2 class="tarjeta-titulo">Candy más vendido</h2>
+
+            @if(isLoading()){
+                <p class="aviso">Cargando...</p>
+            }
+            @else if(!hayVentasCandy()){
+                <p class="aviso">No se vendieron productos de candy en este período</p>
+            }
+
+            <div class="grafico" [class.oculto]="isLoading() || !hayVentasCandy()">
+                <canvas #graficoCandy></canvas>
+            </div>
+        </div>
+    </div>
+
+</section>

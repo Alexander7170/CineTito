@@ -1,11 +1,133 @@
-import { Component } from '@angular/core';
-import { BtnCerrarSesion } from '../../../components/buttons/btn-cerrar-sesion/btn-cerrar-sesion';
-import { RouterLink } from '@angular/router';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+// Libreria de graficos. Instalacion: npm i chart.js
+// "chart.js/auto" registra solo todos los tipos de grafico (barras, torta, lineas...), no hay que configurar nada mas
+import Chart from 'chart.js/auto';
+import { CompraService } from '../../../services/compra.service';
+import { EstadoCompraEnum } from '../../../enums/estado-compra.enum';
 
 @Component({
-  imports: [BtnCerrarSesion, RouterLink],
+  imports: [],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home {
+
+  private readonly compraService = inject(CompraService);
+
+  // Los <canvas> del HTML, donde Chart.js dibuja cada grafico
+  private readonly canvasPeliculas = viewChild.required<ElementRef<HTMLCanvasElement>>('graficoPeliculas');
+  private readonly canvasCandy = viewChild.required<ElementRef<HTMLCanvasElement>>('graficoCandy');
+  private graficoPeliculas: Chart | null = null;
+  private graficoCandy: Chart | null = null;
+
+  protected isLoading = signal(true);
+  protected diasPeriodo = signal(7);
+  protected hayVistas = signal(true);
+  protected hayVentasCandy = signal(true);
+
+
+  protected async elegirPeriodo(dias: number){
+    this.diasPeriodo.set(dias);
+    await this.cargarGraficos();
+  }
+
+  private async cargarGraficos(){
+
+    this.isLoading.set(true);
+
+    const hasta = new Date();
+    const desde = new Date();
+    desde.setDate(desde.getDate() - this.diasPeriodo());
+
+    await this.cargarGraficoPeliculas(desde, hasta);
+    await this.cargarGraficoCandy(desde, hasta);
+
+    this.isLoading.set(false);
+  }
+
+  private async cargarGraficoPeliculas(desde: Date, hasta: Date){
+
+    // Una pelicula se considera vista cuando la compra fue validada
+    const compras = await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta);
+
+    // Cada entrada es una persona que vio la pelicula
+    const vistasPorPelicula = new Map<string, number>();
+    for(const entrada of compras.flatMap(compra => compra.entradas)){
+      const nombre = entrada.funcion_butaca.funcion.pelicula.nombre;
+      vistasPorPelicula.set(nombre, (vistasPorPelicula.get(nombre) ?? 0) + 1);
+    }
+
+    this.hayVistas.set(vistasPorPelicula.size > 0);
+    this.graficoPeliculas?.destroy();
+    this.graficoPeliculas = this.dibujarGrafico(this.canvasPeliculas(), vistasPorPelicula, 'Vistas', '--color-celeste');
+  }
+
+  private async cargarGraficoCandy(desde: Date, hasta: Date){
+
+    // Vendido = pagado: cuentan las abonadas y las validadas. Los canjes con puntos no son ventas
+    const compras = [
+      ...await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.ABONADA, desde, hasta),
+      ...await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta),
+    ];
+
+    const vendidosPorProducto = new Map<string, number>();
+    for(const detalle of compras.flatMap(compra => compra.detalle_compras_candy)){
+      const nombre = detalle.producto.nombre;
+      // Se suma la cantidad: un detalle de "Pochoclos x3" son 3 vendidos
+      vendidosPorProducto.set(nombre, (vendidosPorProducto.get(nombre) ?? 0) + detalle.cantidad);
+    }
+
+    this.hayVentasCandy.set(vendidosPorProducto.size > 0);
+    this.graficoCandy?.destroy();
+    this.graficoCandy = this.dibujarGrafico(this.canvasCandy(), vendidosPorProducto, 'Unidades vendidas', '--color-amarillo');
+  }
+
+  // Grafico de barras ordenado de mayor a menor. Lo usan los dos graficos, solo cambian los datos y el color.
+  // Antes de llamarlo hay que destruir el grafico anterior: Chart.js no deja dibujar dos en el mismo canvas
+  private dibujarGrafico(canvas: ElementRef<HTMLCanvasElement>, cantidadPorNombre: Map<string, number>, etiqueta: string, variableColor: string): Chart {
+
+    const ordenados = [...cantidadPorNombre].sort((a, b) => b[1] - a[1]);
+
+    // Los colores salen de las variables de styles.scss
+    const estilos = getComputedStyle(document.documentElement);
+    const colorBarras = estilos.getPropertyValue(variableColor).trim();
+    const crema = estilos.getPropertyValue('--color-crema').trim();
+    const azul = estilos.getPropertyValue('--color-azul').trim();
+
+    return new Chart(canvas.nativeElement, {
+      type: 'bar',
+      data: {
+        labels: ordenados.map(o => o[0]),     // texto debajo de cada barra
+        datasets: [{
+          label: etiqueta,
+          data: ordenados.map(o => o[1]),     // alto de cada barra, en el mismo orden que labels
+          backgroundColor: colorBarras,
+          borderRadius: 6,
+        }],
+      },
+      options: {
+        maintainAspectRatio: false,   // toma el alto del contenedor (.grafico en el scss)
+        plugins: {
+          legend: { display: false },
+        },
+        scales: {
+          x: { ticks: { color: crema }, grid: { display: false } },
+          // precision 0: solo numeros enteros
+          y: { beginAtZero: true, ticks: { color: crema, precision: 0 }, grid: { color: azul } },
+        },
+      },
+    });
+  }
+
+  // Se usa AfterViewInit y no OnInit porque recien aca existen los <canvas> en la pagina
+  async ngAfterViewInit(){
+    await this.cargarGraficos();
+  }
+
+  ngOnDestroy(){
+    this.graficoPeliculas?.destroy();
+    this.graficoCandy?.destroy();
+  }
+
+}

@@ -78,6 +78,11 @@
     &:hover {
         background-color: color-mix(in srgb, var(--color-azul) 45%, transparent);
     }
+    // [class.cargando] en el html: la fila de la pelicula que se esta ocultando/mostrando
+    &.cargando {
+        opacity: 0.5;
+        cursor: progress;
+    }
 }
 
 .cuerpo-celda.col-poster {
@@ -104,10 +109,21 @@
     line-height: 1.4;
     max-width: 190px;
 }
-.col-cartelera .contenedor{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 15px;
+// Estado en forma de pastilla (igual que en candy): verde si se muestra, gris si esta oculta
+.col-cartelera .estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-verde);
+    background-color: color-mix(in srgb, var(--color-verde) 15%, transparent);
+    color: var(--color-verde);
+    font-weight: bold;
+
+    &.oculto {
+        border-color: var(--color-gris);
+        background-color: color-mix(in srgb, var(--color-gris) 15%, transparent);
+        color: var(--color-gris);
+    }
 }
 .col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
     white-space: nowrap;
@@ -121,14 +137,15 @@
 }
 
 // Los dos botones uno abajo del otro y del mismo ancho.
-// display: block en los <a> (y no flex en el <td>, porque el td dejaria de ser celda de tabla)
+// display: block (y no flex en el <td>, porque el td dejaria de ser celda de tabla)
 .col-acciones {
     .btn-accion {
         display: block;
+        width: 100%;
         font-size: 0.8rem;
     }
     .btn-accion + .btn-accion {
-        margin-top: 6px; // separacion entre los dos botones
+        margin-top: 6px;
     }
 }
 .col-clasificacion, .col-cartelera {

@@ -1,41 +1,68 @@
-@if(isLoading()){
-    <app-cargando></app-cargando>
-}
-@else if(isIdInvalid()){
-    <h1 class="titulo"> Error, pagina inexistente</h1>
+@if(isLoadingPage()){
+    <app-cargando mensaje="Cargando película..."></app-cargando>
 }
 @else{
-    <form class="formulario" [formGroup]="formularioEdicion">
-        <h2 class="formulario-titulo">Modificar película</h2>
+    <h2 class="formulario-titulo">Modificar película</h2>
 
-        <div class="fila">
-            <mat-form-field>
-                <mat-label>Estado de la pelicula</mat-label>
-                <mat-select formControlName="estado" panelClass="tito-form-panel">
-                    @for(estado of estados; track estado){
-                        <mat-option [value]="estado">{{estado|estadoPelicula}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error>Campo obligatorio</mat-error>
-            </mat-form-field>
+    <form class="formulario" [formGroup]="formModificacion">
 
-            <mat-form-field>
-                <mat-label>Fecha de estreno</mat-label>
-                <input matInput type="date" formControlName="fechaEstreno">
-                <mat-error>Campo obligatorio</mat-error>
-                
-            </mat-form-field>
-            @if(formularioEdicion.hasError("fechaPasada")){
-                    <p class="txt-logica-error">La fecha de la pelicula NO puede ser una fecha pasada y ademas que la pelicula se estrene proximamente</p>
-                }
-        </div>
+        <section class="seccion-datos-principales">
+            <div class="columna-datos">
+                <mat-form-field>
+                    <mat-label>Nombre</mat-label>
+                    <input matInput type="text" formControlName="nombre" placeholder="Nombre de la película">
+                    <mat-error>Campo requerido</mat-error>
+                </mat-form-field>
 
-        <!-- PIE: cancelar a la izquierda, guardar a la derecha -->
-        <div class="formulario-pie">
-            <input class="tito-btn-secundario" type="button" (click)="salir()" value="Cancelar">
-            <input class="tito-btn-primario btn-enviar" type="submit" (click)="modificarPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Modificando...' : 'Guardar cambios'">
-        </div>
+                <mat-form-field>
+                    <mat-label>Sinopsis</mat-label>
+                    <textarea matInput rows="8" formControlName="sinopsis" placeholder="¿De qué trata la película?"></textarea>
+                    <mat-error>Campo requerido</mat-error>
+                </mat-form-field>
+
+                <div class="fila">
+                    <mat-form-field>
+                        <mat-label>Clasificación</mat-label>
+                        <mat-select formControlName="clasificacion" panelClass="tito-form-panel">
+                            @for(clasificacion of clasificaciones; track clasificacion){
+                                <mat-option [value]="clasificacion">{{clasificacion|clasificacion}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>Campo requerido</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Géneros</mat-label>
+                        <mat-select formControlName="generos" multiple panelClass="tito-form-panel">
+                            @for(genero of generos; track genero){
+                                <mat-option [value]="genero">{{genero|genero}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>Elige al menos un género</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="columna-poster">
+                <p class="poster-ayuda">Imagen vertical (JPG o PNG)</p>
+
+                <div class="poster-preview">
+                    <img [src]="urlPrevia()" alt="Póster de la película">
+                </div>
+                <label class="tito-btn-primario btn-poster" for="btn-elegir-img">Cambiar póster</label>
+                <input id="btn-elegir-img" accept="image/*" type="file" (change)="elegioArchivo($event)" hidden>
+            </div>
+        </section>
+
+        @if(isLoadingUpdate()){
+            <app-cargando mensaje="Guardando cambios..."></app-cargando>
+        }
+        @else{
+            <div class="formulario-pie">
+                <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
+                <input class="tito-btn-primario btn-enviar" type="submit" (click)="clickModificarPelicula()" value="Guardar cambios">
+            </div>
+        }
+
     </form>
 }
-
-

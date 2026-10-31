@@ -64,7 +64,7 @@ export class Precompra {
 
     try{
       this.isLoadingCompra.set(true);
-      this.isFuncionDisponible.set(await this.funcionService.esFuncionDisponible(this.funcionElegida()!.id))
+      this.isFuncionDisponible.set(await this.funcionService.isDisponible(this.funcionElegida()!.id))
       if(this.isFuncionDisponible()){
         this.router.navigateByUrl(`/compra/${this.funcionElegida()!.id}`)
       }
@@ -89,7 +89,7 @@ export class Precompra {
       const pelicula = await this.peliculaService.getPorID(idPelicula);
       await this.reseniaService.asignarPromediosAPeliculas([pelicula]);
       this.pelicula.set(pelicula);
-      const funciones = await this.funcionService.getFuncionesHabilesPorPeli(pelicula);
+      const funciones = await this.funcionService.getProximas8DaysPorPeli(pelicula);
       this.funcionesDePeli.set(funciones);
 
       const dias: Date[] = [];

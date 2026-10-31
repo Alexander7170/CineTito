@@ -13,7 +13,7 @@ import { DatePipe } from '@angular/common';
 import { IdiomaPipe } from '../../../../pipes';
 import { FuncionCreacionDTO } from '../../../../models/funcion.model';
 import { FuncionSinSalaError } from '../../../../erroresPropios/FuncionSinSala';
-import { getFechaFin } from '../../../../utils/calcularFechaFin';
+import { getFechaFin } from '../../../../utils/fechas';
 import { Cargando } from '../../../../components/cargando/cargando';
 import { LogService } from '../../../../services/log.service';
 import { AccionLogEnum } from '../../../../enums/accion-log.enum';

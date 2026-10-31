@@ -97,30 +97,21 @@
             <mat-error>Elige al menos un género</mat-error>
         </mat-form-field>
         
-        <div class="fila" [class.activa]="formularioPeli.controls.estado.value">
-
-            <mat-form-field>
-
-                <mat-label>Estado de la pelicula</mat-label>
-                <mat-select formControlName="estado" panelClass="tito-form-panel" (selectionChange)="cambioEstado()">
-                    @for(estado of estados; track estado){
-                        <mat-option [value]="estado">{{estado|estadoPelicula}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error>Campo obligatorio</mat-error>
-
-            </mat-form-field>
-
+        <div class="fila">
             <mat-form-field>
                 <mat-label>Fecha de estreno</mat-label>
                 <input matInput type="date" formControlName="fechaEstreno">
-                <mat-error> Campo obligatorio</mat-error>
+                <mat-hint>Hoy: en cartelera. Futura: próximamente. No se puede cambiar después.</mat-hint>
+                <mat-error>
+                    @if(formularioPeli.controls.fechaEstreno.hasError("fechaPasada")){
+                        No puede ser una fecha pasada
+                    }
+                    @else{
+                        Campo obligatorio
+                    }
+                </mat-error>
             </mat-form-field>
-            
         </div>
-        @if(formularioPeli.hasError("fechaPasada")){
-                <p>No puedes poner una fecha pasada</p>
-            }
             <input class="tito-btn-primario btn-enviar" type="submit" (click)="crearPelicula()" [disabled]="isLoading()" [value]="isLoading() ? 'Creando...' : 'Crear película'">
             <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
         

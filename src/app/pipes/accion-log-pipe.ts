@@ -9,6 +9,7 @@ export class AccionLogPipe implements PipeTransform {
   private readonly accionesTexto: Record<AccionLogEnum,string> = {
     CREAR_PELICULA: "Crear película",
     MODIFICAR_PELICULA: "Modificar película",
+    CAMBIAR_ACTIVIDAD_PELICULA: "Cambiar actividad de película",
     CREAR_FUNCION: "Crear función",
     CREAR_PRODUCTO: "Crear producto",
     MODIFICAR_PRODUCTO: "Modificar producto",

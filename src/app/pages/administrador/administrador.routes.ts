@@ -20,7 +20,7 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             },
             {
                 path:"modificacion/:id",
-                loadComponent:()=> import("./peliculas/modificacion-pelicula/modificacion-pelicula").then(m=>m.ModificacionPelicula)
+                loadComponent: () => import("./peliculas/modificacion-pelicula/modificacion-pelicula").then(m=>m.ModificacionPelicula),
             },
         ]
     },
@@ -83,6 +83,10 @@ export const RUTAS_ADMINISTRADOR: Routes =[
     {
         path:"panel-log",
         loadComponent: ()=>import("./panel-log/panel-log").then(m=>m.PanelLog),
+    },
+    {
+        path: "informes",
+        loadComponent: ()=>import("./informes/informes").then(m=>m.Informes)
     }
     
 

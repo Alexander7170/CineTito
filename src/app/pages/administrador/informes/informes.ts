@@ -1,0 +1,90 @@
+import { Component, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatInput } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { CompraService } from '../../../services/compra.service';
+import { EstadoCompraEnum } from '../../../enums/estado-compra.enum';
+import { Cargando } from '../../../components/cargando/cargando';
+import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
+import { descargarPDFInforme } from '../../../utils/manejadorPDF';
+import { descargarExcelInforme } from '../../../utils/manejadorExcel';
+
+@Component({
+  imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando, DatePipe],
+  selector: 'app-informes',
+  styleUrl: './informes.scss',
+  templateUrl: './informes.html',
+})
+export class Informes {
+
+  private readonly fb = inject(FormBuilder);
+  private readonly compraService = inject(CompraService);
+
+  protected isLoading = signal(false);
+  // Hasta que no se genera un informe, se muestra el formulario
+  protected isInformeGenerado = signal(false);
+
+  protected fechaInforme = signal<Date|null>(null);
+  protected entradasVendidas = signal(0);
+  protected totalEntradas = signal(0);
+  protected totalCandy = signal(0);
+  protected totalDescuentos = signal(0);
+  protected totalFacturado = signal(0);
+
+  protected formInforme = this.fb.group({
+    fecha: ["", Validators.required],
+  })
+  protected formControls = this.formInforme.controls;
+
+
+  protected async clickGenerarInforme(){
+
+    if(this.formInforme.invalid){
+      this.formInforme.markAllAsTouched();
+      return;
+    }
+
+    // El input date da "aaaa-mm-dd"; con la hora explicita se toma en hora local y no en UTC
+    const fecha = this.formControls.fecha.value!;
+    const desde = new Date(`${fecha}T00:00:00`);
+    const hasta = new Date(`${fecha}T23:59:59.999`);
+
+    this.isLoading.set(true);
+    // Se factura cuando se paga: cuentan las abonadas y las ya validadas, no las canceladas ni expiradas
+    const compras = [
+      ...await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.ABONADA, desde, hasta),
+      ...await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta),
+    ];
+
+    // Mismo calculo que calcularTotalCompra, pero separado en partes para mostrar el desglose
+    const entradas = compras.flatMap(compra => compra.entradas);
+    const detallesCandy = compras.flatMap(compra => compra.detalle_compras_candy);
+
+    this.fechaInforme.set(desde);
+    this.entradasVendidas.set(entradas.length);
+    this.totalEntradas.set(entradas.reduce((total, e) => total + e.monto_abonado, 0));
+    this.totalCandy.set(detallesCandy.reduce((total, d) => total + d.precio_unitario * d.cantidad, 0));
+    this.totalDescuentos.set(compras.reduce((total, compra) => total + compra.descuento, 0));
+    this.totalFacturado.set(compras.reduce((total, compra) => total + calcularTotalCompra(compra), 0));
+
+    this.isInformeGenerado.set(true);
+    this.isLoading.set(false);
+  }
+
+  protected clickNuevoInforme(){
+    this.formInforme.reset();
+    this.isInformeGenerado.set(false);
+  }
+
+  protected clickExportarPDF(){
+    descargarPDFInforme(this.fechaInforme()!, this.entradasVendidas(), this.totalEntradas(),
+      this.totalCandy(), this.totalDescuentos(), this.totalFacturado());
+  }
+
+  protected clickExportarExcel(){
+    descargarExcelInforme(this.fechaInforme()!, this.entradasVendidas(), this.totalEntradas(),
+      this.totalCandy(), this.totalDescuentos(), this.totalFacturado());
+  }
+
+}

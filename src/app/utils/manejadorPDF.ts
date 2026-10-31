@@ -93,3 +93,47 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
 
     pdf.save(`compra-${compra.codigo}.pdf`);
 }
+
+// Arma el PDF del informe de facturacion de un dia y lo descarga
+export function descargarPDFInforme(fecha: Date, entradasVendidas: number, totalEntradas: number,
+    totalCandy: number, totalDescuentos: number, totalFacturado: number): void {
+
+    const pdf = new jsPDF();
+    const centro = 105;
+    const fechaTexto = fecha.toLocaleDateString("es-AR");
+    let y = 20;
+
+    pdf.setFontSize(20);
+    pdf.text("Informe de facturación", centro, y, { align: "center" });
+    y += 8;
+    pdf.setFontSize(14);
+    pdf.text(fechaTexto, centro, y, { align: "center" });
+
+    y += 15;
+    pdf.setFontSize(12);
+    pdf.text("Entradas vendidas", 20, y);
+    pdf.text(`${entradasVendidas}`, 190, y, { align: "right" });
+
+    y += 15;
+    pdf.setFontSize(14);
+    pdf.text("Desglose de la facturación", 20, y);
+    pdf.setFontSize(12);
+    y += 8;
+    pdf.text("Entradas", 20, y);
+    pdf.text(`$ ${totalEntradas}`, 190, y, { align: "right" });
+    y += 7;
+    pdf.text("Candy", 20, y);
+    pdf.text(`$ ${totalCandy}`, 190, y, { align: "right" });
+    y += 7;
+    pdf.text("Descuentos (cupones)", 20, y);
+    pdf.text(`- $ ${totalDescuentos}`, 190, y, { align: "right" });
+
+    y += 5;
+    pdf.line(20, y, 190, y);
+    y += 8;
+    pdf.setFontSize(14);
+    pdf.text("Total facturado", 20, y);
+    pdf.text(`$ ${totalFacturado}`, 190, y, { align: "right" });
+
+    pdf.save(`informe-${fechaTexto.replaceAll("/", "-")}.pdf`);
+}

@@ -6,9 +6,27 @@ Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen 
 El admin gestiona el precio de las butacas VIP.
 Cada tipo de butaca debe estar marcada de forma diferente. 
 
+# Decisiones Importante: 
+
+Peliculas
+En la creacion de una pelicula nueva:
+    - Si esta 'en cartelera' la fecha de estreno se fija con la fecha de hoy.
+    - Si esta 'Proximamente' la fecha de estreno la setea el Admin.
+    - Si esta 'Oculta' la fecha de estreno se fija con la fecha de hoy pero no se muestra ni en cartelera ni en el formulario de creacion de funciones
+    - Solo aca se decide si la peli esta en proximamente o no lo esta
+
+Una vez intanciada, si se quiere modificar el estado de la peli
+
+    - Si esta 'en cartelera' o 'Proximamente', muestra el boton de 'Ocultar'
+    - Si esta 'Oculta', aparece 'Habilitar' que permite automaticamente cambiar la pelicula a 'en cartelera' o 'proximamnete' dependiendo de la fecha de estreno
+    - La fecha de estreno de la pelicula NO SE PUEDE POSPONER
+
+Solo se permite modificar el nombre, sinopsis, portada, genero y clasificacion porque son los datos que no rompen nada con otras entidades o con logica de negocio.
+
+
 # LISTA DE FUNCIONALIDADES
 
-## Etapa 1
+
 Funcionalidades principales antes del flujo de compra de entradas
 
 ### *Registrarse* Estado: EN REVISION
@@ -53,8 +71,9 @@ Flujo principal:
 ### *Crear Peliculas* Estado: COMPLETADO
 Como administrador quiero crear una pelicula para usarla en funciones.
 
-Flujo:
--1. Administrador completa los campos: nombre, sinopsis, restriccion
+### *Modificar pelicula*: ESTADO: COMPLETADO
+Solo se puede modificar el nombre, la sinopsis, portada y clasificacion y el genero
+
 
 ### *Ver peliculas en cartelera* Estado: COMPLETADO
 Como cliente quiero ver todas las peliculas disponibles en cartelera
@@ -73,13 +92,11 @@ Flujo principal:
     -1 Administrador accede a lista de peliculas
     -2 administrador ve todas las peliculas, con todos sus datos cargados
 
-### *Modificar estado pelicula y su fecha estreno* Estado:COMPLETADO
+### *ACTIVAR/DESCATIVAR pelicula* Estado:COMPLETADO
 Como administrador quiero Modificar el estado de una pelicula a en cartelera
 Como administrador quiero Modificar el la fecha de estreno de una pelicula proximamente
 
-Regla de alex: Las peliculas que fueron cambiadas de cartelera a oculto y tenian funciones, las funciones seguiran ocupando lugar, solo
-que no seran comprables sus entradas. Los que ya compraron entradas a esa funcion, en su sector de "Mis peliculas" van a poder
-ver esa pelicula. 
+Regla de alex: Las peliculas que fueron cambiadas de cartelera a oculto y tenian funciones, las funciones seguiran ocupando lugar, solo que no seran comprables sus entradas. Los que ya compraron entradas a esa funcion, en su sector de "Mis peliculas" van a poder ver esa pelicula. 
 Los que estaban comprando, si no pagaron, se les sacara de la pagina. a su home y el mensaje
 
 
@@ -249,57 +266,57 @@ Los puntos no son transmisibles a otros usuarios.
 ### *Ver mis puntos* ESTADO: COMPLETADO
 Los clientes pueden ver sus propios puntos en "Mi perfil" y al momento de la compra
 
-### *Historial de canjes de puntos* ESTADO: POR HACER
+### *Historial de canjes de puntos* ESTADO: COMPLETADO
 Los clientes pueden ver su historial de canjes que hicieron con sus puntos.
 Detalla en que gastaron sus puntos.
 
-### *Asignar cupones primera compra* ESTADO: POR HACER
+### *Asignar cupones primera compra* ESTADO: COMPLETADO
 Los clientes reciben automaticamente un cupon de "Primera compra" solo al registrarse la primera vez.
 El cupon se efectua siempre en la primera compra, lo apliques o no. (¿Obligar al usuario a aplicarlo ?)
 
-### *Aplicar un cupon* ESTADO: POR HACER
+### *Aplicar un cupon* ESTADO: COMPLEATADO
 Los usuarios pueden aplicar cupones a una compra, la cual hara un respectivo descuento.
 No acumulables. Aplican al final de la compra. Solo tarjetas, no credito ni puntos
 No reembolsables
 
-### *Modificar descuentos cupones* ESTADO: POR HACER
+### *Modificar descuentos cupones* ESTADO: COMPLETADO
 Los administradores pueden modificar el nivel de descuento de los cupones
 
-### *Generar cupones mayor edad* ESTADO: POR HACER
+### *Generar cupones mayor edad* ESTADO: COMPLETADO
 Los administradores pueden generar nuevos cupones a todos las personas mayores de 50 años.
 Estos cupones son acumulativos, un cliente pueden tener varios cupones de mayor edad a la vez.
 
+### *Modificar Recargo butaca VIP* ESTADO: COMPLETADO
 
-### *Recargar entradas por Butaca VIP* ESTADO: POR HACER
+### *Recargar entradas por Butaca VIP* ESTADO: COMPLETADO
 
+## RESEÑAS
 
-### *Crear combos*  ESTADO: POR HACER
-El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
-Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
-Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
-Aparecen en pantalla principal
-
-### *Desactivar/Activar combos*  ESTADO: POR HACER
-
-Puede modificar el combo, desactivarlo o activarlo. Los cambios realizados en los combos, los clientes que esten efectuando el combo al momento del pago verificaran si el combo es valido o no.
-
-
-### *crear Reseñas*
+### *crear Reseñas* ESTADO: COMPLETADO
 El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
 comentario corto.
 
 REGLA DE NEGOCIO DE ALEX (VALIDADA POR PROFE): Solo puede dejar reseñas si vio la pelicula
 REGLA DE NEGOCIO DE ALEX: Por usuario una sola reseña para esa pelicula.
 
-### *ver reseñas de peliculas*
+### *ver reseñas de peliculas* ESTADO: COMPLETADO
 El usuario puede ver reseñas ANTES de sacar la entradas
 
-### *puntuacion promedio de peliculas*
+### *puntuacion promedio de peliculas* ESTADO:COMPLETADO
 Por cada pelicula se visualizara su puntuacion. La puntuacion representa el promedio de las reseñas.
 
 REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
 
-### *Visualizar peliculas mas vistas*
+### *Historial de compras* ESTADO: COMPLETADO
+Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
+De cada pelicula, podran ver el poster, la calificacion propia y el comentario
+
+### *Log admin* ESTADO: COMPLETADO
+El administrador puede ver quien creo una funcion, quien la valido, quien modifico, los cambios de administradores o de empleados, el log .
+El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles del cambio.
+
+
+### *Visualizar peliculas mas vistas* ESTADO: COMPLETADO
 Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
 
 REGLA DE NEGOCIOS DE ALEX:
@@ -307,7 +324,24 @@ REGLA DE NEGOCIOS DE ALEX:
     2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
 
 
-### *Preventa*
+### *Generar informe* ESTADO: COMPLETADO
+El admin genera un informe por dia. Ese informe lo visualiza inmediatamente, no persiste en base de datos.
+Un informe contiene la facturacion de ese dia y la cantidad de entradas vendidas.
+Supongo que tambien muestra la facturacion del candy aparte.
+
+### *Exportar informe a PDF* ESTADO: COMPLETADO
+El admin podra exportar el informe de facturacion a PDF
+
+### *Exportar informe a Excel* ESTADO: COMPLETADO
+
+### *Grafico estadistico* ESTADO: COMPLETADO
+El admin VISUALIZA en graficos pelis mas vistas: por semana y por mes.
+El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
+
+### *Visualizar producto candy mas vendidad* ESTADO: POR HACER
+
+
+### *Preventa* ESTADO: POR HACER
 La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
 El admin configura preventa por pelicula y formato.
 La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
@@ -317,44 +351,56 @@ La entrada en preventa puede usarse en combos disponibles.
 La preventa acepta cupones.
 La compra en preventa reserva puntos.
 
-
-### *cancelar entrada*
+### *cancelar entrada* ESTADO: POR HACER
 Una entrada puede ser cancelada 2 horas antes de inicio de funcion, y se da una forma de devolucion dependiendo la forma de abono.
 La entrada no puede ser validada antes de 2 horas de inico de funcion para evitar la validacion de entrada, que registra los puntos, y que luego intenten cancelar la funcion.
 Si abono con tarjeta o con credito, se devolvera en forma de credito equivalente a lo abonado con tarjeta o credito.
 Si abono con puntos, se devolver los puntos usados al usuario.
 Los puntos que el usuario iba a recibir por la compra, si abono con tarjeta o credito, se descartaran.
 
-### *credito*
+### *credito* ESTADO:POR HACER
 El credito solo se puede utilizar en el cine
 El credito gastado tambien reserva puntos para el cliente.
 Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
 
-### *Historial de compras*
-Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
-De cada pelicula, podran ver el poster, la calificacion propia y el comentario
 
-### *Informes*
-El admin puede crear informes de facturacion por dia, cuantas entradas se vendiaron ese dia
+## COMBOS
 
-### *Exportacion de informes*
-El admin podra exportar el informe de facturacion a PDF y a Excel.
+### *Crear combos*  ESTADO: POR HACER
+El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
+Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
+Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
+Aparecen en pantalla principal
 
-### *Log admin*
-El administrador puede ver quien creo una funcion, quien la valido, quien modifico, los cambios de administradores o de empleados, el log .
-El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles del cambio.
+### *Ver combos como admin* ESTADO: POR HACER
 
-### *Grafico estadistico*
-El admin tiene que saber cual las peliculas mas vistas, por semana y por mes y visualizarlo en graficos.
-El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
+### *Ver combos en seccion de compra* ESTADO: POR HACER
+
+### *Ver combos que incluyan entradasen Home del cliente* ESTADO: POR HACER
+
+### *Aplicar combo* ESTADO: POR HACER
+
+### *Desactivar/Activar combos*  ESTADO: POR HACER
+El admin puede desactivar o activar el combo. Los clientes escuchan en tiempo real los cambios del combo
+para vez si pueden aplicarlo o no.
+
 
 ## Funcionalidades a debatir
 
-### *Modificar pelicula*
-Se podria modificar los datos de una pelicula, su nombre, sinopsis, formatos disponible y demas
+### *Generar salas*
 
 Arreglos:
-
 - Poner titulo en administrador/pelicula
 - Poner componente "Cargando" en administrador/formatos
 - concatenar evento realtime en peliculas, cuando se inserta una nueva pelicula
+
+
+### Otros arregles necesarios
+
+- Al validar una compra como empleado aparece un mensaje rojo del input. Es molestoso, eliminar ese msj de error del input
+- Mejorar el scss y la estructura de la creacion de funciones avanzada
+- Mejorar el nav del empleado, su cerrar sesion es medio al pedo.
+- Mejorar el loading de login
+- Mejorar los chips de "Sin reseña" que aparecen en los card de peliculas, algunas aparecen en la primer fila, otras en la segunda...
+- Poner promedio en las top 3 peliculas mas vendidas.
+- Cambiar logo de "Salir " en el flujo de compra que sale de la compra, ese logo de puerta esta muy feo, un logo como el de flecha es mucho mejor <--

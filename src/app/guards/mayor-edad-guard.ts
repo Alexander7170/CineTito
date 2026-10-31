@@ -22,7 +22,7 @@ export const mayorEdadGuard: CanActivateFn = async (route, state) => {
     throw new IdNoExiste();
   }
 
-  const clasificacionPeli = (await funcionService.getFuncionPorID(idFuncion)).pelicula.clasificacion;
+  const clasificacionPeli = (await funcionService.getPorID(idFuncion)).pelicula.clasificacion;
 
   if(clasificacionPeli === ClasificacionPeliculasEnum.SIN_RESTRICCION){
     return true

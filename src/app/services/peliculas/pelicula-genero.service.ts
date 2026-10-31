@@ -21,6 +21,16 @@ export class PeliculaGeneroService {
         console.log("Generos de pelicula insertados")
     }
 
+    // Reemplaza los generos de la pelicula: borra los que tenia y carga los nuevos
+    public async actualizar(idPelicula: string, generos: GeneroPeliculaEnum[]): Promise<void>{
+
+        const {error} = await this.tablaPeliculaGeneros.delete().eq("id_pelicula", idPelicula);
+        if(error){
+            throw Error(error.message);
+        }
+        await this.crear(idPelicula, generos);
+    }
+
     public get generosSQL():string{
         return `...${this.nombreTablaPeliculaGeneros}(genero)`
     }

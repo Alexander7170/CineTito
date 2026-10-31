@@ -17,25 +17,22 @@
                     <th class="campo-encabezado campo">Horario</th>
                     <th class="campo-encabezado campo">Numero sala</th>
                     <th class="campo-encabezado campo">Pelicula</th>
-                    <th class="campo-encabezado campo">Idioma</th>
-                    <th class="campo-encabezado campo">Formato</th>
-
+                    <th class="campo-encabezado campo">Version</th>
+                    <th class="campo-encabezado campo">Accion</th>
                 </tr>
 
             </thead>
 
             <tbody>
 
-                @for(funcion of funciones(); track funcion.id){
+                @for(funcion of funcionesProximas(); track funcion.id){
                     <tr class="fila-cuerpo fila">
-
-                        
                         <td class="campo-cuerpo campo">{{funcion.fecha_inicio|date:("dd/MM/yyyy")}}</td>
                         <td class="campo-cuerpo campo">{{funcion.fecha_inicio|horario:(funcion.pelicula.duracion)}}</td>
                         <td class="campo-cuerpo campo">{{funcion.numero}}</td>
                         <td class="campo-cuerpo campo">{{funcion.pelicula.nombre}}</td>
-                        <td class="campo-cuerpo campo">{{funcion.idioma|idioma}}</td>
-                        <td class="campo-cuerpo campo">{{funcion.formato}}</td>
+                        <td class="campo-cuerpo campo">{{funcion.formato}} - {{funcion.idioma|idioma}}</td>
+                        <td class="campo-cuerpo campo"> <button class="tito-btn-secundario">Eliminar</button></td>
                     </tr>
                 }
 

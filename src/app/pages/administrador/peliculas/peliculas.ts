@@ -1,24 +1,48 @@
 import { Component, inject } from '@angular/core';
 import { PeliculaService } from '../../../services/peliculas/pelicula.service';
 import { signal } from '@angular/core';
-import { PeliculaVisualizacion } from '../../../models/pelicula.model';
-import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe, EstadoPeliculaPipe} from '../../../pipes';
+import { PeliculaUpdateActividad, PeliculaVisualizacion } from '../../../models/pelicula.model';
+import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe} from '../../../pipes';
 import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../components/cargando/cargando';
+import { LogService } from '../../../services/log.service';
+import { AccionLogEnum } from '../../../enums/accion-log.enum';
+import { isFechaEstrenoFutura } from '../../../utils/fechas';
 @Component({
-  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, RouterLink, EstadoPeliculaPipe, Cargando],
+  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando],
   selector: 'app-peliculas',
   styleUrl: './peliculas.scss',
   templateUrl: './peliculas.html',
 })
 export class Peliculas {
   protected isLoading = signal(false);
+  // id de la pelicula que se esta ocultando/mostrando (null si ninguna)
+  protected isLoadingUpdateActividad = signal<string|null>(null);
   private readonly peliculaService = inject(PeliculaService);
-  protected peliculas = signal<PeliculaVisualizacion[]|null>(null); 
+  private readonly logService = inject(LogService);
+  protected peliculas = signal<PeliculaVisualizacion[]|null>(null);
   protected canalRealTime:RealtimeChannel| null = null
 
+
+  // Proximamente/Cartelera no se guarda en la base: sale de comparar la fecha de estreno con hoy
+  protected getEstado(pelicula: PeliculaVisualizacion): string {
+    if(!pelicula.activo){
+      return "Oculta";
+    }
+    return isFechaEstrenoFutura(pelicula.fecha_estreno) ? "Próximamente" : "En cartelera";
+  }
+
+  protected async clickCambiarActividad(pelicula: PeliculaVisualizacion):Promise<void>{
+    this.isLoadingUpdateActividad.set(pelicula.id);
+
+    const peliculaUpdate: PeliculaUpdateActividad = {activo: !pelicula.activo};
+
+    await this.peliculaService.updateActividad(peliculaUpdate, pelicula.id);
+    await this.logService.crearMiLog(AccionLogEnum.CAMBIAR_ACTIVIDAD_PELICULA, `Película: ${pelicula.nombre} · ${peliculaUpdate.activo ? "Mostrada" : "Oculta"}`);
+    this.isLoadingUpdateActividad.set(null);
+  }
 
   protected async actualizarPeliculas ():Promise<void>{
 
@@ -26,7 +50,7 @@ export class Peliculas {
   }
 
   async ngOnInit(){
-    
+
     this.canalRealTime = this.peliculaService.suscribirseAPeliculas(()=>this.actualizarPeliculas());
     try {
       this.isLoading.set(true);
@@ -41,7 +65,7 @@ export class Peliculas {
     if(this.canalRealTime){
       this.peliculaService.desuscribirse(this.canalRealTime);
       this.canalRealTime = null;
-    }  
+    }
   }
 
 }

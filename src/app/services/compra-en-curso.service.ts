@@ -73,7 +73,7 @@ export class CompraEnCursoService {
     // Si recargo la pagina, recupera las entradas, el carrito y las butacas que ya tenia
     public async inicializar(idFuncion: string){
 
-        this.funcion.set(await this.funcionService.getFuncionPorID(idFuncion));
+        this.funcion.set(await this.funcionService.getPorID(idFuncion));
         this.formato.set(await this.formatoService.getDatosFormato(this.funcion()!.formato));
         this.recargoVip.set(await this.tipoButacaService.getRecargoVIP());
         // En la eleccion de entradas todavia no hay estadia ni butacas

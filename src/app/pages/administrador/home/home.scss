@@ -1,0 +1,91 @@
+.estadisticas{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 20px;
+    width: 95%;
+    max-width: 1200px;
+    margin: 24px auto 40px;
+}
+
+// Titulo a la izquierda y selector de periodo a la derecha. En celulares se bajan
+.cabecera{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.titulo{
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-crema);
+}
+
+.periodos{
+    display: flex;
+    gap: 8px;
+}
+
+// Mismo estilo que los dias de la precompra
+.periodo{
+    padding: 8px 14px;
+    background-color: var(--color-azul-marino);
+    color: var(--color-crema);
+    border: 1px solid var(--color-azul);
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+
+    &:hover{
+        border-color: var(--color-celeste);
+    }
+}
+
+.periodo-activo{
+    background-color: var(--color-celeste);
+    border-color: var(--color-celeste);
+    color: var(--color-azul-marino);
+}
+
+// Un grafico debajo del otro, cada uno a todo el ancho
+.graficos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 20px;
+}
+
+.tarjeta{
+    min-width: 0;   // permite que el canvas se achique dentro de la tarjeta
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px;
+    padding: 24px;
+    background-color: var(--card-bg);
+    color: var(--card-color);
+    border: 1px solid var(--color-azul);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tarjeta-titulo{
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-crema);
+}
+
+.aviso{
+    color: var(--color-gris);
+}
+
+// Chart.js toma este alto (maintainAspectRatio: false en el ts)
+.grafico{
+    position: relative;
+    height: 360px;
+}
+
+// display: none y no @if, porque el canvas tiene que seguir existiendo
+.oculto{
+    display: none;
+}

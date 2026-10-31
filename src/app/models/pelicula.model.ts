@@ -1,5 +1,4 @@
 import { ClasificacionPeliculasEnum } from "../enums/clasificacion-peliculas.enum";
-import { EstadoPeliculaEnum } from "../enums/estado-pelicula.enum";
 import { GeneroPeliculaEnum } from "../enums/genero-pelicula.enum";
 import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
@@ -12,7 +11,7 @@ export interface PeliculaModel {
     duracion: number,
     clasificacion: ClasificacionPeliculasEnum
     url_img: string,
-    estado_pelicula:EstadoPeliculaEnum
+    activo: boolean
     fecha_estreno: string,
 }
 
@@ -33,11 +32,14 @@ export interface PeliculaVisualizacion extends PeliculaModel{
     promedio?: number
 }
 
-export interface PeliculaModificacion {
-    id:string
-    estado_pelicula?: EstadoPeliculaEnum,
-    fecha_estreno: string,
+export interface PeliculaUpdateActividad extends Pick<PeliculaModel,"activo">{
 
+}
+
+// Campos que se pueden modificar de una pelicula ya creada (los generos van aparte, en su propia tabla).
+// Duracion, formatos, idiomas y fecha de estreno no: las funciones dependen de ellos
+export interface PeliculaUpdate extends Pick<PeliculaModel, "nombre"|"sinopsis"|"clasificacion">{
+    url_img?: string
 }
 
 export interface PeliculaFormatoModel{

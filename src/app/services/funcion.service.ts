@@ -6,7 +6,7 @@ import { PeliculaService } from './peliculas/pelicula.service';
 import { PeliculaVisualizacion } from '../models/pelicula.model';
 import { SalaService } from './sala.service';
 import { FuncionSinSalaError } from '../erroresPropios/FuncionSinSala';
-import { getFechaFin } from '../utils/calcularFechaFin';
+import { getFechaFin } from '../utils/fechas';
 
 @Service()
 export class FuncionService {
@@ -39,7 +39,7 @@ export class FuncionService {
     private async asignarSalasAFunciones(funcionesCreacion: FuncionCreacionDTO[]):Promise<void>{
         
         const salas = await this.salaService.getSalas();
-        const funcionesVisualizacion = await this.getFunciones();
+        const funcionesVisualizacion = await this.getAll();
         
         for (const funcionNueva of funcionesCreacion) {
 
@@ -73,7 +73,7 @@ export class FuncionService {
     }
 
 
-    public async getFunciones(): Promise<FuncionVisualizacion[]>{
+    public async getAll(): Promise<FuncionVisualizacion[]>{
 
         const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`)
             .overrideTypes<FuncionVisualizacion[], {merge:false}>();
@@ -86,7 +86,7 @@ export class FuncionService {
     }
 
 
-    public async getFuncionesPorDia(dia: Date):Promise<FuncionVisualizacion[]>{
+    public async getPorDia(dia: Date):Promise<FuncionVisualizacion[]>{
         const inicioDia = new Date(dia);
         inicioDia.setHours(0, 0, 0, 0);       // 00:00 hora argentina
 
@@ -101,7 +101,7 @@ export class FuncionService {
     }
 
     
-    public async getFuncionPorID(id:string):Promise<FuncionVisualizacion>{
+    public async getPorID(id:string):Promise<FuncionVisualizacion>{
 
         const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`).eq("id",id).maybeSingle<FuncionVisualizacion>()
         
@@ -116,7 +116,7 @@ export class FuncionService {
     }
         
 
-    public async getFuncionesPorPeli(pelicula: PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
+    public async getPorPeli(pelicula: PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
 
         const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`).eq("id_pelicula",pelicula.id)
             .overrideTypes<FuncionVisualizacion[], {merge:false}>();
@@ -128,7 +128,7 @@ export class FuncionService {
     }
 
     // Funciones de la pelicula desde ahora hasta los proximos 8 dias (hoy + 7), ordenadas por fecha
-    public async getFuncionesHabilesPorPeli(pelicula:PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
+    public async getProximas8DaysPorPeli(pelicula:PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
 
         const ahora = new Date();
         const limite = new Date(ahora);
@@ -151,8 +151,21 @@ export class FuncionService {
         });
     }
 
+    public async getProximas(): Promise<FuncionVisualizacion[]>{
 
-    public async esFuncionDisponible(idFuncion: string):Promise<boolean>{
+        const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`)
+            .gte("fecha_inicio", new Date().toISOString())   // solo las que todavia no empezaron
+            .order("fecha_inicio")
+            .overrideTypes<FuncionVisualizacion[], {merge:false}>();
+
+        if(error){
+            throw new Error(error.message);
+        }
+
+        return data
+    }
+
+    public async isDisponible(idFuncion: string):Promise<boolean>{
         
         const butacasDeEsaFuncion = await this.funcionButacaService.getButacasPorFuncion(idFuncion);
         return  butacasDeEsaFuncion.some(butaca => butaca.entrada === null && butaca.id_estadia_compra === null);

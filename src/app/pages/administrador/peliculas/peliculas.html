@@ -16,7 +16,7 @@
                 <th class="cabecera-celda col-duracion">Duración</th>
                 <th class="cabecera-celda col-clasificacion">Clasificación</th>
                 <th class="cabecera-celda col-estreno">Estreno</th>
-                <th class="cabecera-celda col-cartelera">En cartelera</th>
+                <th class="cabecera-celda col-cartelera">Estado</th>
                 <th class="cabecera-celda col-generos">Géneros</th>
                 <th class="cabecera-celda col-formatos">Formatos</th>
                 <th class="cabecera-celda col-idiomas">Idiomas</th>
@@ -25,21 +25,26 @@
             </thead>
             <tbody class="tabla-cuerpo">
                 @for (peli of peliculas(); track peli.id) {
-                <tr class="cuerpo-fila">
+                <tr class="cuerpo-fila" [class.cargando]="isLoadingUpdateActividad() === peli.id">
                     <td class="cuerpo-celda col-poster"><img [src]="peli.url_img" [alt]="peli.nombre" /></td>
                     <td class="cuerpo-celda col-nombre">{{ peli.nombre }}</td>
                     <td class="cuerpo-celda col-sinopsis">{{ peli.sinopsis | sinopsis }}</td>
                     <td class="cuerpo-celda col-duracion">{{ peli.duracion | duracion }}</td>
                     <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacion }}</td>
                     <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
-                    <td class="cuerpo-celda col-cartelera">{{peli.estado_pelicula|estadoPelicula}}</td>
+                    <td class="cuerpo-celda col-cartelera">
+                        <span class="estado" [class.oculto]="!peli.activo">{{getEstado(peli)}}</span>
+                    </td>
                     <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
                     <td class="cuerpo-celda col-formatos">{{ peli.tipo_formato.join(', ') }}</td>
                     <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
                     <td class="cuerpo-celda col-acciones">
                         <div class="botones-acciones">
-                            <a class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,peli.id]"> Editar</a>
-                        </div> 
+                            <a class="tito-btn-secundario btn-accion" [routerLink]="['modificacion', peli.id]">Editar</a>
+                            <button type="button" class="tito-btn-secundario btn-accion" (click)="clickCambiarActividad(peli)" [disabled]="isLoadingUpdateActividad() === peli.id">
+                                {{peli.activo ? 'Ocultar' : 'Mostrar'}}
+                            </button>
+                        </div>
                     </td>
                 </tr>
                 } @empty {

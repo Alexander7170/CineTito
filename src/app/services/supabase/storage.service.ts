@@ -22,6 +22,16 @@ export class StorageService {
         return `${environment.SUPABASE_URL}/storage/v1/object/public/${data.fullPath}`;
     }
 
+    public async eliminarPosterPelicula(urlImg: string):Promise<void>{
+
+        const ruta = urlImg.split('/poster_pelicula/')[1];
+        const { error } = await this.storage.from('poster_pelicula').remove([ruta]);
+
+        if(error){
+            throw new Error(error.message);
+        }
+    }
+
     public async subirFotoProducto(file:File):Promise<string>{
     
         const ruta = `${crypto.randomUUID()}.${file.type.split('/')[1]}`;

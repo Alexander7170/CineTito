@@ -1,12 +1,13 @@
 import { inject, Service } from '@angular/core';
-import { PeliculaCreacion, PeliculaModel, PeliculaModificacion, PeliculaVisualizacion } from '../../models/pelicula.model';
+import { PeliculaCreacion, PeliculaModel, PeliculaUpdate, PeliculaUpdateActividad, PeliculaVisualizacion } from '../../models/pelicula.model';
+import { GeneroPeliculaEnum } from '../../enums/genero-pelicula.enum';
 import { SupabaseService } from '../supabase/supabase.service';
 import { PeliculaGeneroService } from './pelicula-genero.service';
 import { PeliculaFormatoService } from './pelicula-formato.service';
 import { PeliculaIdiomaService } from './pelicula-idioma.service';
 import { StorageService } from '../supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { EstadoPeliculaEnum } from '../../enums/estado-pelicula.enum';
+import { hoyTexto } from '../../utils/fechas';
 import { IdNoExiste } from '../../erroresPropios/IdNoExiste';
 @Service()
 export class PeliculaService {
@@ -20,19 +21,56 @@ export class PeliculaService {
     private readonly tablaPeliculas = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculas);
     
 
+    // Todas, activas y ocultas (listado del admin)
     public async getPelis():Promise<PeliculaVisualizacion[]>{
-        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA, EstadoPeliculaEnum.OCULTO, EstadoPeliculaEnum.PROXIMAMENTE]);
+
+        const {data,error} = await this.selectPeliculas()
+            .order("nombre",{ascending:true})
+            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+        if(error){
+            throw new Error(error.message);
+        }
+        return data
     }
 
+    // Proximamente/Cartelera no se guarda: se calcula comparando la fecha de estreno con hoy.
+    // El dia del estreno la pelicula pasa sola de una consulta a la otra, sin actualizar nada
     public async getPeliculasProximamente():Promise<PeliculaVisualizacion[]>{
-        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.PROXIMAMENTE]);
+
+        const {data,error} = await this.selectPeliculas()
+            .eq("activo", true)
+            .gt("fecha_estreno", hoyTexto())
+            .order("nombre",{ascending:true})
+            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+        if(error){
+            throw new Error(error.message);
+        }
+        return data
     }
 
     public async getCartelera():Promise<PeliculaVisualizacion[]>{
-        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA]);
+
+        const {data,error} = await this.selectPeliculas()
+            .eq("activo", true)
+            .lte("fecha_estreno", hoyTexto())
+            .order("nombre",{ascending:true})
+            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+        if(error){
+            throw new Error(error.message);
+        }
+        return data
     }
+
     public async getPeliculasNoOcultas():Promise<PeliculaVisualizacion[]>{
-        return await this.getPeliculasPorEstados([EstadoPeliculaEnum.EN_CARTELERA, EstadoPeliculaEnum.PROXIMAMENTE]);
+
+        const {data,error} = await this.selectPeliculas()
+            .eq("activo", true)
+            .order("nombre",{ascending:true})
+            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+        if(error){
+            throw new Error(error.message);
+        }
+        return data
     }
 
 
@@ -53,17 +91,13 @@ export class PeliculaService {
         return data;
     }
 
-    private async getPeliculasPorEstados(estados: EstadoPeliculaEnum[]):Promise<PeliculaVisualizacion[]>{
-        const {data,error} = await this.tablaPeliculas.select(
+    // El select con generos, formatos e idiomas que comparten todos los listados; cada uno le agrega sus filtros
+    private selectPeliculas(){
+        return this.tablaPeliculas.select(
             `*,
-            ${this.peliculaGeneroS.generosSQL}, 
+            ${this.peliculaGeneroS.generosSQL},
             ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`).in("estado_pelicula",estados).order("nombre",{ascending:true})
-            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
-        if(error){
-            throw new Error(error.message);
-        }
-        return data
+            ${this.peliculaIdiomaS.idiomasSQL}`);
     }
     
     
@@ -91,14 +125,28 @@ export class PeliculaService {
         await this.peliculaIdiomaS.crear(idPelicula, idiomas);
     }
 
-    public async modificarPelicula(peliculaModificacion: PeliculaModificacion):Promise<void>{
+    // Igual que el update de productos candy: si se eligio un poster nuevo, se sube y se borra el anterior
+    public async update(camposAActualizar: PeliculaUpdate, generos: GeneroPeliculaEnum[], idPelicula: string, file: File|null, urlABorrar: string):Promise<void>{
 
-        const {error} = await this.tablaPeliculas.update(peliculaModificacion).eq("id",peliculaModificacion.id);
+        if(file){
+            camposAActualizar.url_img = await this.storageS.subirPosterPelicula(file);
+            await this.storageS.eliminarPosterPelicula(urlABorrar);
+        }
+
+        const {error} = await this.tablaPeliculas.update(camposAActualizar).eq("id", idPelicula);
+        if(error){
+            throw new Error(error.message);
+        }
+
+        await this.peliculaGeneroS.actualizar(idPelicula, generos);
+    }
+
+    public async updateActividad(pelicula: PeliculaUpdateActividad, idPelicula: string):Promise<void>{
+
+        const {error} = await this.tablaPeliculas.update(pelicula).eq("id",idPelicula);
         if(error){
             throw Error(error.message);
         }
-        
-        console.log("Pelicula modificada con exito")
     }
 
     public suscribirseAPeliculas(callback: () => void): RealtimeChannel {

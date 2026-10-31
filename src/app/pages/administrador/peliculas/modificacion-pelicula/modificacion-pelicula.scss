@@ -1,36 +1,55 @@
-// Mismo estilo que creacion-pelicula, pero mas angosto porque tiene pocos campos
-// Solo se usan las variables de color de styles.scss (nada de colores fijos aca)
+// Mismo aspecto que creacion-pelicula.scss, con solo lo que usa este formulario
 
 :host {
     display: block;
     padding: 24px 16px 48px;
 }
 
-.cargando {
-    text-align: center;
-    color: var(--color-gris);
+.formulario-titulo {
+    max-width: 960px;
+    margin: 0 auto 16px;
+    font-size: 1.5rem;
+    color: var(--color-celeste);
 }
 
-// Tarjeta que contiene todo el formulario
 .formulario {
-    max-width: 640px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 32px;
     display: flex;
     flex-flow: column nowrap;
-    gap: 24px;
+    gap: 28px;
     background-color: var(--color-purpura);
     border: 1px solid color-mix(in srgb, var(--color-celeste) 25%, transparent);
     border-radius: 16px;
     color: var(--color-crema);
 }
 
-.formulario-titulo {
-    font-size: 1.5rem;
-    color: var(--color-celeste);
+// Datos a la izquierda y poster a la derecha. En celulares (wrap) el poster baja
+.seccion-datos-principales {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 32px;
 }
 
-// Fila de campos: con wrap, si no entran se bajan solos
+.columna-datos {
+    flex: 1 1 320px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 15px;
+    min-width: 0;
+}
+
+.columna-poster {
+    flex: 0 0 auto;
+    margin: 0 auto;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 16px;
+}
+
 .fila {
     display: flex;
     flex-flow: row wrap;
@@ -42,35 +61,43 @@
     }
 }
 
-// Pie: linea arriba, botones a los costados
+textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.poster-ayuda {
+    font-size: 0.8rem;
+    color: var(--color-gris);
+}
+
+.poster-preview {
+    width: 250px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background-color: var(--color-azul-marino);
+    border: 2px solid var(--color-azul);
+    border-radius: 12px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// El label no es un boton real, asi que el hover de .tito-btn-primario (:enabled) no lo afecta
+.btn-poster:hover {
+    background-color: var(--btn-primario-hover-bg);
+}
+
 .formulario-pie {
-    padding-top: 20px;
     display: flex;
     flex-flow: row wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    border-top: 1px solid color-mix(in srgb, var(--color-celeste) 20%, transparent);
+    justify-content: flex-end;
+    gap: 12px;
 }
 
 .btn-enviar {
     min-width: 180px;
-}
-
-// CELULARES
-@media (max-width: 600px) {
-    :host {
-        padding: 16px 12px 32px;
-    }
-    .formulario {
-        padding: 20px 16px;
-    }
-    // Botones uno debajo del otro, a todo el ancho (guardar arriba)
-    .formulario-pie {
-        flex-flow: column-reverse nowrap;
-        align-items: stretch;
-    }
-    .btn-enviar {
-        width: 100%;
-    }
 }

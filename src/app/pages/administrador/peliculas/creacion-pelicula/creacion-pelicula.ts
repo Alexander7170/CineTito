@@ -11,18 +11,17 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { KeyValuePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
-import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
+import { fechaPasada } from '../../../../validaciones/fechaPasada';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
-import { EstadoPeliculaEnum } from '../../../../enums/estado-pelicula.enum';
 import { Router } from '@angular/router';
 import { Cargando } from '../../../../components/cargando/cargando';
 import { LogService } from '../../../../services/log.service';
 import { AccionLogEnum } from '../../../../enums/accion-log.enum';
-import { ClasificacionPipe, EstadoPeliculaPipe, GeneroPipe, IdiomaPipe } from '../../../../pipes';
+import { ClasificacionPipe, GeneroPipe, IdiomaPipe } from '../../../../pipes';
 
 
 @Component({
-  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, KeyValuePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe, EstadoPeliculaPipe],
+  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, KeyValuePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe],
   selector: 'app-creacion-pelicula',
   styleUrl: './creacion-pelicula.scss',
   templateUrl: './creacion-pelicula.html',
@@ -39,7 +38,6 @@ export class CreacionPelicula {
   protected readonly generos = Object.values(GeneroPeliculaEnum);
   protected readonly idiomas = Object.values(IdiomaEnum);
   protected readonly formatos = TipoFormatoEnum;
-  protected readonly estados = Object.values(EstadoPeliculaEnum);
 
   protected fb = inject(FormBuilder);
   protected isLoading = signal(false);
@@ -52,13 +50,13 @@ export class CreacionPelicula {
     sinopsis:["", Validators.required],
     file: [null as File|null, Validators.required],
     duracion:[null as number|null, [Validators.required, Validators.min(1), numeroEntero]],
-    estado: [null as EstadoPeliculaEnum|null, Validators.required],
     clasificacion:[null as ClasificacionPeliculasEnum|null, Validators.required],
     generos: [[] as GeneroPeliculaEnum[], Validators.required],
     idiomas: [[] as IdiomaEnum[], Validators.required],
     formatos:[[] as TipoFormatoEnum[], Validators.required],
-    fechaEstreno: [null as string | null, Validators.required],
-  },{validators:fechaProximamentePasada})
+    // La fecha decide si aparece en Proximamente (futura) o en Cartelera (hoy). No se puede modificar despues
+    fechaEstreno: [null as string | null, [Validators.required, fechaPasada]],
+  })
 
   protected async crearPelicula(): Promise<void>{
 
@@ -74,7 +72,7 @@ export class CreacionPelicula {
       sinopsis: controles.sinopsis.value!,
       duracion: controles.duracion.value!,
       clasificacion: controles.clasificacion.value!,
-      estado_pelicula: controles.estado.value!,
+      activo: true,
       fecha_estreno: controles.fechaEstreno.value!,
       generos: controles.generos.value!,
       idiomas: controles.idiomas.value!,
@@ -85,29 +83,13 @@ export class CreacionPelicula {
     try{
       this.isLoading.set(true);
       await this.peliculaS.crear(pelicula);
-      await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estado: ${new EstadoPeliculaPipe().transform(pelicula.estado_pelicula)}`);
+      await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estreno: ${pelicula.fecha_estreno}`);
     }
     finally{
       this.isLoading.set(false);
       this.salir();
     }
   }
-
-  protected cambioEstado():void{
-    const controles = this.formularioPeli.controls;
-    if (controles.estado.value === EstadoPeliculaEnum.EN_CARTELERA) {
-        controles.fechaEstreno.setValue(this.hoyTexto());
-        controles.fechaEstreno.disable();
-    }
-    else {
-      controles.fechaEstreno.enable();
-    }
-}
-
-  private hoyTexto(): string {
-    const hoy = new Date();
-    return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
-}
 
   /* Metodo que se ejecuta cada vez que el usuario elige un archivo, */
   protected elegioArchivo(e: Event){

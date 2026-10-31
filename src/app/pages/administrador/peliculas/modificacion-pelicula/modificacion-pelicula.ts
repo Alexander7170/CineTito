@@ -1,104 +1,125 @@
-import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PeliculaModificacion } from '../../../../models/pelicula.model';
-import { EstadoPeliculaEnum } from '../../../../enums/estado-pelicula.enum';
-import { MatInput } from '@angular/material/input';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { KeyValuePipe } from '@angular/common';
-import { fechaProximamentePasada } from '../../../../validaciones/fechaPasada';
-import { signal } from '@angular/core';
-import { FormField } from '@angular/forms/signals';
-import { Cargando } from '../../../../components/cargando/cargando';
-import { EstadoPeliculaPipe } from '../../../../pipes';
+import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
 import { LogService } from '../../../../services/log.service';
+import { SnackBarService } from '../../../../services/snack-bar.service';
+import { PeliculaUpdate, PeliculaVisualizacion } from '../../../../models/pelicula.model';
+import { ClasificacionPeliculasEnum } from '../../../../enums/clasificacion-peliculas.enum';
+import { GeneroPeliculaEnum } from '../../../../enums/genero-pelicula.enum';
 import { AccionLogEnum } from '../../../../enums/accion-log.enum';
+import { ClasificacionPipe, GeneroPipe } from '../../../../pipes';
+import { Cargando } from '../../../../components/cargando/cargando';
+import { esFormatoUUIDCorrecto } from '../../../../utils/verificarFormatoUUID';
+import { IdNoExiste } from '../../../../erroresPropios/IdNoExiste';
+
 @Component({
-  imports: [MatInput, MatSelectModule, MatFormFieldModule, KeyValuePipe, ReactiveFormsModule, Cargando, EstadoPeliculaPipe],
+  imports: [ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule, ClasificacionPipe, GeneroPipe, Cargando],
   selector: 'app-modificacion-pelicula',
   styleUrl: './modificacion-pelicula.scss',
   templateUrl: './modificacion-pelicula.html',
+  host: { '(document:paste)': 'pegoImagen($event)' },
 })
 export class ModificacionPelicula {
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private peliculaS = inject(PeliculaService);
-  private logService = inject(LogService);
-  protected estados = Object.values(EstadoPeliculaEnum);
-  // Solo para el detalle del log
-  private nombrePelicula = "";
 
-  protected isLoading = signal(false);
-  protected isIdInvalid = signal(false);
-  protected fb = inject(FormBuilder);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly fb = inject(FormBuilder);
+  private readonly peliculaService = inject(PeliculaService);
+  private readonly logService = inject(LogService);
+  private readonly snackBar = inject(SnackBarService);
 
-  protected formularioEdicion = this.fb.group(
-    {
-      idPelicula:["", Validators.required],
-      estado:[null as EstadoPeliculaEnum|null, Validators.required],
-      fechaEstreno:[null as string | null, Validators.required]
-    },{validators: fechaProximamentePasada})
+  protected readonly clasificaciones = Object.values(ClasificacionPeliculasEnum);
+  protected readonly generos = Object.values(GeneroPeliculaEnum);
 
-  protected controles = this.formularioEdicion.controls;
-  
+  protected isLoadingPage = signal(true);
+  protected isLoadingUpdate = signal(false);
+  protected urlPrevia = signal<string|null>(null);
+  protected peliculaAModificar = signal<PeliculaVisualizacion|null>(null);
 
-  protected async modificarPelicula():Promise<void>{
-    
-    if(this.formularioEdicion.invalid){
-      this.formularioEdicion.markAllAsTouched();
-      return ;
-    }
+  // A diferencia de la creacion, el poster no es obligatorio: si no se elige uno nuevo, queda el que estaba
+  protected formModificacion = this.fb.group({
+    nombre: ["", Validators.required],
+    sinopsis: ["", Validators.required],
+    clasificacion: [null as ClasificacionPeliculasEnum|null, Validators.required],
+    generos: [[] as GeneroPeliculaEnum[], Validators.required],
+    file: [null as File|null],
+  })
+  protected formControls = this.formModificacion.controls;
 
-    const peliculaModificada:PeliculaModificacion = {
-      id:this.controles.idPelicula.value!,
-      estado_pelicula: this.formularioEdicion.controls.estado.value!,
-      fecha_estreno: this.formularioEdicion.controls.fechaEstreno.value!
-    }
 
-    try{
-      this.isLoading.set(true);
-      await this.peliculaS.modificarPelicula(peliculaModificada);
-      await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_PELICULA, `Película: ${this.nombrePelicula} · Estado: ${new EstadoPeliculaPipe().transform(peliculaModificada.estado_pelicula!)} · Estreno: ${peliculaModificada.fecha_estreno}`);
-      this.salir();
-    }
-    finally{
-      this.isLoading.set(false);
-    }
-    
+  protected salir(){
+    this.router.navigateByUrl("/administrador/peliculas");
   }
 
+  protected async clickModificarPelicula():Promise<void>{
 
-  public salir(){
-    this.router.navigateByUrl("administrador/peliculas");
+    if(this.formModificacion.invalid){
+      this.formModificacion.markAllAsTouched();
+      return;
+    }
+
+    const camposAEditar: PeliculaUpdate = {
+      nombre: this.formControls.nombre.value!,
+      sinopsis: this.formControls.sinopsis.value!,
+      clasificacion: this.formControls.clasificacion.value!,
+    }
+
+    this.isLoadingUpdate.set(true);
+    await this.peliculaService.update(camposAEditar, this.formControls.generos.value!, this.peliculaAModificar()!.id,
+      this.formControls.file.value, this.peliculaAModificar()!.url_img);
+    await this.logService.crearMiLog(AccionLogEnum.MODIFICAR_PELICULA, `Película: ${camposAEditar.nombre}`);
+    this.isLoadingUpdate.set(false);
+    this.snackBar.exito("Película modificada con éxito");
+    this.salir();
   }
 
+  protected elegioArchivo(e: Event){
+    const files = (e.target as HTMLInputElement).files!
+    this.formControls.file.setValue(files[0]);
+    this.urlPrevia.set(URL.createObjectURL(files[0]));
+  }
+
+  protected pegoImagen(e: ClipboardEvent){
+    for (const item of e.clipboardData!.items) {
+      if (item.type.startsWith('image/')) {
+        this.formControls.file.setValue(item.getAsFile());
+        this.urlPrevia.set(URL.createObjectURL(item.getAsFile()!));
+        return;
+      }
+    }
+  }
 
   async ngOnInit(){
 
-    //Se obtiene el parametro de la ruta
-    const id = this.route.snapshot.paramMap.get('id');
-    if(!id){
-      throw new Error("El id no puede ser null")
+    const id = this.route.snapshot.paramMap.get("id");
+
+    if(!id || !esFormatoUUIDCorrecto(id)){
+      this.salir();
+      return;
     }
 
     try{
-      this.isLoading.set(true);
-      const pelicula = await this.peliculaS.getPorID(id);
+      const pelicula = await this.peliculaService.getPorID(id);
 
-      if(!pelicula){
-        this.isIdInvalid.set(true);
-        return ;
-      }
-
-      this.controles.idPelicula.setValue(pelicula.id);
-      this.nombrePelicula = pelicula.nombre;
-      this.controles.estado.setValue(pelicula.estado_pelicula);
-      this.controles.fechaEstreno.setValue(pelicula.fecha_estreno);
+      this.formControls.nombre.setValue(pelicula.nombre);
+      this.formControls.sinopsis.setValue(pelicula.sinopsis);
+      this.formControls.clasificacion.setValue(pelicula.clasificacion);
+      this.formControls.generos.setValue(pelicula.genero);
+      this.urlPrevia.set(pelicula.url_img);
+      this.peliculaAModificar.set(pelicula);
+      this.isLoadingPage.set(false);
     }
-    finally{
-      this.isLoading.set(false);
-    }  
+    catch(error){
+      if(error instanceof IdNoExiste){
+        this.salir();
+        return;
+      }
+      throw error;
+    }
   }
+
 }
