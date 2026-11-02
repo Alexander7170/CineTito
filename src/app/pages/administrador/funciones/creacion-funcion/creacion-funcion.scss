@@ -32,5 +32,13 @@
             flex: 1 1 auto;
         }
     }
+    // Estado de la pelicula elegida (cartelera / proximamente)
+    .aviso{
+        padding: 12px 16px;
+        border-left: 3px solid var(--color-celeste);
+        border-radius: 8px;
+        background-color: var(--color-azul-marino);
+        font-size: 0.9rem;
+    }
 
 }

@@ -9,7 +9,7 @@ import { CompraVisualizacion } from '../../../models/compra.model';
 import { Cargando } from '../../../components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
 import { ClienteService } from '../../../services/cliente.service';
-import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
+import { getTotalCompra } from '../../../utils/calcularTotalCompra';
 import { LogService } from '../../../services/log.service';
 import { AccionLogEnum } from '../../../enums/accion-log.enum';
 
@@ -115,7 +115,7 @@ export class Home implements OnDestroy {
 
     // Los codigos se generan en mayusculas
     const codigo = this.controlesFormulario.codigo.value!.trim().toUpperCase();
-    const compra = await this.compraService.getCompraPorCodigo(codigo);
+    const compra = await this.compraService.getPorCodigo(codigo);
     if(!compra){
       this.mensajeError.set(`No existe una compra con el código ${codigo}`);
     }
@@ -134,9 +134,9 @@ export class Home implements OnDestroy {
     this.isValidando.set(true);
     await this.compraService.validarCompra(compra.id);
     await this.logService.crearMiLog(AccionLogEnum.VALIDAR_COMPRA, `Código: ${compra.codigo}`)
-    if(compra.id_cliente){
+    if(compra.cliente){
       console.log("Se intento otorgar puntos")
-      await this.clienteService.updatePuntos(compra.id_cliente, calcularTotalCompra(compra))
+      await this.clienteService.updatePuntos(compra.cliente.id, compra.cliente.puntos + getTotalCompra(compra))
     }
     
     // Se limpian los datos y queda solo el mensaje de exito

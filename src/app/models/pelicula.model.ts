@@ -2,6 +2,8 @@ import { ClasificacionPeliculasEnum } from "../enums/clasificacion-peliculas.enu
 import { GeneroPeliculaEnum } from "../enums/genero-pelicula.enum";
 import { IdiomaEnum } from "../enums/idioma.enum";
 import { TipoFormatoEnum } from "../enums/tipo-formato.enum";
+import { FormatoModel } from "./formato.model";
+import { PeliculaFormatoVisualizacion } from "./pelicula-formato.model";
 import { ReseniaModel } from "./resenia.model";
 
 export interface PeliculaModel {
@@ -20,14 +22,13 @@ export interface PeliculaCreacion extends Omit<PeliculaModel, "id"|"url_img">{
     file: File,
     generos: GeneroPeliculaEnum[],
     idiomas: IdiomaEnum[],
-    formatos: TipoFormatoEnum[],
     url_img?:string
 }
 
 export interface PeliculaVisualizacion extends PeliculaModel{
     genero: GeneroPeliculaEnum[],
     idioma: IdiomaEnum[],
-    tipo_formato: TipoFormatoEnum[],
+    peliculaFormato: PeliculaFormatoVisualizacion[],
     resenias?: ReseniaModel[],
     promedio?: number
 }
@@ -40,12 +41,6 @@ export interface PeliculaUpdateActividad extends Pick<PeliculaModel,"activo">{
 // Duracion, formatos, idiomas y fecha de estreno no: las funciones dependen de ellos
 export interface PeliculaUpdate extends Pick<PeliculaModel, "nombre"|"sinopsis"|"clasificacion">{
     url_img?: string
-}
-
-export interface PeliculaFormatoModel{
-    id_pelicula: string,
-    precio_preventa: number|null,
-    tipo_formato: TipoFormatoEnum
 }
 
 export interface PeliculaGeneroModel{

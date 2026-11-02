@@ -49,7 +49,7 @@ export class Home {
   private async cargarGraficoPeliculas(desde: Date, hasta: Date){
 
     // Una pelicula se considera vista cuando la compra fue validada
-    const compras = await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta);
+    const compras = await this.compraService.getPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta);
 
     // Cada entrada es una persona que vio la pelicula
     const vistasPorPelicula = new Map<string, number>();
@@ -67,8 +67,8 @@ export class Home {
 
     // Vendido = pagado: cuentan las abonadas y las validadas. Los canjes con puntos no son ventas
     const compras = [
-      ...await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.ABONADA, desde, hasta),
-      ...await this.compraService.getCompraPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta),
+      ...await this.compraService.getPorEstadoEntreFechas(EstadoCompraEnum.ABONADA, desde, hasta),
+      ...await this.compraService.getPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta),
     ];
 
     const vendidosPorProducto = new Map<string, number>();

@@ -70,6 +70,7 @@ export class ClienteService {
         this.authS.loguear(authModel);
     }
 
+
     public async getClientePorID(id:string):Promise<ClienteModelVisualizacion>{
 
         const {data, error} = await this.tabla.select("*, ...usuarios(nombre, apellido, mail)").eq("id",id).single<ClienteModelVisualizacion>();
@@ -83,18 +84,6 @@ export class ClienteService {
         return data;
     }
 
-    public async updatePuntos(idCliente:string, puntosASumarORestar:number):Promise<void>{
-
-        const cliente = await this.getClientePorID(idCliente);
-        const puntos = cliente.puntos + puntosASumarORestar;
-        console.log("Puntos a otorgar: " + puntos)
-        const {error} = await this.tabla.update({"puntos":puntos}).eq("id", idCliente);
-
-        if(error){
-            throw new Error(error.message);
-        }
-
-    }
 
     // Mismo criterio que mayorEdadGuard: nacio en la fecha de hoy hace 50 años o antes
     public async getClientesMayor50():Promise<ClienteModelVisualizacion[]>{
@@ -112,5 +101,26 @@ export class ClienteService {
         }
         return data;
     }
+
+
+    public async updatePuntos(idCliente:string, puntos:number):Promise<void>{
+
+        const {error} = await this.tabla.update({"puntos":puntos}).eq("id", idCliente);
+
+        if(error){
+            throw new Error(error.message);
+        }
+    }
+
+
+    public async updateCredito(idCliente:string, credito:number):Promise<void>{
+
+        const {error} = await this.tabla.update({"credito":credito}).eq("id", idCliente);
+
+        if(error){
+            throw new Error(error.message);
+        }
+    }
+
 
 }

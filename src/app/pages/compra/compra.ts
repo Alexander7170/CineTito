@@ -7,7 +7,8 @@ import { ModalError } from '../../components/modal-error/modal-error';
 import { limpiarCarrito } from '../../utils/storage-carrito';
 import { limpiarEntradas } from '../../utils/storage-entradas';
 import { MatIconModule } from '@angular/material/icon';
-import { ModalConfirmacion } from '../../components/modal-confirmacion/modal-confirmacion';
+import { ModalService } from '../../services/modal.service';
+import { SnackBarService } from '../../services/snack-bar.service';
 import { Cargando } from '../../components/cargando/cargando';
 import { CompraEnCursoService } from '../../services/compra-en-curso.service';
 import { CompraService } from '../../services/compra.service';
@@ -32,6 +33,8 @@ export class Compra {
   private compraService = inject(CompraService);
   protected compraEnCurso = inject(CompraEnCursoService);
   private modal = inject(MatDialog);
+  private modalService = inject(ModalService);
+  private snackBar = inject(SnackBarService);
   protected pasoActual = signal(1);
   // Los pasos se muestran recien cuando los datos de la compra estan cargados
   protected isLoadingInit = signal(true);
@@ -94,7 +97,11 @@ export class Compra {
   private async pagar(){
     this.isLoadingPago.set(true);
     try{
-      const idCompra = await this.compraService.confirmarCompra(this.compraEnCurso.carrito(), this.compraEnCurso.entradasCanje(), this.compraEnCurso.cuponElegido());
+      const compra = await this.compraEnCurso.armarCompra();
+      const idCompra = await this.compraService.confirmarCompra(compra, this.compraEnCurso.entradas, this.compraEnCurso.detallesCandy, this.compraEnCurso.canjesCandy, this.compraEnCurso.totalPuntos);
+      if(compra.credito_usado > 0){
+        this.snackBar.exito(`Se usaron $${compra.credito_usado} de tu crédito disponible`, 5);
+      }
       this.router.navigateByUrl(`/cliente/compra/${idCompra}`);
     }
     catch(error){
@@ -133,14 +140,10 @@ export class Compra {
   }
 
   // Salir pierde las butacas y el carrito: se confirma antes
-  protected clickSalir(){
-    this.modal.open(ModalConfirmacion, {
-      data: "¿Querés salir de la compra? Se van a liberar tus butacas y se va a vaciar el carrito."
-    }).afterClosed().subscribe(confirmo => {
-      if(confirmo === true){
-        this.salir();
-      }
-    });
+  protected async clickSalir(){
+    if(await this.modalService.confirmar("¿Querés salir de la compra? Se van a liberar tus butacas y se va a vaciar el carrito.")){
+      this.salir();
+    }
   }
 
   private avisarEstadiaVencida(){

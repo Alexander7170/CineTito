@@ -11,14 +11,26 @@
 
         <mat-form-field class="campo" >
             <mat-label>Pelicula</mat-label>
-            <mat-select [formControl]="formCreacion.controls.etapa1.controls.pelicula" panelClass="tito-form-panel">
+            <mat-select [formControl]="controles.etapa1.controls.pelicula" panelClass="tito-form-panel">
                 @for(p of peliculas();track p){
                     <mat-option [value]="p">{{p.nombre}}</mat-option>
                 }
             </mat-select>
             <mat-error>El campo es obligatorio</mat-error>
+
         </mat-form-field>
-        
+
+        @if(controles.etapa1.controls.pelicula.value; as pelicula){
+            <p class="aviso">
+                @if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
+                    <strong>Próximamente.</strong> Se estrena el {{pelicula.fecha_estreno | date: "dd/MM/yyyy"}}: las funciones no pueden ser antes de esa fecha.
+                }
+                @else{
+                    <strong>En cartelera.</strong> Las funciones pueden ser desde hoy.
+                }
+            </p>
+        }
+
         <button type="button" (click)="cambiarEtapa(2,formCreacion.controls.etapa1)" class="tito-btn-primario btn">Siguiente</button>
         <button type="button" (click)="salir()" class="tito-btn-secundario btn">Salir</button>
     }
@@ -51,8 +63,16 @@
 
             <mat-form-field class="campo">
                 <mat-label>¿En que fecha sera la funcion?</mat-label>
-                <input type="date" matInput [formControl]="controlsEtapa2.fechaInicio">
-                <mat-error>Campo obligatorio</mat-error>
+                <input type="date" matInput [formControl]="controlsEtapa2.fechaInicio" [min]="fechaMinima()">
+                <mat-hint>Desde el {{fechaMinima() | date: "dd/MM/yyyy"}}</mat-hint>
+                <mat-error>
+                    @if(controlsEtapa2.fechaInicio.hasError("fechaPasada")){
+                        No puede ser antes del {{fechaMinima() | date: "dd/MM/yyyy"}}
+                    }
+                    @else{
+                        Campo obligatorio
+                    }
+                </mat-error>
             </mat-form-field>
 
 
@@ -85,8 +105,15 @@
 
             <mat-form-field class="campo">
                 <mat-label>¿Hasta que fecha?</mat-label>
-                <input type="date" matInput [formControl]="controlsEtapa3.fechaHasta">
-                <mat-error>Campo obligatorio</mat-error>
+                <input type="date" matInput [formControl]="controlsEtapa3.fechaHasta" [min]="controlsEtapa2.fechaInicio.value">
+                <mat-error>
+                    @if(controlsEtapa3.fechaHasta.hasError("fechaPasada")){
+                        No puede ser antes de la fecha de inicio
+                    }
+                    @else{
+                        Campo obligatorio
+                    }
+                </mat-error>
             </mat-form-field>
 
         </div>
@@ -113,6 +140,5 @@
     }
 
     </form>
-    
 
 }

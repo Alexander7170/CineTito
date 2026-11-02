@@ -22,6 +22,10 @@
             <!-- Lo que pide el requerimiento: cuanto se facturo y cuantas entradas se vendieron -->
             <div class="resumen">
                 <div class="resumen-item">
+                    <span class="resumen-valor">$ {{plataIngresada}}</span>
+                    <span class="resumen-tipo">Plata ingresada</span>
+                </div>
+                <div class="resumen-item">
                     <span class="resumen-valor">$ {{totalFacturado()}}</span>
                     <span class="resumen-tipo">Facturado</span>
                 </div>
@@ -45,9 +49,18 @@
                 <span>Descuentos (cupones)</span>
                 <span class="detalle-monto">− $ {{totalDescuentos()}}</span>
             </div>
-            <div class="detalle-fila detalle-total">
+            <div class="detalle-fila detalle-subtotal">
                 <span>Total facturado</span>
                 <span class="detalle-monto">$ {{totalFacturado()}}</span>
+            </div>
+            <!-- Lo pagado con credito ya habia ingresado otro dia: se resta para saber la plata nueva -->
+            <div class="detalle-fila">
+                <span>Pagado con crédito</span>
+                <span class="detalle-monto">− $ {{totalCredito()}}</span>
+            </div>
+            <div class="detalle-fila detalle-total">
+                <span>Plata ingresada</span>
+                <span class="detalle-monto">$ {{plataIngresada}}</span>
             </div>
 
             <div class="acciones">

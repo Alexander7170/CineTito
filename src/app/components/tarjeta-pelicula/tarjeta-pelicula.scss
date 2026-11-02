@@ -90,6 +90,13 @@
     color: var(--color-amarillo);
 }
 
+// Preventa: chip relleno en amarillo, es lo primero que tiene que ver el cliente
+.preventa{
+    border-color: var(--color-amarillo);
+    background-color: var(--color-amarillo);
+    color: var(--color-amarillo-oscuro);
+}
+
 // Sin reseñas: chip apagado, es informacion secundaria
 .sin-resenias{
     border-color: var(--color-azul);

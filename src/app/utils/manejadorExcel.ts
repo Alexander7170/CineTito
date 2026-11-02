@@ -6,20 +6,23 @@ import * as XLSX from 'xlsx';
 
 // Arma el Excel del informe de facturacion de un dia y lo descarga
 export function descargarExcelInforme(fecha: Date, entradasVendidas: number, totalEntradas: number,
-    totalCandy: number, totalDescuentos: number, totalFacturado: number): void {
+    totalCandy: number, totalDescuentos: number, totalFacturado: number, totalCredito: number): void {
 
     const fechaTexto = fecha.toLocaleDateString("es-AR");
 
     // Cada array es una fila y cada elemento una celda.
     // Los montos van como numero (no texto con "$") para que en Excel se puedan sumar;
-    // el descuento va negativo asi Entradas + Candy + Descuentos da el total
+    // el descuento va negativo asi Entradas + Candy + Descuentos da el total, y el credito tambien
+    // asi Total facturado + Pagado con credito da la plata ingresada
     const filas = [
         ["Fecha informe", fechaTexto],
         ["Entradas vendidas", entradasVendidas],
         ["Total Entradas", totalEntradas],
         ["Total Candy", totalCandy],
-        ["Descuentos (cupones)",totalDescuentos],
+        ["Descuentos (cupones)", -totalDescuentos],
         ["Total facturado", totalFacturado],
+        ["Pagado con crédito", -totalCredito],
+        ["Plata ingresada", totalFacturado - totalCredito],
     ];
 
     const hoja = XLSX.utils.aoa_to_sheet(filas);

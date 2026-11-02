@@ -6,7 +6,7 @@ import { PeliculaService } from './peliculas/pelicula.service';
 import { PeliculaVisualizacion } from '../models/pelicula.model';
 import { SalaService } from './sala.service';
 import { FuncionSinSalaError } from '../erroresPropios/FuncionSinSala';
-import { getFechaFin } from '../utils/fechas';
+import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../utils/fechas';
 
 @Service()
 export class FuncionService {
@@ -126,18 +126,32 @@ export class FuncionService {
         }
         return data;
     }
+    // Funciones que ya se pueden comprar, sin tope de dias:
+    // - En cartelera: todas las que todavia no empezaron
+    // - Proximamente con preventa: desde 7 dias antes del estreno, solo las de formatos con precio de preventa
+    // - Proximamente sin preventa (o a mas de 7 dias del estreno): ninguna, la venta todavia no abrio
+    public async getDisponiblesVentaPorPelicula(pelicula:PeliculaVisualizacion): Promise<FuncionVisualizacion[]>{
 
-    // Funciones de la pelicula desde ahora hasta los proximos 8 dias (hoy + 7), ordenadas por fecha
-    public async getProximas8DaysPorPeli(pelicula:PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
+        let consulta = this.table.select("*, ...salas(numero)").eq("id_pelicula",pelicula.id);
 
+        if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
+            const formatosConPreventa = pelicula.peliculaFormato
+                .filter(pf => pf.precio_preventa !== null)
+                .map(pf => pf.tipo_formato);
+
+            if(pelicula.fecha_estreno > hoyTexto(7) || formatosConPreventa.length === 0){
+                return [];
+            }
+            consulta = consulta.in("formato", formatosConPreventa);
+        }
+
+        // Verificacion: ni funciones que ya empezaron ni anteriores al estreno (00:00 hora local de ese dia)
         const ahora = new Date();
-        const limite = new Date(ahora);
-        limite.setHours(0, 0, 0, 0);            // 00:00 de hoy (hora local)
-        limite.setDate(limite.getDate() + 8);   // 00:00 del 9no dia -> entran hoy y los 7 dias siguientes
+        const inicioEstreno = new Date(`${pelicula.fecha_estreno}T00:00`);
+        const desde = inicioEstreno > ahora ? inicioEstreno : ahora;
 
-        const {data,error} = await this.table.select("*, ...salas(numero)").eq("id_pelicula",pelicula.id)
-            .gte("fecha_inicio", ahora.toISOString())    // solo las que todavia no empezaron
-            .lt("fecha_inicio", limite.toISOString())
+        const {data,error} = await consulta
+            .gte("fecha_inicio", desde.toISOString())
             .order("fecha_inicio")
             .overrideTypes<FuncionVisualizacion[], {merge:false}>();
 

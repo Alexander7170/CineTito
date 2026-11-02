@@ -9,6 +9,12 @@
         <span class="pelicula-nombre">{{pelicula().nombre}}</span>
 
         <div class="fila">
+            @if(isPeliculaEnPreventa(pelicula())){
+                <span class="dato preventa">Preventa</span>
+            }
+            @else if(mostrarEstreno() && !tienePreventa(pelicula())){
+                <span class="dato sin-resenias">Sin preventa</span>
+            }
             <span class="dato">{{pelicula().clasificacion|clasificacion}}</span>
             <span class="dato">{{pelicula().duracion|duracion}}</span>
             @if(pelicula().promedio !== undefined){
@@ -26,7 +32,14 @@
         </div>
 
         @if(mostrarEstreno()){
-            <span class="fecha-estreno">Se estrena el {{pelicula().fecha_estreno|date: "dd/MM/yyyy"}}</span>
+            <span class="fecha-estreno">
+                @if(isPeliculaEnPreventa(pelicula())){
+                    ¡Ya a la venta! Se estrena el {{pelicula().fecha_estreno|date: "dd/MM/yyyy"}}
+                }
+                @else{
+                    Se estrena el {{pelicula().fecha_estreno|date: "dd/MM/yyyy"}}
+                }
+            </span>
         }
 
     </div>

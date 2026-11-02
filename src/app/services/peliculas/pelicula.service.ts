@@ -9,6 +9,7 @@ import { StorageService } from '../supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { hoyTexto } from '../../utils/fechas';
 import { IdNoExiste } from '../../erroresPropios/IdNoExiste';
+import { PeliculaFormatoCreacion } from '../../models/pelicula-formato.model';
 @Service()
 export class PeliculaService {
 
@@ -103,9 +104,9 @@ export class PeliculaService {
     
     /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
 
-    public async crear(peliculaACrear: PeliculaCreacion):Promise<void>{
+    public async crear(peliculaACrear: PeliculaCreacion, formatos:PeliculaFormatoCreacion[]):Promise<void>{
 
-        const {file, generos, idiomas, formatos, ...peliculaModel} = peliculaACrear;
+        const {file, generos, idiomas, ...peliculaModel} = peliculaACrear;
         
         // Insercion y obtencion de la URL imagen
         peliculaModel.url_img = await this.storageS.subirPosterPelicula(file);

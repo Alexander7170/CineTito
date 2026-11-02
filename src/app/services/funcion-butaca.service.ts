@@ -76,7 +76,7 @@ export class FuncionButacaService {
     
     public async getButacasPorEstadia(idEstadia: string):Promise<FuncionButacaConPrecio[]>{
 
-        const {data,error} = await this.table.select("*, butaca:butacas(*), funcion:funciones(formato:formatos(precio, puntos))").eq("id_estadia_compra",idEstadia).
+        const {data,error} = await this.table.select("*, butaca:butacas(*), funcion:funciones(id_pelicula, tipo_formato:formato, formato:formatos(precio, puntos), pelicula:peliculas(fecha_estreno))").eq("id_estadia_compra",idEstadia).
         overrideTypes<FuncionButacaConPrecio[], {merge:false}>();
 
         if(error){

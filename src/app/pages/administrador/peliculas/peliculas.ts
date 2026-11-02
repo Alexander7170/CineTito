@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../components/cargando/cargando';
 import { LogService } from '../../../services/log.service';
 import { AccionLogEnum } from '../../../enums/accion-log.enum';
-import { isFechaEstrenoFutura } from '../../../utils/fechas';
+import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../utils/fechas';
 @Component({
   imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando],
   selector: 'app-peliculas',
@@ -31,7 +31,13 @@ export class Peliculas {
     if(!pelicula.activo){
       return "Oculta";
     }
-    return isFechaEstrenoFutura(pelicula.fecha_estreno) ? "Próximamente" : "En cartelera";
+    if(isPeliculaEnPreventa(pelicula)){
+      return "Preventa";
+    }
+    if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
+      return tienePreventa(pelicula) ? "Próximamente" : "Próximamente · sin preventa";
+    }
+    return "En cartelera";
   }
 
   protected async clickCambiarActividad(pelicula: PeliculaVisualizacion):Promise<void>{

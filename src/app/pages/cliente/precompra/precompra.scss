@@ -126,6 +126,22 @@
     color: var(--color-gris);
 }
 
+// Mismo amarillo que el chip de preventa de la tarjeta
+.cartel-preventa{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-amarillo);
+    border-radius: 12px;
+    background-color: color-mix(in srgb, var(--color-amarillo) 10%, transparent);
+}
+
+.cartel-titulo{
+    font-weight: 700;
+    color: var(--color-amarillo);
+}
+
 // Fila de dias con funciones. Si no entran, se pasan al renglon siguiente
 .dias{
     display: flex;

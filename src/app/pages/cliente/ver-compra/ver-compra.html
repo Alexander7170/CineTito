@@ -81,6 +81,17 @@
             @if(totalPuntos > 0){
                 <div class="detalle-total">Total puntos: {{totalPuntos}} pts</div>
             }
+            <!-- El total incluye lo pagado con credito: se desglosa como se pago -->
+            @if(compra.credito_usado > 0){
+                <div class="detalle-item detalle-pago">
+                    <span>Pagado con crédito</span>
+                    <span>$ {{compra.credito_usado}}</span>
+                </div>
+                <div class="detalle-item detalle-pago">
+                    <span>Pagado con tarjeta</span>
+                    <span>$ {{total - compra.credito_usado}}</span>
+                </div>
+            }
         </div>
 
         <div class="acciones">

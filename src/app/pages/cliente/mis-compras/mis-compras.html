@@ -29,7 +29,10 @@
                             <span class="codigo">{{compra.codigo}}</span>
                             <span class="total">$ {{calcularTotalCompra(compra)}}</span>
                         </div>
-                        <a class="tito-btn-primario" [routerLink]="['/cliente/compra', compra.id]">Ver compra</a>
+                        <div class="compra-acciones">
+                            <button class="tito-btn-peligro" (click)="clickCancelarCompra(compra)" [disabled]="isLoadingCancelacion()">Cancelar compra</button>
+                            <a class="tito-btn-primario" [routerLink]="['/cliente/compra', compra.id]">Ver compra</a>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -60,7 +60,7 @@
     color: var(--color-gris);
 }
 
-// Codigo y total a la izquierda, boton a la derecha. Queda abajo de todo de la card
+// Codigo y total a la izquierda, botones a la derecha. Queda abajo de todo de la card
 .compra-pie{
     display: flex;
     flex-flow: row wrap;
@@ -76,6 +76,13 @@
     display: flex;
     flex-flow: column nowrap;
     gap: 2px;
+}
+
+.compra-acciones{
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 10px;
 }
 
 .codigo{

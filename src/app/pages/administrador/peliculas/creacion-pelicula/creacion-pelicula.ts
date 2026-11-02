@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, Validators, ɵInternalFormsSharedModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { GeneroPeliculaEnum } from '../../../../enums/genero-pelicula.enum';
 import { IdiomaEnum } from '../../../../enums/idioma.enum';
 import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
@@ -9,7 +9,7 @@ import { PeliculaCreacion } from '../../../../models/pelicula.model';
 import { MatFormField } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
-import { KeyValuePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import { fechaPasada } from '../../../../validaciones/fechaPasada';
 import { numeroEntero } from '../../../../validaciones/numeroEntero';
@@ -18,10 +18,12 @@ import { Cargando } from '../../../../components/cargando/cargando';
 import { LogService } from '../../../../services/log.service';
 import { AccionLogEnum } from '../../../../enums/accion-log.enum';
 import { ClasificacionPipe, GeneroPipe, IdiomaPipe } from '../../../../pipes';
+import { PeliculaFormatoCreacion } from '../../../../models/pelicula-formato.model';
+import { hoyTexto, isFechaEstrenoFutura } from '../../../../utils/fechas';
 
 
 @Component({
-  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, KeyValuePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe],
+  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, DatePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe],
   selector: 'app-creacion-pelicula',
   styleUrl: './creacion-pelicula.scss',
   templateUrl: './creacion-pelicula.html',
@@ -37,7 +39,7 @@ export class CreacionPelicula {
   protected readonly clasificaciones = Object.values(ClasificacionPeliculasEnum);
   protected readonly generos = Object.values(GeneroPeliculaEnum);
   protected readonly idiomas = Object.values(IdiomaEnum);
-  protected readonly formatos = TipoFormatoEnum;
+  protected readonly formatos = Object.values(TipoFormatoEnum);
 
   protected fb = inject(FormBuilder);
   protected isLoading = signal(false);
@@ -45,27 +47,92 @@ export class CreacionPelicula {
   protected urlImagenPrevia = signal<string|null>(null);
 
   
+  protected paso = signal(1);
+
   protected formularioPeli = this.fb.group({
-    nombre: ["",Validators.required,],
-    sinopsis:["", Validators.required],
-    file: [null as File|null, Validators.required],
-    duracion:[null as number|null, [Validators.required, Validators.min(1), numeroEntero]],
-    clasificacion:[null as ClasificacionPeliculasEnum|null, Validators.required],
-    generos: [[] as GeneroPeliculaEnum[], Validators.required],
-    idiomas: [[] as IdiomaEnum[], Validators.required],
-    formatos:[[] as TipoFormatoEnum[], Validators.required],
-    // La fecha decide si aparece en Proximamente (futura) o en Cartelera (hoy). No se puede modificar despues
-    fechaEstreno: [null as string | null, [Validators.required, fechaPasada]],
+
+    pasoUno:this.fb.group({
+
+      nombre: ["",Validators.required,],
+      sinopsis:["", Validators.required],
+      file: [null as File|null, Validators.required],
+      duracion:[null as number|null, [Validators.required, Validators.min(1), numeroEntero]],
+      clasificacion:[null as ClasificacionPeliculasEnum|null, Validators.required],
+      generos: [[] as GeneroPeliculaEnum[], Validators.required],
+      idiomas: [[] as IdiomaEnum[], Validators.required],
+      formatos:[[] as TipoFormatoEnum[], Validators.required],
+
+    }),
+
+    pasoDos: this.fb.group({
+
+      esProximamente: [null as boolean|null, Validators.required],
+      fechaEstreno: [{value: null as string|null, disabled: true}, [Validators.required, fechaPasada()]],
+      tienePreventa: [{value: false, disabled: true}],
+      preciosPreventa: this.fb.array<FormControl<number|null>>([]),
+      
+    })
+
   })
+  protected controlesPasoUno = this.formularioPeli.controls.pasoUno.controls;
+  protected controlesPasoDos = this.formularioPeli.controls.pasoDos.controls;
+
+  protected clickIrAPasoDos(){
+    if(this.formularioPeli.controls.pasoUno.invalid){
+      this.formularioPeli.controls.pasoUno.markAllAsTouched();
+      return;
+    }
+    // Si volvio al paso uno y cambio los formatos, los precios se arman de nuevo
+    const precios = this.controlesPasoDos.preciosPreventa;
+    precios.clear();
+    this.controlesPasoUno.formatos.value!.forEach(() =>
+      precios.push(this.fb.control<number|null>(null, [Validators.required, Validators.min(1)])));
+    this.actualizarCamposPasoDos();
+    this.paso.set(2);
+  }
+
+  protected actualizarCamposPasoDos(){
+    const {esProximamente, fechaEstreno, tienePreventa, preciosPreventa} = this.controlesPasoDos;
+
+    if(esProximamente.value){
+      fechaEstreno.enable();
+      tienePreventa.enable();
+    }
+    else{
+      fechaEstreno.disable();
+      tienePreventa.disable();
+    }
+
+    if(esProximamente.value && tienePreventa.value){
+      preciosPreventa.enable();
+    }
+    else{
+      preciosPreventa.disable();
+    }
+  }
+
+  // La venta abre 7 dias antes del estreno; si el estreno esta mas cerca, abre hoy
+  protected inicioPreventa(): Date{
+    const inicio = new Date(`${this.controlesPasoDos.fechaEstreno.value}T00:00`);
+    inicio.setDate(inicio.getDate() - 7);
+    return inicio < new Date() ? new Date() : inicio;
+  }
 
   protected async crearPelicula(): Promise<void>{
+
+    const {esProximamente, fechaEstreno, tienePreventa, preciosPreventa} = this.controlesPasoDos;
+
+    // fechaPasada deja pasar hoy, pero una pelicula proximamente tiene que estrenarse despues de hoy
+    if(esProximamente.value && fechaEstreno.value && !isFechaEstrenoFutura(fechaEstreno.value)){
+      fechaEstreno.setErrors({noEsFutura: true});
+    }
 
     if(this.formularioPeli.invalid) {
       this.formularioPeli.markAllAsTouched();
       return ;
     }
 
-    const controles = this.formularioPeli.controls
+    const controles = this.controlesPasoUno;
 
     const pelicula: PeliculaCreacion = {
       nombre: controles.nombre.value!,
@@ -73,39 +140,40 @@ export class CreacionPelicula {
       duracion: controles.duracion.value!,
       clasificacion: controles.clasificacion.value!,
       activo: true,
-      fecha_estreno: controles.fechaEstreno.value!,
+      fecha_estreno: esProximamente.value ? fechaEstreno.value! : hoyTexto(),
       generos: controles.generos.value!,
       idiomas: controles.idiomas.value!,
-      formatos: controles.formatos.value!,
       file: controles.file.value!
     }
 
-    try{
-      this.isLoading.set(true);
-      await this.peliculaS.crear(pelicula);
-      await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estreno: ${pelicula.fecha_estreno}`);
-    }
-    finally{
-      this.isLoading.set(false);
-      this.salir();
-    }
+    const conPreventa = esProximamente.value && tienePreventa.value;
+    const formatos: PeliculaFormatoCreacion[] = controles.formatos.value!.map((formato, i) => ({
+      tipo_formato: formato,
+      precio_preventa: conPreventa ? preciosPreventa.at(i).value! : undefined
+    }));
+
+    this.isLoading.set(true);
+    await this.peliculaS.crear(pelicula, formatos);
+    await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estreno: ${pelicula.fecha_estreno}`);
+    this.isLoading.set(false);
+    this.salir();
   }
 
   /* Metodo que se ejecuta cada vez que el usuario elige un archivo, */
   protected elegioArchivo(e: Event){
     const files = (e.target as HTMLInputElement).files!
-    this.formularioPeli.controls.file.setValue(files[0]);
-    this.formularioPeli.controls.file.markAsTouched();
-    this.urlImagenPrevia.set(URL.createObjectURL(this.formularioPeli.controls.file.value!));
+    this.controlesPasoUno.file.setValue(files[0]);
+    this.controlesPasoUno.file.markAsTouched();
+    this.urlImagenPrevia.set(URL.createObjectURL(this.controlesPasoUno.file.value!));
   }
 
   /* Metodo que se ejecuta cuando el usuario pega (Ctrl+V) una imagen en la pagina */
   protected pegoImagen(e: ClipboardEvent){
     for (const item of e.clipboardData!.items) {
       if (item.type.startsWith('image/')) {
-        this.formularioPeli.controls.file.setValue(item.getAsFile());
-        this.formularioPeli.controls.file.markAsTouched();
-        this.urlImagenPrevia.set(URL.createObjectURL(this.formularioPeli.controls.file.value!));
+        this.controlesPasoUno.file.setValue(item.getAsFile());
+        this.controlesPasoUno.file.markAsTouched();
+        this.urlImagenPrevia.set(URL.createObjectURL(this.controlesPasoUno.file.value!));
         return;
       }
     }

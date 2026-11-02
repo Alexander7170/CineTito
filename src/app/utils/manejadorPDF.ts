@@ -2,7 +2,7 @@ import { jsPDF } from 'jspdf';
 import { CompraVisualizacion } from '../models/compra.model';
 import { generarCodigoQR } from './manejadorQR';
 import { HorarioPipe, IdiomaPipe } from '../pipes';
-import { calcularPuntosCompra } from './calcularPuntosCompra';
+import { getPuntosCompra } from './calcularPuntosCompra';
 
 // Arma el PDF de la compra (QR, codigo y datos) y lo descarga en la PC del usuario
 // Las medidas estan en milimetros, la hoja es A4 (210 x 297)
@@ -85,7 +85,7 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
     bajar(8);
     pdf.setFontSize(14);
     pdf.text(`Total: $ ${total}`, 190, y, { align: "right" });
-    const totalPuntos = calcularPuntosCompra(compra);
+    const totalPuntos = getPuntosCompra(compra);
     if(totalPuntos > 0){
         bajar(8);
         pdf.text(`Total puntos: ${totalPuntos} pts`, 190, y, { align: "right" });
@@ -96,7 +96,7 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
 
 // Arma el PDF del informe de facturacion de un dia y lo descarga
 export function descargarPDFInforme(fecha: Date, entradasVendidas: number, totalEntradas: number,
-    totalCandy: number, totalDescuentos: number, totalFacturado: number): void {
+    totalCandy: number, totalDescuentos: number, totalFacturado: number, totalCredito: number): void {
 
     const pdf = new jsPDF();
     const centro = 105;
@@ -131,9 +131,18 @@ export function descargarPDFInforme(fecha: Date, entradasVendidas: number, total
     y += 5;
     pdf.line(20, y, 190, y);
     y += 8;
-    pdf.setFontSize(14);
     pdf.text("Total facturado", 20, y);
     pdf.text(`$ ${totalFacturado}`, 190, y, { align: "right" });
+    y += 7;
+    pdf.text("Pagado con crédito", 20, y);
+    pdf.text(`- $ ${totalCredito}`, 190, y, { align: "right" });
+
+    y += 5;
+    pdf.line(20, y, 190, y);
+    y += 8;
+    pdf.setFontSize(14);
+    pdf.text("Plata ingresada", 20, y);
+    pdf.text(`$ ${totalFacturado - totalCredito}`, 190, y, { align: "right" });
 
     pdf.save(`informe-${fechaTexto.replaceAll("/", "-")}.pdf`);
 }

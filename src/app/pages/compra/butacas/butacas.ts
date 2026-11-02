@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { SnackBarService } from '../../../services/snack-bar.service';
 import { ModalError } from '../../../components/modal-error/modal-error';
-import { ModalConfirmacion } from '../../../components/modal-confirmacion/modal-confirmacion';
+import { ModalService } from '../../../services/modal.service';
 import { EstadiaVencidaError } from '../../../erroresPropios/EstadiaVencida';
 import { CompraEnCursoService } from '../../../services/compra-en-curso.service';
 import { TipoButacaEnum } from '../../../enums/tipo-butaca.enum';
@@ -30,6 +30,7 @@ export class Butacas {
   private funcionButacaService = inject(FuncionButacaService);
   private compraEnCurso = inject(CompraEnCursoService);
   private modal = inject(MatDialog);
+  private modalService = inject(ModalService);
   private snackBar = inject(SnackBarService);
   private canal:RealtimeChannel|null = null;
   // Compra solo muestra este componente cuando el id ya esta guardado
@@ -46,14 +47,10 @@ export class Butacas {
   }
 
   // Compra elimina la estadia al llegar a las entradas
-  protected clickVolverAEntradas(){
-    this.modal.open(ModalConfirmacion, {
-      data: "Si volvés a la elección de entradas, vas a perder tu estadía y se van a liberar tus butacas."
-    }).afterClosed().subscribe(confirmo => {
-      if(confirmo === true){
-        this.router.navigate(['../entradas'], {relativeTo: this.route});
-      }
-    });
+  protected async clickVolverAEntradas(){
+    if(await this.modalService.confirmar("Si volvés a la elección de entradas, vas a perder tu estadía y se van a liberar tus butacas.")){
+      this.router.navigate(['../entradas'], {relativeTo: this.route});
+    }
   }
 
   private async actualizarButacas(): Promise<void>{

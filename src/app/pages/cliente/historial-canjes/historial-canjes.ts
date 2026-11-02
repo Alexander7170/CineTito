@@ -22,7 +22,7 @@ export class HistorialCanjes {
 
     // El guard de la ruta ya asegura que hay un cliente logueado
     const idCliente = await this.authService.getIdUsuarioActual();
-    const compras = await this.compraService.getComprasPorCliente(idCliente!);
+    const compras = await this.compraService.getPorCliente(idCliente!);
 
     // Solo quedan las entradas pagadas con puntos, y las compras que tengan algun canje
     const comprasConCanjes = compras

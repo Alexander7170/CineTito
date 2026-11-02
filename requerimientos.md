@@ -136,9 +136,6 @@ Flujo:
 -6. Cliente registrado entra a sector de "Proximamente"
 -7. Cliente registado visualiza todos las peliculas proximamente a estrenarse, con su fecha de estreno.
 
-### *Automatizar pasaje de peliculas Proximamente a En cartelera*: Estado: POR HACER
-Las peliculas con estado "Proximamente" se deben pasar automaticamente a estado "En cartelera" cuando la fecha de estreno sea el dia de hoy
-
 ### *Suscripcion a peliculas proximas* Estado: POR HACER
 Como cliente registrado quiero suscribirme a peliculas que estan en proximamente y recibir notificacion cuando este disponible para comprar entradas.
 Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
@@ -338,30 +335,33 @@ El admin podra exportar el informe de facturacion a PDF
 El admin VISUALIZA en graficos pelis mas vistas: por semana y por mes.
 El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
 
-### *Visualizar producto candy mas vendidad* ESTADO: POR HACER
+### *Visualizar producto candy mas vendidad* ESTADO: COMPLETADO
 
 
-### *Preventa* ESTADO: POR HACER
-La preventa permite que los usuarios compren entradas a funciones, luego del estreno de una pelicula, de antemano con precios especiales
-El admin configura preventa por pelicula y formato.
-La preventa esta disponibles 7 dias antes del estreno de una nueva pelicula en cartelera y termina el dia del estreno de la pelicula.
-La preventa se puede comprar con puntos pero el admin no administra puntos especificos para esa pelicula en preventa, toma el valor por defecto del formato de dicha pelicula
-Un usuario registrado puede cancelar la entrada si compro en epoca de preventa y recibir el credito por la plata gastada.
-La entrada en preventa puede usarse en combos disponibles.
-La preventa acepta cupones.
-La compra en preventa reserva puntos.
+### *Preventa* ESTADO: COMPLETADO
+
+Las funciones verifican si la misma pelicula tiene precio especial de preventa, si no es asi, entonces toman en cuenta el precio del formato de la pelicula.
+El admin configura preventa pelicula por pelicula.Yo lo voy a hacer peli con formato por peli con formato
+La preventa esta disponibles 7 dias antes de fecha de estreno de pelicula.
 
 ### *cancelar entrada* ESTADO: POR HACER
-Una entrada puede ser cancelada 2 horas antes de inicio de funcion, y se da una forma de devolucion dependiendo la forma de abono.
-La entrada no puede ser validada antes de 2 horas de inico de funcion para evitar la validacion de entrada, que registra los puntos, y que luego intenten cancelar la funcion.
-Si abono con tarjeta o con credito, se devolvera en forma de credito equivalente a lo abonado con tarjeta o credito.
-Si abono con puntos, se devolver los puntos usados al usuario.
-Los puntos que el usuario iba a recibir por la compra, si abono con tarjeta o credito, se descartaran.
+Una entrada puede ser cancelada 2 horas antes de inicio de funcion
 
-### *credito* ESTADO:POR HACER
-El credito solo se puede utilizar en el cine
-El credito gastado tambien reserva puntos para el cliente.
-Los usuarios pueden ver cuanto credito tienen y se puede usar con otros metodos de pago.
+Reglas en concecuencia a la cancelacion de la entrada:
+
+- Si pagaste un monto con credito, te devuelven el credito.
+- Si pagaste un monto con efectivo y cancelaste la compra, te devuelven en forma de credito el monto en efectivo
+- Recibes puntos si abonaste con tarjeta
+- Una compra validada no puede ser cancelada.
+- Recibes puntos al momento en que la compra es validada.
+- Recibes puntos por la parte abonada en credito
+- Al cancelar la compra, te devuleven los puntos gastados, en forma de puntos
+- Los puntos obtenidos nunca son arrebatados.
+
+### *Usar credito* ESTADO:POR HACER
+- El sistema verifica si el usuario tiene credito, si tiene entonces usara automaticamente el credito
+- El credito solo se puede utilizar en el cine
+- Los usuarios pueden ver cuanto credito tienen
 
 
 ## COMBOS
@@ -376,7 +376,7 @@ Aparecen en pantalla principal
 
 ### *Ver combos en seccion de compra* ESTADO: POR HACER
 
-### *Ver combos que incluyan entradasen Home del cliente* ESTADO: POR HACER
+### *Ver combos que incluyan entradas en Home del cliente* ESTADO: POR HACER
 
 ### *Aplicar combo* ESTADO: POR HACER
 
@@ -396,6 +396,7 @@ Arreglos:
 
 
 ### Otros arregles necesarios
+- Eliminar el estado de una compra expirada, una compra se expira cuando esta abonada pero no validada y la funcion ya paso.
 
 - Al validar una compra como empleado aparece un mensaje rojo del input. Es molestoso, eliminar ese msj de error del input
 - Mejorar el scss y la estructura de la creacion de funciones avanzada
@@ -404,3 +405,6 @@ Arreglos:
 - Mejorar los chips de "Sin reseña" que aparecen en los card de peliculas, algunas aparecen en la primer fila, otras en la segunda...
 - Poner promedio en las top 3 peliculas mas vendidas.
 - Cambiar logo de "Salir " en el flujo de compra que sale de la compra, ese logo de puerta esta muy feo, un logo como el de flecha es mucho mejor <--
+
+
+

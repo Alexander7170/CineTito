@@ -3,6 +3,7 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { PeliculaVisualizacion } from '../../models/pelicula.model';
 import { ClasificacionPipe, DuracionPipe, GeneroPipe } from '../../pipes';
 import { RouterLink } from '@angular/router';
+import { isPeliculaEnPreventa, tienePreventa } from '../../utils/fechas';
 
 
 @Component({
@@ -16,4 +17,6 @@ export class TarjetaPelicula {
   // En proximamente se muestra la fecha de estreno, en cartelera no
   public mostrarEstreno = input(false);
   // Texto de cada genero (ej: TERROR -> "Terror"), para mostrarlos en la tarjeta
+  protected readonly isPeliculaEnPreventa = isPeliculaEnPreventa;
+  protected readonly tienePreventa = tienePreventa;
 }

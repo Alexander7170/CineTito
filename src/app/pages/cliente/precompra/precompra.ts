@@ -10,6 +10,7 @@ import { Cargando } from '../../../components/cargando/cargando';
 import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ReseniaService } from '../../../services/resenia.service';
+import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../utils/fechas';
 
 @Component({
   imports: [ClasificacionPipe, GeneroPipe, DuracionPipe, IdiomaPipe, Cargando, DatePipe, DiaSemanaPipe, HorarioPipe, RouterLink, MatIconModule],
@@ -34,6 +35,9 @@ export class Precompra {
   protected isLoadingCompra = signal(false);
   protected isFuncionDisponible = signal(true);
   protected readonly estrellas = [1, 2, 3, 4, 5];
+  protected readonly isPeliculaEnPreventa = isPeliculaEnPreventa;
+  protected readonly isFechaEstrenoFutura = isFechaEstrenoFutura;
+  protected readonly tienePreventa = tienePreventa;
 
   // Dias (sin repetir) que tienen funciones, a las 00:00
   protected diasDisponibles = signal<Date[]>([]);
@@ -89,7 +93,7 @@ export class Precompra {
       const pelicula = await this.peliculaService.getPorID(idPelicula);
       await this.reseniaService.asignarPromediosAPeliculas([pelicula]);
       this.pelicula.set(pelicula);
-      const funciones = await this.funcionService.getProximas8DaysPorPeli(pelicula);
+      const funciones = await this.funcionService.getDisponiblesVentaPorPelicula(pelicula);
       this.funcionesDePeli.set(funciones);
 
       const dias: Date[] = [];

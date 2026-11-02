@@ -9,15 +9,6 @@ export class CuponesDeClientesServices {
     private readonly tableName = "cupones_de_clientes"
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
 
-    public async getCuponesPorCliente(idCliente: string):Promise<CuponesDeClientesVisualizacion[]>{
-
-        const {data, error} = await this.table.select("*, cupon:cupones(descuento)").eq("id_cliente",idCliente);
-
-        if(error){
-            throw new Error(error.message);
-        }
-        return data
-    }
 
     // Por defecto en supabase se genera la cantidad en 1 y el tipo Cupon "Primera compra"
     public async crearCuponPrimeraCompra(id_cliente:string):Promise<void>{
@@ -59,10 +50,25 @@ export class CuponesDeClientesServices {
         }
     }
 
+
+    public async getCuponesPorCliente(idCliente: string):Promise<CuponesDeClientesVisualizacion[]>{
+
+        const {data, error} = await this.table.select("*, cupon:cupones(descuento)").eq("id_cliente",idCliente);
+
+        if(error){
+            throw new Error(error.message);
+        }
+        return data
+    }
+
+
     // tipoCupon null: no eligio ninguno. El de primera compra se consume igual, lo haya usado o no
     public async aplicarCupon(id_cliente: string, tipoCupon: TipoCuponesEnum|null):Promise<void>{
 
         const cupones = await this.getCuponesPorCliente(id_cliente);
+        if(tipoCupon && !cupones.some(c => c.tipo_cupon === tipoCupon && c.cantidad > 0)){
+            throw new Error("El cliente no tiene ese cupon disponible");
+        }
 
         for(const cupon of cupones){
 

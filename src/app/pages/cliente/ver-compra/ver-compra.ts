@@ -9,8 +9,8 @@ import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
 import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
 import { generarCodigoQR } from '../../../utils/manejadorQR';
 import { descargarPDFCompra } from '../../../utils/manejadorPDF';
-import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
-import { calcularPuntosCompra } from '../../../utils/calcularPuntosCompra';
+import { getTotalCompra } from '../../../utils/calcularTotalCompra';
+import { getPuntosCompra } from '../../../utils/calcularPuntosCompra';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink, TipoCuponPipe],
@@ -29,11 +29,11 @@ export class VerCompra {
   protected codigoQR = signal('');
 
   protected get total(): number {
-    return calcularTotalCompra(this.compra()!);
+    return getTotalCompra(this.compra()!);
   }
 
   protected get totalPuntos(): number {
-    return calcularPuntosCompra(this.compra()!);
+    return getPuntosCompra(this.compra()!);
   }
 
   protected async descargarPDF(){
@@ -51,7 +51,7 @@ export class VerCompra {
     }
 
     try{
-      const compra = await this.compraService.getCompraPorId(id);
+      const compra = await this.compraService.getPorId(id);
       this.compra.set(compra);
       this.codigoQR.set(await generarCodigoQR(compra.codigo));
     }

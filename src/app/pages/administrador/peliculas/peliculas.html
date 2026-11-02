@@ -33,10 +33,14 @@
                     <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacion }}</td>
                     <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
                     <td class="cuerpo-celda col-cartelera">
-                        <span class="estado" [class.oculto]="!peli.activo">{{getEstado(peli)}}</span>
+                        <span class="estado" [class.oculto]="!peli.activo" [class.preventa]="getEstado(peli) === 'Preventa'">{{getEstado(peli)}}</span>
                     </td>
                     <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
-                    <td class="cuerpo-celda col-formatos">{{ peli.tipo_formato.join(', ') }}</td>
+                    <td class="cuerpo-celda col-formatos">
+                        @for(formato of peli.peliculaFormato; track formato.tipo_formato){
+                            {{ formato.tipo_formato }}@if(!$last){, }
+                        }
+                    </td>
                     <td class="cuerpo-celda col-idiomas">{{ peli.idioma|idioma}}</td>
                     <td class="cuerpo-celda col-acciones">
                         <div class="botones-acciones">

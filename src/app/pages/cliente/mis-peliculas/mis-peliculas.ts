@@ -33,7 +33,7 @@ export class MisPeliculas {
       throw new Error("No se puede ver las compras si no estas logueado")
     }
 
-    const compras = await this.compraService.getCompraPorClientePorEstado(idLogueado,EstadoCompraEnum.VALIDADA);
+    const compras = await this.compraService.getPorClientePorEstado(idLogueado,EstadoCompraEnum.VALIDADA);
 
     // Una sola vez cada pelicula: se queda con la funcion mas vieja, la primera vez que la vio
     const comprasPorFuncion = compras.sort((a, b) =>

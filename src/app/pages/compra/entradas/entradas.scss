@@ -52,3 +52,20 @@
     font-weight: 700;
     color: var(--color-celeste);
 }
+
+// Mismo amarillo que el chip de preventa de la tarjeta de la pelicula
+.chip-preventa{
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: var(--color-amarillo);
+    color: var(--color-amarillo-oscuro);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+// Precio sin preventa, tachado para comparar
+.precio-regular{
+    margin-bottom: -10px;
+    text-decoration: line-through;
+    color: var(--color-gris);
+}

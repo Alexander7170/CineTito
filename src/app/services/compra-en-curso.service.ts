@@ -21,6 +21,11 @@ import { CuponesDeClientesVisualizacion } from '../models/cupones-de-clientes.mo
 import { TipoCuponesEnum } from '../enums/tipo-cupones.enum';
 import { TipoButacaService } from './tipo-butaca.service';
 import { TipoButacaEnum } from '../enums/tipo-butaca.enum';
+import { PeliculaFormatoService } from './peliculas/pelicula-formato.service';
+import { EntradaCreacion } from '../models/entrada.model';
+import { DetalleCompraCandyCreacion } from '../models/detalle-compra-candy.model';
+import { canjeCandyCreacion } from '../models/canje-candy.model';
+import { CompraCreacion } from '../models/compra.model';
 
 // Se provee en el componente Compra: nace al entrar a la compra y se destruye al salir
 @Service({autoProvided: false})
@@ -36,12 +41,16 @@ export class CompraEnCursoService {
     private readonly snackBar = inject(SnackBarService);
     private readonly cuponesDeClientesService = inject(CuponesDeClientesServices);
     private readonly tipoButacaService = inject(TipoButacaService);
+    private readonly peliculaFormatoService = inject(PeliculaFormatoService);
 
     public readonly funcion = signal<FuncionVisualizacion|null>(null);
     public readonly formato = signal<FormatoModel|null>(null);
+    // Precio de preventa o el normal del formato (ver PeliculaFormatoService.getPrecioEntrada)
+    public readonly precioEntrada = signal(0);
     public readonly recargoVip = signal(0);
     // El anonimo queda en 0: puede intentar canjear pero nunca le alcanza
     public readonly puntosCliente = signal(0);
+    public readonly creditoCliente = signal(0);
     public readonly entradasEfectivo = signal(0);
     public readonly entradasCanje = signal(0);
     public readonly butacasElegidas = signal<ButacaModel[]>([]);
@@ -58,12 +67,65 @@ export class CompraEnCursoService {
     public get totalEfectivo(): number {
         const candy = this.carrito().reduce((total, item) => total + this.getProducto(item.idProducto)!.precio * (item.cantidad - item.cantidadCanje), 0);
         const recargos = this.butacasElegidas().filter(b => b.tipo === TipoButacaEnum.VIP).length * this.recargoVip();
-        return this.entradasEfectivo() * this.formato()!.precio + recargos + candy;
+        return this.entradasEfectivo() * this.precioEntrada() + recargos + candy;
     }
 
     public get totalPuntos(): number {
         const candy = this.carrito().reduce((total, item) => total + this.getProducto(item.idProducto)!.puntos * item.cantidadCanje, 0);
         return this.entradasCanje() * this.formato()!.puntos + candy;
+    }
+
+    // Las primeras entradasCanje butacas se pagan con los puntos del formato, el resto con plata.
+    // A las VIP canjeadas igual se les cobra el recargo en plata
+    public get entradas(): EntradaCreacion[] {
+        return this.butacasElegidas().map((b, i) => {
+            const esCanje = i < this.entradasCanje();
+            const recargo = b.tipo === TipoButacaEnum.VIP ? this.recargoVip() : 0;
+            return {
+                id_butaca: b.id,
+                id_funcion: this.funcion()!.id,
+                monto_abonado: (esCanje ? 0 : this.precioEntrada()) + recargo,
+                puntos_abonados: esCanje ? this.formato()!.puntos : 0
+            };
+        });
+    }
+
+    // Lo pagado con plata va a detalle_compras_candy y lo canjeado a canjes_candy
+    public get detallesCandy(): DetalleCompraCandyCreacion[] {
+        return this.carrito().filter(item => item.cantidad - item.cantidadCanje > 0).map(item => ({
+            id_producto_candy: item.idProducto,
+            cantidad: item.cantidad - item.cantidadCanje,
+            precio_unitario: this.getProducto(item.idProducto)!.precio
+        }));
+    }
+
+    public get canjesCandy(): canjeCandyCreacion[] {
+        return this.carrito().filter(item => item.cantidadCanje > 0).map(item => ({
+            id_producto: item.idProducto,
+            cantidad: item.cantidadCanje,
+            valor_punto_unitario: this.getProducto(item.idProducto)!.puntos
+        }));
+    }
+
+    // El descuento del cupon solo se aplica a lo pagado con plata, no a los canjes
+    public get descuento(): number {
+        const cupon = this.cupones().find(c => c.tipo_cupon === this.cuponElegido());
+        return cupon ? Math.round(this.totalEfectivo * cupon.cupon.descuento / 100) : 0;
+    }
+
+    // El credito se usa automaticamente y paga lo que queda despues del descuento del cupon
+    public get creditoUsado(): number {
+        return Math.min(this.creditoCliente(), this.totalEfectivo - this.descuento);
+    }
+
+    public async armarCompra(): Promise<CompraCreacion> {
+        return {
+            id_cliente: await this.authService.getIdUsuarioActual(),
+            codigo: crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase(),
+            tipo_cupon: this.cuponElegido(),
+            descuento: this.descuento,
+            credito_usado: this.creditoUsado
+        };
     }
 
     public get puntosRestantes(): number {
@@ -75,6 +137,8 @@ export class CompraEnCursoService {
 
         this.funcion.set(await this.funcionService.getPorID(idFuncion));
         this.formato.set(await this.formatoService.getDatosFormato(this.funcion()!.formato));
+        const funcion = this.funcion()!;
+        this.precioEntrada.set(await this.peliculaFormatoService.getPrecioEntrada(funcion.pelicula.id, funcion.formato, funcion.pelicula.fecha_estreno, this.formato()!.precio));
         this.recargoVip.set(await this.tipoButacaService.getRecargoVIP());
         // En la eleccion de entradas todavia no hay estadia ni butacas
         if(getIdEstadia()){
@@ -87,7 +151,9 @@ export class CompraEnCursoService {
         await this.actualizarProductos();
         if(this.authService.rolUser === RolUsuarioEnum.CLIENTE){
             const idCliente = await this.authService.getIdUsuarioActual();
-            this.puntosCliente.set((await this.clienteService.getClientePorID(idCliente!)).puntos);
+            const cliente = await this.clienteService.getClientePorID(idCliente!);
+            this.puntosCliente.set(cliente.puntos);
+            this.creditoCliente.set(cliente.credito);
             const cupones = await this.cuponesDeClientesService.getCuponesPorCliente(idCliente!);
             this.cupones.set(cupones.filter(cupon => cupon.cantidad > 0));
         }

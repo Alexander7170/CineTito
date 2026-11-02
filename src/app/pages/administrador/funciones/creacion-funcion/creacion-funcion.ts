@@ -13,7 +13,8 @@ import { DatePipe } from '@angular/common';
 import { IdiomaPipe } from '../../../../pipes';
 import { FuncionCreacionDTO } from '../../../../models/funcion.model';
 import { FuncionSinSalaError } from '../../../../erroresPropios/FuncionSinSala';
-import { getFechaFin } from '../../../../utils/fechas';
+import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../utils/fechas';
+import { fechaPasada } from '../../../../validaciones/fechaPasada';
 import { Cargando } from '../../../../components/cargando/cargando';
 import { LogService } from '../../../../services/log.service';
 import { AccionLogEnum } from '../../../../enums/accion-log.enum';
@@ -35,6 +36,8 @@ export class CreacionFuncion {
   protected etapaCreacion = signal<number>(1);
   protected formatosDisponibles = signal<TipoFormatoEnum[]|null>(null);
   protected idiomasDisponibles = signal<IdiomaEnum[]|null>(null);
+  protected fechaMinima = signal<string>("");
+  protected readonly isFechaEstrenoFutura = isFechaEstrenoFutura;
 
   protected isLoading = signal(false);
   protected huboErrorFuncionSinSala = signal(false);
@@ -63,6 +66,7 @@ export class CreacionFuncion {
     })
   })
   protected controles = this.formCreacion.controls;
+  protected controlsEtapa1 = this.controles.etapa1.controls
   protected controlsEtapa2 = this.controles.etapa2.controls;
   protected controlsEtapa3 = this.controles.etapa3.controls;
 
@@ -74,6 +78,15 @@ export class CreacionFuncion {
     }
     if(this.etapaCreacion() === 1){
       this.setearDataFormPorPeli();
+      this.controles.etapa2.reset();
+      // Despues del reset (si no, lo borra): arranca en el primer dia permitido (estreno, o hoy si ya esta en cartelera)
+      this.controlsEtapa2.fechaInicio.setValue(this.fechaMinima());
+    }
+    // La fecha hasta no puede ser anterior a la fecha de inicio elegida en la etapa 2
+    if(this.etapaCreacion() === 2){
+      this.controlsEtapa3.fechaHasta.setValidators([Validators.required, fechaPasada(this.controlsEtapa2.fechaInicio.value!)]);
+      this.controlsEtapa3.fechaHasta.updateValueAndValidity();
+      this.controles.etapa3.reset();
     }
     this.etapaCreacion.set(siguienteEtapa);
   }
@@ -90,8 +103,13 @@ export class CreacionFuncion {
 
     const peliculaElegida =  this.controles.etapa1.controls.pelicula.value!;
     this.idiomasDisponibles.set(peliculaElegida.idioma);
-    this.formatosDisponibles.set(peliculaElegida.tipo_formato);
-    
+    this.formatosDisponibles.set(peliculaElegida.peliculaFormato.map(formato => formato.tipo_formato));
+
+    // Ni antes del estreno ni antes de hoy: si la pelicula ya esta en cartelera, el minimo es hoy
+    const hoy = hoyTexto();
+    this.fechaMinima.set(peliculaElegida.fecha_estreno > hoy ? peliculaElegida.fecha_estreno : hoy);
+    this.controlsEtapa2.fechaInicio.setValidators([Validators.required, fechaPasada(this.fechaMinima())]);
+    this.controlsEtapa2.fechaInicio.updateValueAndValidity();
   }
 
   protected async crearFuncion(){

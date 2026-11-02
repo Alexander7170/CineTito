@@ -14,8 +14,25 @@
             <div class="funciones">
                 <h2 class="funciones-titulo">Funciones</h2>
 
+                @if(isPeliculaEnPreventa(pelicula)){
+                    <div class="cartel-preventa">
+                        <span class="cartel-titulo">Preventa</span>
+                        <p>Precio especial hasta el estreno ({{pelicula.fecha_estreno|date: "dd/MM/yyyy"}}). Desde ese día se cobra el precio normal.</p>
+                    </div>
+                }
+
                 @if(diasDisponibles().length === 0){
-                    <p class="funciones-vacio">Por el momento no hay funciones disponibles para esta película.</p>
+                    <p class="funciones-vacio">
+                        @if(isFechaEstrenoFutura(pelicula.fecha_estreno) && !tienePreventa(pelicula)){
+                            Esta película no tiene preventa: las entradas salen a la venta el día del estreno ({{pelicula.fecha_estreno|date: "dd/MM/yyyy"}}).
+                        }
+                        @else if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
+                            Las entradas todavía no están a la venta. La preventa abre 7 días antes del estreno ({{pelicula.fecha_estreno|date: "dd/MM/yyyy"}}).
+                        }
+                        @else{
+                            Por el momento no hay funciones disponibles para esta película.
+                        }
+                    </p>
                 }
                 @else{
                     <!-- Solo aparecen los dias que tienen funciones -->

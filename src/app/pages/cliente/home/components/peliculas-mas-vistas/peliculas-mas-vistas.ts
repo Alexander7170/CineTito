@@ -25,7 +25,7 @@ export class PeliculasMasVistas {
 
   async ngOnInit(){
 
-    const compras = await this.compraService.getCompraPorEstado(EstadoCompraEnum.VALIDADA);
+    const compras = await this.compraService.getPorEstado(EstadoCompraEnum.VALIDADA);
     const cartelera = await this.peliculaService.getCartelera();
 
     // Cada entrada validada es una persona que vio la pelicula

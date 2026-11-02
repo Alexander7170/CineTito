@@ -13,6 +13,9 @@
             </span>
         }
         <span class="chip chip-puntos">Puntos disponibles: <strong>{{ compraEnCurso.puntosRestantes }}</strong></span>
+        @if(compraEnCurso.creditoCliente() > 0){
+            <span class="chip chip-puntos">Crédito disponible: <strong>$ {{ compraEnCurso.creditoCliente() }}</strong></span>
+        }
     </div>
 
     <div class="secciones">
@@ -33,7 +36,7 @@
                 <div class="item">
                     <div class="item-datos">
                         <span class="item-nombre">Entrada {{ formato.tipo }}</span>
-                        <span class="item-detalle">$ {{ formato.precio }} c/u</span>
+                        <span class="item-detalle">$ {{ compraEnCurso.precioEntrada() }} c/u</span>
                     </div>
                     <div class="cantidad">
                         @if(paso() === 1){
@@ -48,7 +51,7 @@
                             </button>
                         }
                     </div>
-                    <span class="subtotal">$ {{ formato.precio * compraEnCurso.entradasEfectivo() }}</span>
+                    <span class="subtotal">$ {{ compraEnCurso.precioEntrada() * compraEnCurso.entradasEfectivo() }}</span>
                 </div>
             }
             @if(compraEnCurso.entradasCanje() > 0){
@@ -147,6 +150,17 @@
             <span>Total efectivo</span>
             <strong>$ {{ compraEnCurso.totalEfectivo }}</strong>
         </div>
+        <!-- El descuento del cupon se elige al pagar: hasta ahi el credito se calcula sin descuento -->
+        @if(compraEnCurso.creditoUsado > 0){
+            <div class="total">
+                <span>Pagado con crédito</span>
+                <strong>- $ {{ compraEnCurso.creditoUsado }}</strong>
+            </div>
+            <div class="total">
+                <span>A pagar con tarjeta</span>
+                <strong>$ {{ compraEnCurso.totalEfectivo - compraEnCurso.creditoUsado }}</strong>
+            </div>
+        }
         <div class="total">
             <span>Total puntos</span>
             <strong>{{ compraEnCurso.totalPuntos }} pts</strong>

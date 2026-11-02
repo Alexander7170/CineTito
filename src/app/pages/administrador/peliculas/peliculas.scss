@@ -124,6 +124,12 @@
         background-color: color-mix(in srgb, var(--color-gris) 15%, transparent);
         color: var(--color-gris);
     }
+    // Amarillo, igual que el chip de preventa de la tarjeta del cliente
+    &.preventa {
+        border-color: var(--color-amarillo);
+        background-color: color-mix(in srgb, var(--color-amarillo) 15%, transparent);
+        color: var(--color-amarillo);
+    }
 }
 .col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
     white-space: nowrap;

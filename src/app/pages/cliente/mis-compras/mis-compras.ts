@@ -1,13 +1,18 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, LOCALE_ID, signal } from '@angular/core';
 import { CompraService } from '../../../services/compra.service';
 import { CompraVisualizacion } from '../../../models/compra.model';
 import { AuthService } from '../../../services/supabase/auth.service';
 import { EstadoCompraEnum } from '../../../enums/estado-compra.enum';
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../pipes';
-import { calcularTotalCompra } from '../../../utils/calcularTotalCompra';
+import { getTotalCompra } from '../../../utils/calcularTotalCompra';
+import { CancelacionHorarioInvalidoError } from '../../../erroresPropios/CancelacionHorarioInvalido';
+import { ModalError } from '../../../components/modal-error/modal-error';
+import { SnackBarService } from '../../../services/snack-bar.service';
+import { ModalService } from '../../../services/modal.service';
+import { getPuntosCompra } from '../../../utils/calcularPuntosCompra';
 
 @Component({
   imports: [Cargando, DatePipe, RouterLink, HorarioPipe, IdiomaPipe],
@@ -19,10 +24,15 @@ export class MisCompras {
 
   private readonly compraService = inject(CompraService);
   private readonly authService = inject(AuthService);
+  private readonly snackService = inject(SnackBarService);
+  private readonly modalService = inject(ModalService);
+  private readonly locale = inject(LOCALE_ID);
 
   protected isLoadingPage = signal(true);
+  protected isLoadingCancelacion = signal(false);
+  protected isErrorCancelacion = signal(false);
   protected misComprasAbonadas = signal<CompraVisualizacion[]>([]);
-  protected readonly calcularTotalCompra = calcularTotalCompra;
+  protected readonly calcularTotalCompra = getTotalCompra;
 
   private async setMisCompras(){
 
@@ -31,7 +41,41 @@ export class MisCompras {
       throw new Error("No se puede ver las compras si no estas logueado")
     }
 
-    this.misComprasAbonadas.set(await this.compraService.getCompraPorClientePorEstado(idLogueado,EstadoCompraEnum.ABONADA))
+    this.misComprasAbonadas.set(await this.compraService.getPorClientePorEstado(idLogueado,EstadoCompraEnum.ABONADA))
+  }
+
+  // El modal ya le muestra cuanto se le devuelve, por eso el snack de exito no lo repite
+  protected async clickCancelarCompra(compra: CompraVisualizacion){
+    const funcion = compra.entradas[0].funcion_butaca.funcion;
+    const fecha = formatDate(funcion.fecha_inicio, "dd/MM/yyyy 'a las' HH:mm", this.locale);
+    const mensaje = `¿Seguro que querés cancelar la compra de ${funcion.pelicula.nombre} del ${fecha}? `
+      + `Se te devolverán ${getPuntosCompra(compra)} puntos y se te asignarán $${getTotalCompra(compra)} de crédito.`;
+
+    if(await this.modalService.confirmar(mensaje)){
+      await this.cancelarCompra(compra);
+    }
+  }
+
+  private async cancelarCompra(compra: CompraVisualizacion){
+    try{
+      this.isLoadingCancelacion.set(true);
+      await this.compraService.cancelarCompra(compra.id);
+      this.misComprasAbonadas.update(compras => compras.filter(c => c.id !== compra.id));
+      this.snackService.exito("Tu compra fue cancelada. La devolución ya está en tu cuenta");
+    }
+    catch(error){
+      if(error instanceof CancelacionHorarioInvalidoError){
+        this.snackService.error("No se puede cancelar, minimo con 2 horas de anticipacion respecto al inicio de funcion", 5);
+      }
+      else{
+        throw error
+      }
+    }
+    finally{
+      this.isLoadingCancelacion.set(false);
+    }
+    
+
   }
 
   async ngOnInit(){
