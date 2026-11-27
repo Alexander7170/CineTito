@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { esRolUsuarioGuard } from './guards/es-rol-usuario-guard';
-import { RolUsuarioEnum } from './enums/rol-usuario.enum';
-import { mayorEdadGuard } from './guards/mayor-edad-guard';
+import { esRolUsuarioGuard } from './core/guards/es-rol-usuario-guard';
+import { RolUsuarioEnum } from './features/usuario/rol-usuario.enum';
+import { mayorEdadGuard } from './core/guards/mayor-edad-guard';
 export const routes: Routes = [
     {
         path:"administrador",

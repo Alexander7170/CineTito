@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
-import { CompraService } from '../../../services/compra.service';
-import { CompraVisualizacion } from '../../../models/compra.model';
-import { AuthService } from '../../../services/supabase/auth.service';
-import { EstadoCompraEnum } from '../../../enums/estado-compra.enum';
+import { CompraService } from '../../../features/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { AuthService } from '../../../core/supabase/auth.service';
+import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { Cargando } from '../../../components/cargando/cargando';
-import { ReseniaService } from '../../../services/resenia.service';
-import { ReseniaModel } from '../../../models/resenia.model';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { ReseniaService } from '../../../features/resenia/resenia.service';
+import { ReseniaModel } from '../../../features/resenia/resenia.model';
 @Component({
   imports: [Cargando, DatePipe, RouterLink, MatIconModule],
   selector: 'app-mis-peliculas',

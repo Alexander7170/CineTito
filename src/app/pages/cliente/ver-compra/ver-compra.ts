@@ -1,16 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { CompraService } from '../../../services/compra.service';
-import { CompraVisualizacion } from '../../../models/compra.model';
-import { Cargando } from '../../../components/cargando/cargando';
-import { HorarioPipe, IdiomaPipe, TipoCuponPipe } from '../../../pipes';
-import { esFormatoUUIDCorrecto } from '../../../utils/verificarFormatoUUID';
-import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
-import { generarCodigoQR } from '../../../utils/manejadorQR';
-import { descargarPDFCompra } from '../../../utils/manejadorPDF';
-import { getTotalCompra } from '../../../utils/calcularTotalCompra';
-import { getPuntosCompra } from '../../../utils/calcularPuntosCompra';
+import { CompraService } from '../../../features/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { HorarioPipe, IdiomaPipe, TipoCuponPipe } from '../../../shared/pipes';
+import { esFormatoUUIDCorrecto } from '../../../shared/helpers/verificarFormatoUUID';
+import { IdNoExiste } from '../../../core/erroresPropios/IdNoExiste';
+import { generarCodigoQR } from '../../../shared/helpers/manejadorQR';
+import { descargarPDFCompra } from '../../../shared/helpers/manejadorPDF';
+import { getTotalCompra } from '../../../shared/helpers/calcularTotalCompra';
+import { getPuntosCompra } from '../../../shared/helpers/calcularPuntosCompra';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink, TipoCuponPipe],

@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { PeliculaService } from '../../../services/peliculas/pelicula.service';
-import { PeliculaVisualizacion } from '../../../models/pelicula.model';
+import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
 import { signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { TarjetaPelicula } from '../../../components/tarjeta-pelicula/tarjeta-pelicula';
+import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
 @Component({
   imports: [TarjetaPelicula],
   selector: 'app-proximamente',

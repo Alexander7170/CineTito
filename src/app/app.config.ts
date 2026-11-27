@@ -1,9 +1,9 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, provideAppInitializer, inject, ErrorHandler } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { ManejadorDeErrores } from './services/manejador-de-errores';
+import { ManejadorDeErrores } from './shared/services/manejador-de-errores';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
-import { AuthService } from './services/supabase/auth.service';
+import { AuthService } from './core/supabase/auth.service';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { MAT_SELECT_CONFIG } from '@angular/material/select';
 export const appConfig: ApplicationConfig = {

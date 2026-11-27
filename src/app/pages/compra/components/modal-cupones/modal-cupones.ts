@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogClose } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { CuponesDeClientesVisualizacion } from '../../../../models/cupones-de-clientes.model';
-import { TipoCuponesEnum } from '../../../../enums/tipo-cupones.enum';
-import { TipoCuponPipe } from '../../../../pipes';
+import { CuponesDeClientesVisualizacion } from '../../../../features/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';
+import { TipoCuponesEnum } from '../../../../features/cupon/tipo-cupones.enum';
+import { TipoCuponPipe } from '../../../../shared/pipes';
 
 @Component({
   imports: [MatDialogClose, MatIconModule, TipoCuponPipe],

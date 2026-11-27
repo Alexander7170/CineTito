@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import { AuthService } from '../../../../../services/supabase/auth.service';
-import { AuthModel } from '../../../../../models/usuarios/auth.model';
+import { AuthService } from '../../../../../core/supabase/auth.service';
+import { AuthModel } from '../../../../../features/usuario/dto/auth.dto';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogRef } from '@angular/material/dialog';

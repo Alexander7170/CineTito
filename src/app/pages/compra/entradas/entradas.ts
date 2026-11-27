@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CompraEnCursoService } from '../../../services/compra-en-curso.service';
+import { CompraEnCursoService } from '../../../features/compra/compra-en-curso.service';
 
 @Component({
   selector: 'app-entradas',

@@ -1,12 +1,13 @@
 import { Component, signal, inject } from '@angular/core';
-import { ProductoCandyService } from '../../../services/producto-candy.service';
-import { ProductoCandyModel, ProductoCandyUpdateActividad } from '../../../models/producto-candy.model';
+import { ProductoCandyService } from '../../../features/producto-candy/producto-candy.service';
+import { ProductoCandyModel } from '../../../features/producto-candy/producto-candy.model';
+import { ProductoCandyUpdateActividad } from '../../../features/producto-candy/dto/producto-candy-update-actividad.dto';
 import { RouterLink } from '@angular/router';
-import { CategoriaProductoCandyPipe } from '../../../pipes/categoria-producto-candy-pipe';
+import { CategoriaProductoCandyPipe } from '../../../shared/pipes/categoria-producto-candy-pipe';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { Cargando } from '../../../components/cargando/cargando';
-import { LogService } from '../../../services/log.service';
-import { AccionLogEnum } from '../../../enums/accion-log.enum';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { LogService } from '../../../features/log/log.service';
+import { AccionLogEnum } from '../../../features/log/accion-log.enum';
 
 @Component({
   imports: [RouterLink, CategoriaProductoCandyPipe, Cargando],

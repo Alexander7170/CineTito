@@ -1,18 +1,18 @@
 import { Component, inject, LOCALE_ID, signal } from '@angular/core';
-import { CompraService } from '../../../services/compra.service';
-import { CompraVisualizacion } from '../../../models/compra.model';
-import { AuthService } from '../../../services/supabase/auth.service';
-import { EstadoCompraEnum } from '../../../enums/estado-compra.enum';
+import { CompraService } from '../../../features/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { AuthService } from '../../../core/supabase/auth.service';
+import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
 import { DatePipe, formatDate } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Cargando } from '../../../components/cargando/cargando';
-import { HorarioPipe, IdiomaPipe } from '../../../pipes';
-import { getTotalCompra } from '../../../utils/calcularTotalCompra';
-import { CancelacionHorarioInvalidoError } from '../../../erroresPropios/CancelacionHorarioInvalido';
-import { ModalError } from '../../../components/modal-error/modal-error';
-import { SnackBarService } from '../../../services/snack-bar.service';
-import { ModalService } from '../../../services/modal.service';
-import { getPuntosCompra } from '../../../utils/calcularPuntosCompra';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
+import { getTotalCompra } from '../../../shared/helpers/calcularTotalCompra';
+import { CancelacionHorarioInvalidoError } from '../../../core/erroresPropios/CancelacionHorarioInvalido';
+import { ModalError } from '../../../shared/components/modal-error/modal-error';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
+import { ModalService } from '../../../shared/services/modal.service';
+import { getPuntosCompra } from '../../../shared/helpers/calcularPuntosCompra';
 
 @Component({
   imports: [Cargando, DatePipe, RouterLink, HorarioPipe, IdiomaPipe],
@@ -74,7 +74,6 @@ export class MisCompras {
     finally{
       this.isLoadingCancelacion.set(false);
     }
-    
 
   }
 

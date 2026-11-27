@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CompraService } from '../../../../../services/compra.service';
-import { PeliculaService } from '../../../../../services/peliculas/pelicula.service';
-import { PeliculaVisualizacion } from '../../../../../models/pelicula.model';
-import { EstadoCompraEnum } from '../../../../../enums/estado-compra.enum';
-import { Cargando } from '../../../../../components/cargando/cargando';
-import { ClasificacionPipe, DuracionPipe } from '../../../../../pipes';
+import { CompraService } from '../../../../../features/compra/compra.service';
+import { PeliculaService } from '../../../../../features/pelicula/pelicula.service';
+import { PeliculaVisualizacion } from '../../../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { EstadoCompraEnum } from '../../../../../features/compra/estado-compra.enum';
+import { Cargando } from '../../../../../shared/components/cargando/cargando';
+import { ClasificacionPipe, DuracionPipe } from '../../../../../shared/pipes';
 
 @Component({
   imports: [RouterLink, Cargando, ClasificacionPipe, DuracionPipe],

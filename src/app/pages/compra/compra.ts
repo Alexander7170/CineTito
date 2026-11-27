@@ -1,22 +1,22 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { EstadiaCompraService } from '../../services/estadia-compra.service';
-import { getIdEstadia, guardarIdEstadia } from '../../utils/storage-estadia';
-import { ModalError } from '../../components/modal-error/modal-error';
-import { limpiarCarrito } from '../../utils/storage-carrito';
-import { limpiarEntradas } from '../../utils/storage-entradas';
+import { EstadiaCompraService } from '../../features/estadia-compra/estadia-compra.service';
+import { getIdEstadia, guardarIdEstadia } from '../../shared/services/storage-estadia';
+import { ModalError } from '../../shared/components/modal-error/modal-error';
+import { limpiarCarrito } from '../../shared/services/storage-carrito';
+import { limpiarEntradas } from '../../shared/services/storage-entradas';
 import { MatIconModule } from '@angular/material/icon';
-import { ModalService } from '../../services/modal.service';
-import { SnackBarService } from '../../services/snack-bar.service';
-import { Cargando } from '../../components/cargando/cargando';
-import { CompraEnCursoService } from '../../services/compra-en-curso.service';
-import { CompraService } from '../../services/compra.service';
-import { EstadiaVencidaError } from '../../erroresPropios/EstadiaVencida';
+import { ModalService } from '../../shared/services/modal.service';
+import { SnackBarService } from '../../shared/services/snack-bar.service';
+import { Cargando } from '../../shared/components/cargando/cargando';
+import { CompraEnCursoService } from '../../features/compra/compra-en-curso.service';
+import { CompraService } from '../../features/compra/compra.service';
+import { EstadiaVencidaError } from '../../core/erroresPropios/EstadiaVencida';
 import { ResumenCompra } from './components/resumen-compra/resumen-compra';
 import { ModalCupones } from './components/modal-cupones/modal-cupones';
-import { CuponesDeClientesVisualizacion } from '../../models/cupones-de-clientes.model';
-import { TipoCuponesEnum } from '../../enums/tipo-cupones.enum';
+import { CuponesDeClientesVisualizacion } from '../../features/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';
+import { TipoCuponesEnum } from '../../features/cupon/tipo-cupones.enum';
 
 @Component({
   imports: [RouterOutlet, MatIconModule, Cargando, ResumenCompra],

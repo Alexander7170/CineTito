@@ -1,20 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormatoService } from '../../../services/formato.service';
-import { FormatoModel } from '../../../models/formato.model';
+import { FormatoService } from '../../../features/formato/formato.service';
+import { FormatoModel } from '../../../features/formato/formato.model';
 import { RouterLink } from '@angular/router';
-import { TipoButacaService } from '../../../services/tipo-butaca.service';
-import { TipoButacaModel } from '../../../models/tipo-butaca.model';
-import { Cargando } from '../../../components/cargando/cargando';
-import { TipoButacaEnum } from '../../../enums/tipo-butaca.enum';
-import { TipoButacaPipe, TipoCuponPipe } from '../../../pipes';
-import { CuponModel } from '../../../models/cupon.model';
-import { CuponService } from '../../../services/cupon.service';
-import { TipoCuponesEnum } from '../../../enums/tipo-cupones.enum';
-import { CuponesDeClientesServices } from '../../../services/cupones-de-clientes.services';
-import { ClienteService } from '../../../services/cliente.service';
-import { SnackBarService } from '../../../services/snack-bar.service';
-import { LogService } from '../../../services/log.service';
-import { AccionLogEnum } from '../../../enums/accion-log.enum';
+import { TipoButacaService } from '../../../features/butaca-tipo/tipo-butaca.service';
+import { TipoButacaModel } from '../../../features/butaca-tipo/tipo-butaca.model';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { TipoButacaEnum } from '../../../features/butaca-tipo/tipo-butaca.enum';
+import { TipoButacaPipe, TipoCuponPipe } from '../../../shared/pipes';
+import { CuponModel } from '../../../features/cupon/cupon.model';
+import { CuponService } from '../../../features/cupon/cupon.service';
+import { TipoCuponesEnum } from '../../../features/cupon/tipo-cupones.enum';
+import { CuponesDeClientesServices } from '../../../features/cupones-de-clientes/cupones-de-clientes.services';
+import { ClienteService } from '../../../features/cliente/cliente.service';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
+import { LogService } from '../../../features/log/log.service';
+import { AccionLogEnum } from '../../../features/log/accion-log.enum';
 @Component({
   imports: [RouterLink,Cargando,TipoButacaPipe,TipoCuponPipe],
   selector: 'app-valores-formatos',

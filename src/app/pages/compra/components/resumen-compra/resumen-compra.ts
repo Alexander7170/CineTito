@@ -1,8 +1,8 @@
 import { Component, inject, input, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { CompraEnCursoService } from '../../../../services/compra-en-curso.service';
-import { ClasificacionPipe, IdiomaPipe } from '../../../../pipes';
-import { ImagenRespaldoDirective } from '../../../../directives/imagen-respaldo.directive';
+import { CompraEnCursoService } from '../../../../features/compra/compra-en-curso.service';
+import { ClasificacionPipe, IdiomaPipe } from '../../../../shared/pipes';
+import { ImagenRespaldoDirective } from '../../../../shared/directives/imagen-respaldo.directive';
 
 @Component({
   imports: [MatIconModule, ClasificacionPipe, IdiomaPipe, ImagenRespaldoDirective],
