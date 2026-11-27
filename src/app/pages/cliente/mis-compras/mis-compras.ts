@@ -7,12 +7,12 @@ import { DatePipe, formatDate } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
-import { getTotalCompra } from '../../../shared/helpers/calcularTotalCompra';
-import { CancelacionHorarioInvalidoError } from '../../../core/erroresPropios/CancelacionHorarioInvalido';
+import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
+import { CancelacionHorarioInvalidoError } from '../../../core/errores-propios/cancelacion-horario-invalido.error';
 import { ModalError } from '../../../shared/components/modal-error/modal-error';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { ModalService } from '../../../shared/services/modal.service';
-import { getPuntosCompra } from '../../../shared/helpers/calcularPuntosCompra';
+import { getPuntosCompra } from '../../../shared/helpers/calcular-puntos-compra';
 
 @Component({
   imports: [Cargando, DatePipe, RouterLink, HorarioPipe, IdiomaPipe],
@@ -36,7 +36,7 @@ export class MisCompras {
 
   private async setMisCompras(){
 
-    const idLogueado = await this.authService.getIdUsuarioActual();
+    const idLogueado = await this.authService.getIdUserLogueado();
     if(!idLogueado){
       throw new Error("No se puede ver las compras si no estas logueado")
     }

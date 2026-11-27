@@ -1,5 +1,5 @@
 import { ColorOjosEnum } from "../color-ojos.enum";
-import { TipoSangreEnum } from "../tipo_sangre.enum";
+import { TipoSangreEnum } from "../tipo-sangre.enum";
 
 // Esta interface representa TODOS LOS DATOS necesarios para la creacion de un cliente
 

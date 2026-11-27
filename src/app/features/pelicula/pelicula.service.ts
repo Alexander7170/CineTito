@@ -12,7 +12,7 @@ import { PeliculaIdiomaService } from '../pelicula-idioma/pelicula-idioma.servic
 import { StorageService } from '../../core/supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { hoyTexto } from '../../shared/helpers/fechas';
-import { IdNoExiste } from '../../core/erroresPropios/IdNoExiste';
+import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
 import { PeliculaFormatoCreacion } from '../pelicula-formato/dto/pelicula-formato-creacion.dto';
 @Service()
 export class PeliculaService {

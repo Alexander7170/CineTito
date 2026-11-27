@@ -6,7 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TipoFormatoEnum } from '../../../../features/formato/tipo-formato.enum';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { numeroEntero } from '../../../../shared/validaciones/numeroEntero';
+import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
 import { LogService } from '../../../../features/log/log.service';
 import { AccionLogEnum } from '../../../../features/log/accion-log.enum';

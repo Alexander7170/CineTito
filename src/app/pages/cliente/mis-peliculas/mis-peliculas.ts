@@ -28,7 +28,7 @@ export class MisPeliculas {
 
   private async setMisPeliculasVistas(){
 
-    const idLogueado = await this.authService.getIdUsuarioActual();
+    const idLogueado = await this.authService.getIdUserLogueado();
     if(!idLogueado){
       throw new Error("No se puede ver las compras si no estas logueado")
     }

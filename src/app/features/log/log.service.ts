@@ -3,7 +3,7 @@ import { SupabaseService } from '../../core/supabase/supabase.service';
 import { LogCreacion } from './dto/log-creacion.dto';
 import { LogVisualizacion } from './dto/log-visualizacion.dto';
 import { AuthService } from '../../core/supabase/auth.service';
-import { IdNoExiste } from '../../core/erroresPropios/IdNoExiste';
+import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
 import { AccionLogEnum } from './accion-log.enum';
 
 @Service()
@@ -24,7 +24,7 @@ export class LogService {
 
     public async crearMiLog(accion:AccionLogEnum, detalles:string){
 
-        const idUsuario = await this.authService.getIdUsuarioActual();
+        const idUsuario = await this.authService.getIdUserLogueado();
         if(!idUsuario){
             throw new IdNoExiste();
         }

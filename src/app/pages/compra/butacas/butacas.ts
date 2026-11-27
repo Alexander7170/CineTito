@@ -11,7 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { ModalError } from '../../../shared/components/modal-error/modal-error';
 import { ModalService } from '../../../shared/services/modal.service';
-import { EstadiaVencidaError } from '../../../core/erroresPropios/EstadiaVencida';
+import { EstadiaVencidaError } from '../../../core/errores-propios/estadia-vencida.error';
 import { CompraEnCursoService } from '../../../features/compra/compra-en-curso.service';
 import { TipoButacaEnum } from '../../../features/butaca-tipo/tipo-butaca.enum';
 import { TipoButacaPipe } from '../../../shared/pipes';

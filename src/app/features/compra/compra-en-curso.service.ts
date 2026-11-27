@@ -120,7 +120,7 @@ export class CompraEnCursoService {
 
     public async armarCompra(): Promise<CompraCreacion> {
         return {
-            id_cliente: await this.authService.getIdUsuarioActual(),
+            id_cliente: await this.authService.getIdUserLogueado(),
             codigo: crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase(),
             tipo_cupon: this.cuponElegido(),
             descuento: this.descuento,
@@ -150,7 +150,7 @@ export class CompraEnCursoService {
         this.carrito.set(getCarrito());
         await this.actualizarProductos();
         if(this.authService.rolUser === RolUsuarioEnum.CLIENTE){
-            const idCliente = await this.authService.getIdUsuarioActual();
+            const idCliente = await this.authService.getIdUserLogueado();
             const cliente = await this.clienteService.getClientePorID(idCliente!);
             this.puntosCliente.set(cliente.puntos);
             this.creditoCliente.set(cliente.credito);

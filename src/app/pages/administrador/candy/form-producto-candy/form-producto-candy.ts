@@ -3,7 +3,7 @@ import { ProductoCandyService } from '../../../../features/producto-candy/produc
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoriaProductoCandyEnum } from '../../../../features/producto-candy/categoria-producto-candy.enum';
-import { numeroEntero } from '../../../../shared/validaciones/numeroEntero';
+import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { MatInput } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -13,7 +13,7 @@ import { ProductoCandyUpdate } from '../../../../features/producto-candy/dto/pro
 import { CategoriaProductoCandyPipe } from '../../../../shared/pipes/categoria-producto-candy-pipe';
 import { SnackBarService } from '../../../../shared/services/snack-bar.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificarFormatoUUID';
+import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
 import { LogService } from '../../../../features/log/log.service';
 import { AccionLogEnum } from '../../../../features/log/accion-log.enum';

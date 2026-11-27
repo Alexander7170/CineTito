@@ -1,8 +1,8 @@
 import { jsPDF } from 'jspdf';
 import { CompraVisualizacion } from '../../features/compra/dto/compra-visualizacion.dto';
-import { generarCodigoQR } from './manejadorQR';
+import { generarCodigoQR } from './manejador-qr';
 import { HorarioPipe, IdiomaPipe } from '../pipes';
-import { getPuntosCompra } from './calcularPuntosCompra';
+import { getPuntosCompra } from './calcular-puntos-compra';
 
 // Arma el PDF de la compra (QR, codigo y datos) y lo descarga en la PC del usuario
 // Las medidas estan en milimetros, la hoja es A4 (210 x 297)

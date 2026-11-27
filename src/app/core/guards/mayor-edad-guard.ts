@@ -2,7 +2,7 @@ import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
 import { FuncionService } from '../../features/funcion/funcion.service';
 import { AuthService } from '../supabase/auth.service';
-import { IdNoExiste } from '../erroresPropios/IdNoExiste';
+import { IdNoExiste } from '../errores-propios/id-no-existe.error';
 import { ClienteService } from '../../features/cliente/cliente.service';
 import { ClasificacionPeliculasEnum } from '../../features/pelicula/clasificacion-peliculas.enum';
 import { MatDialog } from '@angular/material/dialog';
@@ -33,7 +33,7 @@ export const mayorEdadGuard: CanActivateFn = async (route, state) => {
     edadMinima = 18;
   }
 
-  const idUsuario = await authService.getIdUsuarioActual()
+  const idUsuario = await authService.getIdUserLogueado()
   if(!idUsuario){
     modal.open(ModalInformacion, {data: `Esta película es para mayores de ${edadMinima} años.`});
     return true

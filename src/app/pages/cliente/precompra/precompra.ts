@@ -3,7 +3,7 @@ import { FuncionService } from '../../../features/funcion/funcion.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
 import { PeliculaService } from '../../../features/pelicula/pelicula.service';
-import { IdNoExiste } from '../../../core/erroresPropios/IdNoExiste';
+import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
 import { FuncionVisualizacion } from '../../../features/funcion/dto/funcion-visualizacion.dto';
 import { ClasificacionPipe, DiaSemanaPipe, DuracionPipe, GeneroPipe, HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { Cargando } from '../../../shared/components/cargando/cargando';

@@ -2,18 +2,18 @@ import { Component, inject, signal } from '@angular/core';
 import { ClienteService } from '../../../../../features/cliente/cliente.service';
 import { Validators, ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { ColorOjosEnum } from '../../../../../features/cliente/color-ojos.enum';
-import { TipoSangreEnum } from '../../../../../features/cliente/tipo_sangre.enum';
+import { TipoSangreEnum } from '../../../../../features/cliente/tipo-sangre.enum';
 import { DatosCreacionCliente } from '../../../../../features/cliente/dto/datos-creacion-cliente.dto';
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ModalInformacion } from '../../../../../shared/components/modal-informacion/modal-informacion';
-import { LoginModal } from '../loginModal';
+import { LoginModal } from '../login-modal';
 import { UsuarioService } from '../../../../../features/usuario/usuario.service';
 import { ColorOjosPipe, TipoSangrePipe } from '../../../../../shared/pipes';
 import { Cargando } from '../../../../../shared/components/cargando/cargando';
-import { MailOcupado } from '../../../../../core/erroresPropios/MailOcupado';@Component({
+import { MailOcupado } from '../../../../../core/errores-propios/mail-ocupado.error';@Component({
   imports: [ColorOjosPipe, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, Cargando],
   selector: 'app-form-cliente',
   styleUrl: './form-cliente.scss',

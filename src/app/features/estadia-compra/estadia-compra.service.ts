@@ -2,8 +2,8 @@ import { Service, inject } from '@angular/core';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { EstadiaCompraModel } from './estadia-compra.model';
 import { getIdEstadia, limpiarEstadia } from '../../shared/services/storage-estadia';
-import { EstadiaVencidaError } from '../../core/erroresPropios/EstadiaVencida';
-import { IdNoExiste } from '../../core/erroresPropios/IdNoExiste';
+import { EstadiaVencidaError } from '../../core/errores-propios/estadia-vencida.error';
+import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
 
 
 @Service()

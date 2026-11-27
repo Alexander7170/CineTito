@@ -7,8 +7,8 @@ import { DetalleCompraCandyCreacion } from '../detalle-compra-candy/dto/detalle-
 import { DetallesCompraCandyService } from '../detalle-compra-candy/detalles-compra-candy.service';
 import { EntradaService } from '../entrada/entrada.service';
 import { EstadiaCompraService } from '../estadia-compra/estadia-compra.service';
-import { EstadiaVencidaError } from '../../core/erroresPropios/EstadiaVencida';
-import { IdNoExiste } from '../../core/erroresPropios/IdNoExiste';
+import { EstadiaVencidaError } from '../../core/errores-propios/estadia-vencida.error';
+import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
 import { limpiarCarrito } from '../../shared/services/storage-carrito';
 import { getIdEstadia } from '../../shared/services/storage-estadia';
 import { EstadoCompraEnum } from './estado-compra.enum';
@@ -16,9 +16,9 @@ import { canjeCandyCreacion } from '../canje-candy/dto/canje-candy-creacion.dto'
 import { CanjeCandyService } from '../canje-candy/canje-candy.service';
 import { ClienteService } from '../cliente/cliente.service';
 import { CuponesDeClientesServices } from '../cupones-de-clientes/cupones-de-clientes.services';
-import { getTotalCompra } from '../../shared/helpers/calcularTotalCompra';
-import { getPuntosCompra } from '../../shared/helpers/calcularPuntosCompra';
-import { CancelacionHorarioInvalidoError } from '../../core/erroresPropios/CancelacionHorarioInvalido';
+import { getTotalCompra } from '../../shared/helpers/calcular-total-compra';
+import { getPuntosCompra } from '../../shared/helpers/calcular-puntos-compra';
+import { CancelacionHorarioInvalidoError } from '../../core/errores-propios/cancelacion-horario-invalido.error';
 
 @Service()
 export class CompraService {

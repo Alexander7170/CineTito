@@ -56,7 +56,7 @@ export class Resenia {
     }
 
     const resenia: ReseniaCreacion = {
-      id_cliente: (await this.authService.getIdUsuarioActual())!,
+      id_cliente: (await this.authService.getIdUserLogueado())!,
       id_pelicula: this.pelicula()!.id,
       calificacion: this.formControls.calificacion.value!,
       comentario: this.formControls.comentario.value!,

@@ -29,7 +29,7 @@ export class MiPerfil {
   async ngOnInit(){
 
     // El guard de la ruta ya asegura que hay un cliente logueado
-    const idCliente = await this.authService.getIdUsuarioActual();
+    const idCliente = await this.authService.getIdUserLogueado();
     this.cliente.set(await this.clienteService.getClientePorID(idCliente!));
     // Un cupon con cantidad 0 ya fue usado
     const cupones = await this.cuponesDeClientesService.getCuponesPorCliente(idCliente!);

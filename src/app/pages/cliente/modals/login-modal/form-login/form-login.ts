@@ -5,7 +5,7 @@ import { AuthModel } from '../../../../../features/usuario/dto/auth.dto';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogRef } from '@angular/material/dialog';
-import { LoginModal } from '../loginModal';
+import { LoginModal } from '../login-modal';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
   selector: 'app-form-login',

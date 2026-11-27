@@ -5,12 +5,12 @@ import { CompraService } from '../../../features/compra/compra.service';
 import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe, TipoCuponPipe } from '../../../shared/pipes';
-import { esFormatoUUIDCorrecto } from '../../../shared/helpers/verificarFormatoUUID';
-import { IdNoExiste } from '../../../core/erroresPropios/IdNoExiste';
-import { generarCodigoQR } from '../../../shared/helpers/manejadorQR';
-import { descargarPDFCompra } from '../../../shared/helpers/manejadorPDF';
-import { getTotalCompra } from '../../../shared/helpers/calcularTotalCompra';
-import { getPuntosCompra } from '../../../shared/helpers/calcularPuntosCompra';
+import { esFormatoUUIDCorrecto } from '../../../shared/helpers/verificar-formato-uuid';
+import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
+import { generarCodigoQR } from '../../../shared/helpers/manejador-qr';
+import { descargarPDFCompra } from '../../../shared/helpers/manejador-pdf';
+import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
+import { getPuntosCompra } from '../../../shared/helpers/calcular-puntos-compra';
 
 @Component({
   imports: [Cargando, DatePipe, HorarioPipe, IdiomaPipe, RouterLink, TipoCuponPipe],

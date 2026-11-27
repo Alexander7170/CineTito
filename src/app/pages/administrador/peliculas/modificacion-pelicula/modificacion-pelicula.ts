@@ -14,8 +14,8 @@ import { GeneroPeliculaEnum } from '../../../../features/pelicula-genero/genero-
 import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
 import { ClasificacionPipe, GeneroPipe } from '../../../../shared/pipes';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
-import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificarFormatoUUID';
-import { IdNoExiste } from '../../../../core/erroresPropios/IdNoExiste';
+import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
+import { IdNoExiste } from '../../../../core/errores-propios/id-no-existe.error';
 
 @Component({
   imports: [ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule, ClasificacionPipe, GeneroPipe, Cargando],

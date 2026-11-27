@@ -6,9 +6,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { CompraService } from '../../../features/compra/compra.service';
 import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
 import { Cargando } from '../../../shared/components/cargando/cargando';
-import { getTotalCompra } from '../../../shared/helpers/calcularTotalCompra';
-import { descargarPDFInforme } from '../../../shared/helpers/manejadorPDF';
-import { descargarExcelInforme } from '../../../shared/helpers/manejadorExcel';
+import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
+import { descargarPDFInforme } from '../../../shared/helpers/manejador-pdf';
+import { descargarExcelInforme } from '../../../shared/helpers/manejador-excel';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando, DatePipe],

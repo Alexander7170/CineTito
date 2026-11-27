@@ -9,8 +9,8 @@ import { AuthService } from '../../core/supabase/auth.service';
 import { UsuarioModel } from '../usuario/usuario.model';
 import { RolUsuarioEnum } from '../usuario/rol-usuario.enum';
 import { AuthModel } from '../usuario/dto/auth.dto';
-import { IdNoExiste } from '../../core/erroresPropios/IdNoExiste';
-import { MailOcupado } from '../../core/erroresPropios/MailOcupado';
+import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
+import { MailOcupado } from '../../core/errores-propios/mail-ocupado.error';
 import { CuponesDeClientesServices } from '../cupones-de-clientes/cupones-de-clientes.services';
 @Service()
 export class ClienteService {

@@ -7,7 +7,7 @@ import { FuncionButacaService } from '../funcion-butaca/funcion-butaca.service';
 import { PeliculaService } from '../pelicula/pelicula.service';
 import { PeliculaVisualizacion } from '../pelicula/dto/pelicula-visualizacion.dto';
 import { SalaService } from '../sala/sala.service';
-import { FuncionSinSalaError } from '../../core/erroresPropios/FuncionSinSala';
+import { FuncionSinSalaError } from '../../core/errores-propios/funcion-sin-sala.error';
 import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../shared/helpers/fechas';
 
 @Service()

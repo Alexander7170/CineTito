@@ -12,7 +12,7 @@ import { SnackBarService } from '../../shared/services/snack-bar.service';
 import { Cargando } from '../../shared/components/cargando/cargando';
 import { CompraEnCursoService } from '../../features/compra/compra-en-curso.service';
 import { CompraService } from '../../features/compra/compra.service';
-import { EstadiaVencidaError } from '../../core/erroresPropios/EstadiaVencida';
+import { EstadiaVencidaError } from '../../core/errores-propios/estadia-vencida.error';
 import { ResumenCompra } from './components/resumen-compra/resumen-compra';
 import { ModalCupones } from './components/modal-cupones/modal-cupones';
 import { CuponesDeClientesVisualizacion } from '../../features/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';

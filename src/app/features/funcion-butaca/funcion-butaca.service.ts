@@ -5,7 +5,7 @@ import { FuncionButacaModel } from './funcion-butaca.model';
 import { FuncionButacaVisualizacion } from './dto/funcion-butaca-visualizacion.dto';
 import { ButacaService } from '../butaca/butaca.service';
 import { EstadiaCompraService } from '../estadia-compra/estadia-compra.service';
-import { EstadiaVencidaError } from '../../core/erroresPropios/EstadiaVencida';
+import { EstadiaVencidaError } from '../../core/errores-propios/estadia-vencida.error';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { getIdEstadia } from '../../shared/services/storage-estadia';
 @Service()

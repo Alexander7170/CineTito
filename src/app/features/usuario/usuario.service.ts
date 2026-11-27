@@ -9,7 +9,7 @@ export class UsuarioService {
 
     private readonly nombreTablaUsuario = "usuarios";
     private readonly tablaUsuario = inject(SupabaseService).Supabase.from(this.nombreTablaUsuario);
-    
+    private readonly authService = inject(AuthService);
     public async getUsuarioPorId(id: string): Promise<UsuarioModel>{
 
         const {data, error} = await this.tablaUsuario.select("*").eq("id",id).single();
@@ -51,4 +51,10 @@ export class UsuarioService {
         }
         return data!.length === 1;
     }
+
+    public async getUserLogueado():Promise<UsuarioModel>{
+        const idLogueado = this.authService.getIdUserLogueado();
+        
+    }
+
 }

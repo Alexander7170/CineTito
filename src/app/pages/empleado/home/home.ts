@@ -9,7 +9,7 @@ import { CompraVisualizacion } from '../../../features/compra/dto/compra-visuali
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { ClienteService } from '../../../features/cliente/cliente.service';
-import { getTotalCompra } from '../../../shared/helpers/calcularTotalCompra';
+import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
 import { LogService } from '../../../features/log/log.service';
 import { AccionLogEnum } from '../../../features/log/accion-log.enum';
 
