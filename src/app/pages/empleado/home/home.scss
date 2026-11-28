@@ -1,3 +1,16 @@
+:host{
+    --alerta-exito-borde: var(--color-verde);
+    --alerta-exito-bg: var(--color-verde-oscuro);
+    --alerta-exito-color: var(--color-verde);
+
+    --alerta-advertencia-borde: var(--color-amarillo);
+    --alerta-advertencia-bg: var(--color-amarillo-oscuro);
+    --alerta-advertencia-color: var(--color-amarillo);
+
+    --alerta-info-borde: var(--color-celeste);
+    --alerta-info-color: var(--color-celeste);
+}
+
 .titulo{
     font-size: 32px;
     font-weight: 700;

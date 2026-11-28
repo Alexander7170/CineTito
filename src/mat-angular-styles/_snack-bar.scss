@@ -1,0 +1,38 @@
+@use '@angular/material' as mat;
+
+// Va en el panelClass de MatSnackBar.open(): aviso de que algo salio bien.
+// Igual que el select, Material lo dibuja en un "overlay" al final del <body>, por eso va aca y no en el componente.
+.tito-snackbar-exito {
+  // mat.snack-bar-overrides -> tokens del snackbar
+  @include mat.snack-bar-overrides((
+    container-color: var(--color-verde-oscuro),                 // fondo
+    container-shape: 12px,                                      // bordes redondeados
+    supporting-text-color: var(--color-verde),                  // texto del mensaje
+    supporting-text-size: 1.1rem,
+    supporting-text-weight: 600,
+  ));
+  // .mat-mdc-snackbar-surface = la cajita del snackbar. Mas ancha y alta que la de Material
+  .mat-mdc-snackbar-surface {
+    min-width: 420px;
+    padding: 10px 16px;
+    border: 1px solid var(--color-verde);
+    border-left-width: 6px;
+  }
+}
+
+// Va en el panelClass de MatSnackBar.open(): aviso de que algo no se pudo hacer (ej: puntos insuficientes).
+.tito-snackbar-error {
+  @include mat.snack-bar-overrides((
+    container-color: var(--alerta-error-bg),
+    container-shape: 12px,
+    supporting-text-color: var(--alerta-error-color),
+    supporting-text-size: 1.1rem,
+    supporting-text-weight: 600,
+  ));
+  .mat-mdc-snackbar-surface {
+    min-width: 420px;
+    padding: 10px 16px;
+    border: 1px solid var(--alerta-error-borde);
+    border-left-width: 6px;
+  }
+}

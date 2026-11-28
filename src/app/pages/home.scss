@@ -1,6 +1,13 @@
 // sticky solo funciona dentro de su contenedor: el host tiene que ser un bloque que envuelva toda la pagina
 :host{
     display: block;
+
+    --btn-nav-borde: transparent;
+    --btn-nav-bg: transparent;
+    --btn-nav-color: var(--color-crema);
+    --btn-nav-hover-bg: var(--color-purpura);
+    --btn-nav-hover-color: var(--color-celeste);
+    --btn-nav-activo-borde: var(--color-celeste);
 }
 
 // Alto exacto de la pantalla: el nav arriba y la pagina hija abajo.
@@ -50,5 +57,26 @@
         flex-wrap: wrap;
         margin: 0 auto;
         gap: 60px;
+    }
+}
+
+.btn-nav {
+    cursor: pointer;
+    background-color: var(--btn-nav-bg);
+    color: var(--btn-nav-color);
+    border-color: var(--btn-nav-borde);
+    border-radius: 6px;
+    padding: 6px 10px;
+    // para cuando se usa en un <a>
+    text-decoration: none;
+    display: inline-block;
+
+    &:hover {
+        background-color: var(--btn-nav-hover-bg);
+        color: var(--btn-nav-hover-color);
+    }
+    // routerLinkActive agrega esta clase al link de la ruta actual
+    &.activo {
+        border-color: var(--btn-nav-activo-borde);
     }
 }
