@@ -34,6 +34,26 @@
   --color-amarillo: #ffd166;
   --color-amarillo-oscuro: #3d3217;
   --color-gris: #8a93b8;
+
+  // PALETA GRANJA (rediseño). Por ahora solo la usa el administrador, ver .tema-granja mas abajo
+  --color-cielo: #bfdcec;
+  --color-crema-campo: #faf5ea;
+  --color-paja: #efe4cb;
+  --color-paja-borde: #dcc8a0;
+  --color-madera: #8a6240;
+  --color-madera-oscura: #5b3e27;
+  --color-tierra: #3b2a1c;
+  --color-tierra-suave: #6b4a2f;
+  --color-pasto: #4a6b28;
+  --color-pasto-oscuro: #33501a;
+  --color-pasto-claro: #e3ecd3;
+  --color-trigo: #dcb257;
+  --color-trigo-claro: #f6e7c3;
+  --color-tomate: #b5302a;
+  --color-tomate-claro: #f8e1dc;
+
+  --fuente-titulos: 'Alfa Slab One', Georgia, serif;
+  --fuente-granja: 'Zilla Slab', Georgia, serif;
   
   // Pagina
   --pagina-bg: var(--color-azul-marino);
@@ -128,4 +148,70 @@
 }
 a {
   text-decoration: none;
+}
+
+// TEMA GRANJA
+// Mientras se migra el diseño, solo aplica al administrador: el shell (pages/home) le pone
+// .alto-pantalla al <app-home> unicamente cuando el usuario es admin.
+// Cuando toda la app este migrada, estos valores pasan a :root y esto se borra.
+app-home.alto-pantalla {
+  --pagina-bg: var(--color-cielo);
+  --pagina-color: var(--color-tierra);
+
+  --btn-primario-borde: var(--color-pasto);
+  --btn-primario-bg: var(--color-pasto);
+  --btn-primario-color: #ffffff;
+  --btn-primario-hover-bg: var(--color-pasto-oscuro);
+
+  --btn-secundario-borde: var(--color-madera);
+  --btn-secundario-bg: transparent;
+  --btn-secundario-color: var(--color-tierra);
+  --btn-secundario-hover-bg: var(--color-paja);
+
+  --btn-peligro-borde: var(--color-tomate);
+  --btn-peligro-bg: var(--color-tomate);
+  --btn-peligro-color: #ffffff;
+  --btn-peligro-hover-bg: #8e231f;
+
+  --card-borde: var(--color-madera);
+  --card-bg: var(--color-crema-campo);
+  --card-color: var(--color-tierra);
+
+  --nav-bg: var(--color-crema-campo);
+
+  --alerta-error-borde: var(--color-tomate);
+  --alerta-error-bg: var(--color-tomate-claro);
+  --alerta-error-color: var(--color-tomate);
+
+  color: var(--pagina-color);
+
+  // Fondo de campo fijo detras de todas las paginas del admin
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-cielo) url('/fondo-campo.svg') center bottom / cover no-repeat;
+  }
+}
+
+// Fuente del tema. :where() deja la especificidad baja para no pisar la fuente de los <mat-icon>
+:where(app-home.alto-pantalla) *:not(mat-icon) {
+  font-family: var(--fuente-granja);
+}
+
+// Tarjeta del tema granja: crema con borde y "sombra de madera" abajo
+.tito-card-granja {
+  background-color: var(--color-crema-campo);
+  color: var(--color-tierra);
+  border: 2px solid var(--color-madera);
+  border-radius: 16px;
+  box-shadow: 0 6px 0 var(--color-madera-oscura), 0 12px 28px rgba(59, 42, 28, 0.2);
+  padding: 24px 28px;
+}
+
+.tito-titulo-granja {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  color: var(--color-tierra);
 }
