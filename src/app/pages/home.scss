@@ -1,3 +1,5 @@
+@use '../../tema-granja' as granja;
+
 // sticky solo funciona dentro de su contenedor: el host tiene que ser un bloque que envuelva toda la pagina
 :host{
     display: block;
@@ -81,16 +83,17 @@
     }
 }
 
-// NAV DEL TEMA GRANJA (solo admin, ver .alto-pantalla en styles.scss)
-:host(.alto-pantalla){
+// NAV DEL TEMA GRANJA (admin y paginas del cliente ya rediseñadas, ver src/_tema-granja.scss)
+:host(:is(.alto-pantalla, :has(#{granja.$paginas-cliente}))){
     --btn-nav-bg: transparent;
     --btn-nav-color: var(--color-tierra);
     --btn-nav-hover-bg: var(--color-paja);
     --btn-nav-hover-color: var(--color-tierra);
 
     .container-navegacion{
+        flex-wrap: wrap; // en celulares los links bajan debajo del logo
         padding: 8px 24px;
-        gap: 24px;
+        gap: 8px 24px;
         border-bottom: 5px solid var(--color-madera-oscura);
         box-shadow: 0 4px 14px rgba(59, 42, 28, 0.18);
     }
@@ -109,10 +112,11 @@
             object-fit: contain;
         }
     }
+    // Si no hay 360px al lado del logo (celulares), los links bajan a una fila propia
     .card-links{
         gap: 4px;
         margin: 0;
-        flex: 1;
+        flex: 1 1 360px;
     }
     .btn-nav{
         min-height: 44px;

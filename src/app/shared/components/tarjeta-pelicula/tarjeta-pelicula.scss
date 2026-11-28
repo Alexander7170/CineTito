@@ -123,3 +123,87 @@
     font-weight: 700;
     color: var(--color-amarillo);
 }
+
+// =================================================================================
+// TEMA GRANJA: solo cuando la tarjeta esta dentro de una pagina ya rediseñada.
+// (Proximamente todavia usa el estilo de arriba. Al rediseñarla, se agrega app-proximamente aca)
+// =================================================================================
+:host-context(app-cartelera){
+    // En la grilla de cartelera la tarjeta ocupa toda su celda
+    flex: initial;
+
+    .pelicula{
+        background-color: var(--color-crema-campo);
+        color: var(--color-tierra);
+        border: 2px solid var(--color-madera);
+        border-radius: 14px;
+        box-shadow: 0 5px 0 var(--color-madera-oscura), 0 10px 22px rgba(59, 42, 28, 0.18);
+
+        &:hover{
+            border-color: var(--color-madera);
+            box-shadow: 0 10px 0 var(--color-madera-oscura), 0 18px 30px rgba(59, 42, 28, 0.25);
+        }
+    }
+
+    .pelicula-img{
+        border-bottom: 2px solid var(--color-madera);
+    }
+
+    .pelicula-nombre{
+        font-family: var(--fuente-titulos);
+        font-weight: 400;
+        font-size: 19px;
+        line-height: 1.2;
+        min-height: calc(1.2em * 2);
+        color: var(--color-tierra);
+    }
+
+    // Clasificacion y duracion
+    .dato{
+        border: 1.5px solid var(--color-madera);
+        border-radius: 6px;
+        padding: 3px 8px;
+        color: var(--color-tierra);
+    }
+
+    .promedio{
+        border-color: var(--color-trigo);
+        background-color: var(--color-trigo-claro);
+        color: var(--color-madera-oscura);
+    }
+
+    .preventa{
+        border-color: var(--color-madera);
+        background-color: var(--color-trigo);
+        color: var(--color-tierra);
+    }
+
+    .sin-resenias{
+        border-color: #a89a8a;
+        background-color: #ece6dc;
+        color: #5e5248;
+        opacity: 1;
+    }
+
+    .genero{
+        padding: 3px 9px;
+        background-color: var(--color-pasto-claro);
+        color: var(--color-pasto-oscuro);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    // Tarjeta mas chica en celulares (van dos por fila)
+    @media (max-width: 600px){
+        .pelicula-datos{
+            gap: 8px;
+            padding: 10px 10px 12px;
+        }
+        .pelicula-nombre{
+            font-size: 16px;
+        }
+        .dato, .genero{
+            font-size: 12px;
+        }
+    }
+}

@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../tema-granja' as granja;
 
 // =================================================================================
 // FORMULARIOS DE ANGULAR MATERIAL
@@ -129,10 +130,10 @@ mat-label {
 }
 
 // =================================================================================
-// TEMA GRANJA (solo administrador, ver app-home.alto-pantalla en styles.scss)
+// TEMA GRANJA (solo las pantallas ya rediseñadas, ver src/_tema-granja.scss)
 // Mismos tokens que arriba con los colores del campo. Le gana a lo de arriba por especificidad.
 // =================================================================================
-app-home.alto-pantalla {
+#{granja.$selector} {
   .mat-mdc-form-field {
     @include mat.form-field-overrides((
       container-height: 52px,

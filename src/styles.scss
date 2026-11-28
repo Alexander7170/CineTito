@@ -6,6 +6,7 @@
 @use 'mat-angular-styles/select';
 @use 'mat-angular-styles/snack-bar';
 @use 'mat-angular-styles/dialog';
+@use 'tema-granja' as granja;
 
 *, *::after, *::before {
   box-sizing: border-box;
@@ -35,7 +36,7 @@
   --color-amarillo-oscuro: #3d3217;
   --color-gris: #8a93b8;
 
-  // PALETA GRANJA (rediseño). Por ahora solo la usa el administrador, ver .tema-granja mas abajo
+  // PALETA GRANJA (rediseño). Solo la usan las pantallas ya rediseñadas, ver src/_tema-granja.scss
   --color-cielo: #bfdcec;
   --color-crema-campo: #faf5ea;
   --color-paja: #efe4cb;
@@ -151,10 +152,8 @@ a {
 }
 
 // TEMA GRANJA
-// Mientras se migra el diseño, solo aplica al administrador: el shell (pages/home) le pone
-// .alto-pantalla al <app-home> unicamente cuando el usuario es admin.
-// Cuando toda la app este migrada, estos valores pasan a :root y esto se borra.
-app-home.alto-pantalla {
+// Mientras se migra el diseño, solo aplica a las pantallas ya rediseñadas: ver src/_tema-granja.scss
+#{granja.$selector} {
   --pagina-bg: var(--color-cielo);
   --pagina-color: var(--color-tierra);
 
@@ -196,7 +195,7 @@ app-home.alto-pantalla {
 }
 
 // Botones dentro del tema granja: mismos tokens, con forma de "tablon" (borde grueso y sombra abajo)
-app-home.alto-pantalla {
+#{granja.$selector} {
   .tito-btn-primario,
   .tito-btn-secundario,
   .tito-btn-peligro {
@@ -227,8 +226,13 @@ app-home.alto-pantalla {
   font-size: 18px;
 }
 
+// El fondo del <html> tambien, por si se ve al estirar la pagina (rebote del scroll en celulares)
+html:has(#{granja.$selector}) {
+  background-color: var(--color-cielo);
+}
+
 // Fuente del tema. :where() deja la especificidad baja para no pisar la fuente de los <mat-icon>
-:where(app-home.alto-pantalla) *:not(mat-icon) {
+:where(#{granja.$selector}) *:not(mat-icon) {
   font-family: var(--fuente-granja);
 }
 

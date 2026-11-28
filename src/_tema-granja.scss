@@ -1,0 +1,15 @@
+// =================================================================================
+// DONDE SE APLICA EL TEMA GRANJA (mientras se migra el diseño)
+// - .alto-pantalla: el shell (pages/home.ts) se la pone al <app-home> cuando el usuario es admin.
+// - $paginas-cliente: las paginas del cliente que ya estan rediseñadas. Al rediseñar otra,
+//   se agrega su selector aca (separado por coma) y listo: nav, fondo, fuentes y Material la toman.
+// Cuando toda la app este migrada, los valores pasan a :root y este archivo se borra.
+// =================================================================================
+$paginas-cliente: 'app-cartelera';
+
+// El <app-home> (shell) cuando muestra una pantalla con el tema granja
+$selector: 'app-home:is(.alto-pantalla, :has(#{$paginas-cliente}))';
+
+// Para lo que Material dibuja fuera del shell (overlays al final del <body>).
+// No se puede usar $selector adentro de :has() porque :has no se puede anidar.
+$selector-body: 'body:has(app-home.alto-pantalla, #{$paginas-cliente})';

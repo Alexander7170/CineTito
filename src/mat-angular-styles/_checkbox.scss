@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../tema-granja' as granja;
 
 // Se aplica a TODOS los <mat-checkbox>: texto, cuadradito y tilde
 // .mat-mdc-checkbox = clase que Material le pone solo a cada <mat-checkbox>, no hace falta agregar ninguna clase en el html.
@@ -32,8 +33,8 @@
   ));
 }
 
-// TEMA GRANJA (solo administrador)
-app-home.alto-pantalla .mat-mdc-checkbox {
+// TEMA GRANJA (ver src/_tema-granja.scss)
+#{granja.$selector} .mat-mdc-checkbox {
   @include mat.checkbox-overrides((
     label-text-size: 1rem,
     label-text-color: var(--color-tierra),

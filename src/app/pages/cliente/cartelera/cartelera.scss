@@ -1,41 +1,87 @@
-// Mismo estilo que la pantalla de proximamente. La tarjeta de cada pelicula es el componente <app-tarjeta-pelicula>
+// Cartelera con el tema granja. La tarjeta de cada pelicula es el componente <app-tarjeta-pelicula>
+// (su estilo granja esta en tarjeta-pelicula.scss, con :host-context(app-cartelera))
+
 .cartelera{
     display: flex;
     flex-flow: column nowrap;
-    align-items: center;
+    gap: 28px;
     width: 100%;
-    margin: 30px 0;
-    gap: 30px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+}
+
+// Tarjeta de arriba: titulo + filtros. Los filtros bajan debajo del titulo si no entran
+.cabecera{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+    padding: 22px 28px 6px; // abajo queda el espacio del mensaje de los mat-form-field
+}
+
+.cabecera-textos{
+    padding-bottom: 16px;
 }
 
 .titulo{
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--color-crema);
-    padding-bottom: 8px;
-    text-decoration: solid #ffff;
-    border-bottom: 3px solid var(--color-celeste);
+    font-size: 38px;
+    line-height: 1.1;
+}
+
+.subtitulo{
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--color-tierra-suave);
 }
 
 .filtros{
+    flex: 0 1 600px;
     display: flex;
     flex-flow: row wrap;
-    justify-content: center;
-    gap: 16px;
-    width: 95%;
+    gap: 0 14px;
+
+    .filtro-buscador{
+        flex: 2 1 240px;
+    }
+    .filtro-genero{
+        flex: 1 1 180px;
+    }
 }
 
+// Grilla: entran tantas columnas de 220px como quepan y se estiran para llenar la fila
 .peliculas{
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    width: 95%;
-    gap: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 26px;
 }
 
+// Mensaje de cargando / vacio: en una tarjeta para que se lea sobre el fondo de campo
 .txt-cartelera-vacia{
+    align-self: center;
+    padding: 14px 24px;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 12px;
     font-size: 18px;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
     text-align: center;
-    padding: 40px 0;
+}
+
+@media (max-width: 600px) {
+    .cartelera{
+        padding: 16px 12px 48px;
+    }
+    .cabecera{
+        padding: 18px 16px 4px;
+    }
+    .titulo{
+        font-size: 30px;
+    }
+    // Dos tarjetas por fila en el celular
+    .peliculas{
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 14px;
+    }
 }

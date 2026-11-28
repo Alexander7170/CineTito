@@ -1,14 +1,20 @@
 <section class="cartelera">
-        <h1 class="titulo">Cartelera</h1>
 
-        <div class="filtros">
-            <mat-form-field>
+    <!-- Cabecera: titulo a la izquierda, filtros a la derecha -->
+    <div class="cabecera tito-card-granja">
+        <div class="cabecera-textos">
+            <h1 class="titulo tito-titulo-granja">Cartelera</h1>
+            <p class="subtitulo">Las películas que se están dando hoy</p>
+        </div>
+
+        <div class="filtros" role="search">
+            <mat-form-field class="filtro-buscador">
                 <mat-label>Buscador</mat-label>
-                <input (input)="textoBuscado.set($any($event.target).value)" matInput type="search" placeholder="Nombre de la pelicula">
+                <input (input)="textoBuscado.set($any($event.target).value)" matInput type="search" placeholder="Nombre de la película">
             </mat-form-field>
 
-            <mat-form-field>
-                <mat-label>Genero</mat-label>
+            <mat-form-field class="filtro-genero">
+                <mat-label>Género</mat-label>
                 <mat-select multiple panelClass="tito-form-panel" [(value)]="generosElegidos">
                     @for(genero of generos; track genero){
                         <mat-option [value]="genero">{{genero|genero}}</mat-option>
@@ -16,21 +22,22 @@
                 </mat-select>
             </mat-form-field>
         </div>
+    </div>
 
+    @if(isLoading()){
+        <p class="txt-cartelera-vacia">Cargando cartelera...</p>
+    }
+    @else if(cartelera()!.length === 0){
+        <p class="txt-cartelera-vacia">No se encuentra disponible ninguna película por el momento</p>
+    }
+    @else if(carteleraConFiltros().length === 0){
+        <p class="txt-cartelera-vacia">No se encontraron coincidencias</p>
+    }
+    @else{
         <div class="peliculas">
-            @if(isLoading()){
-                <p class="txt-cartelera-vacia">Cargando cartelera</p>
-            }
-            @else if(cartelera()!.length === 0){
-                <p class="txt-cartelera-vacia">No se encuentra disponible ninguna pelicula por el momento</p>
-            }
-            @else if(carteleraConFiltros().length === 0){
-                <p class="txt-cartelera-vacia">No se encontraron coincidencias</p>
-            }
-            @else{
-                @for(pelicula of carteleraConFiltros(); track pelicula.id){
-                    <app-tarjeta-pelicula [pelicula]="pelicula"/>
-                }
+            @for(pelicula of carteleraConFiltros(); track pelicula.id){
+                <app-tarjeta-pelicula [pelicula]="pelicula"/>
             }
         </div>
+    }
 </section>
