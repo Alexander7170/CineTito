@@ -247,3 +247,103 @@ app-home.alto-pantalla {
   font-weight: 400;
   color: var(--color-tierra);
 }
+
+// Va despues de .tito-card-granja para poder pisarle el padding
+// =================================================================================
+// TABLAS (peliculas, candy, funciones, panel-log, valores-formatos)
+// Lo comun a todas. Cada componente solo define sus columnas especiales
+// (imagen, pastilla de estado, botones) y cuales son compactas.
+// Objetivo: la tabla entra a lo ancho de la pantalla, sin scroll horizontal.
+// =================================================================================
+
+// Tarjeta que envuelve barra + tabla. No scrollea: la barra queda arriba y solo la tabla scrollea
+.tito-tabla-contenedor {
+  display: flex;
+  flex-flow: column nowrap;
+  width: calc(100% - 32px);
+  margin: 20px auto;
+  min-height: 0; // se achica hasta entrar en la pantalla
+  padding: 0;
+  overflow: hidden; // recorta las esquinas con el border-radius
+}
+
+// Barra de arriba: titulo + subtitulo a la izquierda, boton de crear a la derecha
+.tito-tabla-barra {
+  flex-shrink: 0;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 2px dashed var(--color-paja-borde);
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  p {
+    margin-top: 2px;
+    font-size: 16px;
+    color: var(--color-tierra-suave);
+  }
+}
+
+// Solo esta parte scrollea (vertical), por eso el thead sticky (top: 0) se pega aca
+.tito-tabla-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tito-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--color-tierra);
+
+  th, td {
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  // Encabezado fijo arriba al scrollear (z-index para que las imagenes no le pasen por encima)
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-paja);
+    color: var(--color-madera-oscura);
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-paja-borde);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-paja-borde) 60%, transparent);
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--color-paja) 55%, transparent);
+    }
+    // [class.cargando] en el html: la fila que se esta guardando
+    &.cargando {
+      opacity: 0.5;
+      cursor: progress;
+    }
+  }
+
+  // Mensaje de "no hay ..." (va en un <td colspan>)
+  .tabla-vacia {
+    padding: 40px;
+    color: var(--color-tierra-suave);
+  }
+}
+
+// Columnas cortas (duracion, precio, botones...): se achican a su contenido y no toman espacio de mas.
+// Las columnas sin esta clase (nombre, descripcion...) se reparten el resto y bajan de linea.
+.tito-col-compacta {
+  width: 1%;
+  white-space: nowrap;
+}

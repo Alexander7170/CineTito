@@ -26,7 +26,7 @@
 
                 <mat-form-field>
                     <mat-label>Sinopsis</mat-label>
-                    <textarea matInput rows="8" [formControl]="controlesPasoUno.sinopsis" placeholder="¿De qué trata la película?"></textarea>
+                    <textarea matInput rows="4" [formControl]="controlesPasoUno.sinopsis" placeholder="¿De qué trata la película?"></textarea>
                     <mat-error>Campo requerido</mat-error>
                 </mat-form-field>
 
@@ -76,6 +76,15 @@
                         </mat-select>
                         <mat-error>Elige al menos un idioma</mat-error>
                     </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Géneros</mat-label>
+                        <mat-select [formControl]="controlesPasoUno.generos" multiple panelClass="tito-form-panel">
+                            @for(genero of generos; track genero){
+                                <mat-option [value]="genero">{{genero|genero}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>Elige al menos un género</mat-error>
+                    </mat-form-field>
                 </div>
 
             </div>
@@ -100,16 +109,6 @@
 
             </div>
         </section>
-
-        <mat-form-field>
-            <mat-label>Géneros</mat-label>
-            <mat-select [formControl]="controlesPasoUno.generos" multiple panelClass="tito-form-panel">
-                @for(genero of generos; track genero){
-                    <mat-option [value]="genero">{{genero|genero}}</mat-option>
-                }
-            </mat-select>
-            <mat-error>Elige al menos un género</mat-error>
-        </mat-form-field>
 
         <div class="formulario-pie">
             <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="clickIrAPasoDos()">Siguiente</button>

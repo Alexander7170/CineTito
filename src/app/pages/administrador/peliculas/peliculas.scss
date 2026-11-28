@@ -1,3 +1,6 @@
+// La tabla usa las clases globales .tito-tabla-* y .tito-col-compacta (styles.scss).
+// Aca solo va lo propio de peliculas: anchos especiales, poster, pastilla de estado y botones.
+
 // Ocupa el espacio que le deja <app-home> (ver home.scss: .alto-pantalla)
 :host {
     display: flex;
@@ -6,162 +9,80 @@
     min-height: 0;
 }
 
-// El contenedor NO scrollea: es una columna con la barra arriba y la tabla abajo.
-// Asi el boton queda siempre visible sin necesidad de sticky.
-// El aspecto de tarjeta (fondo, borde, sombra) viene de .tito-card-granja
-.container-tabla-peliculas{
-    display: flex;
-    flex-flow: column nowrap;
-    width: calc(100% - 48px);
-    max-width: 100%;
-    margin: 32px auto;
-    min-height: 0; // se achica hasta entrar en la pantalla
-    padding: 0;
-    overflow: hidden; // recorta las esquinas con el border-radius
-
-    .barra-acciones {
-        flex-shrink: 0; // no se achica cuando la tabla es larga
-        display: flex;
-        flex-flow: row wrap;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 16px;
-        padding: 22px 28px;
-        border-bottom: 2px dashed var(--color-paja-borde);
-    }
-
-    .titulo {
-        font-size: 36px;
-        line-height: 1.1;
-    }
-    .subtitulo {
-        margin-top: 4px;
-        font-size: 17px;
-        color: var(--color-tierra-suave);
-    }
-    .btn-crear {
-        padding: 10px 20px;
-    }
-
-    // Solo esta parte scrollea, por eso el thead sticky (top: 0) se pega aca
-    .scroll-tabla {
-        flex: 1;
-        min-height: 0; // permite que el hijo flex se achique y aparezca el scroll
-        overflow: auto;
-    }
-
-    .tabla-peliculas {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 14px;
-        color: var(--color-tierra);
-    }
+.btn-crear {
+    padding: 8px 18px;
 }
 
-.cabecera-celda, .cuerpo-celda {
-    padding: 12px 12px;
-    text-align: center;
-    vertical-align: middle;
+// Poster chico en proporcion 2:3
+.col-poster img {
+    display: block;
+    width: 42px;
+    height: 63px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid var(--color-madera);
 }
 
-// <thead> -> <tr> -> <th>: los titulos de las columnas
-// Encabezado fijo arriba al scrollear la tabla (z-index para que los posters no le pasen por encima)
-.cabecera-celda{
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background-color: var(--color-paja);
-    color: var(--color-madera-oscura);
+.col-nombre {
+    min-width: 110px;
     font-weight: 700;
-    white-space: nowrap;
-    border-bottom: 2px solid var(--color-paja-borde);
 }
 
-// <tbody> -> <tr>: una fila por pelicula
-.cuerpo-fila {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-paja-borde) 60%, transparent);
-    transition: background-color 0.2s;
-
-    &:hover {
-        background-color: color-mix(in srgb, var(--color-paja) 55%, transparent);
-    }
-    // [class.cargando] en el html: la fila de la pelicula que se esta ocultando/mostrando
-    &.cargando {
-        opacity: 0.5;
-        cursor: progress;
-    }
+.col-sinopsis {
+    min-width: 160px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--color-tierra-suave);
 }
 
-.cuerpo-celda.col-poster {
-    width: 72px;
-    img {
-        display: block;
-        width: 54px;
-        height: 78px; // proporcion 2:3 de un poster
-        object-fit: cover;
-        border-radius: 6px;
-        border: 2px solid var(--color-madera);
-    }
+.col-generos, .col-formatos, .col-idiomas {
+    white-space: pre-line;
+    line-height: 1.35;
 }
 
-// ANCHO DE COLUMNAS: la tabla entra entera a lo ancho de la pantalla (sin scroll lateral).
-// width: 1% = la columna se achica a lo minimo que necesita su contenido (o su titulo) y no agarra espacio de mas.
-// Las columnas de texto (nombre, sinopsis, generos, formatos, idiomas) no tienen width: se reparten el resto y bajan de linea.
-// (max-width no sirve en celdas de tabla, el navegador lo ignora)
-.col-duracion, .col-clasificacion, .col-estreno, .col-acciones {
-    width: 1%;
-}
 // Estado tiene ancho fijo: "Próximamente · sin preventa" baja a dos lineas en vez de ensanchar la columna
 .col-cartelera {
     width: 130px;
 }
 
-.cuerpo-celda.col-nombre {
-    min-width: 140px;
-    font-weight: 700;
-    font-size: 16px;
-}
-
-.cuerpo-celda.col-sinopsis {
-    color: var(--color-tierra-suave);
-    line-height: 1.4;
-    font-size: 0.8rem;
-    min-width: 220px;
-}
-
-// Estado en forma de pastilla: verde en cartelera, dorado preventa, celeste proximamente, gris oculta
-.col-cartelera .estado {
+// Pastilla de estado: verde en cartelera, dorado preventa, celeste proximamente, gris oculta
+.estado {
     display: inline-block;
-    font-size: 13px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-pasto);
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 12px;
     font-weight: 700;
-}
+    line-height: 1.3;
 
-.col-duracion, .col-clasificacion, .col-estreno {
-    white-space: nowrap;
-}
-
-// Los dos botones uno al lado del otro.
-// display: flex en un div y no en el <td>, porque el td dejaria de ser celda de tabla
-.botones-acciones {
-    display: flex;
-    gap: 8px;
-
-    .btn-accion {
-        min-height: 40px;
-        padding: 6px 12px;
-        font-size: 14px;
-        white-space: nowrap;
+    &.preventa {
+        border-color: #c99a3e;
+        background-color: var(--color-trigo-claro);
+        color: var(--color-madera-oscura);
+    }
+    &.proximamente {
+        border-color: #7a9fb8;
+        background-color: #e4eef5;
+        color: #2d4a5e;
+    }
+    &.oculto {
+        border-color: #a89a8a;
+        background-color: #ece6dc;
+        color: #5e5248;
     }
 }
 
-.cuerpo-celda.col-generos, .cuerpo-celda.col-formatos, .cuerpo-celda.col-idiomas {
-    min-width: 120px;
-    white-space: pre-line;
-    line-height: 1.4;
-}
+// Los dos botones uno abajo del otro y del mismo ancho: asi la columna es angosta
+.botones-acciones {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
 
-.tabla-vacia {
-    padding: 40px;
-    text-align: center;
-    color: var(--color-tierra-suave);
+    .btn-accion {
+        min-height: 34px;
+        padding: 4px 12px;
+        font-size: 14px;
+    }
 }

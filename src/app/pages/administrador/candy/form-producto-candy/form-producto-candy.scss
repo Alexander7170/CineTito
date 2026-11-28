@@ -1,91 +1,129 @@
-// Solo se usan las variables de color de styles.scss (nada de colores fijos aca)
+// Mismo aspecto que creacion-pelicula.scss: entra entero en la pantalla, sin scroll.
+// La tarjeta (fondo, borde, sombra) viene de .tito-card-granja
 
+// Ocupa el alto que le deja el nav y scrollea por dentro solo si la pantalla es muy chica
 :host {
     display: block;
-    padding: 24px 16px 48px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 16px 24px;
 }
 
-// Tarjeta que contiene todo el formulario
 .formulario {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 32px;
+    padding: 18px 24px;
     display: flex;
     flex-flow: column nowrap;
-    gap: 28px;
-    background-color: var(--color-purpura);
-    border: 1px solid color-mix(in srgb, var(--color-celeste) 25%, transparent);
-    border-radius: 16px;
-    color: var(--color-crema);
+    gap: 16px;
+}
+
+// CABECERA: Cancelar + titulo a la izquierda, boton de prueba a la derecha
+.formulario-cabecera {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+}
+
+.cabecera-textos {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.btn-cancelar {
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 15px;
 }
 
 .formulario-titulo {
-    max-width: 860px;
-    margin: 0 auto 16px;
-    font-size: 1.5rem;
-    color: var(--color-celeste);
+    font-size: 30px;
+    line-height: 1.1;
 }
 
-// DATOS PRINCIPALES: 2 columnas (datos a la izquierda, imagen a la derecha)
+// Boton de ayuda para probar: discreto, parece un link
+.btn-prueba {
+    min-height: 36px;
+    padding: 4px 8px;
+    border: none;
+    background: transparent;
+    color: var(--color-tierra-suave);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--color-tierra);
+    }
+}
+
+// DATOS PRINCIPALES: datos a la izquierda, imagen a la derecha. En celulares (wrap) la imagen baja
 .seccion-datos-principales {
     display: flex;
-    flex-flow: row nowrap;
+    flex-flow: row wrap;
     align-items: flex-start;
-    gap: 32px;
+    gap: 24px;
 }
 
-// Columna 1: ocupa todo el espacio que sobra
 .columna-datos {
-    flex: 1;
+    flex: 999 1 420px;
     display: flex;
     flex-flow: column nowrap;
-    gap: 15px;
+    gap: 2px;
     min-width: 0;
 }
 
-// Columna 2: imagen arriba, boton abajo, todo centrado
 .columna-imagen {
+    flex: 1 1 180px;
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
 }
 
 // Fila de campos: con wrap, si no entran se bajan solos
 .fila {
     display: flex;
     flex-flow: row wrap;
-    gap: 4px 16px;
+    gap: 2px 14px;
 
-    // Cada campo mide minimo ~200px y crece hasta llenar la fila
     mat-form-field {
-        flex: 1 1 200px;
+        flex: 1 1 160px;
         min-width: 0;
     }
 }
 
 textarea {
     resize: vertical;
-    min-height: 80px;
+    min-height: 64px;
+    line-height: 1.4;
 }
 
 // Imagen: vista previa cuadrada
 .imagen-preview {
-    width: 220px;
+    width: 180px;
     aspect-ratio: 1 / 1;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background-color: var(--color-azul-marino);
-    border: 2px dashed color-mix(in srgb, var(--color-celeste) 40%, transparent);
+    background-color: var(--color-paja);
+    border: 2px dashed var(--color-madera);
     border-radius: 12px;
-    color: var(--color-gris);
-    font-size: 0.85rem;
+    color: var(--color-tierra-suave);
+    font-weight: 600;
 
     &.con-imagen {
         border-style: solid;
-        border-color: var(--color-azul);
+        box-shadow: 0 4px 0 var(--color-madera-oscura);
     }
     img {
         width: 100%;
@@ -98,52 +136,38 @@ textarea {
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     text-align: center;
 }
 
 .imagen-ayuda {
-    font-size: 0.8rem;
-    color: var(--color-gris);
+    font-size: 14px;
+    color: var(--color-tierra-suave);
 }
 
-// El label no es un boton real, asi que el hover de .tito-btn-primario (:enabled) no lo afecta
-.btn-imagen:hover {
-    background-color: var(--btn-primario-hover-bg);
+// El label no es un boton real: el hover se pone a mano
+.btn-imagen {
+    padding: 8px 18px;
+    border-color: var(--color-pasto);
+    color: var(--color-pasto-oscuro);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--btn-secundario-hover-bg);
+    }
 }
 
-// Pie: botones alineados a la derecha
+// PIE: boton principal ancho y centrado
 .formulario-pie {
-    padding-top: 20px;
     display: flex;
-    flex-flow: row wrap;
-    justify-content: flex-end;
-    gap: 12px;
-    border-top: 1px solid color-mix(in srgb, var(--color-celeste) 20%, transparent);
-}
-
-.btn-enviar {
-    min-width: 180px;
+    justify-content: center;
+    padding-top: 14px;
+    border-top: 2px dashed var(--color-paja-borde);
 }
 
 // CELULARES
 @media (max-width: 600px) {
-    :host {
-        padding: 16px 12px 32px;
-    }
     .formulario {
-        padding: 20px 16px;
-        gap: 24px;
-    }
-    // Una sola columna: la imagen se baja debajo de los datos
-    .seccion-datos-principales {
-        flex-flow: column nowrap;
-        align-items: stretch;
-    }
-    .formulario-pie {
-        flex-flow: column nowrap;
-    }
-    .btn-enviar {
-        width: 100%;
+        padding: 16px;
     }
 }
