@@ -1,6 +1,3 @@
-
-
-
 @if(isLoading()){
     <app-cargando></app-cargando>
 }
@@ -10,96 +7,111 @@
 
     <section class="columna">
 
-        <p class="titulo">Formatos</p>
-
-        <table class="tabla-formatos">
-
-            <thead class="tabla-cabezera">
-                <tr class="fila cabezera-fila">
-                    <th class="campo campo-encabezado">Formato</th>
-                    <th class="campo campo-encabezado">Precio</th>
-                    <th class="campo campo-encabezado">Puntos</th>
-                    <th class="campo campo-encabezado">Acciones</th>
-                </tr>
-            </thead>
-
-            <tbody class="tabla-cuerpo">
-                @for(formato of formatos();track formato){
-                    <tr class="fila cuerpo-fila">
-                        <td class="campo campo-cuerpo">{{formato.tipo}}</td>
-                        <td class="campo campo-cuerpo">${{formato.precio}}</td>
-                        <td class="campo campo-cuerpo">{{formato.puntos}}</td>
-                        <td class="campo campo-cuerpo"><button class="tito-btn-secundario" [routerLink]="[`modificacion/`,formato.tipo]">Modificar</button></td>
+        <div class="tito-tabla-contenedor tito-card-granja">
+            <div class="tito-tabla-barra">
+                <div>
+                    <h1 class="tito-titulo-granja">Formatos</h1>
+                    <p>Precio y puntos de cada entrada según el formato</p>
+                </div>
+            </div>
+            <div class="tito-tabla-scroll">
+            <table class="tito-tabla">
+                <thead>
+                    <tr>
+                        <th>Formato</th>
+                        <th>Precio</th>
+                        <th>Puntos</th>
+                        <th class="tito-col-compacta">Acciones</th>
                     </tr>
-                }
-            </tbody>
-
-        </table>
+                </thead>
+                <tbody>
+                    @for(formato of formatos();track formato){
+                        <tr>
+                            <td class="col-nombre">{{formato.tipo}}</td>
+                            <td class="col-precio">${{formato.precio}}</td>
+                            <td>{{formato.puntos}}</td>
+                            <td class="tito-col-compacta"><button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion/`,formato.tipo]">Modificar</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+        </div>
 
     </section>
 
     <section class="columna">
 
-        <p class="titulo">Tipo butacas</p>
-
-        <table class="tabla-formatos">
-
-            <thead class="tabla-cabezera">
-                <tr class="fila cabezera-fila">
-                    <th class="campo campo-encabezado">Tipo</th>
-                    <th class="campo campo-encabezado">Recargo extra</th>
-                    <th class="campo campo-encabezado">Acciones</th>
-                </tr>
-            </thead>
-
-            <tbody class="tabla-cuerpo">
-                @for(tipo of tipoButacas();track tipo){
-                    <tr class="fila cuerpo-fila">
-                        <td class="campo campo-cuerpo">{{tipo.tipo | tipoButaca}}</td>
-                        <td class="campo campo-cuerpo">${{tipo.precio_extra}}</td>
-                        <td class="campo campo-cuerpo">
-                            @if(tipo.tipo === tipoButacaEnum.VIP){
-                                <button class="tito-btn-secundario" routerLink="modificacion-recargo-vip">Modificar</button>
-                            }
-                        </td>
+        <div class="tito-tabla-contenedor tito-card-granja">
+            <div class="tito-tabla-barra">
+                <div>
+                    <h1 class="tito-titulo-granja">Cupones</h1>
+                    <p>Descuentos que se reparten a los clientes</p>
+                </div>
+            </div>
+            <div class="tito-tabla-scroll">
+            <table class="tito-tabla">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Descuento</th>
+                        <th class="tito-col-compacta">Acciones</th>
                     </tr>
-                }
-            </tbody>
+                </thead>
+                <tbody>
+                    @for(cupon of cupones();track cupon){
+                        <tr>
+                            <td class="col-nombre">{{cupon.tipo | tipoCupon}}</td>
+                            <td class="col-precio">{{cupon.descuento}}%</td>
+                            <td class="tito-col-compacta">
+                                <div class="acciones">
+                                    <button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion-cupon/`,cupon.tipo]">Modificar</button>
+                                    @if(cupon.tipo === tipoCupones.MAYOR_50_ANIOS){
+                                        <button class="tito-btn-secundario btn-accion" (click)="generarCuponesMayores50()" [disabled]="isLoadingGeneracionCupon()">
+                                            {{ isLoadingGeneracionCupon() ? 'Generando...' : 'Generar' }}
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+        </div>
 
-        </table>
-
-        <p class="titulo">Cupones</p>
-
-        <table class="tabla-formatos">
-
-            <thead class="tabla-cabezera">
-                <tr class="fila cabezera-fila">
-                    <th class="campo campo-encabezado">Tipo</th>
-                    <th class="campo campo-encabezado">Descuento</th>
-                    <th class="campo campo-encabezado">Acciones</th>
-                </tr>
-            </thead>
-
-            <tbody class="tabla-cuerpo">
-                @for(cupon of cupones();track cupon){
-                    <tr class="fila cuerpo-fila">
-                        <td class="campo campo-cuerpo">{{cupon.tipo | tipoCupon}}</td>
-                        <td class="campo campo-cuerpo">{{cupon.descuento}}%</td>
-                        <td class="campo campo-cuerpo">
-                            <div class="acciones">
-                                <button class="tito-btn-secundario" [routerLink]="[`modificacion-cupon/`,cupon.tipo]">Modificar</button>
-                                @if(cupon.tipo === tipoCupones.MAYOR_50_ANIOS){
-                                    <button class="tito-btn-secundario" (click)="generarCuponesMayores50()" [disabled]="isLoadingGeneracionCupon()">
-                                        {{ isLoadingGeneracionCupon() ? 'Generando...' : 'Generar' }}
-                                    </button>
+        <div class="tito-tabla-contenedor tito-card-granja">
+            <div class="tito-tabla-barra">
+                <div>
+                    <h1 class="tito-titulo-granja">Tipo butacas</h1>
+                    <p>Recargo extra de cada tipo de butaca</p>
+                </div>
+            </div>
+            <div class="tito-tabla-scroll">
+            <table class="tito-tabla">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Recargo extra</th>
+                        <th class="tito-col-compacta">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(tipo of tipoButacas();track tipo){
+                        <tr>
+                            <td class="col-nombre">{{tipo.tipo | tipoButaca}}</td>
+                            <td class="col-precio">${{tipo.precio_extra}}</td>
+                            <td class="tito-col-compacta">
+                                @if(tipo.tipo === tipoButacaEnum.VIP){
+                                    <button class="tito-btn-secundario btn-accion" routerLink="modificacion-recargo-vip">Modificar</button>
                                 }
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-
-        </table>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+        </div>
 
     </section>
 

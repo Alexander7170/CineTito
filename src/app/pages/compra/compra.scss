@@ -4,6 +4,8 @@
     display: flex;
     flex-flow: column nowrap;
     height: 100dvh;
+
+    --nav-borde: var(--color-celeste);
 }
 
 // Los dos costados miden lo mismo (flex 1) para que el centro quede centrado de verdad

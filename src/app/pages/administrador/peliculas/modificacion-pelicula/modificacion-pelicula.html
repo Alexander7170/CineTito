@@ -2,9 +2,12 @@
     <app-cargando mensaje="Cargando película..."></app-cargando>
 }
 @else{
-    <h2 class="formulario-titulo">Modificar película</h2>
+    <form class="formulario tito-card-granja" [formGroup]="formModificacion">
 
-    <form class="formulario" [formGroup]="formModificacion">
+        <div class="formulario-cabecera">
+            <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+            <h1 class="formulario-titulo tito-titulo-granja">Modificar película</h1>
+        </div>
 
         <section class="seccion-datos-principales">
             <div class="columna-datos">
@@ -16,7 +19,7 @@
 
                 <mat-form-field>
                     <mat-label>Sinopsis</mat-label>
-                    <textarea matInput rows="8" formControlName="sinopsis" placeholder="¿De qué trata la película?"></textarea>
+                    <textarea matInput rows="5" formControlName="sinopsis" placeholder="¿De qué trata la película?"></textarea>
                     <mat-error>Campo requerido</mat-error>
                 </mat-form-field>
 
@@ -41,6 +44,8 @@
                         <mat-error>Elige al menos un género</mat-error>
                     </mat-form-field>
                 </div>
+
+                <p class="aviso">La duración, los formatos, los idiomas y la fecha de estreno no se pueden cambiar.</p>
             </div>
 
             <div class="columna-poster">
@@ -49,7 +54,7 @@
                 <div class="poster-preview">
                     <img [src]="urlPrevia()" alt="Póster de la película">
                 </div>
-                <label class="tito-btn-primario btn-poster" for="btn-elegir-img">Cambiar póster</label>
+                <label class="tito-btn-secundario btn-poster" for="btn-elegir-img">Cambiar póster</label>
                 <input id="btn-elegir-img" accept="image/*" type="file" (change)="elegioArchivo($event)" hidden>
             </div>
         </section>
@@ -59,8 +64,7 @@
         }
         @else{
             <div class="formulario-pie">
-                <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
-                <input class="tito-btn-primario btn-enviar" type="submit" (click)="clickModificarPelicula()" value="Guardar cambios">
+                <input class="tito-btn-primario tito-btn-ancho" type="submit" (click)="clickModificarPelicula()" value="Guardar cambios">
             </div>
         }
 

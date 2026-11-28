@@ -60,7 +60,7 @@ export class Home {
 
     this.hayVistas.set(vistasPorPelicula.size > 0);
     this.graficoPeliculas?.destroy();
-    this.graficoPeliculas = this.dibujarGrafico(this.canvasPeliculas(), vistasPorPelicula, 'Vistas', '--color-celeste');
+    this.graficoPeliculas = this.dibujarGrafico(this.canvasPeliculas(), vistasPorPelicula, 'Vistas', '--color-pasto');
   }
 
   private async cargarGraficoCandy(desde: Date, hasta: Date){
@@ -80,7 +80,7 @@ export class Home {
 
     this.hayVentasCandy.set(vendidosPorProducto.size > 0);
     this.graficoCandy?.destroy();
-    this.graficoCandy = this.dibujarGrafico(this.canvasCandy(), vendidosPorProducto, 'Unidades vendidas', '--color-amarillo');
+    this.graficoCandy = this.dibujarGrafico(this.canvasCandy(), vendidosPorProducto, 'Unidades vendidas', '--color-trigo');
   }
 
   // Grafico de barras ordenado de mayor a menor. Lo usan los dos graficos, solo cambian los datos y el color.
@@ -92,29 +92,34 @@ export class Home {
     // Los colores salen de las variables de styles.scss
     const estilos = getComputedStyle(document.documentElement);
     const colorBarras = estilos.getPropertyValue(variableColor).trim();
-    const crema = estilos.getPropertyValue('--color-crema').trim();
-    const azul = estilos.getPropertyValue('--color-azul').trim();
+    const textoTierra = estilos.getPropertyValue('--color-tierra').trim();
+    const lineasPaja = estilos.getPropertyValue('--color-paja-borde').trim();
+    const fuente = { family: "'Zilla Slab', Georgia, serif", size: 15, weight: 600 };
 
     return new Chart(canvas.nativeElement, {
       type: 'bar',
       data: {
-        labels: ordenados.map(o => o[0]),     // texto debajo de cada barra
+        labels: ordenados.map(o => o[0]),     // nombre al costado de cada barra
         datasets: [{
           label: etiqueta,
-          data: ordenados.map(o => o[1]),     // alto de cada barra, en el mismo orden que labels
+          data: ordenados.map(o => o[1]),     // largo de cada barra, en el mismo orden que labels
           backgroundColor: colorBarras,
-          borderRadius: 6,
+          borderRadius: 8,
+          borderSkipped: false,
+          maxBarThickness: 32,
         }],
       },
       options: {
+        indexAxis: 'y',               // barras horizontales: los nombres largos se leen mejor
         maintainAspectRatio: false,   // toma el alto del contenedor (.grafico en el scss)
         plugins: {
           legend: { display: false },
+          tooltip: { titleFont: fuente, bodyFont: fuente },
         },
         scales: {
-          x: { ticks: { color: crema }, grid: { display: false } },
+          y: { ticks: { color: textoTierra, font: fuente }, grid: { display: false } },
           // precision 0: solo numeros enteros
-          y: { beginAtZero: true, ticks: { color: crema, precision: 0 }, grid: { color: azul } },
+          x: { beginAtZero: true, ticks: { color: textoTierra, font: fuente, precision: 0 }, grid: { color: lineasPaja } },
         },
       },
     });

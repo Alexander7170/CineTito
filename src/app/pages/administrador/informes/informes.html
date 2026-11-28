@@ -1,42 +1,53 @@
-<section class="informes">
-    <h1 class="titulo">Informe por día</h1>
+@if(isLoading()){
+    <app-cargando mensaje="Generando informe..."></app-cargando>
+}
+@else if(!isInformeGenerado()){
+    <form class="tarjeta tito-card-granja" [formGroup]="formInforme">
+        <div class="cabecera">
+            <h1 class="cabecera-titulo tito-titulo-granja">Informe por día</h1>
+            <p class="cabecera-subtitulo">Las cuentas del día: cuánto se vendió y cuánta plata entró</p>
+        </div>
 
-    @if(isLoading()){
-        <app-cargando mensaje="Generando informe..."></app-cargando>
-    }
-    @else if(!isInformeGenerado()){
-        <form class="tarjeta formulario" [formGroup]="formInforme">
+        <div class="formulario-fila">
             <mat-form-field>
                 <mat-label>Día</mat-label>
                 <input matInput type="date" formControlName="fecha">
                 <mat-error>Elegí un día</mat-error>
             </mat-form-field>
 
-            <input class="tito-btn-primario" type="submit" (click)="clickGenerarInforme()" value="Generar informe">
-        </form>
-    }
-    @else{
-        <div class="tarjeta informe">
-            <h2 class="informe-fecha">{{fechaInforme()|date: "dd/MM/yyyy"}}</h2>
-
-            <!-- Lo que pide el requerimiento: cuanto se facturo y cuantas entradas se vendieron -->
-            <div class="resumen">
-                <div class="resumen-item">
-                    <span class="resumen-valor">$ {{plataIngresada}}</span>
-                    <span class="resumen-tipo">Plata ingresada</span>
-                </div>
-                <div class="resumen-item">
-                    <span class="resumen-valor">$ {{totalFacturado()}}</span>
-                    <span class="resumen-tipo">Facturado</span>
-                </div>
-                <div class="resumen-item">
-                    <span class="resumen-valor">{{entradasVendidas()}}</span>
-                    <span class="resumen-tipo">Entradas vendidas</span>
-                </div>
+            <input class="tito-btn-primario btn-generar" type="submit" (click)="clickGenerarInforme()" value="Generar informe">
+        </div>
+    </form>
+}
+@else{
+    <div class="tarjeta tito-card-granja">
+        <div class="cabecera cabecera-informe">
+            <div>
+                <h1 class="cabecera-titulo tito-titulo-granja">Informe del {{fechaInforme()|date: "dd/MM/yyyy"}}</h1>
+                <p class="cabecera-subtitulo">Lo que dejó el día en la caja</p>
             </div>
+            <input class="tito-btn-secundario btn-chico" type="button" (click)="clickNuevoInforme()" value="Generar otro informe">
+        </div>
 
-            <!-- Desglose: de donde sale el total facturado -->
-            <h3 class="detalle-titulo">Desglose de la facturación</h3>
+        <!-- Lo que pide el requerimiento: cuanto se facturo y cuantas entradas se vendieron -->
+        <div class="resumen">
+            <div class="resumen-item resumen-destacado">
+                <span class="resumen-valor">$ {{plataIngresada}}</span>
+                <span class="resumen-tipo">Plata ingresada</span>
+            </div>
+            <div class="resumen-item">
+                <span class="resumen-valor">$ {{totalFacturado()}}</span>
+                <span class="resumen-tipo">Facturado</span>
+            </div>
+            <div class="resumen-item">
+                <span class="resumen-valor">{{entradasVendidas()}}</span>
+                <span class="resumen-tipo">Entradas vendidas</span>
+            </div>
+        </div>
+
+        <!-- Desglose: de donde sale el total facturado -->
+        <section class="detalle">
+            <h2 class="detalle-titulo">Desglose de la facturación</h2>
             <div class="detalle-fila">
                 <span>Entradas</span>
                 <span class="detalle-monto">$ {{totalEntradas()}}</span>
@@ -45,7 +56,7 @@
                 <span>Candy</span>
                 <span class="detalle-monto">$ {{totalCandy()}}</span>
             </div>
-            <div class="detalle-fila">
+            <div class="detalle-fila detalle-resta">
                 <span>Descuentos (cupones)</span>
                 <span class="detalle-monto">− $ {{totalDescuentos()}}</span>
             </div>
@@ -54,7 +65,7 @@
                 <span class="detalle-monto">$ {{totalFacturado()}}</span>
             </div>
             <!-- Lo pagado con credito ya habia ingresado otro dia: se resta para saber la plata nueva -->
-            <div class="detalle-fila">
+            <div class="detalle-fila detalle-resta">
                 <span>Pagado con crédito</span>
                 <span class="detalle-monto">− $ {{totalCredito()}}</span>
             </div>
@@ -62,12 +73,11 @@
                 <span>Plata ingresada</span>
                 <span class="detalle-monto">$ {{plataIngresada}}</span>
             </div>
+        </section>
 
-            <div class="acciones">
-                <input class="tito-btn-primario" type="button" (click)="clickNuevoInforme()" value="Generar otro informe">
-                <input class="tito-btn-primario" type="button" (click)="clickExportarPDF()" value="Exportar PDF">
-                <input class="tito-btn-primario" type="button" (click)="clickExportarExcel()" value="Exportar Excel">
-            </div>
+        <div class="acciones">
+            <input class="tito-btn-primario btn-chico" type="button" (click)="clickExportarPDF()" value="Exportar PDF">
+            <input class="tito-btn-primario btn-chico" type="button" (click)="clickExportarExcel()" value="Exportar Excel">
         </div>
-    }
-</section>
+    </div>
+}

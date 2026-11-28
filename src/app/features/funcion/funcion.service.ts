@@ -131,7 +131,6 @@ export class FuncionService {
     // Funciones que ya se pueden comprar, sin tope de dias:
     // - En cartelera: todas las que todavia no empezaron
     // - Proximamente con preventa: desde 7 dias antes del estreno, solo las de formatos con precio de preventa
-    // - Proximamente sin preventa (o a mas de 7 dias del estreno): ninguna, la venta todavia no abrio
     public async getDisponiblesVentaPorPelicula(pelicula:PeliculaVisualizacion): Promise<FuncionVisualizacion[]>{
 
         let consulta = this.table.select("*, ...salas(numero)").eq("id_pelicula",pelicula.id);

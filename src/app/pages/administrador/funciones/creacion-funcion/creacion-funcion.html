@@ -3,139 +3,152 @@
 }
 @else{
 
-    <h1 class="titulo">Creacion de funcion</h1>
+    <form class="formulario tito-card-granja" [formGroup]="formCreacion">
 
-    <form class="formulario"  [formGroup]="formCreacion">
+        <div class="formulario-cabecera">
+            <div class="cabecera-textos">
+                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+                <h1 class="formulario-titulo tito-titulo-granja">Nueva función</h1>
+            </div>
 
+            <!-- Indicador de pasos: el circulo se pinta de verde cuando se llega a ese paso -->
+            <ol class="pasos" aria-label="Pasos">
+                <li class="paso paso-activo"><span class="paso-numero">1</span>Película</li>
+                <li class="paso-linea" aria-hidden="true"></li>
+                <li class="paso" [class.paso-activo]="etapaCreacion() === 2"><span class="paso-numero">2</span>Fecha y horario</li>
+            </ol>
+        </div>
+
+    <!-- ETAPA 1: que se proyecta (pelicula, formato e idioma) -->
     @if(etapaCreacion() === 1){
 
-        <mat-form-field class="campo" >
-            <mat-label>Pelicula</mat-label>
-            <mat-select [formControl]="controles.etapa1.controls.pelicula" panelClass="tito-form-panel">
-                @for(p of peliculas();track p){
-                    <mat-option [value]="p">{{p.nombre}}</mat-option>
-                }
-            </mat-select>
-            <mat-error>El campo es obligatorio</mat-error>
-
-        </mat-form-field>
-
-        @if(controles.etapa1.controls.pelicula.value; as pelicula){
-            <p class="aviso">
-                @if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
-                    <strong>Próximamente.</strong> Se estrena el {{pelicula.fecha_estreno | date: "dd/MM/yyyy"}}: las funciones no pueden ser antes de esa fecha.
-                }
-                @else{
-                    <strong>En cartelera.</strong> Las funciones pueden ser desde hoy.
-                }
-            </p>
-        }
-
-        <button type="button" (click)="cambiarEtapa(2,formCreacion.controls.etapa1)" class="tito-btn-primario btn">Siguiente</button>
-        <button type="button" (click)="salir()" class="tito-btn-secundario btn">Salir</button>
-    }
-
-    @else if(etapaCreacion() === 2){
-
-        <mat-form-field class="campo" >
-            <mat-label>Formato de la funcion</mat-label>
-            <mat-select [formControl]="controlsEtapa2.formato" panelClass="tito-form-panel">
-                @for(formato of formatosDisponibles();track formato){
-                    <mat-option [value]="formato">{{formato}}</mat-option>
-                }
-            </mat-select>
-            <mat-error>El campo es obligatorio</mat-error>
-        </mat-form-field>
-
-
-        <mat-form-field class="campo">
-            <mat-label>Idioma de la funcion</mat-label>
-            <mat-select [formControl]="controlsEtapa2.idioma" panelClass="tito-form-panel">
-                @for(idioma of idiomasDisponibles();track idioma){
-                    <mat-option [value]="idioma">{{idioma|idioma}}</mat-option>
-                }
-            </mat-select>
-            <mat-error>Campo obligatorio</mat-error>
-        </mat-form-field>
-
-
-        <div class="fila">
-
-            <mat-form-field class="campo">
-                <mat-label>¿En que fecha sera la funcion?</mat-label>
-                <input type="date" matInput [formControl]="controlsEtapa2.fechaInicio" [min]="fechaMinima()">
-                <mat-hint>Desde el {{fechaMinima() | date: "dd/MM/yyyy"}}</mat-hint>
-                <mat-error>
-                    @if(controlsEtapa2.fechaInicio.hasError("fechaPasada")){
-                        No puede ser antes del {{fechaMinima() | date: "dd/MM/yyyy"}}
-                    }
-                    @else{
-                        Campo obligatorio
-                    }
-                </mat-error>
-            </mat-form-field>
-
-
-            <mat-form-field class="campo" form>
-                <mat-label>¿En que horario sera la funcion?</mat-label>
-                <input type="time" matInput [formControl]="controlsEtapa2.horario">
-                <mat-error>Campo obligatorio</mat-error>
-            </mat-form-field>
-            
-        </div>
-        @if (huboErrorFuncionSinSala()) {
-            <p class="alerta-error" role="alert">No hay ninguna sala disponible en esa fecha y horario. Probá con otro horario.</p>
-        }
-        <button type="button" (click)="crearFuncion()" class="tito-btn-primario">Crear funcion</button>
-        <div class="fila">
-
-            <button type="button" (click)="salir()" class="tito-btn-secundario btn">Salir</button>
-            <button type="button" (click)="volverEtapaAtras()" class="tito-btn-secundario btn">Volver atras</button>
-            <button type="button" (click)="cambiarEtapa(3, formCreacion.controls.etapa2)" class="tito-btn-secundario">Ir a configuracion avanzada</button>
-        
-        </div>
-        
-    }
-
-    @else if(etapaCreacion() === 3){
-
-        <div class="fila">
-
-            <div> {{controlsEtapa2.fechaInicio.value!|date: ("dd/MM/yyyy")}}</div>
-
-            <mat-form-field class="campo">
-                <mat-label>¿Hasta que fecha?</mat-label>
-                <input type="date" matInput [formControl]="controlsEtapa3.fechaHasta" [min]="controlsEtapa2.fechaInicio.value">
-                <mat-error>
-                    @if(controlsEtapa3.fechaHasta.hasError("fechaPasada")){
-                        No puede ser antes de la fecha de inicio
-                    }
-                    @else{
-                        Campo obligatorio
-                    }
-                </mat-error>
-            </mat-form-field>
-
-        </div>
-
-        <mat-form-field class="campo">
-                <mat-label>Dias de la semana en que se repite</mat-label>
-                <mat-select panelClass="tito-form-panel" multiple="true" [formControl]="controlsEtapa3.dias">
-                    @for(dia of diasSemana; track dia.numero){
-                        <mat-option [value]="dia.numero">{{dia.texto}}</mat-option>
+        <section class="seccion">
+            <mat-form-field>
+                <mat-label>Película</mat-label>
+                <mat-select [formControl]="controlsEtapa1.pelicula" (selectionChange)="setearDataFormPorPeli()" panelClass="tito-form-panel">
+                    @for(p of peliculas();track p){
+                        <mat-option [value]="p">{{p.nombre}}</mat-option>
                     }
                 </mat-select>
-                <mat-error>Elegí al menos un día</mat-error>
-        </mat-form-field>
-        @if(huboErrorFuncionSinSala()){
-            <p class="alerta-error" role="alert">No hay ninguna sala disponible en esa fecha y horario. Probá con otro horario.</p>
-        }
-        <button type="button" (click)="crearFunciones()" class="tito-btn-primario btn">Enviar</button>
+                <mat-error>El campo es obligatorio</mat-error>
+            </mat-form-field>
 
-        <div class="fila">
-            <button type="button" (click)="salir()"  class="tito-btn-secundario btn">Cancelar</button>
-            <button type="button" (click)="volverEtapaAtras()" class="tito-btn-primario btn">Volver atras</button>
-            
+            <!-- Formato e idioma dependen de la pelicula: aparecen recien cuando hay una elegida -->
+            @if(controlsEtapa1.pelicula.value; as pelicula){
+                <p class="aviso" [class.aviso-proximamente]="isFechaEstrenoFutura(pelicula.fecha_estreno)">
+                    @if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
+                        <strong>Próximamente.</strong> Se estrena el {{pelicula.fecha_estreno | date: "dd/MM/yyyy"}}: las funciones no pueden ser antes de esa fecha.
+                    }
+                    @else{
+                        <strong>En cartelera.</strong> Las funciones pueden ser desde hoy.
+                    }
+                </p>
+
+                <div class="fila">
+                    <mat-form-field>
+                        <mat-label>Formato de la función</mat-label>
+                        <mat-select [formControl]="controlsEtapa1.formato" panelClass="tito-form-panel">
+                            @for(formato of formatosDisponibles();track formato){
+                                <mat-option [value]="formato">{{formato}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>El campo es obligatorio</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Idioma de la función</mat-label>
+                        <mat-select [formControl]="controlsEtapa1.idioma" panelClass="tito-form-panel">
+                            @for(idioma of idiomasDisponibles();track idioma){
+                                <mat-option [value]="idioma">{{idioma|idioma}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>Campo obligatorio</mat-error>
+                    </mat-form-field>
+                </div>
+            }
+        </section>
+
+        <div class="formulario-pie">
+            <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="cambiarEtapa(2,formCreacion.controls.etapa1)">Siguiente</button>
+        </div>
+    }
+
+    <!-- ETAPA 2: cuando (fecha y horario) y, opcionalmente, la repeticion en varios dias -->
+    @else if(etapaCreacion() === 2){
+
+        <section class="seccion">
+            <!-- Recordatorio de lo elegido en la etapa 1 -->
+            <p class="resumen">
+                <strong>{{controlsEtapa1.pelicula.value?.nombre}}</strong>
+                <span class="resumen-dato">{{controlsEtapa1.formato.value}}</span>
+                <span class="resumen-dato">{{controlsEtapa1.idioma.value! | idioma}}</span>
+            </p>
+
+            <div class="fila">
+                <mat-form-field>
+                    <mat-label>¿En qué fecha será la función?</mat-label>
+                    <input type="date" matInput [formControl]="controlsEtapa2.fechaInicio" [min]="fechaMinima()">
+                    <mat-hint>Desde el {{fechaMinima() | date: "dd/MM/yyyy"}}</mat-hint>
+                    <mat-error>
+                        @if(controlsEtapa2.fechaInicio.hasError("fechaPasada")){
+                            No puede ser antes del {{fechaMinima() | date: "dd/MM/yyyy"}}
+                        }
+                        @else{
+                            Campo obligatorio
+                        }
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>¿En qué horario será la función?</mat-label>
+                    <input type="time" matInput [formControl]="controlsEtapa2.horario">
+                    <mat-error>Campo obligatorio</mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- <details> se abre y cierra solo (HTML nativo), no necesita estado en el ts -->
+            <details class="repeticion">
+                <summary>Repetir la función en varios días</summary>
+
+                <div class="repeticion-contenido">
+                    <div class="fila">
+                        <mat-form-field>
+                            <mat-label>¿Hasta qué fecha?</mat-label>
+                            <input type="date" matInput [formControl]="controlsRepeticion.fechaHasta" [min]="controlsEtapa2.fechaInicio.value">
+                            <mat-hint>Desde el {{controlsEtapa2.fechaInicio.value | date: "dd/MM/yyyy"}}</mat-hint>
+                            <mat-error>
+                                @if(controlsRepeticion.fechaHasta.hasError("fechaPasada")){
+                                    No puede ser antes de la fecha de inicio
+                                }
+                                @else{
+                                    Campo obligatorio
+                                }
+                            </mat-error>
+                        </mat-form-field>
+
+                        <mat-form-field>
+                            <mat-label>Días de la semana en que se repite</mat-label>
+                            <mat-select panelClass="tito-form-panel" multiple="true" [formControl]="controlsRepeticion.dias">
+                                @for(dia of diasSemana; track dia.numero){
+                                    <mat-option [value]="dia.numero">{{dia.texto}}</mat-option>
+                                }
+                            </mat-select>
+                            <mat-error>Elegí al menos un día</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <button type="button" class="tito-btn-secundario btn-repetir" (click)="crearFunciones()">Crear funciones repetidas</button>
+                </div>
+            </details>
+
+            @if (huboErrorFuncionSinSala()) {
+                <p class="alerta-error" role="alert">No hay ninguna sala disponible en esa fecha y horario. Probá con otro horario.</p>
+            }
+        </section>
+
+        <div class="formulario-pie">
+            <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="crearFuncion()">Crear función</button>
+            <button type="button" class="btn-volver" (click)="volverEtapaAtras()">Volver al paso anterior</button>
         </div>
     }
 

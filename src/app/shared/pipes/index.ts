@@ -1,6 +1,6 @@
 export { DuracionPipe } from "./duracion-pipe";
 export { ClasificacionPipe} from "./clasificacion.pipe";
-export { SinopsisPipe} from "./sinopsis-pipe";
+export { RecortarTextoPipe } from "./recortar-texto-pipe";
 export {GeneroPipe} from "./genero-pipe";
 export {IdiomaPipe} from "./idioma-pipe";
 export {EstaEnCarteleraPipe} from "./esta-en-cartelera-pipe"

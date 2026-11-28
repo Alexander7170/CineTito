@@ -1,83 +1,57 @@
-// Dos columnas una al lado de la otra; si no entran (pantallas chicas) se apilan
-.contenedor{
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 40px;
-    width: 95%;
-    max-width: 1300px;
-    margin: 0 auto 30px;
-}
+// Las tablas usan las clases globales .tito-tabla-* y .tito-col-compacta (styles.scss).
+// Aca solo va la distribucion: Formatos a la izquierda, Cupones y Tipo butacas a la derecha,
+// todo en una pantalla. Si un dia hay mas filas, cada tabla scrollea por dentro (igual que las demas).
 
-.columna{
-    flex: 1 1 480px;
-    max-width: 620px;
-}
-
-.titulo{
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--color-crema);
-    text-align: center;
-    margin: 24px 0 16px;
-}
-
-.tabla-formatos{
-    width: 100%;
-    margin: 0 0 8px;
-    // Sin esto cada celda tiene su propio borde y queda un espacio entre celdas
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 1px solid var(--color-azul);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    background-color: var(--card-bg);
-    color: var(--card-color);
-}
-
-.campo{
-    padding: 14px 18px;
-    text-align: center;
-}
-
-.campo-encabezado{
-    background-color: var(--color-negro);
-    color: var(--color-celeste);
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--color-celeste);
-}
-
-// Botones de una celda uno debajo del otro, con el mismo ancho
-.acciones{
+// Ocupa el espacio que le deja <app-home> (igual que peliculas.scss)
+:host {
     display: flex;
     flex-flow: column nowrap;
-    align-items: stretch;
-    gap: 6px;
-    width: fit-content;
+    flex: 1;
+    min-height: 0;
+}
+
+.contenedor {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 1300px;
     margin: 0 auto;
+    padding: 20px 16px;
 }
 
-.campo-cuerpo{
-    font-size: 16px;
-    border-bottom: 1px solid var(--color-azul);
+// Las columnas ocupan todo el alto disponible; las tarjetas de adentro miden lo que su contenido
+.columna {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 20px;
 }
 
-.cuerpo-fila{
-    transition: background-color 0.2s;
+// La tarjeta global trae su propio ancho y margen (para una sola tabla por pagina): aca la acomoda la columna.
+// flex 0 1 auto: no crece, y si no entra se achica y su tabla scrollea por dentro
+.tito-tabla-contenedor {
+    flex: 0 1 auto;
+    width: auto;
+    margin: 0;
+}
 
-    // Filas pares con otro fondo, para que se lean mejor
-    &:nth-child(even){
-        background-color: color-mix(in srgb, var(--color-azul-marino) 40%, transparent);
-    }
+td.col-nombre, td.col-precio {
+    font-weight: 700;
+}
 
-    &:hover{
-        background-color: var(--color-azul);
-    }
+// Los botones uno al lado del otro: la fila queda baja
+.acciones {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
 
-    // La ultima fila no necesita linea abajo, ya esta el borde de la tabla
-    &:last-child .campo-cuerpo{
-        border-bottom: none;
-    }
+.btn-accion {
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 14px;
 }

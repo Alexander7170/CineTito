@@ -52,15 +52,18 @@ export class CreacionFuncion {
     { numero: 0, texto: 'Domingo' },
   ];
 
+  // Etapa 1: que se proyecta. Etapa 2: cuando (y opcionalmente, la repeticion en varios dias)
   protected formCreacion = this.fb.group({
-    etapa1:this.fb.group({pelicula: [null as null|PeliculaVisualizacion, Validators.required]}),
-    etapa2:this.fb.group({
+    etapa1:this.fb.group({
+      pelicula: [null as null|PeliculaVisualizacion, Validators.required],
       formato:[null as null|TipoFormatoEnum, Validators.required],
       idioma: [null as null|IdiomaEnum, Validators.required],
+    }),
+    etapa2:this.fb.group({
       fechaInicio:["", Validators.required],
       horario: ["",Validators.required]
     }),
-    etapa3: this.fb.group({
+    repeticion: this.fb.group({
       fechaHasta: ["", Validators.required],
       dias: [[] as number[], Validators.required]
     })
@@ -68,7 +71,7 @@ export class CreacionFuncion {
   protected controles = this.formCreacion.controls;
   protected controlsEtapa1 = this.controles.etapa1.controls
   protected controlsEtapa2 = this.controles.etapa2.controls;
-  protected controlsEtapa3 = this.controles.etapa3.controls;
+  protected controlsRepeticion = this.controles.repeticion.controls;
 
 
   protected cambiarEtapa(siguienteEtapa:number, grupoEtapaActual: FormGroup){
@@ -76,58 +79,53 @@ export class CreacionFuncion {
       grupoEtapaActual.markAllAsTouched();
       return;
     }
-    if(this.etapaCreacion() === 1){
-      this.setearDataFormPorPeli();
-      this.controles.etapa2.reset();
-      // Despues del reset (si no, lo borra): arranca en el primer dia permitido (estreno, o hoy si ya esta en cartelera)
-      this.controlsEtapa2.fechaInicio.setValue(this.fechaMinima());
-    }
-    // La fecha hasta no puede ser anterior a la fecha de inicio elegida en la etapa 2
-    if(this.etapaCreacion() === 2){
-      this.controlsEtapa3.fechaHasta.setValidators([Validators.required, fechaPasada(this.controlsEtapa2.fechaInicio.value!)]);
-      this.controlsEtapa3.fechaHasta.updateValueAndValidity();
-      this.controles.etapa3.reset();
-    }
     this.etapaCreacion.set(siguienteEtapa);
   }
 
   protected volverEtapaAtras(){
-    if(this.etapaCreacion()>0){
+    if(this.etapaCreacion()>1){
       this.etapaCreacion.set(this.etapaCreacion()-1);
     }
     else{
       throw new Error("No se puede ir una etapa anterior a la etapa 1");
     }
   }
-  private setearDataFormPorPeli(){
+  // Se llama al elegir la pelicula: lo que se habia elegido para la pelicula anterior ya no sirve
+  protected setearDataFormPorPeli(){
 
     const peliculaElegida =  this.controles.etapa1.controls.pelicula.value!;
     this.idiomasDisponibles.set(peliculaElegida.idioma);
     this.formatosDisponibles.set(peliculaElegida.peliculaFormato.map(formato => formato.tipo_formato));
+    this.controlsEtapa1.formato.reset();
+    this.controlsEtapa1.idioma.reset();
+    this.controles.etapa2.reset();
+    this.controles.repeticion.reset();
 
     // Ni antes del estreno ni antes de hoy: si la pelicula ya esta en cartelera, el minimo es hoy
     const hoy = hoyTexto();
     this.fechaMinima.set(peliculaElegida.fecha_estreno > hoy ? peliculaElegida.fecha_estreno : hoy);
     this.controlsEtapa2.fechaInicio.setValidators([Validators.required, fechaPasada(this.fechaMinima())]);
-    this.controlsEtapa2.fechaInicio.updateValueAndValidity();
+    // Despues del reset (si no, lo borra): arranca en el primer dia permitido
+    this.controlsEtapa2.fechaInicio.setValue(this.fechaMinima());
   }
 
   protected async crearFuncion(){
 
-    if(this.formCreacion.controls.etapa2.invalid){
-      this.formCreacion.markAllAsTouched();
+    // Solo la etapa 2: los campos de repeticion son opcionales y no tienen que marcar error
+    if(this.controles.etapa2.invalid){
+      this.controles.etapa2.markAllAsTouched();
       return ;
     }
 
     const pelicula = this.controles.etapa1.controls.pelicula.value!
     const fechaInicio = new Date(`${this.controlsEtapa2.fechaInicio.value!}T${this.controlsEtapa2.horario.value!}`);
-    
+
     const fechaFin = getFechaFin(fechaInicio, pelicula.duracion);
-    
+
     const funcion:FuncionCreacionDTO = {
       id_pelicula: pelicula.id,
-      formato: this.controlsEtapa2.formato.value!,
-      idioma: this.controlsEtapa2.idioma.value!,
+      formato: this.controlsEtapa1.formato.value!,
+      idioma: this.controlsEtapa1.idioma.value!,
       fecha_inicio: fechaInicio.toISOString(),
       fechaFinDate: fechaFin
     }
@@ -154,6 +152,10 @@ export class CreacionFuncion {
 
   protected async crearFunciones(){
 
+    // La fecha hasta no puede ser anterior a la fecha de inicio (que se puede haber cambiado en esta misma etapa)
+    this.controlsRepeticion.fechaHasta.setValidators([Validators.required, fechaPasada(this.controlsEtapa2.fechaInicio.value!)]);
+    this.controlsRepeticion.fechaHasta.updateValueAndValidity();
+
     if(this.formCreacion.invalid){
       this.formCreacion.markAllAsTouched();
       return ;
@@ -163,7 +165,7 @@ export class CreacionFuncion {
       this.isLoading.set(true);
       await this.funcionService.crearFunciones(funciones);
       const pelicula = this.controles.etapa1.controls.pelicula.value!;
-      await this.logService.crearMiLog(AccionLogEnum.CREAR_FUNCION, `Película: ${pelicula.nombre} · ${funciones.length} funciones desde ${this.controlsEtapa2.fechaInicio.value} hasta ${this.controlsEtapa3.fechaHasta.value}`);
+      await this.logService.crearMiLog(AccionLogEnum.CREAR_FUNCION, `Película: ${pelicula.nombre} · ${funciones.length} funciones desde ${this.controlsEtapa2.fechaInicio.value} hasta ${this.controlsRepeticion.fechaHasta.value}`);
       this.salir()
     }
     catch(error){
@@ -183,11 +185,11 @@ export class CreacionFuncion {
   protected calcularFunciones():FuncionCreacionDTO[]{
 
     const pelicula = this.controles.etapa1.controls.pelicula.value!;
-    const diasElegidos = this.controlsEtapa3.dias.value!;
+    const diasElegidos = this.controlsRepeticion.dias.value!;
 
     // Arranca en la fecha y horario de la etapa 2 y avanza de a un día hasta la fecha límite (inclusive)
     const fecha = new Date(`${this.controlsEtapa2.fechaInicio.value!}T${this.controlsEtapa2.horario.value!}`);
-    const fechaHasta = new Date(`${this.controlsEtapa3.fechaHasta.value!}T23:59`);
+    const fechaHasta = new Date(`${this.controlsRepeticion.fechaHasta.value!}T23:59`);
 
     const funciones: FuncionCreacionDTO[] = [];
 
@@ -198,8 +200,8 @@ export class CreacionFuncion {
 
         funciones.push({
           id_pelicula: pelicula.id,
-          formato: this.controlsEtapa2.formato.value!,
-          idioma: this.controlsEtapa2.idioma.value!,
+          formato: this.controlsEtapa1.formato.value!,
+          idioma: this.controlsEtapa1.idioma.value!,
           fecha_inicio: fecha.toISOString(),
           fechaFinDate: fechaFin
         });

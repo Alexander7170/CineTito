@@ -1,0 +1,207 @@
+@use '@angular/material' as mat;
+
+// =================================================================================
+// FORMULARIOS DE ANGULAR MATERIAL
+// ---------------------------------------------------------------------------------
+// Todos los mat-form-field usan appearance 'outline' (se configura en app.config.ts).
+//
+// COMO FUNCIONA:
+// Material no toma los colores/tamaños de CSS comun (color, font-size...). Usa "tokens":
+// variables CSS propias que se cambian con los mixins `mat.<componente>-overrides((...))`.
+// Cada linea `nombre-del-token: valor` cambia UNA cosa. Para cambiar algo, cambias solo esa linea.
+//
+// COMO LEER EL NOMBRE DE UN TOKEN:
+//   outlined-...  -> estilo 'outline' (el que usamos). Los 'filled-...' son del otro estilo, no aplican.
+//   hover-...     -> cuando el mouse esta encima
+//   focus-...     -> cuando el campo esta seleccionado (el usuario esta escribiendo)
+//   error-...     -> cuando el campo es invalido (tocado y con error)
+//   disabled-...  -> cuando el campo esta deshabilitado
+//
+// color-mix(in srgb, COLOR X%, transparent) = el mismo COLOR con X% de opacidad
+// =================================================================================
+
+// Se aplica a TODOS los <mat-form-field>: tamaño, fondo, borde y los mat-select que tenga adentro.
+// .mat-mdc-form-field = clase que Material le pone solo a cada <mat-form-field>, no hace falta agregar ninguna clase en el html.
+// Si un campo tiene que verse distinto, se le pone una clase propia con sus overrides y le gana a esto.
+.mat-mdc-form-field {
+  // mat.form-field-overrides -> tokens de <mat-form-field>
+  @include mat.form-field-overrides((
+    // TAMAÑOS (por defecto Material usa 56px de alto y letra de 16px)
+    container-height: 46px,                // alto del campo
+    container-vertical-padding: 10px,      // espacio arriba/abajo del texto dentro del campo
+    container-text-size: 0.95rem,         // tamaño del texto que escribe el usuario
+    outlined-label-text-size: 0.95rem,    // tamaño del label cuando esta dentro del campo
+    subscript-text-size: 0.75rem,          // tamaño del texto de abajo (mat-error)
+
+    // BORDE
+    outlined-outline-color: var(--color-azul),                                  // normal
+    outlined-hover-outline-color: var(--color-celeste),                         // mouse encima
+    outlined-focus-outline-color: var(--color-celeste),                         // seleccionado
+    outlined-disabled-outline-color: color-mix(in srgb, var(--color-gris) 30%, transparent), // deshabilitado
+    // BORDE cuando el campo es invalido
+    outlined-error-outline-color: color-mix(in srgb, var(--color-rojo) 60%, transparent),
+    outlined-error-hover-outline-color: var(--color-rojo),
+    outlined-error-focus-outline-color: var(--color-rojo),
+  ));
+
+  // mat.select-overrides -> tokens de <mat-select> (el texto elegido y la flechita)
+  @include mat.select-overrides((
+    trigger-text-size: 0.875rem,                                                // tamaño del texto elegido
+    enabled-trigger-text-color: var(--color-crema),                             // texto elegido
+    disabled-trigger-text-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
+    placeholder-text-color: var(--color-gris),                                  // placeholder del select
+    enabled-arrow-color: var(--color-gris),                                     // flechita normal
+    focused-arrow-color: var(--color-celeste),                                  // flechita con el select abierto
+    invalid-arrow-color: var(--color-rojo),                                     // flechita si es invalido
+    disabled-arrow-color: color-mix(in srgb, var(--color-gris) 40%, transparent),
+  ));
+
+  // FONDO. El estilo 'outline' no tiene token de fondo, asi que se pinta a mano.
+  // .mat-mdc-text-field-wrapper = la "caja" interna de Material (lo que se ve como el campo)
+  .mat-mdc-text-field-wrapper {
+    background-color: var(--color-azul-marino);
+    transition: background-color 0.2s;
+  }
+  // .mat-form-field-invalid = clase que Material le pone al campo cuando es invalido y fue tocado
+  // Fondo rojo vino suavizado: 45% vino + 55% azul marino
+  &.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+    background-color: color-mix(in srgb, var(--color-rojo-oscuro) 45%, var(--color-azul-marino));
+  }
+  // .mat-form-field-disabled = clase que Material le pone al campo deshabilitado
+  &.mat-form-field-disabled .mat-mdc-text-field-wrapper {
+    background-color: color-mix(in srgb, var(--color-azul-marino) 50%, transparent);
+  }
+}
+
+// Se aplica a TODOS los <input matInput> / <textarea matInput>: texto, cursor y placeholder.
+// .mat-mdc-input-element = clase que Material le pone solo a cada elemento con matInput.
+.mat-mdc-input-element {
+  @include mat.form-field-overrides((
+    outlined-input-text-color: var(--color-crema),                                           // texto escrito
+    outlined-disabled-input-text-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
+    outlined-input-text-placeholder-color: color-mix(in srgb, var(--color-gris) 70%, transparent),
+    outlined-caret-color: var(--color-celeste),                                              // cursor (la rayita que titila)
+    outlined-error-caret-color: var(--color-rojo),                                           // cursor si es invalido
+  ));
+  // ::-webkit-calendar-picker-indicator = el iconito del calendario del <input type="date">.
+  // Es negro por defecto: invert(1) lo da vuelta a blanco.
+  &::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.6;
+    cursor: pointer;
+  }
+}
+
+// Va en <mat-label>. Material pinta el label desde un elemento que ENVUELVE al mat-label,
+// por eso aca no sirven los tokens: se pinta directo segun el estado del campo.
+// Se aplica a TODOS los <mat-label>. Material no le pone ninguna clase propia, por eso se usa la etiqueta.
+// & = este mismo elemento (mat-label). Ej: ".mdc-text-field--focused &" = el label de un campo seleccionado.
+// .mdc-text-field--focused / --invalid / --disabled = clases que Material pone en la caja segun su estado
+mat-label {
+  color: var(--color-gris);                                     // normal
+
+  .mdc-text-field:not(.mdc-text-field--disabled):hover & {
+    color: var(--color-crema);                                  // mouse encima
+  }
+  .mdc-text-field--focused & {
+    color: var(--color-celeste);                                // seleccionado
+  }
+  // Campo invalido
+  .mdc-text-field--invalid & {
+    color: color-mix(in srgb, var(--color-rojo) 80%, transparent);
+  }
+  .mdc-text-field--invalid:hover &,
+  .mdc-text-field--invalid.mdc-text-field--focused & {
+    color: var(--color-rojo);
+  }
+  // Campo deshabilitado
+  .mdc-text-field--disabled & {
+    color: color-mix(in srgb, var(--color-gris) 50%, transparent);
+  }
+}
+
+// Se aplica a TODOS los <mat-error>: texto del mensaje de error.
+// .mat-mdc-form-field-error = clase que Material le pone solo a cada <mat-error>.
+.mat-mdc-form-field-error {
+  @include mat.form-field-overrides((
+    error-text-color: var(--color-rojo),
+  ));
+}
+
+// =================================================================================
+// TEMA GRANJA (solo administrador, ver app-home.alto-pantalla en styles.scss)
+// Mismos tokens que arriba con los colores del campo. Le gana a lo de arriba por especificidad.
+// =================================================================================
+app-home.alto-pantalla {
+  .mat-mdc-form-field {
+    @include mat.form-field-overrides((
+      container-height: 52px,
+      container-text-size: 1rem,
+      outlined-label-text-size: 1rem,
+      subscript-text-size: 0.85rem,
+      outlined-outline-color: #c9b08a,
+      outlined-hover-outline-color: var(--color-madera),
+      outlined-focus-outline-color: var(--color-pasto),
+      outlined-disabled-outline-color: var(--color-paja-borde),
+      outlined-error-outline-color: var(--color-tomate),
+      outlined-error-hover-outline-color: var(--color-tomate),
+      outlined-error-focus-outline-color: var(--color-tomate),
+    ));
+    @include mat.select-overrides((
+      trigger-text-size: 1rem,
+      enabled-trigger-text-color: var(--color-tierra),
+      placeholder-text-color: var(--color-tierra-suave),
+      enabled-arrow-color: var(--color-tierra-suave),
+      focused-arrow-color: var(--color-pasto),
+      invalid-arrow-color: var(--color-tomate),
+    ));
+    .mat-mdc-text-field-wrapper {
+      background-color: var(--color-crema-campo);
+      border-radius: 10px;
+    }
+    &.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+      background-color: var(--color-tomate-claro);
+    }
+    &.mat-form-field-disabled .mat-mdc-text-field-wrapper {
+      background-color: var(--color-paja);
+    }
+  }
+  .mat-mdc-input-element {
+    @include mat.form-field-overrides((
+      outlined-input-text-color: var(--color-tierra),
+      outlined-input-text-placeholder-color: color-mix(in srgb, var(--color-tierra-suave) 70%, transparent),
+      outlined-caret-color: var(--color-pasto),
+      outlined-error-caret-color: var(--color-tomate),
+    ));
+    // El iconito del calendario ya es oscuro: no hay que invertirlo
+    &::-webkit-calendar-picker-indicator {
+      filter: none;
+    }
+  }
+  // Sin "&": aca adentro, ".mdc-text-field:hover &" compilaria a ".mdc-text-field:hover app-home... mat-label"
+  // (app-home DENTRO del campo), no matchea nunca y gana la regla de arriba (label crema, casi blanco).
+  // Con el mouse encima el label NO cambia de color: solo cambia al seleccionar el campo o si es invalido.
+  mat-label,
+  .mdc-text-field:not(.mdc-text-field--disabled):hover mat-label {
+    color: var(--color-tierra-suave);
+    font-weight: 600;
+  }
+  // Cada estado repite el selector con :not(...):hover para empatar en especificidad con la regla de hover
+  // y ganarle por ir despues (si no, con el mouse encima se perderia el verde/rojo)
+  .mdc-text-field--focused mat-label,
+  .mdc-text-field--focused:not(.mdc-text-field--disabled):hover mat-label {
+    color: var(--color-pasto);
+  }
+  .mdc-text-field--invalid mat-label,
+  .mdc-text-field--invalid:not(.mdc-text-field--disabled):hover mat-label {
+    color: var(--color-tomate);
+  }
+  .mat-mdc-form-field-error {
+    @include mat.form-field-overrides((
+      error-text-color: var(--color-tomate),
+    ));
+  }
+  .mat-mdc-form-field-hint {
+    color: var(--color-tierra-suave);
+  }
+}
