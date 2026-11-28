@@ -13,7 +13,7 @@
     display: flex;
     flex-flow: column nowrap;
     width: calc(100% - 48px);
-    max-width: 1320px;
+    max-width: 100%;
     margin: 32px auto;
     min-height: 0; // se achica hasta entrar en la pantalla
     padding: 0;
@@ -52,16 +52,15 @@
 
     .tabla-peliculas {
         width: 100%;
-        min-width: 1080px;
         border-collapse: collapse;
-        font-size: 15px;
+        font-size: 14px;
         color: var(--color-tierra);
     }
 }
 
 .cabecera-celda, .cuerpo-celda {
-    padding: 12px 16px;
-    text-align: left;
+    padding: 12px 12px;
+    text-align: center;
     vertical-align: middle;
 }
 
@@ -105,9 +104,20 @@
     }
 }
 
+// ANCHO DE COLUMNAS: la tabla entra entera a lo ancho de la pantalla (sin scroll lateral).
+// width: 1% = la columna se achica a lo minimo que necesita su contenido (o su titulo) y no agarra espacio de mas.
+// Las columnas de texto (nombre, sinopsis, generos, formatos, idiomas) no tienen width: se reparten el resto y bajan de linea.
+// (max-width no sirve en celdas de tabla, el navegador lo ignora)
+.col-duracion, .col-clasificacion, .col-estreno, .col-acciones {
+    width: 1%;
+}
+// Estado tiene ancho fijo: "Próximamente · sin preventa" baja a dos lineas en vez de ensanchar la columna
+.col-cartelera {
+    width: 130px;
+}
+
 .cuerpo-celda.col-nombre {
     min-width: 140px;
-    max-width: 190px;
     font-weight: 700;
     font-size: 16px;
 }
@@ -115,38 +125,18 @@
 .cuerpo-celda.col-sinopsis {
     color: var(--color-tierra-suave);
     line-height: 1.4;
-    max-width: 240px;
+    font-size: 0.8rem;
+    min-width: 220px;
 }
 
 // Estado en forma de pastilla: verde en cartelera, dorado preventa, celeste proximamente, gris oculta
 .col-cartelera .estado {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1.5px solid var(--color-pasto);
-    background-color: var(--color-pasto-claro);
-    color: var(--color-pasto-oscuro);
     font-size: 13px;
     font-weight: 700;
-
-    &.preventa {
-        border-color: #c99a3e;
-        background-color: var(--color-trigo-claro);
-        color: var(--color-madera-oscura);
-    }
-    &.proximamente {
-        border-color: #7a9fb8;
-        background-color: #e4eef5;
-        color: #2d4a5e;
-    }
-    &.oculto {
-        border-color: #a89a8a;
-        background-color: #ece6dc;
-        color: #5e5248;
-    }
 }
 
-.col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
+.col-duracion, .col-clasificacion, .col-estreno {
     white-space: nowrap;
 }
 

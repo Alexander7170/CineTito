@@ -3,7 +3,7 @@ import { PeliculaService } from '../../../features/pelicula/pelicula.service';
 import { signal } from '@angular/core';
 import { PeliculaUpdateActividad } from '../../../features/pelicula/dto/pelicula-update-actividad.dto';
 import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
-import { ClasificacionPipe, DuracionPipe, SinopsisPipe, GeneroPipe, IdiomaPipe} from '../../../shared/pipes';
+import { ClasificacionPipe, DuracionPipe, RecortarTextoPipe, GeneroPipe, IdiomaPipe} from '../../../shared/pipes';
 import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { RouterLink } from '@angular/router';
@@ -12,7 +12,7 @@ import { LogService } from '../../../features/log/log.service';
 import { AccionLogEnum } from '../../../features/log/accion-log.enum';
 import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../shared/helpers/fechas';
 @Component({
-  imports: [DuracionPipe,ClasificacionPipe, DatePipe, SinopsisPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando],
+  imports: [DuracionPipe,ClasificacionPipe, DatePipe, RecortarTextoPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando],
   selector: 'app-peliculas',
   styleUrl: './peliculas.scss',
   templateUrl: './peliculas.html',

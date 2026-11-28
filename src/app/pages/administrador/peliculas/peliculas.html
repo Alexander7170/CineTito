@@ -32,7 +32,7 @@
                 <tr class="cuerpo-fila" [class.cargando]="isLoadingUpdateActividad() === peli.id">
                     <td class="cuerpo-celda col-poster"><img [src]="peli.url_img" [alt]="peli.nombre" /></td>
                     <td class="cuerpo-celda col-nombre">{{ peli.nombre }}</td>
-                    <td class="cuerpo-celda col-sinopsis">{{ peli.sinopsis | sinopsis }}</td>
+                    <td class="cuerpo-celda col-sinopsis">{{ peli.sinopsis | recortarTexto: 60 }}</td>
                     <td class="cuerpo-celda col-duracion">{{ peli.duracion | duracion }}</td>
                     <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacion }}</td>
                     <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
