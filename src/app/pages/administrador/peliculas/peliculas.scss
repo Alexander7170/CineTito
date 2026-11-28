@@ -1,4 +1,4 @@
-// Ocupa el espacio que le deja <app-peliculas> (ver peliculas.scss)
+// Ocupa el espacio que le deja <app-home> (ver home.scss: .alto-pantalla)
 :host {
     display: flex;
     flex-flow: column nowrap;
@@ -8,26 +8,39 @@
 
 // El contenedor NO scrollea: es una columna con la barra arriba y la tabla abajo.
 // Asi el boton queda siempre visible sin necesidad de sticky.
+// El aspecto de tarjeta (fondo, borde, sombra) viene de .tito-card-granja
 .container-tabla-peliculas{
     display: flex;
     flex-flow: column nowrap;
-    margin: 24px;
-    min-height: 0; // se achica hasta entrar en la pantalla (en vez del viejo max-height: 80vh)
+    width: calc(100% - 48px);
+    max-width: 1320px;
+    margin: 32px auto;
+    min-height: 0; // se achica hasta entrar en la pantalla
+    padding: 0;
     overflow: hidden; // recorta las esquinas con el border-radius
-    border: 1px solid var(--color-azul);
-    border-radius: 12px;
 
     .barra-acciones {
         flex-shrink: 0; // no se achica cuando la tabla es larga
         display: flex;
-        justify-content: flex-end;
-        padding: 5px 18px;
-        background-color: var(--color-purpura);
-        border-bottom: 1px solid var(--color-azul);
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        padding: 22px 28px;
+        border-bottom: 2px dashed var(--color-paja-borde);
     }
 
-    .btn-crear{
-        font-size: 0.8rem;
+    .titulo {
+        font-size: 36px;
+        line-height: 1.1;
+    }
+    .subtitulo {
+        margin-top: 4px;
+        font-size: 17px;
+        color: var(--color-tierra-suave);
+    }
+    .btn-crear {
+        padding: 10px 20px;
     }
 
     // Solo esta parte scrollea, por eso el thead sticky (top: 0) se pega aca
@@ -39,44 +52,39 @@
 
     .tabla-peliculas {
         width: 100%;
+        min-width: 1080px;
         border-collapse: collapse;
-        font-size: 0.8rem;
-        color: var(--color-crema);
+        font-size: 15px;
+        color: var(--color-tierra);
     }
 }
 
 .cabecera-celda, .cuerpo-celda {
-    padding: 10px 14px;
-    text-align: center;
+    padding: 12px 16px;
+    text-align: left;
     vertical-align: middle;
 }
 
 // <thead> -> <tr> -> <th>: los titulos de las columnas
-// Encabezado fijo arriba al scrollear la tabla
-// (z-index para que los posters no le pasen por encima)
+// Encabezado fijo arriba al scrollear la tabla (z-index para que los posters no le pasen por encima)
 .cabecera-celda{
     position: sticky;
     top: 0;
     z-index: 1;
-    background-color: var(--color-purpura);
-    color: var(--color-celeste);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    background-color: var(--color-paja);
+    color: var(--color-madera-oscura);
+    font-weight: 700;
     white-space: nowrap;
+    border-bottom: 2px solid var(--color-paja-borde);
 }
 
 // <tbody> -> <tr>: una fila por pelicula
 .cuerpo-fila {
-    border-top: 1px solid color-mix(in srgb, var(--color-azul) 50%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-paja-borde) 60%, transparent);
     transition: background-color 0.2s;
 
-    // Filas alternadas (cebra) para seguir mejor cada pelicula
-    &:nth-child(even) {
-        background-color: color-mix(in srgb, var(--color-purpura) 35%, transparent);
-    }
     &:hover {
-        background-color: color-mix(in srgb, var(--color-azul) 45%, transparent);
+        background-color: color-mix(in srgb, var(--color-paja) 55%, transparent);
     }
     // [class.cargando] en el html: la fila de la pelicula que se esta ocultando/mostrando
     &.cargando {
@@ -86,76 +94,74 @@
 }
 
 .cuerpo-celda.col-poster {
-    width: 64px;
+    width: 72px;
     img {
         display: block;
-        width: 48px;
-        height: 72px; // proporcion 2:3 de un poster
+        width: 54px;
+        height: 78px; // proporcion 2:3 de un poster
         object-fit: cover;
         border-radius: 6px;
-        border: 1px solid var(--color-azul);
+        border: 2px solid var(--color-madera);
     }
 }
 
 .cuerpo-celda.col-nombre {
     min-width: 140px;
     max-width: 190px;
-    font-weight: bold;
-    color: var(--color-celeste);
+    font-weight: 700;
+    font-size: 16px;
 }
 
 .cuerpo-celda.col-sinopsis {
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
     line-height: 1.4;
-    max-width: 190px;
+    max-width: 240px;
 }
-// Estado en forma de pastilla (igual que en candy): verde si se muestra, gris si esta oculta
+
+// Estado en forma de pastilla: verde en cartelera, dorado preventa, celeste proximamente, gris oculta
 .col-cartelera .estado {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 10px;
     border-radius: 999px;
-    border: 1px solid var(--color-verde);
-    background-color: color-mix(in srgb, var(--color-verde) 15%, transparent);
-    color: var(--color-verde);
-    font-weight: bold;
+    border: 1.5px solid var(--color-pasto);
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 13px;
+    font-weight: 700;
 
-    &.oculto {
-        border-color: var(--color-gris);
-        background-color: color-mix(in srgb, var(--color-gris) 15%, transparent);
-        color: var(--color-gris);
-    }
-    // Amarillo, igual que el chip de preventa de la tarjeta del cliente
     &.preventa {
-        border-color: var(--color-amarillo);
-        background-color: color-mix(in srgb, var(--color-amarillo) 15%, transparent);
-        color: var(--color-amarillo);
+        border-color: #c99a3e;
+        background-color: var(--color-trigo-claro);
+        color: var(--color-madera-oscura);
+    }
+    &.proximamente {
+        border-color: #7a9fb8;
+        background-color: #e4eef5;
+        color: #2d4a5e;
+    }
+    &.oculto {
+        border-color: #a89a8a;
+        background-color: #ece6dc;
+        color: #5e5248;
     }
 }
+
 .col-duracion, .col-clasificacion, .col-estreno, .col-cartelera {
     white-space: nowrap;
 }
-.btn-crear, .btn-accion {
-    display: inline-block;
-    border-width: 1px;
-    border-style: solid;
-    text-align: center;
-    white-space: nowrap;
-}
 
-// Los dos botones uno abajo del otro y del mismo ancho.
-// display: block (y no flex en el <td>, porque el td dejaria de ser celda de tabla)
-.col-acciones {
+// Los dos botones uno al lado del otro.
+// display: flex en un div y no en el <td>, porque el td dejaria de ser celda de tabla
+.botones-acciones {
+    display: flex;
+    gap: 8px;
+
     .btn-accion {
-        display: block;
-        width: 100%;
-        font-size: 0.8rem;
+        min-height: 40px;
+        padding: 6px 12px;
+        font-size: 14px;
+        white-space: nowrap;
     }
-    .btn-accion + .btn-accion {
-        margin-top: 6px;
-    }
-}
-.col-clasificacion, .col-cartelera {
-    text-align: center;
 }
 
 .cuerpo-celda.col-generos, .cuerpo-celda.col-formatos, .cuerpo-celda.col-idiomas {
@@ -167,5 +173,5 @@
 .tabla-vacia {
     padding: 40px;
     text-align: center;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
 }

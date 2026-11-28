@@ -2,9 +2,13 @@
     <app-cargando></app-cargando>
 }
 @else{
-    <div class="container-tabla-peliculas">
+    <div class="container-tabla-peliculas tito-card-granja">
         <div class="barra-acciones">
-            <a class="tito-btn-primario btn-accion" routerLink="creacion">Crear película</a>
+            <div class="barra-textos">
+                <h1 class="titulo tito-titulo-granja">Películas</h1>
+                <p class="subtitulo">Todo lo que está sembrado en la cartelera</p>
+            </div>
+            <a class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</a>
         </div>
         <div class="scroll-tabla">
         <table class="tabla-peliculas">
@@ -33,7 +37,7 @@
                     <td class="cuerpo-celda col-clasificacion">{{ peli.clasificacion | clasificacion }}</td>
                     <td class="cuerpo-celda col-estreno">{{ peli.fecha_estreno | date: 'dd/MM/yyyy' }}</td>
                     <td class="cuerpo-celda col-cartelera">
-                        <span class="estado" [class.oculto]="!peli.activo" [class.preventa]="getEstado(peli) === 'Preventa'">{{getEstado(peli)}}</span>
+                        <span class="estado" [class.oculto]="!peli.activo" [class.preventa]="getEstado(peli) === 'Preventa'" [class.proximamente]="getEstado(peli).startsWith('Próximamente')">{{getEstado(peli)}}</span>
                     </td>
                     <td class="cuerpo-celda col-generos">{{ peli.genero | genero }}</td>
                     <td class="cuerpo-celda col-formatos">

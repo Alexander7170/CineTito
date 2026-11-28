@@ -127,3 +127,78 @@ mat-label {
     error-text-color: var(--color-rojo),
   ));
 }
+
+// =================================================================================
+// TEMA GRANJA (solo administrador, ver app-home.alto-pantalla en styles.scss)
+// Mismos tokens que arriba con los colores del campo. Le gana a lo de arriba por especificidad.
+// =================================================================================
+app-home.alto-pantalla {
+  .mat-mdc-form-field {
+    @include mat.form-field-overrides((
+      container-height: 52px,
+      container-text-size: 1rem,
+      outlined-label-text-size: 1rem,
+      subscript-text-size: 0.85rem,
+      outlined-outline-color: #c9b08a,
+      outlined-hover-outline-color: var(--color-madera),
+      outlined-focus-outline-color: var(--color-pasto),
+      outlined-disabled-outline-color: var(--color-paja-borde),
+      outlined-error-outline-color: var(--color-tomate),
+      outlined-error-hover-outline-color: var(--color-tomate),
+      outlined-error-focus-outline-color: var(--color-tomate),
+    ));
+    @include mat.select-overrides((
+      trigger-text-size: 1rem,
+      enabled-trigger-text-color: var(--color-tierra),
+      placeholder-text-color: var(--color-tierra-suave),
+      enabled-arrow-color: var(--color-tierra-suave),
+      focused-arrow-color: var(--color-pasto),
+      invalid-arrow-color: var(--color-tomate),
+    ));
+    .mat-mdc-text-field-wrapper {
+      background-color: var(--color-crema-campo);
+      border-radius: 10px;
+    }
+    &.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+      background-color: var(--color-tomate-claro);
+    }
+    &.mat-form-field-disabled .mat-mdc-text-field-wrapper {
+      background-color: var(--color-paja);
+    }
+  }
+  .mat-mdc-input-element {
+    @include mat.form-field-overrides((
+      outlined-input-text-color: var(--color-tierra),
+      outlined-input-text-placeholder-color: color-mix(in srgb, var(--color-tierra-suave) 70%, transparent),
+      outlined-caret-color: var(--color-pasto),
+      outlined-error-caret-color: var(--color-tomate),
+    ));
+    // El iconito del calendario ya es oscuro: no hay que invertirlo
+    &::-webkit-calendar-picker-indicator {
+      filter: none;
+    }
+  }
+  mat-label {
+    color: var(--color-tierra-suave);
+    font-weight: 600;
+    .mdc-text-field:not(.mdc-text-field--disabled):hover & {
+      color: var(--color-tierra);
+    }
+    .mdc-text-field--focused & {
+      color: var(--color-pasto);
+    }
+    .mdc-text-field--invalid &,
+    .mdc-text-field--invalid:hover &,
+    .mdc-text-field--invalid.mdc-text-field--focused & {
+      color: var(--color-tomate);
+    }
+  }
+  .mat-mdc-form-field-error {
+    @include mat.form-field-overrides((
+      error-text-color: var(--color-tomate),
+    ));
+  }
+  .mat-mdc-form-field-hint {
+    color: var(--color-tierra-suave);
+  }
+}

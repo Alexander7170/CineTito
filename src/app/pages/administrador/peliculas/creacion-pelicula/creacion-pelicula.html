@@ -1,8 +1,18 @@
-<h2 class="formulario-titulo">Nueva película</h2>
+    <form class="formulario tito-card-granja" [formGroup]="formularioPeli">
 
-    <form class="formulario" [formGroup]="formularioPeli">
+        <div class="formulario-cabecera">
+            <div class="cabecera-textos">
+                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+                <h1 class="formulario-titulo tito-titulo-granja">Nueva película</h1>
+            </div>
 
-        <p class="paso-indicador">Paso {{paso()}} de 2 · {{paso() === 1 ? "Datos básicos" : "Estado de la película"}}</p>
+            <!-- Indicador de pasos: el circulo se pinta de verde cuando se llega a ese paso -->
+            <ol class="pasos" aria-label="Pasos">
+                <li class="paso paso-activo"><span class="paso-numero">1</span>Datos básicos</li>
+                <li class="paso-linea" aria-hidden="true"></li>
+                <li class="paso" [class.paso-activo]="paso() === 2"><span class="paso-numero">2</span>Estado</li>
+            </ol>
+        </div>
 
     @if(paso() === 1){
 
@@ -81,7 +91,7 @@
                     }
                 </div>
                 <div class="poster-acciones">
-                    <label class="tito-btn-primario btn-poster" for="btn-elegir-img">{{urlImagenPrevia() ? "Cambiar póster" : "Elegir póster"}}</label>
+                    <label class="tito-btn-secundario btn-poster" for="btn-elegir-img">{{urlImagenPrevia() ? "Cambiar póster" : "Elegir póster"}}</label>
                     <input id="btn-elegir-img" accept="image/*" type="file" (change)="elegioArchivo($event)" hidden>
                     @if(controlesPasoUno.file.hasError("required") && controlesPasoUno.file.touched){
                         <mat-error>Elige una imagen</mat-error>
@@ -102,8 +112,7 @@
         </mat-form-field>
 
         <div class="formulario-pie">
-            <button type="button" class="tito-btn-secundario" (click)="salir()">Cancelar</button>
-            <button type="button" class="tito-btn-primario btn-enviar" (click)="clickIrAPasoDos()">Siguiente</button>
+            <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="clickIrAPasoDos()">Siguiente</button>
         </div>
     }
 
@@ -145,7 +154,7 @@
         </section>
 
         @if(controlesPasoDos.esProximamente.value && controlesPasoDos.tienePreventa.value){
-            <section class="seccion">
+            <section class="seccion seccion-preventa">
                 <h3 class="seccion-titulo">Precios de preventa</h3>
 
                 <p class="aviso">
@@ -178,8 +187,8 @@
         }
 
         <div class="formulario-pie">
-            <button type="button" class="tito-btn-secundario" (click)="paso.set(1)">Volver atrás</button>
-            <button type="button" class="tito-btn-primario btn-enviar" (click)="crearPelicula()" [disabled]="isLoading()">{{isLoading() ? 'Creando...' : 'Crear película'}}</button>
+            <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="crearPelicula()" [disabled]="isLoading()">{{isLoading() ? 'Creando...' : 'Crear película'}}</button>
+            <button type="button" class="btn-volver" (click)="paso.set(1)">Volver al paso anterior</button>
         </div>
     }
 

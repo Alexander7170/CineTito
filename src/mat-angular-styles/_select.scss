@@ -27,3 +27,31 @@
   ));
   border: 1px solid var(--color-azul);
 }
+
+// TEMA GRANJA (solo administrador). La lista se dibuja fuera de <app-home> (overlay del body),
+// por eso se pregunta con :has() si en la pagina esta el admin.
+body:has(app-home.alto-pantalla) .tito-form-panel {
+  @include mat.select-overrides((
+    panel-background-color: var(--color-crema-campo),
+  ));
+  @include mat.option-overrides((
+    label-text-size: 1rem,
+    label-text-color: var(--color-tierra),
+    selected-state-label-text-color: var(--color-pasto-oscuro),
+    selected-state-layer-color: var(--color-pasto-claro),
+    hover-state-layer-color: var(--color-paja),
+    focus-state-layer-color: var(--color-paja),
+  ));
+  @include mat.pseudo-checkbox-overrides((
+    full-unselected-icon-color: var(--color-madera),
+    full-selected-icon-color: var(--color-pasto),
+    full-selected-checkmark-color: #ffffff,
+    minimal-selected-checkmark-color: var(--color-pasto),
+  ));
+  border: 2px solid var(--color-madera);
+  font-family: var(--fuente-granja);
+
+  .mat-mdc-option {
+    font-family: var(--fuente-granja);
+  }
+}

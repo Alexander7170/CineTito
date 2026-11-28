@@ -31,3 +31,25 @@
     disabled-selected-checkmark-color: var(--color-azul-marino),
   ));
 }
+
+// TEMA GRANJA (solo administrador)
+app-home.alto-pantalla .mat-mdc-checkbox {
+  @include mat.checkbox-overrides((
+    label-text-size: 1rem,
+    label-text-color: var(--color-tierra),
+    unselected-icon-color: var(--color-madera),
+    unselected-hover-icon-color: var(--color-pasto),
+    unselected-focus-icon-color: var(--color-pasto),
+    unselected-hover-state-layer-color: var(--color-pasto),
+    unselected-focus-state-layer-color: var(--color-pasto),
+    unselected-pressed-state-layer-color: var(--color-pasto),
+    selected-icon-color: var(--color-pasto),
+    selected-hover-icon-color: var(--color-pasto),
+    selected-focus-icon-color: var(--color-pasto),
+    selected-pressed-icon-color: var(--color-pasto),
+    selected-checkmark-color: #ffffff,
+    selected-hover-state-layer-color: var(--color-pasto),
+    selected-focus-state-layer-color: var(--color-pasto),
+    selected-pressed-state-layer-color: var(--color-pasto),
+  ));
+}

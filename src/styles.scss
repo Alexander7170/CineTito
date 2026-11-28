@@ -195,6 +195,38 @@ app-home.alto-pantalla {
   }
 }
 
+// Botones dentro del tema granja: mismos tokens, con forma de "tablon" (borde grueso y sombra abajo)
+app-home.alto-pantalla {
+  .tito-btn-primario,
+  .tito-btn-secundario,
+  .tito-btn-peligro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .tito-btn-primario {
+    box-shadow: 0 3px 0 var(--color-pasto-oscuro);
+  }
+  .tito-btn-primario:disabled {
+    opacity: 0.6;
+  }
+}
+
+// Boton principal de un formulario: ancho y centrado (crear / modificar pelicula, etc.)
+.tito-btn-ancho {
+  width: 100%;
+  max-width: 420px;
+  min-height: 52px;
+  font-size: 18px;
+}
+
 // Fuente del tema. :where() deja la especificidad baja para no pisar la fuente de los <mat-icon>
 :where(app-home.alto-pantalla) *:not(mat-icon) {
   font-family: var(--fuente-granja);
