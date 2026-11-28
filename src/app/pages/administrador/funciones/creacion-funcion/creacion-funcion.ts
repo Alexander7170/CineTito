@@ -1,23 +1,23 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FuncionService } from '../../../../services/funcion.service';
-import { PeliculaVisualizacion } from '../../../../models/pelicula.model';
-import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
-import { IdiomaEnum } from '../../../../enums/idioma.enum';
+import { FuncionService } from '../../../../features/funcion/funcion.service';
+import { PeliculaVisualizacion } from '../../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { TipoFormatoEnum } from '../../../../features/formato/tipo-formato.enum';
+import { IdiomaEnum } from '../../../../shared/enums/idioma.enum';
 import { Router } from '@angular/router';
-import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
+import { PeliculaService } from '../../../../features/pelicula/pelicula.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInput } from '@angular/material/input';
 import { DatePipe } from '@angular/common';
-import { IdiomaPipe } from '../../../../pipes';
-import { FuncionCreacionDTO } from '../../../../models/funcion.model';
-import { FuncionSinSalaError } from '../../../../erroresPropios/FuncionSinSala';
-import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../utils/fechas';
-import { fechaPasada } from '../../../../validaciones/fechaPasada';
-import { Cargando } from '../../../../components/cargando/cargando';
-import { LogService } from '../../../../services/log.service';
-import { AccionLogEnum } from '../../../../enums/accion-log.enum';
+import { IdiomaPipe } from '../../../../shared/pipes';
+import { FuncionCreacionDTO } from '../../../../features/funcion/dto/funcion-creacion.dto';
+import { FuncionSinSalaError } from '../../../../core/errores-propios/funcion-sin-sala.error';
+import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
+import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
+import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { LogService } from '../../../../features/log/log.service';
+import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
 @Component({
   imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe, Cargando],
   selector: 'app-creacion-funcion',

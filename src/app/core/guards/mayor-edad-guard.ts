@@ -1,0 +1,53 @@
+import { CanActivateFn } from '@angular/router';
+import { inject } from '@angular/core';
+import { FuncionService } from '../../features/funcion/funcion.service';
+import { AuthService } from '../supabase/auth.service';
+import { IdNoExiste } from '../errores-propios/id-no-existe.error';
+import { ClienteService } from '../../features/gestion-usuarios/cliente/cliente.service';
+import { ClasificacionPeliculasEnum } from '../../features/pelicula/clasificacion-peliculas.enum';
+import { MatDialog } from '@angular/material/dialog';
+import { ModalError } from '../../shared/components/modal-error/modal-error';
+import { ModalInformacion } from '../../shared/components/modal-informacion/modal-informacion';
+export const mayorEdadGuard: CanActivateFn = async (route, state) => {
+  
+  const funcionService = inject(FuncionService);
+  const authService = inject(AuthService);
+  const clienteService = inject(ClienteService)
+  const modal = inject(MatDialog);
+
+  const idFuncion = route.paramMap.get("id");
+
+  if(!idFuncion){
+    throw new IdNoExiste();
+  }
+
+  const clasificacionPeli = (await funcionService.getPorID(idFuncion)).pelicula.clasificacion;
+
+  if(clasificacionPeli === ClasificacionPeliculasEnum.SIN_RESTRICCION){
+    return true
+  }
+  
+  let edadMinima = 13
+
+  if(clasificacionPeli === ClasificacionPeliculasEnum.MAYORES_DE_18){
+    edadMinima = 18;
+  }
+
+  const idUsuario = await authService.getIdUserLogueado()
+  if(!idUsuario){
+    modal.open(ModalInformacion, {data: `Esta película es para mayores de ${edadMinima} años.`});
+    return true
+  }
+
+  const usuario = await clienteService.getClientePorID(idUsuario);
+  const fechaLimite = new Date();
+  const fechaNacimientoUser = new Date(usuario.fecha_nacimiento);
+  fechaLimite.setFullYear(fechaLimite.getFullYear() - edadMinima)
+
+  const cumpleEdad = fechaNacimientoUser <= fechaLimite;
+  if(!cumpleEdad){
+    modal.open(ModalError, {data: `Esta película es para mayores de ${edadMinima} años.`});
+  }
+  return cumpleEdad
+
+};

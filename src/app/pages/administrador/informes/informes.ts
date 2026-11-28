@@ -3,12 +3,12 @@ import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { CompraService } from '../../../services/compra.service';
-import { EstadoCompraEnum } from '../../../enums/estado-compra.enum';
-import { Cargando } from '../../../components/cargando/cargando';
-import { getTotalCompra } from '../../../utils/calcularTotalCompra';
-import { descargarPDFInforme } from '../../../utils/manejadorPDF';
-import { descargarExcelInforme } from '../../../utils/manejadorExcel';
+import { CompraService } from '../../../features/compra/compra.service';
+import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
+import { descargarPDFInforme } from '../../../shared/helpers/manejador-pdf';
+import { descargarExcelInforme } from '../../../shared/helpers/manejador-excel';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando, DatePipe],

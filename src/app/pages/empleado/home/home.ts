@@ -4,14 +4,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Html5Qrcode } from 'html5-qrcode';
-import { CompraService } from '../../../services/compra.service';
-import { CompraVisualizacion } from '../../../models/compra.model';
-import { Cargando } from '../../../components/cargando/cargando';
-import { HorarioPipe, IdiomaPipe } from '../../../pipes';
-import { ClienteService } from '../../../services/cliente.service';
-import { getTotalCompra } from '../../../utils/calcularTotalCompra';
-import { LogService } from '../../../services/log.service';
-import { AccionLogEnum } from '../../../enums/accion-log.enum';
+import { CompraService } from '../../../features/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
+import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
+import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
+import { LogService } from '../../../features/log/log.service';
+import { AccionLogEnum } from '../../../features/log/accion-log.enum';
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, DatePipe, HorarioPipe, IdiomaPipe],

@@ -1,16 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
-import { FuncionService } from '../../../services/funcion.service';
+import { FuncionService } from '../../../features/funcion/funcion.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { PeliculaVisualizacion } from '../../../models/pelicula.model';
-import { PeliculaService } from '../../../services/peliculas/pelicula.service';
-import { IdNoExiste } from '../../../erroresPropios/IdNoExiste';
-import { FuncionVisualizacion } from '../../../models/funcion.model';
-import { ClasificacionPipe, DiaSemanaPipe, DuracionPipe, GeneroPipe, HorarioPipe, IdiomaPipe } from '../../../pipes';
-import { Cargando } from '../../../components/cargando/cargando';
+import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
+import { FuncionVisualizacion } from '../../../features/funcion/dto/funcion-visualizacion.dto';
+import { ClasificacionPipe, DiaSemanaPipe, DuracionPipe, GeneroPipe, HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { ReseniaService } from '../../../services/resenia.service';
-import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../utils/fechas';
+import { ReseniaService } from '../../../features/resenia/resenia.service';
+import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../shared/helpers/fechas';
 
 @Component({
   imports: [ClasificacionPipe, GeneroPipe, DuracionPipe, IdiomaPipe, Cargando, DatePipe, DiaSemanaPipe, HorarioPipe, RouterLink, MatIconModule],

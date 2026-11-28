@@ -1,25 +1,25 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
-import { GeneroPeliculaEnum } from '../../../../enums/genero-pelicula.enum';
-import { IdiomaEnum } from '../../../../enums/idioma.enum';
-import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
-import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
-import { ClasificacionPeliculasEnum } from '../../../../enums/clasificacion-peliculas.enum';
-import { PeliculaCreacion } from '../../../../models/pelicula.model';
+import { GeneroPeliculaEnum } from '../../../../features/pelicula-genero/genero-pelicula.enum';
+import { IdiomaEnum } from '../../../../shared/enums/idioma.enum';
+import { TipoFormatoEnum } from '../../../../features/formato/tipo-formato.enum';
+import { PeliculaService } from '../../../../features/pelicula/pelicula.service';
+import { ClasificacionPeliculasEnum } from '../../../../features/pelicula/clasificacion-peliculas.enum';
+import { PeliculaCreacion } from '../../../../features/pelicula/dto/pelicula-creacion.dto';
 import { MatFormField } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { DatePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
-import { fechaPasada } from '../../../../validaciones/fechaPasada';
-import { numeroEntero } from '../../../../validaciones/numeroEntero';
+import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
+import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { Router } from '@angular/router';
-import { Cargando } from '../../../../components/cargando/cargando';
-import { LogService } from '../../../../services/log.service';
-import { AccionLogEnum } from '../../../../enums/accion-log.enum';
-import { ClasificacionPipe, GeneroPipe, IdiomaPipe } from '../../../../pipes';
-import { PeliculaFormatoCreacion } from '../../../../models/pelicula-formato.model';
-import { hoyTexto, isFechaEstrenoFutura } from '../../../../utils/fechas';
+import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { LogService } from '../../../../features/log/log.service';
+import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { ClasificacionPipe, GeneroPipe, IdiomaPipe } from '../../../../shared/pipes';
+import { PeliculaFormatoCreacion } from '../../../../features/pelicula-formato/dto/pelicula-formato-creacion.dto';
+import { hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
 
 
 @Component({

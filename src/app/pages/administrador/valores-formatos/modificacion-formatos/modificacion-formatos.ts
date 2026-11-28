@@ -1,15 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormatoService } from '../../../../services/formato.service';
+import { FormatoService } from '../../../../features/formato/formato.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FormatoModel } from '../../../../models/formato.model';
+import { FormatoModel } from '../../../../features/formato/formato.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TipoFormatoEnum } from '../../../../enums/tipo-formato.enum';
+import { TipoFormatoEnum } from '../../../../features/formato/tipo-formato.enum';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { numeroEntero } from '../../../../validaciones/numeroEntero';
-import { Cargando } from '../../../../components/cargando/cargando';
-import { LogService } from '../../../../services/log.service';
-import { AccionLogEnum } from '../../../../enums/accion-log.enum';
+import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
+import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { LogService } from '../../../../features/log/log.service';
+import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
   selector: 'app-modificacion-formatos',

@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { CompraService } from '../../../services/compra.service';
-import { AuthService } from '../../../services/supabase/auth.service';
-import { CompraVisualizacion } from '../../../models/compra.model';
-import { Cargando } from '../../../components/cargando/cargando';
+import { CompraService } from '../../../features/compra/compra.service';
+import { AuthService } from '../../../core/supabase/auth.service';
+import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 
 @Component({
   imports: [Cargando, DatePipe],
@@ -21,7 +21,7 @@ export class HistorialCanjes {
   async ngOnInit(){
 
     // El guard de la ruta ya asegura que hay un cliente logueado
-    const idCliente = await this.authService.getIdUsuarioActual();
+    const idCliente = await this.authService.getIdUserLogueado();
     const compras = await this.compraService.getPorCliente(idCliente!);
 
     // Solo quedan las entradas pagadas con puntos, y las compras que tengan algun canje

@@ -1,19 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
-import { FuncionButacaModel, FuncionButacaVisualizacion } from '../../../models/funcion-butaca.model';
-import { FuncionButacaService } from '../../../services/funcion-butaca.service';
+import { FuncionButacaModel } from '../../../features/funcion-butaca/funcion-butaca.model';
+import { FuncionButacaVisualizacion } from '../../../features/funcion-butaca/dto/funcion-butaca-visualizacion.dto';
+import { FuncionButacaService } from '../../../features/funcion-butaca/funcion-butaca.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Cargando } from '../../../components/cargando/cargando';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { getIdEstadia } from '../../../utils/storage-estadia';
+import { getIdEstadia } from '../../../shared/services/storage-estadia';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
-import { SnackBarService } from '../../../services/snack-bar.service';
-import { ModalError } from '../../../components/modal-error/modal-error';
-import { ModalService } from '../../../services/modal.service';
-import { EstadiaVencidaError } from '../../../erroresPropios/EstadiaVencida';
-import { CompraEnCursoService } from '../../../services/compra-en-curso.service';
-import { TipoButacaEnum } from '../../../enums/tipo-butaca.enum';
-import { TipoButacaPipe } from '../../../pipes';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
+import { ModalError } from '../../../shared/components/modal-error/modal-error';
+import { ModalService } from '../../../shared/services/modal.service';
+import { EstadiaVencidaError } from '../../../core/errores-propios/estadia-vencida.error';
+import { CompraEnCursoService } from '../../../features/compra/compra-en-curso.service';
+import { TipoButacaEnum } from '../../../features/butaca-tipo/tipo-butaca.enum';
+import { TipoButacaPipe } from '../../../shared/pipes';
 @Component({
   imports: [Cargando, MatIconModule, TipoButacaPipe],
   selector: 'app-butacas',

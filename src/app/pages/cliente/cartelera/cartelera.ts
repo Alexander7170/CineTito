@@ -1,16 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { PeliculaService } from '../../../services/peliculas/pelicula.service';
-import { PeliculaVisualizacion } from '../../../models/pelicula.model';
+import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInput } from '@angular/material/input';
 import { MatFormField } from '@angular/material/select';
-import { GeneroPeliculaEnum } from '../../../enums/genero-pelicula.enum';
+import { GeneroPeliculaEnum } from '../../../features/pelicula-genero/genero-pelicula.enum';
 import { KeyValuePipe } from '@angular/common';
-import { TarjetaPelicula } from '../../../components/tarjeta-pelicula/tarjeta-pelicula';
-import { GeneroPipe } from '../../../pipes';
-import { ReseniaService } from '../../../services/resenia.service';
+import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
+import { GeneroPipe } from '../../../shared/pipes';
+import { ReseniaService } from '../../../features/resenia/resenia.service';
 @Component({
   imports: [TarjetaPelicula, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe],
   selector: 'app-cartelera',

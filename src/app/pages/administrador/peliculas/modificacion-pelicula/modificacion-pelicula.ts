@@ -4,17 +4,18 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { PeliculaService } from '../../../../services/peliculas/pelicula.service';
-import { LogService } from '../../../../services/log.service';
-import { SnackBarService } from '../../../../services/snack-bar.service';
-import { PeliculaUpdate, PeliculaVisualizacion } from '../../../../models/pelicula.model';
-import { ClasificacionPeliculasEnum } from '../../../../enums/clasificacion-peliculas.enum';
-import { GeneroPeliculaEnum } from '../../../../enums/genero-pelicula.enum';
-import { AccionLogEnum } from '../../../../enums/accion-log.enum';
-import { ClasificacionPipe, GeneroPipe } from '../../../../pipes';
-import { Cargando } from '../../../../components/cargando/cargando';
-import { esFormatoUUIDCorrecto } from '../../../../utils/verificarFormatoUUID';
-import { IdNoExiste } from '../../../../erroresPropios/IdNoExiste';
+import { PeliculaService } from '../../../../features/pelicula/pelicula.service';
+import { LogService } from '../../../../features/log/log.service';
+import { SnackBarService } from '../../../../shared/services/snack-bar.service';
+import { PeliculaUpdate } from '../../../../features/pelicula/dto/pelicula-update.dto';
+import { PeliculaVisualizacion } from '../../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { ClasificacionPeliculasEnum } from '../../../../features/pelicula/clasificacion-peliculas.enum';
+import { GeneroPeliculaEnum } from '../../../../features/pelicula-genero/genero-pelicula.enum';
+import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { ClasificacionPipe, GeneroPipe } from '../../../../shared/pipes';
+import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
+import { IdNoExiste } from '../../../../core/errores-propios/id-no-existe.error';
 
 @Component({
   imports: [ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule, ClasificacionPipe, GeneroPipe, Cargando],

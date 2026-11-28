@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { FuncionService } from '../../../services/funcion.service';
-import { PeliculaVisualizacion } from '../../../models/pelicula.model';
-import { FuncionVisualizacion } from '../../../models/funcion.model';
-import { HorarioPipe, IdiomaPipe } from '../../../pipes';
+import { FuncionService } from '../../../features/funcion/funcion.service';
+import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { FuncionVisualizacion } from '../../../features/funcion/dto/funcion-visualizacion.dto';
+import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Cargando } from '../../../components/cargando/cargando';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 
 @Component({
   imports: [HorarioPipe, DatePipe, IdiomaPipe, RouterLink, Cargando],

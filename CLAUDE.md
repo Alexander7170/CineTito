@@ -28,7 +28,7 @@ Formatting: Prettier (`printWidth: 100`, single quotes, Angular parser for HTML)
 - Components are standalone; file names have no `.component` suffix (`home.ts`, `home.html`, `home.scss`).
 - All page routes are lazy (`loadComponent`) in [src/app/app.routes.ts](src/app/app.routes.ts).
 
-**Supabase access** goes through [SupabaseService](src/app/services/supabase.service.ts), which exposes `auth`, `storage` and table getters (e.g. `tablaUsuarios`). Other services inject it rather than creating clients. Credentials are in `src/environments/`.
+**Supabase access** goes through [SupabaseService](src/app/services/supabase/supabase.service.ts), which exposes `auth`, `storage` and table getters (e.g. `tablaUsuarios`). Other services inject it rather than creating clients. Credentials are in `src/environments/`.
 
 **Roles & routing** — the core cross-file flow:
 - `RolUsuarioEnum`: `ANONIMO`, `CLIENTE`, `ADMINISTRADOR`, `EMPLEADO`, `DUENIO` (dueño not wired yet).
@@ -42,6 +42,12 @@ Formatting: Prettier (`printWidth: 100`, single quotes, Angular parser for HTML)
 **Folder layout** under `src/app/`:
 - `pages/<rol>/home/` per role, plus `pages/login`, `pages/perfil`, `pages/sala`, `pages/error`. Components used by a single page live inside that page (e.g. `pages/login/components/`).
 - `components/buttons/` holds reusable buttons, re-exported through the barrel `components/buttons/index.ts` — add new buttons there. Navigation buttons are named `btn-nav-*` (selector `app-btn-nav-*`, class `BtnNav*`). Inside `buttons/`, import siblings by direct path, not via the barrel, to avoid circular imports.
-- `enums/` (`*.enum.ts`, many still empty placeholders), `models/` (`*.model.ts` interfaces mirroring Supabase rows).
+- `dominio/<tabla>/` — one folder per Supabase table, holding:
+  - `<x>.tabla.ts` → `XTabla`: the row exactly as stored (FKs as plain values).
+  - `<x>.model.ts` → `XModel`: the object used across the app (`extends XTabla`; meant to hold resolved relations, e.g. `tipo: TipoButacaModel` instead of the FK enum — changing it requires updating the `select` that returns it).
+  - `dto/<nombre>.dto.ts` → one file per DTO. `Creacion`/`Update` DTOs derive from `XTabla`; query-result DTOs (`Visualizacion`, `ConPrecio`, …) from models.
+  - `<x>.service.ts` and enums used only by that table.
+- `services/` — services not tied to a table: `supabase/` (client, auth, storage), `mat-angular/` (modal, snack-bar), `varios-servicios/` (navegación, manejador de errores), `compras/compra-en-curso.service.ts`.
+- `enums/` — only enums shared by several tables (`idioma`) or unused. `pipes/`, `directives/`, `validaciones/`, `guards/`, `storage/` (localStorage helpers), `utils/`, `erroresPropios/` stay global.
 
 **Styling**: global design tokens are CSS variables in `:root` in [src/styles.scss](src/styles.scss) (`--color-azul-marino`, `--color-celeste`, …). Shared button styles are global classes there (prefixed with `tito-`: `.tito-btn`, `.tito-btn-nav` which `@extend`s `.tito-btn`, `.tito-card`, …); components override them locally in their own `.scss` (component styles are encapsulated).

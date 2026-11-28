@@ -3,13 +3,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { PeliculaService } from '../../../services/peliculas/pelicula.service';
-import { ReseniaService } from '../../../services/resenia.service';
-import { AuthService } from '../../../services/supabase/auth.service';
-import { SnackBarService } from '../../../services/snack-bar.service';
-import { PeliculaVisualizacion } from '../../../models/pelicula.model';
-import { ReseniaCreacion } from '../../../models/resenia.model';
-import { Cargando } from '../../../components/cargando/cargando';
+import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { ReseniaService } from '../../../features/resenia/resenia.service';
+import { AuthService } from '../../../core/supabase/auth.service';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
+import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { ReseniaCreacion } from '../../../features/resenia/dto/resenia-creacion.dto';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando],
@@ -56,7 +56,7 @@ export class Resenia {
     }
 
     const resenia: ReseniaCreacion = {
-      id_cliente: (await this.authService.getIdUsuarioActual())!,
+      id_cliente: (await this.authService.getIdUserLogueado())!,
       id_pelicula: this.pelicula()!.id,
       calificacion: this.formControls.calificacion.value!,
       comentario: this.formControls.comentario.value!,

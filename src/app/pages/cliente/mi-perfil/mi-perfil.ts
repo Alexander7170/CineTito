@@ -1,13 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ClienteService } from '../../../services/cliente.service';
-import { AuthService } from '../../../services/supabase/auth.service';
-import { ClienteModelVisualizacion } from '../../../models/usuarios/cliente.model';
-import { Cargando } from '../../../components/cargando/cargando';
-import { ColorOjosPipe, TipoCuponPipe, TipoSangrePipe } from '../../../pipes';
-import { CuponesDeClientesServices } from '../../../services/cupones-de-clientes.services';
-import { CuponesDeClientesVisualizacion } from '../../../models/cupones-de-clientes.model';
-import { CompraService } from '../../../services/compra.service';
+import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
+import { AuthService } from '../../../core/supabase/auth.service';
+import { ClienteModelVisualizacion } from '../../../features/gestion-usuarios/cliente/dto/cliente-model-visualizacion.dto';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { ColorOjosPipe, TipoCuponPipe, TipoSangrePipe } from '../../../shared/pipes';
+import { CuponesDeClientesServices } from '../../../features/cupones-de-clientes/cupones-de-clientes.services';
+import { CuponesDeClientesVisualizacion } from '../../../features/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';
+import { CompraService } from '../../../features/compra/compra.service';
 
 @Component({
   imports: [Cargando, DatePipe, ColorOjosPipe, TipoSangrePipe, TipoCuponPipe],
@@ -29,7 +29,7 @@ export class MiPerfil {
   async ngOnInit(){
 
     // El guard de la ruta ya asegura que hay un cliente logueado
-    const idCliente = await this.authService.getIdUsuarioActual();
+    const idCliente = await this.authService.getIdUserLogueado();
     this.cliente.set(await this.clienteService.getClientePorID(idCliente!));
     // Un cupon con cantidad 0 ya fue usado
     const cupones = await this.cuponesDeClientesService.getCuponesPorCliente(idCliente!);

@@ -26,21 +26,8 @@ Solo se permite modificar el nombre, sinopsis, portada, genero y clasificacion p
 
 # LISTA DE FUNCIONALIDADES
 
-
-Funcionalidades principales antes del flujo de compra de entradas
-
 ### *Registrarse* Estado: EN REVISION
 Como cliente quiero poder registrarme para obtener los beneficios y guardar mis compras
-
-Flujo principal:
-- 1. Cliente ingresa su nombre, apellido, color de ojos, dias de vacaciones por año, fecha nacimiento, tipo de sangre, mail y contraseña.
-- 2. Sistema verifica/informa errores de formato
-- 3. Sistema valida mail ocupado.
-- 3. Sistema registra al usuario, lo redirige al home
-
-Flujo altenativo: 
-- Datos con formato incorrecto: Se muestra mensaje de formato incorrecto
-- Mail ocupado: Se muestra mensaje de mail ocupado
 
 Nota:
 - Falta validar la fecha nacimiento antes del dia actual
@@ -50,21 +37,9 @@ Nota:
 Como usuario registrado quiero poder iniciar sesion para entrar al sistema con 
 mi respectivo rol y usarlo.
 
-Flujo principal:
-    -1. Cliente ingresa su mail y su contraseña
-    -2. Sistema busca una coincidencia en base de datos
-    -3. Sistema encuentra al usuario y redirige al home dependiendo de su rol
-
-Flujo alternativo:
-- Sistema no encuentra al usuario: Se muestra mensaje
 
 ### *Cerrar sesion*: Estado: COMPLETADO
 Como usuario registrado quiero poder cerrar sesion
-
-Flujo principal:
-    -1. Cliente cliclea para cerrar sesion
-    -2. Sistema desloguea al usuario
-    -3. Sistema redirige al home del anonimo
 
 # Modulo peliculas
 
@@ -78,19 +53,11 @@ Solo se puede modificar el nombre, la sinopsis, portada y clasificacion y el gen
 ### *Ver peliculas en cartelera* Estado: COMPLETADO
 Como cliente quiero ver todas las peliculas disponibles en cartelera
 
-Flujo principal:
-    -1 Cliente accede a cartelera
-    -2 Cliente visualiza todas las peliculas, sus nombres, portadas, clasificacion y duracion
-
 Alternativo:
 Ninguna pelicula en catalogo. Se muestra un mensaje en su lugar.
 
 ### *Ver peliculas para el admin* Estado: COMPLETADO
 Como administrador quiero ver todas las peliculas cargadas.
-
-Flujo principal:
-    -1 Administrador accede a lista de peliculas
-    -2 administrador ve todas las peliculas, con todos sus datos cargados
 
 ### *ACTIVAR/DESCATIVAR pelicula* Estado:COMPLETADO
 Como administrador quiero Modificar el estado de una pelicula a en cartelera
@@ -99,29 +66,11 @@ Como administrador quiero Modificar el la fecha de estreno de una pelicula proxi
 Regla de alex: Las peliculas que fueron cambiadas de cartelera a oculto y tenian funciones, las funciones seguiran ocupando lugar, solo que no seran comprables sus entradas. Los que ya compraron entradas a esa funcion, en su sector de "Mis peliculas" van a poder ver esa pelicula. 
 Los que estaban comprando, si no pagaron, se les sacara de la pagina. a su home y el mensaje
 
-
 ### *Buscador* ESTADO: COMPLETADO
-El listado de peliculas tiene incorporado un buscador
-
-Flujo: 
-    -1. Cliente escibre el nombre de la peli
-    -2. Sistema filtra y devuelve el resultado
-
-Flujo alternativo
--Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
+El listado de peliculas tiene incorporado un buscador que filtre por nombre
 
 ### *Filtraciones por genero* ESTADO: COMPLETADO
 Los usuarios pueden filtrar peliculas por genero.
-
-Flujo:
--1. Cliente visualiza todos los generos
--2. Cliente selecciona un genero
--3. Sistema filtra y devuelve las pelis por ese genero
--4. Sistema muestra las peliculas filtradas
-
-Flujo alternativo: 
--Ninguna coincidencia: Si no hay coincidencias muestra mensaje de feedback.
-
 
 ### *Proximas peliculas* ESTADO: COMPLETADO
 Como administrador quiero definir una pelicula como "proximamente" para que aparesca en el sector de "Proximamente" visible para los usuarios
@@ -140,24 +89,18 @@ Flujo:
 Como cliente registrado quiero suscribirme a peliculas que estan en proximamente y recibir notificacion cuando este disponible para comprar entradas.
 Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
 
-### *Las peliculas deben mostrar su puntuacion*
+Definir antes de programar:
+- ¿Que es la notificacion? Dentro de la app (tabla notificaciones + aviso al entrar o realtime) o mail.
+  Sin backend propio, el mail es complicado; dentro de la app es lo mas simple.
+- ¿Cuando se dispara? Cuando se crea la primera funcion de una pelicula en Proximamente (ver punto 3 de mas abajo).
+- ¿Quien crea la notificacion? El admin al crear la funcion (desde el front), para cada suscripto.
 
-
+### *Las peliculas deben mostrar su puntuacion* ESTADO: COMPLETADO
+Todas las peliculas que tengan reseñas muestran la puntuacion promedio, sino un msj simple de sin reseñas
 
 # Modulo funciones
 
 Regla de negocio: No puede haber funciones antes de que pase media hora de que terminó la función anterior en esa sala.
-
-queremos que la asignación de salas sea automática y que bajo ningún término dos funciones sean en la misma
-sala al mismo tiempo, claramente. Por ejemplo, yo quiero que una película se proyecte los lunes, martes y viernes a las 18hs. En qué
-sala se mostrarán se debería asignar automático por el sistema, que ninguna película se esté proyectando en ese horario.
-
-### *Visualizar formatos* ESTADO: COMPLETADO
-Los administradores pueden visualizar todos los formatos con su respectivo precio y puntos
-
-### *Modificar formatos* ESTADO: COMPLETADO
-Los administradores pueden modificar el precio y los puntos de un formato.
-
 
 ### *Ver funciones de peli como Admin* ESTADO:COMPLETADO
 Los administradores pueden ver todas las funciones de una pelicula y a partir de alli. Poder crear una funcion con esa peli
@@ -198,6 +141,16 @@ Flujo:
 
 ### *Ver funciones de pelicula como cliente* ESTADO: COMPLETADO
 
+# Modulo formatos
+
+### *Visualizar formatos* ESTADO: COMPLETADO
+Los administradores pueden visualizar todos los formatos con su respectivo precio y puntos
+
+### *Modificar formatos* ESTADO: COMPLETADO
+Los administradores pueden modificar el precio y los puntos de un formato.
+
+# Modulo butacas
+
 ### *Butacas tiempo real* ESTADO: COMPLETADO
 Los usuario podran visualizar un mapa de la estructura de las butacas.
 Las butacas se distinguiran por el tipo de butaca, si es VIP, discapacitados o normal
@@ -209,7 +162,6 @@ el sistema vuelve a redirigir a las mismas butacas elegidas previavente por el s
 Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las que estaban previamente reservadas por el sistema, estaran de nuevo disponible
 Una vez que hizo la compa 
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
-
 
 # Modulo Candy
 Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
@@ -251,6 +203,8 @@ Al mometo de ingresar a ver las butacas de una funcion, se restringuira a los qu
 Si lo cumplen, se mostrara, junto con la compra un aviso de la clasificacion de la pelicula
 Si son anonimos se dara el aviso como toast, diciendo la clasificacion de la peli si es +13 o +18
 
+# Modulo puntos
+
 ### *Abonar con puntos* ESTADO: COMPLETADO
 Los clientes pueden abonar un producto del candy o una entrada por puntos si es que les alcanza.
 
@@ -267,14 +221,17 @@ Los clientes pueden ver sus propios puntos en "Mi perfil" y al momento de la com
 Los clientes pueden ver su historial de canjes que hicieron con sus puntos.
 Detalla en que gastaron sus puntos.
 
+# Modulo Cupones
+
 ### *Asignar cupones primera compra* ESTADO: COMPLETADO
 Los clientes reciben automaticamente un cupon de "Primera compra" solo al registrarse la primera vez.
 El cupon se efectua siempre en la primera compra, lo apliques o no. (¿Obligar al usuario a aplicarlo ?)
 
 ### *Aplicar un cupon* ESTADO: COMPLEATADO
 Los usuarios pueden aplicar cupones a una compra, la cual hara un respectivo descuento.
-No acumulables. Aplican al final de la compra. Solo tarjetas, no credito ni puntos
-No reembolsables
+No acumulables. Aplican al final de la compra. No se aplican a lo canjeado con puntos.
+El descuento se calcula sobre todo lo que se paga con plata (tarjeta + credito). Primero se descuenta el cupon y despues el credito paga lo que queda.
+No reembolsables: al cancelar se devuelve lo que se pago, ya con el descuento restado.
 
 ### *Modificar descuentos cupones* ESTADO: COMPLETADO
 Los administradores pueden modificar el nivel de descuento de los cupones
@@ -283,11 +240,13 @@ Los administradores pueden modificar el nivel de descuento de los cupones
 Los administradores pueden generar nuevos cupones a todos las personas mayores de 50 años.
 Estos cupones son acumulativos, un cliente pueden tener varios cupones de mayor edad a la vez.
 
+# Modulo Butaca VIP
+
 ### *Modificar Recargo butaca VIP* ESTADO: COMPLETADO
 
 ### *Recargar entradas por Butaca VIP* ESTADO: COMPLETADO
 
-## RESEÑAS
+## Modulo reseñas
 
 ### *crear Reseñas* ESTADO: COMPLETADO
 El usuario puede dejar reseñas. Una calificacion de entrellas a cada pelicula pelicula vista y un 
@@ -304,6 +263,8 @@ Por cada pelicula se visualizara su puntuacion. La puntuacion representa el prom
 
 REGLA DE NEGOCIO DE ALEX: Si el promedio no se puede sacar, entonces no se mostrara ninguna puntuacion pero si un mensaje de SIN PROMEDIO.
 
+# Modulo registros
+
 ### *Historial de compras* ESTADO: COMPLETADO
 Los clientes podran visualizar el historial de las peliculas que compraron y que fueron validadas.
 De cada pelicula, podran ver el poster, la calificacion propia y el comentario
@@ -312,6 +273,21 @@ De cada pelicula, podran ver el poster, la calificacion propia y el comentario
 El administrador puede ver quien creo una funcion, quien la valido, quien modifico, los cambios de administradores o de empleados, el log .
 El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles del cambio.
 
+### *Generar informe* ESTADO: COMPLETADO
+El admin genera un informe por dia. Ese informe lo visualiza inmediatamente, no persiste en base de datos.
+Un informe contiene la facturacion de ese dia y la cantidad de entradas vendidas.
+Supongo que tambien muestra la facturacion del candy aparte.
+Cuentan las compras ABONADAS y VALIDADAS (no canceladas ni expiradas).
+Muestra "Plata ingresada" = Total facturado - Pagado con credito. El credito es plata que entro otro dia
+(con una compra que despues se cancelo), por eso no es plata nueva. Los puntos no aparecen en el informe.
+"Entradas vendidas" cuenta todas, tambien las canjeadas con puntos.
+
+### *Exportar informe a PDF* ESTADO: COMPLETADO
+El admin podra exportar el informe de facturacion a PDF
+
+### *Exportar informe a Excel* ESTADO: COMPLETADO
+
+# Modulo visualizaciones peliculas
 
 ### *Visualizar peliculas mas vistas* ESTADO: COMPLETADO
 Los usuario podran visualizar en pagina principal las 3 peliculas mas vistas.
@@ -320,17 +296,6 @@ REGLA DE NEGOCIOS DE ALEX:
     1. Una pelicula se considerarar vista cuando se haya comprado la entrada y efectivamente se haya validado el codigo QR.
     2. Si no hay 3 peliculas mas vistas, Se elegira aleatoriamente.
 
-
-### *Generar informe* ESTADO: COMPLETADO
-El admin genera un informe por dia. Ese informe lo visualiza inmediatamente, no persiste en base de datos.
-Un informe contiene la facturacion de ese dia y la cantidad de entradas vendidas.
-Supongo que tambien muestra la facturacion del candy aparte.
-
-### *Exportar informe a PDF* ESTADO: COMPLETADO
-El admin podra exportar el informe de facturacion a PDF
-
-### *Exportar informe a Excel* ESTADO: COMPLETADO
-
 ### *Grafico estadistico* ESTADO: COMPLETADO
 El admin VISUALIZA en graficos pelis mas vistas: por semana y por mes.
 El admin tien que saber el producto de candy con mas ventas, por semana y por mes y visualizarlo en graficos
@@ -338,13 +303,18 @@ El admin tien que saber el producto de candy con mas ventas, por semana y por me
 ### *Visualizar producto candy mas vendidad* ESTADO: COMPLETADO
 
 
+# Modulo preventa
+
 ### *Preventa* ESTADO: COMPLETADO
 
 Las funciones verifican si la misma pelicula tiene precio especial de preventa, si no es asi, entonces toman en cuenta el precio del formato de la pelicula.
 El admin configura preventa pelicula por pelicula.Yo lo voy a hacer peli con formato por peli con formato
 La preventa esta disponibles 7 dias antes de fecha de estreno de pelicula.
 
-### *cancelar entrada* ESTADO: POR HACER
+
+# Modulo Cancelacion entradas y credito
+
+### *cancelar entrada* ESTADO: COMPLETADO
 Una entrada puede ser cancelada 2 horas antes de inicio de funcion
 
 Reglas en concecuencia a la cancelacion de la entrada:
@@ -358,13 +328,22 @@ Reglas en concecuencia a la cancelacion de la entrada:
 - Al cancelar la compra, te devuleven los puntos gastados, en forma de puntos
 - Los puntos obtenidos nunca son arrebatados.
 
-### *Usar credito* ESTADO:POR HACER
+Como esta hecho: el cliente cancela desde "Mis compras". Un modal le muestra la pelicula, la fecha, y cuantos puntos
+y credito se le devuelven. Solo se puede cancelar una compra ABONADA. cancelarCompra recibe el id y busca la compra
+fresca en la base (por si se cambio en otra pestaña). Necesita la politica RLS "cliente cancela su compra" en compras.
+
+### *Usar credito* ESTADO:COMPLETADO
 - El sistema verifica si el usuario tiene credito, si tiene entonces usara automaticamente el credito
 - El credito solo se puede utilizar en el cine
 - Los usuarios pueden ver cuanto credito tienen
 
+Como esta hecho: el credito es plata real que el cliente ya pago antes y el cine le debe (viene de compras canceladas).
+- Se usa todo el que alcance, despues del descuento del cupon. Se guarda en compras.credito_usado.
+- Da puntos al validar, igual que la tarjeta (esa plata nunca dio puntos, porque la compra cancelada no se valido).
+- Se informa con un snackbar al pagar y en "Ver compra" (pagado con credito / pagado con tarjeta).
 
-## COMBOS
+
+## Modulo combos
 
 ### *Crear combos*  ESTADO: POR HACER
 El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
@@ -384,6 +363,16 @@ Aparecen en pantalla principal
 El admin puede desactivar o activar el combo. Los clientes escuchan en tiempo real los cambios del combo
 para vez si pueden aplicarlo o no.
 
+### Preguntas a definir ANTES de programar combos
+- ¿Como se guarda? Tabla combos (nombre, precio, formato, activo) + detalle con cantidad de entradas y productos del candy.
+- ¿Donde lo elige el cliente? ¿En el paso de entradas (reemplaza elegir entradas a mano) o se suma aparte?
+- ¿Se puede comprar un combo + entradas sueltas en la misma compra? ¿Varios combos?
+- ¿Como queda guardado en la compra? (ej: compras.id_combo, o las entradas y el candy con el precio del combo repartido)
+- Si el combo tiene entradas, ¿el candy del combo se agrega solo al carrito?
+- Cancelar: se devuelve el precio del combo como credito. ¿Y si tiene cupon?
+- ¿El combo da puntos al validar? (se paga con plata o credito, asi que deberia)
+- "Ver combos en Home del cliente": solo los que tienen entradas. ¿Para que pelicula/funcion, si el combo es por formato?
+
 
 ## Funcionalidades a debatir
 
@@ -396,8 +385,7 @@ Arreglos:
 
 
 ### Otros arregles necesarios
-- Eliminar el estado de una compra expirada, una compra se expira cuando esta abonada pero no validada y la funcion ya paso.
-
+- Eliminar el estado de una compra expirada, una compra se expira cuando esta abonada pero no validada y la funcion ya paso. 
 - Al validar una compra como empleado aparece un mensaje rojo del input. Es molestoso, eliminar ese msj de error del input
 - Mejorar el scss y la estructura de la creacion de funciones avanzada
 - Mejorar el nav del empleado, su cerrar sesion es medio al pedo.
@@ -405,6 +393,26 @@ Arreglos:
 - Mejorar los chips de "Sin reseña" que aparecen en los card de peliculas, algunas aparecen en la primer fila, otras en la segunda...
 - Poner promedio en las top 3 peliculas mas vendidas.
 - Cambiar logo de "Salir " en el flujo de compra que sale de la compra, ese logo de puerta esta muy feo, un logo como el de flecha es mucho mejor <--
+
+- Bug, cuando estoy en sector compra y voy hacia atras, si llego a la eleccion de entradas, los productos candy no se limpian, deben limpiarse.
+
+
+## AL RETOMAR (orden sugerido)
+
+1. Revisar en Supabase (cosas que quedaron pendientes de confirmar):
+   - Politica "cliente cancela su compra" en compras (UPDATE de ABONADA a CANCELADA, solo la propia).
+   - Constraints puntos >= 0 y credito >= 0 en clientes.
+   - La politica UPDATE de clientes: hoy el cliente puede actualizar su propia fila, o sea que podria
+     cambiarse puntos/credito desde la consola. Ver si se puede restringir.
+   - updateEstadoCompra: agregar .select("id") y tirar error si no actualizo ninguna fila
+     (RLS bloquea en silencio, ya paso con cancelar compra).
+2. Arreglos que afectan datos: bug del candy al volver a entradas, y compras EXPIRADAS.
+3. Rediseño de cupones_de_clientes (opcional): una fila por cupon con su propio id, sin columna cantidad.
+   Dar un cupon = insert, usarlo = delete. Quita las filas en 0 y la lectura previa para sumar 1.
+4. Arreglos chicos de la lista de arriba.
+5. Combos (responder primero las preguntas de la seccion COMBOS).
+6. Suscripcion / notificacion (definir primero que es la notificacion).
+7. Mejorar SCSS.
 
 
 

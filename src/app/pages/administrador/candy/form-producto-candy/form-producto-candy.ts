@@ -1,20 +1,22 @@
 import { Component, inject, signal } from '@angular/core';
-import { ProductoCandyService } from '../../../../services/producto-candy.service';
+import { ProductoCandyService } from '../../../../features/producto-candy/producto-candy.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CategoriaProductoCandyEnum } from '../../../../enums/categoria-producto-candy.enum';
-import { numeroEntero } from '../../../../validaciones/numeroEntero';
+import { CategoriaProductoCandyEnum } from '../../../../features/producto-candy/categoria-producto-candy.enum';
+import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { MatInput } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { ProductoCandyCreacion, ProductoCandyModel, ProductoCandyUpdate } from '../../../../models/producto-candy.model';
-import { CategoriaProductoCandyPipe } from '../../../../pipes/categoria-producto-candy-pipe';
-import { SnackBarService } from '../../../../services/snack-bar.service';
+import { ProductoCandyCreacion } from '../../../../features/producto-candy/dto/producto-candy-creacion.dto';
+import { ProductoCandyModel } from '../../../../features/producto-candy/producto-candy.model';
+import { ProductoCandyUpdate } from '../../../../features/producto-candy/dto/producto-candy-update.dto';
+import { CategoriaProductoCandyPipe } from '../../../../shared/pipes/categoria-producto-candy-pipe';
+import { SnackBarService } from '../../../../shared/services/snack-bar.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { esFormatoUUIDCorrecto } from '../../../../utils/verificarFormatoUUID';
-import { Cargando } from '../../../../components/cargando/cargando';
-import { LogService } from '../../../../services/log.service';
-import { AccionLogEnum } from '../../../../enums/accion-log.enum';
+import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
+import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { LogService } from '../../../../features/log/log.service';
+import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatSelectModule, MatFormFieldModule, CategoriaProductoCandyPipe, MatCheckboxModule, Cargando],

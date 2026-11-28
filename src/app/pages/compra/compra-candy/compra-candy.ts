@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { ProductoCandyService } from '../../../services/producto-candy.service';
+import { ProductoCandyService } from '../../../features/producto-candy/producto-candy.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { Cargando } from '../../../components/cargando/cargando';
-import { CategoriaProductoCandyPipe } from '../../../pipes/categoria-producto-candy-pipe';
+import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CategoriaProductoCandyPipe } from '../../../shared/pipes/categoria-producto-candy-pipe';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { CompraEnCursoService } from '../../../services/compra-en-curso.service';
-import { ImagenRespaldoDirective } from '../../../directives/imagen-respaldo.directive';
+import { CompraEnCursoService } from '../../../features/compra/compra-en-curso.service';
+import { ImagenRespaldoDirective } from '../../../shared/directives/imagen-respaldo.directive';
 
 @Component({
   imports: [Cargando, CategoriaProductoCandyPipe, MatIconModule, ImagenRespaldoDirective],

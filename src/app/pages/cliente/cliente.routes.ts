@@ -1,6 +1,6 @@
 import { Routes } from "@angular/router";
-import { RolUsuarioEnum } from "../../enums/rol-usuario.enum";
-import { esRolUsuarioGuard } from "../../guards/es-rol-usuario-guard";
+import { RolUsuarioEnum } from "../../features/gestion-usuarios/usuario/rol-usuario.enum";
+import { esRolUsuarioGuard } from "../../core/guards/es-rol-usuario-guard";
 export const RUTAS_CLIENTES: Routes = [
     {
         path: "home",
