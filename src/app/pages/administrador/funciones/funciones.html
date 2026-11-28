@@ -1,43 +1,47 @@
 @if(isLoading()){
-
     <app-cargando></app-cargando>
 }
 @else{
-    <h1 class="titulo">Funciones</h1>
-    <section class="section-funciones">
-        
-        <a class="tito-btn-primario btn-crear-funcion" routerLink="creacion">Crear Nueva funcion</a>
-
-        <table class="tabla">
-
-            <thead class="tabla-encabezado">
-
-                <tr class="fila-encabezado fila">
-                    <th class="campo-encabezado campo">Fecha</th>
-                    <th class="campo-encabezado campo">Horario</th>
-                    <th class="campo-encabezado campo">Numero sala</th>
-                    <th class="campo-encabezado campo">Pelicula</th>
-                    <th class="campo-encabezado campo">Version</th>
-                    <th class="campo-encabezado campo">Accion</th>
+    <div class="tito-tabla-contenedor tito-card-granja">
+        <div class="tito-tabla-barra">
+            <div>
+                <h1 class="tito-titulo-granja">Funciones</h1>
+                <p>Lo que se proyecta en los próximos días</p>
+            </div>
+            <a class="tito-btn-primario btn-crear" routerLink="creacion">Crear función</a>
+        </div>
+        <div class="tito-tabla-scroll">
+        <table class="tito-tabla">
+            <thead>
+                <tr>
+                    <th class="col-fecha tito-col-compacta">Fecha</th>
+                    <th class="col-horario tito-col-compacta">Horario</th>
+                    <th class="col-sala tito-col-compacta">Sala</th>
+                    <th class="col-pelicula">Película</th>
+                    <th class="col-version tito-col-compacta">Versión</th>
+                    <th class="col-acciones tito-col-compacta">Acciones</th>
                 </tr>
-
             </thead>
-
             <tbody>
-
                 @for(funcion of funcionesProximas(); track funcion.id){
-                    <tr class="fila-cuerpo fila">
-                        <td class="campo-cuerpo campo">{{funcion.fecha_inicio|date:("dd/MM/yyyy")}}</td>
-                        <td class="campo-cuerpo campo">{{funcion.fecha_inicio|horario:(funcion.pelicula.duracion)}}</td>
-                        <td class="campo-cuerpo campo">{{funcion.numero}}</td>
-                        <td class="campo-cuerpo campo">{{funcion.pelicula.nombre}}</td>
-                        <td class="campo-cuerpo campo">{{funcion.formato}} - {{funcion.idioma|idioma}}</td>
-                        <td class="campo-cuerpo campo"> <button class="tito-btn-secundario">Eliminar</button></td>
+                    <tr>
+                        <td class="col-fecha tito-col-compacta">{{funcion.fecha_inicio|date:("dd/MM/yyyy")}}</td>
+                        <td class="col-horario tito-col-compacta">{{funcion.fecha_inicio|horario:(funcion.pelicula.duracion)}}</td>
+                        <td class="col-sala tito-col-compacta">{{funcion.numero}}</td>
+                        <td class="col-pelicula">{{funcion.pelicula.nombre}}</td>
+                        <td class="col-version tito-col-compacta">
+                            <span class="formato">{{funcion.formato}}</span> {{funcion.idioma|idioma}}
+                        </td>
+                        <td class="col-acciones tito-col-compacta"><button class="tito-btn-secundario btn-accion">Eliminar</button></td>
                     </tr>
                 }
-
+                @empty{
+                    <tr>
+                        <td class="tabla-vacia" colspan="6">No hay funciones próximas.</td>
+                    </tr>
+                }
             </tbody>
-
         </table>
-    </section>
+        </div>
+    </div>
 }

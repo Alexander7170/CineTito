@@ -178,20 +178,23 @@ app-home.alto-pantalla {
       filter: none;
     }
   }
-  mat-label {
+  // Sin "&": aca adentro, ".mdc-text-field:hover &" compilaria a ".mdc-text-field:hover app-home... mat-label"
+  // (app-home DENTRO del campo), no matchea nunca y gana la regla de arriba (label crema, casi blanco).
+  // Con el mouse encima el label NO cambia de color: solo cambia al seleccionar el campo o si es invalido.
+  mat-label,
+  .mdc-text-field:not(.mdc-text-field--disabled):hover mat-label {
     color: var(--color-tierra-suave);
     font-weight: 600;
-    .mdc-text-field:not(.mdc-text-field--disabled):hover & {
-      color: var(--color-tierra);
-    }
-    .mdc-text-field--focused & {
-      color: var(--color-pasto);
-    }
-    .mdc-text-field--invalid &,
-    .mdc-text-field--invalid:hover &,
-    .mdc-text-field--invalid.mdc-text-field--focused & {
-      color: var(--color-tomate);
-    }
+  }
+  // Cada estado repite el selector con :not(...):hover para empatar en especificidad con la regla de hover
+  // y ganarle por ir despues (si no, con el mouse encima se perderia el verde/rojo)
+  .mdc-text-field--focused mat-label,
+  .mdc-text-field--focused:not(.mdc-text-field--disabled):hover mat-label {
+    color: var(--color-pasto);
+  }
+  .mdc-text-field--invalid mat-label,
+  .mdc-text-field--invalid:not(.mdc-text-field--disabled):hover mat-label {
+    color: var(--color-tomate);
   }
   .mat-mdc-form-field-error {
     @include mat.form-field-overrides((
