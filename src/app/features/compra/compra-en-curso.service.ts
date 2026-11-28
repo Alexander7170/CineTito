@@ -5,13 +5,13 @@ import { FormatoModel } from '../formato/formato.model';
 import { ButacaModel } from '../butaca/butaca.model';
 import { ProductoCandyModel } from '../producto-candy/producto-candy.model';
 import { ProductoCarritoModel } from '../producto-candy/dto/producto-carrito.dto';
-import { RolUsuarioEnum } from '../usuario/rol-usuario.enum';
+import { RolUsuarioEnum } from '../gestion-usuarios/usuario/rol-usuario.enum';
 import { FuncionService } from '../funcion/funcion.service';
 import { FormatoService } from '../formato/formato.service';
 import { ProductoCandyService } from '../producto-candy/producto-candy.service';
 import { CompraService } from './compra.service';
 import { AuthService } from '../../core/supabase/auth.service';
-import { ClienteService } from '../cliente/cliente.service';
+import { ClienteService } from '../gestion-usuarios/cliente/cliente.service';
 import { getCarrito, guardarCarrito } from '../../shared/services/storage-carrito';
 import { getEntradas, guardarEntradas } from '../../shared/services/storage-entradas';
 import { FuncionButacaService } from '../funcion-butaca/funcion-butaca.service';
@@ -26,6 +26,7 @@ import { EntradaCreacion } from '../entrada/dto/entrada-creacion.dto';
 import { DetalleCompraCandyCreacion } from '../detalle-compra-candy/dto/detalle-compra-candy-creacion.dto';
 import { canjeCandyCreacion } from '../canje-candy/dto/canje-candy-creacion.dto';
 import { CompraCreacion } from './dto/compra-creacion.dto';
+import { UsuarioService } from '../gestion-usuarios/usuario/usuario.service';
 
 // Se provee en el componente Compra: nace al entrar a la compra y se destruye al salir
 @Service({autoProvided: false})
@@ -34,9 +35,8 @@ export class CompraEnCursoService {
     private readonly funcionService = inject(FuncionService);
     private readonly formatoService = inject(FormatoService);
     private readonly productoCandyService = inject(ProductoCandyService);
-    private readonly compraService = inject(CompraService);
     private readonly funcionButacaService = inject(FuncionButacaService);
-    private readonly authService = inject(AuthService);
+    private readonly usuarioService = inject(UsuarioService);
     private readonly clienteService = inject(ClienteService);
     private readonly snackBar = inject(SnackBarService);
     private readonly cuponesDeClientesService = inject(CuponesDeClientesServices);
@@ -119,8 +119,9 @@ export class CompraEnCursoService {
     }
 
     public async armarCompra(): Promise<CompraCreacion> {
+        const usuario = await this.usuarioService.getUserLogueado()
         return {
-            id_cliente: await this.authService.getIdUserLogueado(),
+            id_cliente: usuario? usuario.id:null,
             codigo: crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase(),
             tipo_cupon: this.cuponElegido(),
             descuento: this.descuento,
@@ -134,6 +135,8 @@ export class CompraEnCursoService {
 
     // Si recargo la pagina, recupera las entradas, el carrito y las butacas que ya tenia
     public async inicializar(idFuncion: string){
+
+        const usuario = await this.usuarioService.getUserLogueado();
 
         this.funcion.set(await this.funcionService.getPorID(idFuncion));
         this.formato.set(await this.formatoService.getDatosFormato(this.funcion()!.formato));
@@ -149,12 +152,11 @@ export class CompraEnCursoService {
         this.entradasCanje.set(entradas.canje);
         this.carrito.set(getCarrito());
         await this.actualizarProductos();
-        if(this.authService.rolUser === RolUsuarioEnum.CLIENTE){
-            const idCliente = await this.authService.getIdUserLogueado();
-            const cliente = await this.clienteService.getClientePorID(idCliente!);
+        if(usuario?.rol === RolUsuarioEnum.CLIENTE){
+            const cliente = await this.clienteService.getClientePorID(usuario.id); // Creo que el id del cliente es igual al del usuario
             this.puntosCliente.set(cliente.puntos);
             this.creditoCliente.set(cliente.credito);
-            const cupones = await this.cuponesDeClientesService.getCuponesPorCliente(idCliente!);
+            const cupones = await this.cuponesDeClientesService.getCuponesPorCliente(usuario.id);
             this.cupones.set(cupones.filter(cupon => cupon.cantidad > 0));
         }
     }

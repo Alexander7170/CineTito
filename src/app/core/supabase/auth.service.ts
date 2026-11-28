@@ -1,32 +1,37 @@
-import { Service, inject, signal} from '@angular/core';
+import { Service, inject} from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { AuthModel } from '../../features/usuario/dto/auth.dto';
-import { RolUsuarioEnum } from '../../features/usuario/rol-usuario.enum';
-import { Session } from '@supabase/supabase-js';
+import { AuthModel } from './auth.dto';
+import { UserNoLogueado } from '../errores-propios/user-no-logueado.error';
+import { LoginInvalidaError } from '../errores-propios/login-invalida.error';
+import { MailOcupadoError } from '../errores-propios/mail-ocupado.error';
 @Service()
 export class AuthService {
 
 private auth =  inject(SupabaseService).Supabase.auth;
-private rolDelUsuarioActual = signal<RolUsuarioEnum>(RolUsuarioEnum.ANONIMO);
 
-public async registrar(usuarioLogin: AuthModel):Promise<string>{
+
+public async registrarse(usuarioLogin: AuthModel):Promise<string>{
+    
     const {data, error} = await this.auth.signUp(usuarioLogin);
     if(error){
+        if(error.code === "user_already_exists"){
+            throw new MailOcupadoError();
+        }
         throw new Error(error.message);
     }
     return data.user!.id;
 }
 
 
-public async loguear(usuarioLogin: AuthModel):Promise<boolean> {
+public async loguearse(usuarioLogin: AuthModel):Promise<string> {
     const { data, error } = await this.auth.signInWithPassword(usuarioLogin);
     if(error){
-        console.error(error);
-        return false;
+        if(error.code === "invalid_credentials"){
+            throw new LoginInvalidaError();
+        }
+        throw new Error(error.message);
     }
-    await this.actualizarRolActual(data.session);
-    this.navegacionService.navegarAHome(this.rolDelUsuarioActual());
-    return true;
+    return data.user.id;
 }
 
 
@@ -36,45 +41,21 @@ public async cerrarSesion():Promise<void>{
     if(error){
         throw new Error(error.message);
     }
-    this.rolDelUsuarioActual.set(RolUsuarioEnum.ANONIMO);
-    this.navegacionService.navegarAHome(this.rolDelUsuarioActual())
-    
 }
 
 
-public async inicializarPagina():Promise<void>{
-
-    const { data: { session }, error } = await this.auth.getSession();
-    await this.actualizarRolActual(session)
-}
-
-
-public get rolUser():RolUsuarioEnum{
-    return this.rolDelUsuarioActual();
-}
-
-
-private async actualizarRolActual(session: Session|null):Promise<void>{
-
-    if(!session?.user){
-        this.rolDelUsuarioActual.set(RolUsuarioEnum.ANONIMO);
-    }
-    else{
-        const usuarioRegistrado = await this.usuarioService.getUsuarioPorId(session.user.id);
-        this.rolDelUsuarioActual.set(usuarioRegistrado.rol);
-    }
-}
-
-
-
-public async IdUserLogueado():Promise<string|null>{
+public async getIdUserLogueado():Promise<string|null>{
 
     const { data, error } = await this.auth.getSession();
+
     if(error){
         throw new Error(error.message);
     }
-    if()
-    return data.session? data.session.user.id: null;
+
+    if(!data.session){
+        return null //Si no tiene sesion, es anonimo, puede entrar, no es considerado error
+    }
+    return data.session.user.id;
 }
 
 }

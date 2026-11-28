@@ -1,0 +1,39 @@
+<nav class="container-navegacion">
+    <div class="card-btn-home">
+        <a class="tito-btn-nav btn-home" [routerLink]="rutaHome()">
+            <img src="favicon.png" alt="Home">
+        </a>
+    </div>
+
+    @if (!isLoadingPage()) {
+        <div class="card-links">
+            @if (userLogueado()?.rol === rolUsuarioEnum.ADMINISTRADOR) {
+                <a class="tito-btn-nav" routerLink="/administrador/peliculas" routerLinkActive="tito-activo">Películas</a>
+                <a class="tito-btn-nav" routerLink="/administrador/funciones" routerLinkActive="tito-activo">Funciones</a>
+                <a class="tito-btn-nav" routerLink="/administrador/valores-formatos" routerLinkActive="tito-activo">Formatos</a>
+                <a class="tito-btn-nav" routerLink="/administrador/candy" routerLinkActive="tito-activo">Candy</a>
+                <a class="tito-btn-nav" routerLink="/administrador/panel-log" routerLinkActive="tito-activo">Panel log</a>
+                <a class="tito-btn-nav" routerLink="/administrador/informes" routerLinkActive="tito-activo">Informes</a>
+            }
+            @else if (!userLogueado() || userLogueado()?.rol === rolUsuarioEnum.CLIENTE) {
+                <a class="tito-btn-nav" routerLink="/cliente/cartelera" routerLinkActive="tito-activo">Cartelera</a>
+                <a class="tito-btn-nav" routerLink="/cliente/proximamente" routerLinkActive="tito-activo">Próximamente</a>
+            }
+
+            @if (userLogueado()?.rol === rolUsuarioEnum.CLIENTE) {
+                <a class="tito-btn-nav" routerLink="/cliente/mis-compras" routerLinkActive="tito-activo">Mis compras</a>
+                <a class="tito-btn-nav" routerLink="/cliente/mis-peliculas" routerLinkActive="tito-activo">Mis películas</a>
+                <a class="tito-btn-nav" routerLink="/cliente/historial-canjes" routerLinkActive="tito-activo">Mis canjes</a>
+                <a class="tito-btn-nav" routerLink="/cliente/mi-perfil" routerLinkActive="tito-activo">Mi perfil</a>
+            }
+
+            @if (userLogueado()) {
+                <button class="tito-btn-nav" (click)="cerrarSesion()">Cerrar sesión</button>
+            }
+            @else {
+                <button class="tito-btn-nav" (click)="iniciarSesion()">Ingresar a la app</button>
+            }
+        </div>
+    }
+</nav>
+<router-outlet></router-outlet>

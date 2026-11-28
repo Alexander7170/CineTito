@@ -14,7 +14,7 @@ import { getIdEstadia } from '../../shared/services/storage-estadia';
 import { EstadoCompraEnum } from './estado-compra.enum';
 import { canjeCandyCreacion } from '../canje-candy/dto/canje-candy-creacion.dto';
 import { CanjeCandyService } from '../canje-candy/canje-candy.service';
-import { ClienteService } from '../cliente/cliente.service';
+import { ClienteService } from '../gestion-usuarios/cliente/cliente.service';
 import { CuponesDeClientesServices } from '../cupones-de-clientes/cupones-de-clientes.services';
 import { getTotalCompra } from '../../shared/helpers/calcular-total-compra';
 import { getPuntosCompra } from '../../shared/helpers/calcular-puntos-compra';

@@ -1,22 +1,22 @@
 import { inject } from '@angular/core';
-import { CanActivateFn } from '@angular/router';
-import { NavegacionService } from '../../shared/services/navegacion.service';
-import { AuthService } from '../supabase/auth.service';
-import { RolUsuarioEnum } from '../../features/usuario/rol-usuario.enum';
+import { CanActivateFn, Router } from '@angular/router';
+import { getRutaHome } from '../../shared/helpers/ruta-home';
+import { RolUsuarioEnum } from '../../features/gestion-usuarios/usuario/rol-usuario.enum';
+import { UsuarioService } from '../../features/gestion-usuarios/usuario/usuario.service';
 
 export const esRolUsuarioGuard: CanActivateFn = async (route, state) => {
 
-  const navegacionService = inject(NavegacionService);
+  const router = inject(Router);
+  const usuarioService = inject(UsuarioService);
 
   const rolesPermitidos: RolUsuarioEnum[] = route.data["rolesPermitidos"];
-  const rolUsuarioActual: RolUsuarioEnum = inject(AuthService).rolUser;
-  
-  let puedePasar:boolean = true;
+  const rolUsuarioActual = await usuarioService.getRolUserLogueado();
+
   if(!rolesPermitidos.includes(rolUsuarioActual)){
-    navegacionService.navegarAHome(rolUsuarioActual);
-    puedePasar = false;
+    router.navigateByUrl(getRutaHome(rolUsuarioActual));
+    return false
   } 
-  return puedePasar
+  return true
     
   
   

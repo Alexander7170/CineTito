@@ -1,5 +1,5 @@
 import { CompraModel } from "../compra.model";
-import { ClienteModelVisualizacion } from "../../cliente/dto/cliente-model-visualizacion.dto";
+import { ClienteModelVisualizacion } from "../../gestion-usuarios/cliente/dto/cliente-model-visualizacion.dto";
 import { EntradaVisualizacion } from "../../entrada/dto/entrada-visualizacion.dto";
 import { DetalleCompraCandyVisualizacion } from "../../detalle-compra-candy/dto/detalle-compra-candy-visualizacion.dto";
 import { CanjeCandyVisualizacion } from "../../canje-candy/dto/canje-candy-visualizacion.dto";

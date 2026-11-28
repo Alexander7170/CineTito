@@ -85,12 +85,7 @@
         <mat-error>Campo obligatorio</mat-error>
     </mat-form-field>
 
-    @if(isLoading()){
-        <app-cargando></app-cargando>
-    }
-    @else{
-        <input class="tito-btn-primario btn-registrarse" type="submit" (click)="crearCliente()">
-    }
+    <input class="tito-btn-primario btn-registrarse" type="submit" *appCargando="isLoading()" appCargandoMensaje="Verificando datos..." (click)="crearCliente()">
     
 
 </form>

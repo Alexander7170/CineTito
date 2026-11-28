@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import { AuthService } from '../../../../../core/supabase/auth.service';
-import { AuthModel } from '../../../../../features/usuario/dto/auth.dto';
+import { AuthModel } from '../../../../../core/supabase/auth.dto';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogRef } from '@angular/material/dialog';
 import { LoginModal } from '../login-modal';
+import { UsuarioService } from '../../../../../features/gestion-usuarios/usuario/usuario.service';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
   selector: 'app-form-login',
@@ -15,7 +16,7 @@ import { LoginModal } from '../login-modal';
 export class FormLogin {
 
   private authService = inject(AuthService);
-  
+  private usuarioService = inject(UsuarioService) // Para obtener el rol para ir al respectivo home
   private modal = inject(MatDialogRef<LoginModal>);
   protected isLoading = signal(false);
 
@@ -26,15 +27,18 @@ export class FormLogin {
   })
 
   protected async enviar(): Promise<void>{
-    this.isLoading.set(true);
-    const usuario: AuthModel = 
-    {
-      email: this.formulario.value.mail!,
-      password: this.formulario.value.contrasenia!
+    
+    if(this.formulario.invalid){
+      this.formulario.markAllAsTouched();
+      return ;
     }
-    const datosCorrecto = await this.authService.loguear(usuario);
-    if(datosCorrecto){
-      this.modal.close();
+
+    this.isLoading.set(true);
+    const usuario: AuthModel = { email: this.formulario.value.mail!, password: this.formulario.value.contrasenia!}
+    const idLogueado = await this.authService.loguearse(usuario);
+    if(idLogueado){
+      const rol = await this.usuarioService.getRolPorId(idLogueado);
+      this.modal.close(rol);
     }
     else{
       this.formulario.controls.mail.setErrors({datosInvalidos:true});

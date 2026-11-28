@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormLogin } from './form-login/form-login';
-import { FormCliente } from './form-cliente/form-cliente';
+import { FormCliente } from '../../registro/registro';
 
 @Component({
   imports: [FormLogin, FormCliente],

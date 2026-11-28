@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ClienteService } from '../../../features/cliente/cliente.service';
+import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
 import { AuthService } from '../../../core/supabase/auth.service';
-import { ClienteModelVisualizacion } from '../../../features/cliente/dto/cliente-model-visualizacion.dto';
+import { ClienteModelVisualizacion } from '../../../features/gestion-usuarios/cliente/dto/cliente-model-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { ColorOjosPipe, TipoCuponPipe, TipoSangrePipe } from '../../../shared/pipes';
 import { CuponesDeClientesServices } from '../../../features/cupones-de-clientes/cupones-de-clientes.services';

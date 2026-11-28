@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TipoSangreEnum } from '../../features/cliente/tipo-sangre.enum';
+import { TipoSangreEnum } from '../../features/gestion-usuarios/cliente/tipo-sangre.enum';
 
 @Pipe({
   name: 'tipoSangre',

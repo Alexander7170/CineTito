@@ -11,7 +11,7 @@ import { CuponModel } from '../../../features/cupon/cupon.model';
 import { CuponService } from '../../../features/cupon/cupon.service';
 import { TipoCuponesEnum } from '../../../features/cupon/tipo-cupones.enum';
 import { CuponesDeClientesServices } from '../../../features/cupones-de-clientes/cupones-de-clientes.services';
-import { ClienteService } from '../../../features/cliente/cliente.service';
+import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { LogService } from '../../../features/log/log.service';
 import { AccionLogEnum } from '../../../features/log/accion-log.enum';

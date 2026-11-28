@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { ColorOjosEnum } from '../../features/cliente/color-ojos.enum';
+import { ColorOjosEnum } from '../../features/gestion-usuarios/cliente/color-ojos.enum';
 
 @Pipe({
   name: 'colorOjos',

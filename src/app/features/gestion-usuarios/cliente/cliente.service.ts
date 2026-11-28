@@ -2,16 +2,15 @@ import { Service } from '@angular/core';
 import { DatosCreacionCliente } from './dto/datos-creacion-cliente.dto';
 import { ClienteModel } from './cliente.model';
 import { ClienteModelVisualizacion } from './dto/cliente-model-visualizacion.dto';
-import { SupabaseService } from '../../core/supabase/supabase.service';
+import { SupabaseService } from '../../../core/supabase/supabase.service';
 import { inject } from '@angular/core';
 import { UsuarioService } from '../usuario/usuario.service';
-import { AuthService } from '../../core/supabase/auth.service';
+import { AuthService } from '../../../core/supabase/auth.service';
 import { UsuarioModel } from '../usuario/usuario.model';
 import { RolUsuarioEnum } from '../usuario/rol-usuario.enum';
-import { AuthModel } from '../usuario/dto/auth.dto';
-import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
-import { MailOcupado } from '../../core/errores-propios/mail-ocupado.error';
-import { CuponesDeClientesServices } from '../cupones-de-clientes/cupones-de-clientes.services';
+import { AuthModel } from '../../../core/supabase/auth.dto';
+import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
+import { CuponesDeClientesServices } from '../../cupones-de-clientes/cupones-de-clientes.services';
 @Service()
 export class ClienteService {
     
@@ -21,55 +20,40 @@ export class ClienteService {
     private readonly authS = inject(AuthService);
     private readonly cuponesDeClientesS = inject(CuponesDeClientesServices);
 
-    public async crear(userCreacion: DatosCreacionCliente):Promise<void>{
+    public async registrarse(userCreacion: DatosCreacionCliente):Promise<void>{
 
-        // Paso 0: Verificar mal
-        const estaOcupadoMail = await this.usuarioS.estaMailOcupado(userCreacion.mail);
-        if(estaOcupadoMail){
-            throw new MailOcupado();
-        }
+        const authModel: AuthModel ={ email:userCreacion.mail, password: userCreacion.contrasenia};
 
-        // Paso 1: Registrar usuario en tabla Auth
-        const authModel: AuthModel =
-        {
-            email:userCreacion.mail,
-            password: userCreacion.contrasenia
-        };
-        const idUserAuth = await this.authS.registrar(authModel);
+        const idUserAuth = await this.authS.registrarse(authModel);
 
-        // Paso 2: Registrar usuario en tabla Usuarios
-        const usuarioNuevo:UsuarioModel =
-        {
+        const usuarioNuevo:UsuarioModel= {
             id:idUserAuth,
             nombre: userCreacion.nombre,
             apellido: userCreacion.apellido,
             mail: userCreacion.mail,
             rol: RolUsuarioEnum.CLIENTE
         }
-        await this.usuarioS.crear(usuarioNuevo);
+        
+        await this.usuarioS.registrarUsuario(usuarioNuevo);
 
-        //Paso 3: Registrar usuario en tabla Clientes
-        const clienteNuevo:ClienteModel =
-        {
+        const clienteNuevo:ClienteModel ={
             id: usuarioNuevo.id,
             color_ojos: userCreacion.color_ojos,
             dias_vacaciones: userCreacion.dias_vacaciones,
             tipo_sangre: userCreacion.tipo_sangre,
-            fecha_nacimiento: userCreacion.fecha_nacimiento,
-            credito:0,
-            puntos:0
+            fecha_nacimiento: userCreacion.fecha_nacimiento, // No es after today
+            credito:0, // Puntos no es negativo
+            puntos:0 // Puntos no son negativos
         }
-        const {data, error} = await this.tabla.insert(clienteNuevo).select().single();
+
+        const {error} = await this.tabla.insert(clienteNuevo);
 
         if(error){
             throw new Error(error.message);
         }
         
-        // Paso 4: Asignar cupon de primera compra
+        // Asignar cupon de primera compra
         await this.cuponesDeClientesS.crearCuponPrimeraCompra(idUserAuth);
-
-        // Paso 5: Loguear al usuario al sistema, redirige a su home
-        await this.authS.loguear(authModel);//Poner await
     }
 
 

@@ -1,6 +1,6 @@
-export class MailOcupado extends Error{
-    constructor(msj = "El mail esta ocupado"){
-        super(msj);
+export class MailOcupadoError extends Error{
+    constructor(){
+        super("Mail esta ocupado, repetido");
     }
 
 }
