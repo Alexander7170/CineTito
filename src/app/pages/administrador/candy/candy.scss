@@ -23,19 +23,24 @@
     border: 2px solid var(--color-madera);
 }
 
+// .col-* = comportamiento de la columna (th y td). td.col-* = aspecto del contenido (el th no se toca)
 .col-nombre {
     min-width: 110px;
+}
+td.col-nombre {
     font-weight: 700;
 }
 
 .col-descripcion {
     min-width: 180px;
+}
+td.col-descripcion {
     font-size: 13px;
     line-height: 1.35;
     color: var(--color-tierra-suave);
 }
 
-.col-precio {
+td.col-precio {
     font-weight: 700;
 }
 

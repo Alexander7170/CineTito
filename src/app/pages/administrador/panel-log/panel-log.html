@@ -2,34 +2,41 @@
     <app-cargando mensaje="Cargando el log..."></app-cargando>
 }
 @else{
-    <h1 class="titulo">Panel log</h1>
-
-    <!-- En pantallas chicas la tabla scrollea de costado en vez de romper la pagina -->
-    <section class="contenedor-tabla">
-        <table class="tabla">
+    <div class="tito-tabla-contenedor tito-card-granja">
+        <div class="tito-tabla-barra">
+            <div>
+                <h1 class="tito-titulo-granja">Panel log</h1>
+                <p>El cuaderno de la granja: quién hizo qué y cuándo</p>
+            </div>
+        </div>
+        <div class="tito-tabla-scroll">
+        <table class="tito-tabla">
             <thead>
                 <tr>
-                    <th>Fecha</th>
-                    <th>Responsable</th>
-                    <th>Acción</th>
-                    <th>Descripción</th>
+                    <th class="col-fecha tito-col-compacta">Fecha</th>
+                    <th class="col-responsable tito-col-compacta">Responsable</th>
+                    <th class="col-accion tito-col-compacta">Acción</th>
+                    <th class="col-descripcion">Descripción</th>
                 </tr>
             </thead>
             <tbody>
                 @for(log of logs(); track log.id){
                     <tr>
-                        <td class="fecha">{{log.created_at | date: "dd/MM/yyyy HH:mm"}}</td>
-                        <td>{{log.nombre}} {{log.apellido}}</td>
-                        <td class="accion">{{log.accion | accionLog}}</td>
-                        <td class="descripcion">{{log.detalles}}</td>
+                        <td class="col-fecha tito-col-compacta">{{log.created_at | date: "dd/MM/yyyy HH:mm"}}</td>
+                        <td class="col-responsable tito-col-compacta">{{log.nombre}} {{log.apellido}}</td>
+                        <td class="col-accion tito-col-compacta">
+                            <span class="accion">{{log.accion | accionLog}}</span>
+                        </td>
+                        <td class="col-descripcion">{{log.detalles}}</td>
                     </tr>
                 }
                 @empty{
                     <tr>
-                        <td class="sin-logs" colspan="4">Todavía no hay acciones registradas.</td>
+                        <td class="tabla-vacia" colspan="4">Todavía no hay acciones registradas.</td>
                     </tr>
                 }
             </tbody>
         </table>
-    </section>
+        </div>
+    </div>
 }

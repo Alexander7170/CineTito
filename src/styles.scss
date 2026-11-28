@@ -254,6 +254,12 @@ app-home.alto-pantalla {
 // Lo comun a todas. Cada componente solo define sus columnas especiales
 // (imagen, pastilla de estado, botones) y cuales son compactas.
 // Objetivo: la tabla entra a lo ancho de la pantalla, sin scroll horizontal.
+//
+// REGLA para los .scss de cada tabla:
+//   .col-x    -> solo comportamiento de la columna: width, min-width, text-align, white-space
+//   td.col-x  -> aspecto del contenido: color, font-size, font-weight, line-height
+//   El th tiene estilo fijo (el de aca): el componente nunca lo estiliza.
+//   (Un .col-x del componente le gana a .tito-tabla th por el atributo que agrega Angular)
 // =================================================================================
 
 // Tarjeta que envuelve barra + tabla. No scrollea: la barra queda arriba y solo la tabla scrollea
