@@ -4,13 +4,13 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { PeliculaService } from '../../../../features/pelicula/pelicula.service';
+import { PeliculaService } from '../../../../features/pelicula/pelicula/pelicula.service';
 import { LogService } from '../../../../features/log/log.service';
 import { SnackBarService } from '../../../../shared/services/snack-bar.service';
-import { PeliculaUpdate } from '../../../../features/pelicula/dto/pelicula-update.dto';
-import { PeliculaVisualizacion } from '../../../../features/pelicula/dto/pelicula-visualizacion.dto';
-import { ClasificacionPeliculasEnum } from '../../../../features/pelicula/clasificacion-peliculas.enum';
-import { GeneroPeliculaEnum } from '../../../../features/pelicula-genero/genero-pelicula.enum';
+import { PeliculaUpdate } from '../../../../features/pelicula/pelicula/dto/pelicula-update.dto';
+import { PeliculaModel } from '../../../../features/pelicula/pelicula/pelicula.model';
+import { ClasificacionPeliculasEnum } from '../../../../features/pelicula/pelicula/clasificacion-peliculas.enum';
+import { GeneroPeliculaEnum } from '../../../../features/pelicula/pelicula-genero/genero-pelicula.enum';
 import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
 import { ClasificacionPipe, GeneroPipe } from '../../../../shared/pipes';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
@@ -39,7 +39,7 @@ export class ModificacionPelicula {
   protected isLoadingPage = signal(true);
   protected isLoadingUpdate = signal(false);
   protected urlPrevia = signal<string|null>(null);
-  protected peliculaAModificar = signal<PeliculaVisualizacion|null>(null);
+  protected peliculaAModificar = signal<PeliculaModel|null>(null);
 
   // A diferencia de la creacion, el poster no es obligatorio: si no se elige uno nuevo, queda el que estaba
   protected formModificacion = this.fb.group({

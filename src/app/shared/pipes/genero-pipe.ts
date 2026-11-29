@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { GeneroPeliculaEnum } from '../../features/pelicula-genero/genero-pelicula.enum';
+import { GeneroPeliculaEnum } from '../../features/pelicula/pelicula-genero/genero-pelicula.enum';
 @Pipe({
   name: 'genero',
 })

@@ -1,6 +1,3 @@
-// Cartelera con el tema granja. La tarjeta de cada pelicula es el componente <app-tarjeta-pelicula>
-// (su estilo granja esta en tarjeta-pelicula.scss, con :host-context(app-cartelera))
-
 .cartelera{
     display: flex;
     flex-flow: column nowrap;

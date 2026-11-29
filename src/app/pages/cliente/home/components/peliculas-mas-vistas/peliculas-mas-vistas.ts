@@ -1,45 +1,32 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CompraService } from '../../../../../features/compra/compra.service';
-import { PeliculaService } from '../../../../../features/pelicula/pelicula.service';
-import { PeliculaVisualizacion } from '../../../../../features/pelicula/dto/pelicula-visualizacion.dto';
-import { EstadoCompraEnum } from '../../../../../features/compra/estado-compra.enum';
+import { PeliculaService } from '../../../../../features/pelicula/pelicula/pelicula.service';
+import { PeliculaModel } from '../../../../../features/pelicula/pelicula/pelicula.model';
 import { Cargando } from '../../../../../shared/components/cargando/cargando';
 import { ClasificacionPipe, DuracionPipe } from '../../../../../shared/pipes';
+import { TarjetaPelicula } from '../../../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
+import { ReseniaService } from '../../../../../features/resenia/resenia.service';
 
 @Component({
-  imports: [RouterLink, Cargando, ClasificacionPipe, DuracionPipe],
+  imports: [RouterLink, Cargando, TarjetaPelicula],
   selector: 'app-peliculas-mas-vistas',
   styleUrl: './peliculas-mas-vistas.scss',
   templateUrl: './peliculas-mas-vistas.html',
 })
 export class PeliculasMasVistas {
 
-  private readonly compraService = inject(CompraService);
   private readonly peliculaService = inject(PeliculaService);
+  private readonly reseniaService = inject(ReseniaService);
 
   protected isLoading = signal(true);
-  protected masVistas = signal<PeliculaVisualizacion[]>([]);
-  // id de pelicula -> cantidad de entradas validadas
-  protected vistasPorPelicula = new Map<string, number>();
+  protected pelisMasVistas = signal<PeliculaModel[]>([]);
 
   async ngOnInit(){
 
-    const compras = await this.compraService.getPorEstado(EstadoCompraEnum.VALIDADA);
-    const cartelera = await this.peliculaService.getCartelera();
-
-    // Cada entrada validada es una persona que vio la pelicula
-    for(const entrada of compras.flatMap(compra => compra.entradas)){
-      const idPelicula = entrada.funcion_butaca.funcion.pelicula.id;
-      this.vistasPorPelicula.set(idPelicula, (this.vistasPorPelicula.get(idPelicula) ?? 0) + 1);
-    }
-
-    // Primero se mezcla y despues se ordena por vistas: las que empatan (ej: 0 vistas) quedan en orden aleatorio
-    const mezcladas = [...cartelera].sort(() => Math.random() - 0.5);
-    mezcladas.sort((a, b) => (this.vistasPorPelicula.get(b.id) ?? 0) - (this.vistasPorPelicula.get(a.id) ?? 0));
-
-    this.masVistas.set(mezcladas.slice(0, 3));
-    this.isLoading.set(false);
+    const peliculas = await this.peliculaService.get3PeliculasMasVistas();
+    await this.reseniaService.asignarPromediosAPeliculas(peliculas)
+    this.pelisMasVistas.set(peliculas);
+    this.isLoading.set(false)
   }
 
 }

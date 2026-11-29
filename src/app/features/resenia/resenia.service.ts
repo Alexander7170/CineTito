@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { ReseniaCreacion } from './dto/resenia-creacion.dto';
 import { ReseniaModel } from './resenia.model';
-import { PeliculaVisualizacion } from '../pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaModel } from '../pelicula/pelicula/pelicula.model';
 
 @Service()
 export class ReseniaService {
@@ -42,7 +42,7 @@ export class ReseniaService {
 
     
     // Modifica la lista original con los promedios y los comentarios incrustados
-    public async asignarPromediosAPeliculas(peliculas: PeliculaVisualizacion[]):Promise<void>{
+    public async asignarPromediosAPeliculas(peliculas: PeliculaModel[]):Promise<void>{
         
         const resenias = await this.getAllResenias();
 

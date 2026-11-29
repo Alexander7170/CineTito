@@ -1,4 +1,4 @@
-import { TipoFormatoEnum } from "../formato/tipo-formato.enum";
+import { TipoFormatoEnum } from "../../formato/tipo-formato.enum";
 
 export interface PeliculaFormatoTabla{
     id_pelicula: string,

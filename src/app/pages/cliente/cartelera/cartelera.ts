@@ -1,18 +1,19 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { PeliculaService } from '../../../features/pelicula/pelicula.service';
-import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInput } from '@angular/material/input';
 import { MatFormField } from '@angular/material/select';
-import { GeneroPeliculaEnum } from '../../../features/pelicula-genero/genero-pelicula.enum';
+import { GeneroPeliculaEnum } from '../../../features/pelicula/pelicula-genero/genero-pelicula.enum';
 import { KeyValuePipe } from '@angular/common';
 import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
 import { GeneroPipe } from '../../../shared/pipes';
 import { ReseniaService } from '../../../features/resenia/resenia.service';
+import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [TarjetaPelicula, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe],
+  imports: [TarjetaPelicula, RouterLink, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe],
   selector: 'app-cartelera',
   styleUrl: './cartelera.scss',
   templateUrl: './cartelera.html',
@@ -27,24 +28,20 @@ export class Cartelera {
 
   protected textoBuscado = signal("");
   protected generosElegidos = signal<GeneroPeliculaEnum[]>([]);
-  protected cartelera = signal<PeliculaVisualizacion[]|null>(null);
+  protected cartelera = signal<PeliculaModel[]|null>(null);
 
   protected carteleraConFiltros= computed(()=> this.filtrarPeliculas())
   private canalRealTime: RealtimeChannel|null = null
   
 
-  protected async actualizarCartelera(){
-
-    this.isLoading.set(true);
+  protected async actualizarCartelera(){    
     const cartelera = await this.peliculaService.getCartelera();
     await this.reseniaService.asignarPromediosAPeliculas(cartelera);
     this.cartelera.set(cartelera);
-    this.isLoading.set(false);
-
+    
   }
 
-  protected filtrarPeliculas():PeliculaVisualizacion[]{
-    
+  protected filtrarPeliculas():PeliculaModel[]{
     const cartelera = this.cartelera();
     if(!cartelera){
       return [];
@@ -62,8 +59,10 @@ export class Cartelera {
 
 
   async ngOnInit(){
+    this.isLoading.set(true);
     await this.actualizarCartelera();
     this.canalRealTime = this.peliculaService.suscribirseAPeliculas(() =>this.actualizarCartelera());
+    this.isLoading.set(false);
   }
 
   ngOnDestroy(){

@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
-import { SupabaseService } from '../../core/supabase/supabase.service';
-import { TipoFormatoEnum } from '../formato/tipo-formato.enum';
+import { SupabaseService } from '../../../core/supabase/supabase.service';
+import { TipoFormatoEnum } from '../../formato/tipo-formato.enum';
 import { PeliculaFormatoCreacion } from './dto/pelicula-formato-creacion.dto';
-import { isEnPeriodoPreventa } from '../../shared/helpers/fechas';
+import { isEnPeriodoPreventa } from '../../../shared/helpers/fechas';
 @Service()
 export class PeliculaFormatoService {
 

@@ -36,7 +36,10 @@
     @else{
         <div class="peliculas">
             @for(pelicula of carteleraConFiltros(); track pelicula.id){
-                <app-tarjeta-pelicula [pelicula]="pelicula"/>
+                <div class="tito-pelicula-item">
+                    <app-tarjeta-pelicula [pelicula]="pelicula"/>
+                    <a class="tito-btn-primario" [routerLink]="['/cliente/pelicula', pelicula.id]">Ver funciones</a>
+                </div>
             }
         </div>
     }

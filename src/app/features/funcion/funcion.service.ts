@@ -1,11 +1,9 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { FuncionCreacionDTO } from './dto/funcion-creacion.dto';
-import { FuncionModel } from './funcion.model';
 import { FuncionVisualizacion } from './dto/funcion-visualizacion.dto';
 import { FuncionButacaService } from '../funcion-butaca/funcion-butaca.service';
-import { PeliculaService } from '../pelicula/pelicula.service';
-import { PeliculaVisualizacion } from '../pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaModel } from '../pelicula/pelicula/pelicula.model';
 import { SalaService } from '../sala/sala.service';
 import { FuncionSinSalaError } from '../../core/errores-propios/funcion-sin-sala.error';
 import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../shared/helpers/fechas';
@@ -118,7 +116,7 @@ export class FuncionService {
     }
         
 
-    public async getPorPeli(pelicula: PeliculaVisualizacion):Promise<FuncionVisualizacion[]>{
+    public async getPorPeli(pelicula: PeliculaModel):Promise<FuncionVisualizacion[]>{
 
         const {data,error} = await this.table.select(`*, ...salas(numero), pelicula:peliculas(*)`).eq("id_pelicula",pelicula.id)
             .overrideTypes<FuncionVisualizacion[], {merge:false}>();
@@ -131,7 +129,7 @@ export class FuncionService {
     // Funciones que ya se pueden comprar, sin tope de dias:
     // - En cartelera: todas las que todavia no empezaron
     // - Proximamente con preventa: desde 7 dias antes del estreno, solo las de formatos con precio de preventa
-    public async getDisponiblesVentaPorPelicula(pelicula:PeliculaVisualizacion): Promise<FuncionVisualizacion[]>{
+    public async getDisponiblesVentaPorPelicula(pelicula:PeliculaModel): Promise<FuncionVisualizacion[]>{
 
         let consulta = this.table.select("*, ...salas(numero)").eq("id_pelicula",pelicula.id);
 

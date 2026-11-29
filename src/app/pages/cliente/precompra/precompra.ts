@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FuncionService } from '../../../features/funcion/funcion.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
-import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
+import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.service';
 import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
 import { FuncionVisualizacion } from '../../../features/funcion/dto/funcion-visualizacion.dto';
 import { ClasificacionPipe, DiaSemanaPipe, DuracionPipe, GeneroPipe, HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
@@ -26,7 +26,7 @@ export class Precompra {
   private readonly reseniaService = inject(ReseniaService);
   private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router);
-  protected pelicula = signal<PeliculaVisualizacion|null>(null);
+  protected pelicula = signal<PeliculaModel|null>(null);
   protected funcionesDePeli = signal<FuncionVisualizacion[]|null>(null);
 
   protected isIdNull = signal(false);

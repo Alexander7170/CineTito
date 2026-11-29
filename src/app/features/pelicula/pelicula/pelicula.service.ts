@@ -3,16 +3,15 @@ import { PeliculaCreacion } from './dto/pelicula-creacion.dto';
 import { PeliculaModel } from './pelicula.model';
 import { PeliculaUpdate } from './dto/pelicula-update.dto';
 import { PeliculaUpdateActividad } from './dto/pelicula-update-actividad.dto';
-import { PeliculaVisualizacion } from './dto/pelicula-visualizacion.dto';
 import { GeneroPeliculaEnum } from '../pelicula-genero/genero-pelicula.enum';
-import { SupabaseService } from '../../core/supabase/supabase.service';
+import { SupabaseService } from '../../../core/supabase/supabase.service';
 import { PeliculaGeneroService } from '../pelicula-genero/pelicula-genero.service';
 import { PeliculaFormatoService } from '../pelicula-formato/pelicula-formato.service';
 import { PeliculaIdiomaService } from '../pelicula-idioma/pelicula-idioma.service';
-import { StorageService } from '../../core/supabase/storage.service';
+import { StorageService } from '../../../core/supabase/storage.service';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { hoyTexto } from '../../shared/helpers/fechas';
-import { IdNoExiste } from '../../core/errores-propios/id-no-existe.error';
+import { hoyTexto } from '../../../shared/helpers/fechas';
+import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
 import { PeliculaFormatoCreacion } from '../pelicula-formato/dto/pelicula-formato-creacion.dto';
 @Service()
 export class PeliculaService {
@@ -27,11 +26,11 @@ export class PeliculaService {
     
 
     // Todas, activas y ocultas (listado del admin)
-    public async getPelis():Promise<PeliculaVisualizacion[]>{
+    public async getPelis():Promise<PeliculaModel[]>{
 
         const {data,error} = await this.selectPeliculas()
             .order("nombre",{ascending:true})
-            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+            .overrideTypes<PeliculaModel[], {merge:false}>();
         if(error){
             throw new Error(error.message);
         }
@@ -40,38 +39,49 @@ export class PeliculaService {
 
     // Proximamente/Cartelera no se guarda: se calcula comparando la fecha de estreno con hoy.
     // El dia del estreno la pelicula pasa sola de una consulta a la otra, sin actualizar nada
-    public async getPeliculasProximamente():Promise<PeliculaVisualizacion[]>{
+    public async getPeliculasProximamente():Promise<PeliculaModel[]>{
 
         const {data,error} = await this.selectPeliculas()
             .eq("activo", true)
             .gt("fecha_estreno", hoyTexto())
             .order("nombre",{ascending:true})
-            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+            .overrideTypes<PeliculaModel[], {merge:false}>();
         if(error){
             throw new Error(error.message);
         }
         return data
     }
 
-    public async getCartelera():Promise<PeliculaVisualizacion[]>{
+
+    public async get3PeliculasMasVistas():Promise<PeliculaModel[]>{
+        
+        const {data,error} = await this.selectPeliculas().eq("activo",true).lte("fecha_estreno", hoyTexto()).order("vistas",{ascending:false}).limit(3);
+        if(error){
+            throw new Error(error.message);
+        }
+        return data;
+    }
+    
+
+    public async getCartelera():Promise<PeliculaModel[]>{
 
         const {data,error} = await this.selectPeliculas()
             .eq("activo", true)
             .lte("fecha_estreno", hoyTexto())
             .order("nombre",{ascending:true})
-            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+            .overrideTypes<PeliculaModel[], {merge:false}>();
         if(error){
             throw new Error(error.message);
         }
         return data
     }
 
-    public async getPeliculasNoOcultas():Promise<PeliculaVisualizacion[]>{
+    public async getPeliculasNoOcultas():Promise<PeliculaModel[]>{
 
         const {data,error} = await this.selectPeliculas()
             .eq("activo", true)
             .order("nombre",{ascending:true})
-            .overrideTypes<PeliculaVisualizacion[], {merge:false}>();
+            .overrideTypes<PeliculaModel[], {merge:false}>();
         if(error){
             throw new Error(error.message);
         }
@@ -79,13 +89,13 @@ export class PeliculaService {
     }
 
 
-    public async getPorID(id:string):Promise<PeliculaVisualizacion>{
+    public async getPorID(id:string):Promise<PeliculaModel>{
         const {data,error} = await this.tablaPeliculas.select(
             `*,
             ${this.peliculaGeneroS.generosSQL},
             ${this.peliculaFormatoS.formatosSQL},
             ${this.peliculaIdiomaS.idiomasSQL}`).eq("id",id).maybeSingle()
-            .overrideTypes<PeliculaVisualizacion, {merge:false}>()
+            .overrideTypes<PeliculaModel, {merge:false}>()
 
         if(error){
             throw new Error(error.message);
@@ -96,15 +106,11 @@ export class PeliculaService {
         return data;
     }
 
-    // El select con generos, formatos e idiomas que comparten todos los listados; cada uno le agrega sus filtros
     private selectPeliculas(){
-        return this.tablaPeliculas.select(
-            `*,
-            ${this.peliculaGeneroS.generosSQL},
-            ${this.peliculaFormatoS.formatosSQL},
-            ${this.peliculaIdiomaS.idiomasSQL}`);
+        return this.tablaPeliculas.select<"*, ...pelicula_generos(genero), peliculaFormato:pelicula_formatos(tipo_formato, precio_preventa), ...pelicula_idiomas(idioma)", PeliculaModel>(
+            "*, ...pelicula_generos(genero), peliculaFormato:pelicula_formatos(tipo_formato, precio_preventa), ...pelicula_idiomas(idioma)"
+        );
     }
-    
     
     /* La cosa es que, cuando se utiliza este metodo, se da por entender que se verifico todos los datos.*/
 

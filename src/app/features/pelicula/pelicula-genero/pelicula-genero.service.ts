@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { SupabaseService } from '../../core/supabase/supabase.service';
+import { SupabaseService } from '../../../core/supabase/supabase.service';
 import { GeneroPeliculaEnum } from './genero-pelicula.enum';
-import { PeliculaGeneroModel } from './pelicula-genero.model';
+import { PeliculaGeneroTabla } from './pelicula-genero.tabla';
 @Service()
 export class PeliculaGeneroService {
     
@@ -9,7 +9,7 @@ export class PeliculaGeneroService {
     private readonly tablaPeliculaGeneros = inject(SupabaseService).Supabase.from(this.nombreTablaPeliculaGeneros);
 
     public async crear(idPelicula: string, generos: GeneroPeliculaEnum[]): Promise<void>{
-        const datosInserciones: PeliculaGeneroModel[] = generos.map((item) => (
+        const datosInserciones: PeliculaGeneroTabla[] = generos.map((item) => (
             {
                 id_pelicula: idPelicula,
                 genero: item

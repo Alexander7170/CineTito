@@ -252,6 +252,20 @@ html:has(#{granja.$selector}) {
   color: var(--color-tierra);
 }
 
+.tito-pelicula-item {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 5px;
+
+  app-tarjeta-pelicula {
+    flex: 1;
+  }
+  > .tito-btn-primario,
+  > .tito-btn-secundario {
+    width: 100%;
+  }
+}
+
 // Va despues de .tito-card-granja para poder pisarle el padding
 // =================================================================================
 // TABLAS (peliculas, candy, funciones, panel-log, valores-formatos)

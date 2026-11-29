@@ -1,18 +1,24 @@
+<section class="proximamente">
 
+    <div class="cabecera tito-card-granja">
+        <h1 class="titulo tito-titulo-granja">Próximamente</h1>
+        <p class="subtitulo">Lo que se está sembrando para los próximos días</p>
+    </div>
 
-    <section class="proximamente">
-        <h1 class="titulo">Proximamente</h1>
+    @if(isLoading()){
+        <p class="txt-vacio">Cargando películas...</p>
+    }
+    @else if(peliculasProximamente()?.length === 0){
+        <p class="txt-vacio">No se encuentra disponible ninguna película por el momento</p>
+    }
+    @else{
         <div class="peliculas">
-            @if(isLoading()){
-                <p class="txt-cartelera-vacia">Cargando peliculas proximamente</p>
-            }
-            @else if(peliculasProximamente()?.length === 0){
-                <p class="txt-cartelera-vacia">No se encuentra disponible ninguna pelicula por el momento</p>
-            }
-            @else{
-                @for(pelicula of peliculasProximamente(); track pelicula.id){
-                    <app-tarjeta-pelicula [pelicula]="pelicula" [mostrarEstreno]="true"/>
-                }
+            @for(pelicula of peliculasProximamente(); track pelicula.id){
+                <div class="tito-pelicula-item">
+                    <app-tarjeta-pelicula [pelicula]="pelicula"/>
+                    <button type="button" class="tito-btn-secundario">Suscribirme</button>
+                </div>
             }
         </div>
-    </section>
+    }
+</section>

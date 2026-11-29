@@ -35,7 +35,6 @@ export class MisPeliculas {
 
     const compras = await this.compraService.getPorClientePorEstado(idLogueado,EstadoCompraEnum.VALIDADA);
 
-    // Una sola vez cada pelicula: se queda con la funcion mas vieja, la primera vez que la vio
     const comprasPorFuncion = compras.sort((a, b) =>
       a.entradas[0].funcion_butaca.funcion.fecha_inicio.localeCompare(b.entradas[0].funcion_butaca.funcion.fecha_inicio));
     const comprasSinRepetir = comprasPorFuncion.filter((compra, indice) =>
