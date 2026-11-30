@@ -15,7 +15,7 @@ import { AccionLogEnum } from '../../../features/log/accion-log.enum';
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, DatePipe, HorarioPipe, IdiomaPipe],
-  selector: 'app-home',
+  selector: 'app-empleado-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
