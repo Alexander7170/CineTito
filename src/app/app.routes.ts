@@ -30,6 +30,11 @@ export const routes: Routes = [
                 canActivate: [esRolUsuarioGuard],
                 loadChildren:()=>import ("./pages/cliente/cliente.routes").then(m => m.RUTAS_CLIENTES)
             },
+            {
+                path:"",
+                pathMatch:"prefix",
+                redirectTo:"cliente/home"
+            }
         ]
     },
     {
