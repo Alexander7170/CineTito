@@ -1,27 +1,29 @@
 import { Component, inject, signal } from '@angular/core';
-import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
+import { ClienteService } from '../../features/gestion-usuarios/cliente/cliente.service';
 import { Validators, ReactiveFormsModule, FormBuilder } from '@angular/forms';
-import { ColorOjosEnum } from '../../../features/gestion-usuarios/cliente/color-ojos.enum';
-import { TipoSangreEnum } from '../../../features/gestion-usuarios/cliente/tipo-sangre.enum';
-import { DatosCreacionCliente } from '../../../features/gestion-usuarios/cliente/dto/datos-creacion-cliente.dto';
+import { ColorOjosEnum } from '../../features/gestion-usuarios/cliente/color-ojos.enum';
+import { TipoSangreEnum } from '../../features/gestion-usuarios/cliente/tipo-sangre.enum';
+import { DatosCreacionCliente } from '../../features/gestion-usuarios/cliente/dto/datos-creacion-cliente.dto';
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
-import { ModalInformacion } from '../../../shared/components/modal-informacion/modal-informacion';
-import { ColorOjosPipe, TipoSangrePipe } from '../../../shared/pipes';
-import { Cargando } from '../../../shared/components/cargando/cargando';
-import { MailOcupadoError } from '../../../core/errores-propios/mail-ocupado.error';
-import { CargandoDirective } from '../../../shared/directives/cargando.directive';
+import { ModalInformacion } from '../../shared/components/modal-informacion/modal-informacion';
+import { ColorOjosPipe, TipoSangrePipe } from '../../shared/pipes';
+import { Cargando } from '../../shared/components/cargando/cargando';
+import { MailOcupadoError } from '../../core/errores-propios/mail-ocupado.error';
+import { CargandoDirective } from '../../shared/directives/cargando.directive';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ColorOjosPipe, CargandoDirective, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, Cargando],
+  imports: [ColorOjosPipe, RouterLink, CargandoDirective, TipoSangrePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, Cargando],
   selector: 'app-form-cliente',
   styleUrl: './registro.scss',
   templateUrl: './registro.html',
 })
-export class FormCliente {
+export class Registro {
   
   private readonly clienteS = inject(ClienteService)
+  private readonly router = inject(Router)
   private readonly fb = inject(FormBuilder);
 
   protected coloresOjos = Object.values(ColorOjosEnum);
@@ -46,9 +48,8 @@ export class FormCliente {
 
   protected readonly controls = this.formCliente.controls;
 
-  // Metodos
 
-  protected async crearCliente(): Promise<void>{
+  protected async registrarse(): Promise<void>{
 
     if(this.formCliente.invalid){
       this.formCliente.markAllAsTouched();
@@ -70,6 +71,7 @@ export class FormCliente {
     try{
       this.isLoading.set(true);
       await this.clienteS.registrarse(clienteNuevo);
+      this.router.navigateByUrl("/home");
     }
     catch(error){
       if(error instanceof MailOcupadoError){
@@ -83,6 +85,20 @@ export class FormCliente {
     finally{
       this.isLoading.set(false);
     }
+  }
+
+  protected async crearClientePrueba(){
+    let valorAleatorio = Math.random().toString();
+    valorAleatorio = valorAleatorio.slice(2,8);
+    this.controls.nombre.setValue(valorAleatorio);
+    this.controls.apellido.setValue("apellidoPrueba");
+    this.controls.colorOjos.setValue(ColorOjosEnum.AZUL);
+    this.controls.diasVacaciones.setValue(365);
+    this.controls.fechaNacimiento.setValue("2000-10-10");
+    this.controls.mail.setValue(valorAleatorio + "@gmail.com");
+    this.controls.contrasenia.setValue("Cine123!")
+    this.controls.tipoSangre.setValue(TipoSangreEnum.AB_POSITIVO);
+    await this.registrarse()
   }
 
 

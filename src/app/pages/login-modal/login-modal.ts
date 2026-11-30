@@ -1,19 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import { AuthService } from '../../../../../core/supabase/auth.service';
-import { AuthModel } from '../../../../../core/supabase/auth.dto';
+import { AuthService } from '../../core/supabase/auth.service';
+import { AuthModel } from '../../core/supabase/auth.dto';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatDialogRef } from '@angular/material/dialog';
-import { LoginModal } from '../login-modal';
-import { UsuarioService } from '../../../../../features/gestion-usuarios/usuario/usuario.service';
+import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
+import { RouterLink } from '@angular/router';
+import { UsuarioService } from '../../features/gestion-usuarios/usuario/usuario.service';
+
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
-  selector: 'app-form-login',
-  styleUrl: './form-login.scss',
-  templateUrl: './form-login.html',
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, RouterLink, MatDialogClose],
+  selector: 'app-login-modal',
+  styleUrl: './login-modal.scss',
+  templateUrl: './login-modal.html',
 })
-export class FormLogin {
+export class LoginModal {
 
   private authService = inject(AuthService);
   private usuarioService = inject(UsuarioService) // Para obtener el rol para ir al respectivo home
@@ -27,7 +28,7 @@ export class FormLogin {
   })
 
   protected async enviar(): Promise<void>{
-    
+
     if(this.formulario.invalid){
       this.formulario.markAllAsTouched();
       return ;
@@ -74,7 +75,7 @@ export class FormLogin {
   protected async accederComoCliente21(){
     this.setearAccesosRapidos("cliente21@cinetito.com", "Cine123!")
   }
-  
+
   protected async accederComoClienteMayorDe50(){
     this.setearAccesosRapidos("freddy@cinetito.com","Cine123!")
   }
@@ -85,4 +86,3 @@ export class FormLogin {
   }
 
 }
-

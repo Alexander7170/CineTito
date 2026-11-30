@@ -133,7 +133,7 @@ mat-label {
 // TEMA GRANJA (solo las pantallas ya rediseñadas, ver src/_tema-granja.scss)
 // Mismos tokens que arriba con los colores del campo. Le gana a lo de arriba por especificidad.
 // =================================================================================
-#{granja.$selector} {
+#{granja.$selector}, #{granja.$fuera-del-shell} {
   .mat-mdc-form-field {
     @include mat.form-field-overrides((
       container-height: 52px,

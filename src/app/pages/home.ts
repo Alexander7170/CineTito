@@ -7,7 +7,7 @@ import { RolUsuarioEnum } from '../features/gestion-usuarios/usuario/rol-usuario
 import { UsuarioModel } from '../features/gestion-usuarios/usuario/usuario.model';
 import { UsuarioService } from '../features/gestion-usuarios/usuario/usuario.service';
 import { getRutaHome } from '../shared/helpers/ruta-home';
-import { LoginModal } from './cliente/components/login-modal/login-modal';
+import { LoginModal } from './login-modal/login-modal';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet],

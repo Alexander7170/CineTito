@@ -25,6 +25,11 @@ export class MisPeliculas {
   protected misPeliculasVistas = signal<CompraVisualizacion[]>([]);
   protected misResenias = signal<ReseniaModel[]>([]);
   protected readonly estrellas = [1, 2, 3, 4, 5];
+  protected peliculaGirada = signal<string|null>(null);
+
+  protected girar(idPelicula: string){
+    this.peliculaGirada.set(this.peliculaGirada() === idPelicula ? null : idPelicula);
+  }
 
   private async setMisPeliculasVistas(){
 
