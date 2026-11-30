@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.service';
 import { signal } from '@angular/core';
-import { PeliculaUpdateActividad } from '../../../features/pelicula/dto/pelicula-update-actividad.dto';
-import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaUpdateActividad } from '../../../features/pelicula/pelicula/dto/pelicula-update-actividad.dto';
+import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { ClasificacionPipe, DuracionPipe, RecortarTextoPipe, GeneroPipe, IdiomaPipe} from '../../../shared/pipes';
 import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
@@ -23,12 +23,12 @@ export class Peliculas {
   protected isLoadingUpdateActividad = signal<string|null>(null);
   private readonly peliculaService = inject(PeliculaService);
   private readonly logService = inject(LogService);
-  protected peliculas = signal<PeliculaVisualizacion[]|null>(null);
+  protected peliculas = signal<PeliculaModel[]|null>(null);
   protected canalRealTime:RealtimeChannel| null = null
 
 
   // Proximamente/Cartelera no se guarda en la base: sale de comparar la fecha de estreno con hoy
-  protected getEstado(pelicula: PeliculaVisualizacion): string {
+  protected getEstado(pelicula: PeliculaModel): string {
     if(!pelicula.activo){
       return "Oculta";
     }
@@ -41,7 +41,7 @@ export class Peliculas {
     return "En cartelera";
   }
 
-  protected async clickCambiarActividad(pelicula: PeliculaVisualizacion):Promise<void>{
+  protected async clickCambiarActividad(pelicula: PeliculaModel):Promise<void>{
     this.isLoadingUpdateActividad.set(pelicula.id);
 
     const peliculaUpdate: PeliculaUpdateActividad = {activo: !pelicula.activo};

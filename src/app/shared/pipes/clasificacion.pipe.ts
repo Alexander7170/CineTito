@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { ClasificacionPeliculasEnum } from '../../features/pelicula/clasificacion-peliculas.enum';
+import { ClasificacionPeliculasEnum } from '../../features/pelicula/pelicula/clasificacion-peliculas.enum';
 @Pipe({
   name: 'clasificacion',
 })

@@ -4,7 +4,7 @@ import { FuncionService } from '../../features/funcion/funcion.service';
 import { AuthService } from '../supabase/auth.service';
 import { IdNoExiste } from '../errores-propios/id-no-existe.error';
 import { ClienteService } from '../../features/gestion-usuarios/cliente/cliente.service';
-import { ClasificacionPeliculasEnum } from '../../features/pelicula/clasificacion-peliculas.enum';
+import { ClasificacionPeliculasEnum } from '../../features/pelicula/pelicula/clasificacion-peliculas.enum';
 import { MatDialog } from '@angular/material/dialog';
 import { ModalError } from '../../shared/components/modal-error/modal-error';
 import { ModalInformacion } from '../../shared/components/modal-informacion/modal-informacion';

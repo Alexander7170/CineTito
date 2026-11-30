@@ -1,39 +1,57 @@
-// :host = la etiqueta <app-tarjeta-pelicula>. Es la que queda dentro del contenedor flex de la pagina,
-// por eso el tamaño de la tarjeta (flex) va aca y no en el <a>.
 :host{
-    flex: 0 1 240px;
     display: flex;
+    perspective: 1200px;
 }
 
 .pelicula{
-    width: 100%;
-    display: flex;
-    flex-flow: column nowrap;
+    flex: 1;
+    display: grid;
+    min-width: 0;
     padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: var(--color-tierra);
     text-align: left;
-    // Es un <a>: sin subrayado
-    text-decoration: none;
-    background-color: var(--card-bg);
-    color: var(--card-color);
-    border: 1px solid var(--color-azul);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    // Recorta la imagen para que respete las esquinas redondeadas de la tarjeta
-    overflow: hidden;
-    // Hace que el cambio del hover sea suave en vez de instantaneo
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
 
-    &:hover{
-        // Sube la tarjeta 6px
-        transform: translateY(-6px);
-        border-color: var(--color-celeste);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    &.girada{
+        transform: rotateY(180deg);
+    }
+    &:focus-visible{
+        outline: 3px solid var(--color-pasto);
+        outline-offset: 4px;
+        border-radius: 14px;
     }
 }
 
+.cara{
+    grid-area: 1 / 1;
+    display: flex;
+    flex-flow: column nowrap;
+    min-width: 0;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 14px;
+    box-shadow: 0 5px 0 var(--color-madera-oscura), 0 10px 22px rgba(59, 42, 28, 0.18);
+    overflow: hidden;
+    backface-visibility: hidden;
+}
+
+.dorso{
+    transform: rotateY(180deg);
+    gap: 12px;
+    padding: 16px;
+}
+
 .pelicula-img{
+    display: block;
     width: 100%;
-    aspect-ratio: 2 / 3;// Todos los posters con la misma proporcion sin importar el tamaño de la imagen original
+    aspect-ratio: 2 / 3;
+    border-bottom: 2px solid var(--color-madera);
+
     .img{
         width: 100%;
         height: 100%;
@@ -42,31 +60,27 @@
     }
 }
 
-// Nombre, chips, generos y estreno uno debajo del otro
 .pelicula-datos{
     flex: 1 1 0;
     display: flex;
     flex-flow: column nowrap;
     gap: 10px;
-    padding: 14px 16px 16px;
+    padding: 14px 16px 12px;
 }
 
-// El nombre ocupa como maximo 2 renglones (si es mas largo termina en "...")
-// y como minimo 2, asi todas las tarjetas de una fila miden lo mismo
 .pelicula-nombre{
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-    line-height: 1.3;
-    min-height: calc(1.3em * 2);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--color-crema);
+    line-height: 1.2;
+    min-height: calc(1.2em * 2);
+    font-family: var(--fuente-titulos);
+    font-size: 19px;
+    color: var(--color-tierra);
 }
 
-// Fila de chips: si no entran todos, se bajan al renglon siguiente
 .fila{
     display: flex;
     flex-flow: row wrap;
@@ -74,52 +88,79 @@
     gap: 6px;
 }
 
-// Clasificacion y duracion: chip con borde celeste
 .dato{
-    padding: 4px 10px;
-    border: 1px solid var(--color-celeste);
-    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border: 1.5px solid var(--color-madera);
+    border-radius: 6px;
     font-size: 13px;
     font-weight: 700;
-    color: var(--color-celeste);
 }
 
-// Promedio de reseñas: mismo chip que .dato pero en amarillo para que resalte
+.icono{
+    font-size: 17px;
+}
+
 .promedio{
-    border-color: var(--color-amarillo);
-    color: var(--color-amarillo);
+    border-color: var(--color-trigo);
+    background-color: var(--color-trigo-claro);
+    color: var(--color-madera-oscura);
 }
 
-// Preventa: chip relleno en amarillo, es lo primero que tiene que ver el cliente
-.preventa{
-    border-color: var(--color-amarillo);
-    background-color: var(--color-amarillo);
-    color: var(--color-amarillo-oscuro);
-}
-
-// Sin reseñas: chip apagado, es informacion secundaria
-.sin-resenias{
-    border-color: var(--color-azul);
-    font-weight: 400;
-    color: var(--color-crema);
-    opacity: 0.7;
-}
-
-// Generos: chip mas chico y suave, para que no compita con clasificacion y duracion
-.genero{
-    padding: 2px 8px;
-    border-radius: 20px;
-    background-color: color-mix(in srgb, var(--color-celeste) 15%, transparent);
-    font-size: 12px;
-    color: var(--color-crema);
-}
-
-// Fecha de estreno: siempre abajo de todo (margin-top: auto), separada con una linea
-.fecha-estreno{
+.ayuda{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     margin-top: auto;
+    font-size: 12px;
+    color: var(--color-tierra-suave);
+}
+
+.sinopsis{
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-tierra-suave);
+}
+
+.genero{
+    padding: 3px 9px;
+    border-radius: 20px;
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fecha-estreno{
+    display: block;
     padding-top: 10px;
-    border-top: 1px solid var(--color-azul);
+    border-top: 2px dashed var(--color-paja-borde);
     font-size: 13px;
     font-weight: 700;
-    color: var(--color-amarillo);
+    color: var(--color-madera-oscura);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .pelicula{
+        transition: none;
+    }
+}
+
+@media (max-width: 600px){
+    .pelicula-datos, .dorso{
+        gap: 8px;
+        padding: 10px;
+    }
+    .pelicula-nombre{
+        font-size: 16px;
+    }
+    .dato, .genero{
+        font-size: 12px;
+    }
 }

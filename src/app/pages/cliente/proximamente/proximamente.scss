@@ -1,32 +1,57 @@
 .proximamente{
     display: flex;
     flex-flow: column nowrap;
-    align-items: center;
+    gap: 28px;
     width: 100%;
-    margin: 30px 0;
-    gap: 30px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+}
+
+.cabecera{
+    padding: 22px 28px;
 }
 
 .titulo{
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--color-crema);
-    padding-bottom: 8px;
-    border-bottom: 3px solid var(--color-celeste);
+    font-size: 38px;
+    line-height: 1.1;
+}
+
+.subtitulo{
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--color-tierra-suave);
 }
 
 .peliculas{
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    width: 95%;
-    gap: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 26px;
 }
 
-.txt-cartelera-vacia{
+.txt-vacio{
+    align-self: center;
+    padding: 14px 24px;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 12px;
     font-size: 18px;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
     text-align: center;
-    padding: 40px 0;
 }
 
+@media (max-width: 600px) {
+    .proximamente{
+        padding: 16px 12px 48px;
+    }
+    .cabecera{
+        padding: 18px 16px;
+    }
+    .titulo{
+        font-size: 30px;
+    }
+    .peliculas{
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 14px;
+    }
+}

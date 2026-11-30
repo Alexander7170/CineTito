@@ -1,6 +1,14 @@
+@use '../../../../tema-granja' as granja;
+
 .cargando {
     margin: 2rem auto;
     text-align: center;
     color: var(--color-celeste);
     font-size: 1.25rem;
+}
+
+// En las pantallas con el tema granja el celeste casi no se lee sobre el fondo claro
+:host-context(#{granja.$selector}) .cargando {
+    color: var(--color-tierra-suave);
+    font-weight: 600;
 }

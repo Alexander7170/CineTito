@@ -4,43 +4,70 @@
 @else if(cliente(); as cliente){
     <section class="perfil">
 
-        <div class="perfil-cabecera">
-            <h2 class="perfil-nombre">{{cliente.nombre}} {{cliente.apellido}}</h2>
-            <span class="perfil-mail">{{cliente.mail}}</span>
-        </div>
+        <!-- Cabecera: iniciales, nombre y mail a la izquierda; puntos y credito a la derecha -->
+        <div class="perfil-cabecera tito-card-granja">
+            <div class="perfil-identidad">
+                <span class="perfil-avatar" aria-hidden="true">{{cliente.nombre[0]}}{{cliente.apellido[0]}}</span>
+                <div class="perfil-textos">
+                    <h1 class="perfil-nombre tito-titulo-granja">{{cliente.nombre}} {{cliente.apellido}}</h1>
+                    <span class="perfil-mail">{{cliente.mail}}</span>
+                </div>
+            </div>
 
-        <!-- Puntos y credito: lo que el cliente puede usar en sus compras -->
-        <div class="saldos">
-            <div class="saldo">
-                <span class="saldo-valor">{{cliente.puntos}}</span>
-                <span class="saldo-tipo">Puntos</span>            </div>
-            <div class="saldo">
-                <span class="saldo-valor">$ {{cliente.credito}}</span>
-                <span class="saldo-tipo">Crédito</span>
+            <!-- Puntos y credito: lo que el cliente puede usar en sus compras -->
+            <div class="saldos">
+                <div class="saldo saldo-puntos">
+                    <span class="saldo-valor">{{cliente.puntos}}</span>
+                    <span class="saldo-tipo">Puntos</span>
+                </div>
+                <div class="saldo saldo-credito">
+                    <span class="saldo-valor">$ {{cliente.credito}}</span>
+                    <span class="saldo-tipo">Crédito</span>
+                </div>
             </div>
         </div>
 
         <div class="secciones">
 
-            <div class="datos">
-                <h3 class="datos-titulo">Datos personales</h3>
-                <p class="dato"><span class="dato-tipo">Fecha de nacimiento:</span> {{cliente.fecha_nacimiento | date: "dd/MM/yyyy"}}</p>
-                <p class="dato"><span class="dato-tipo">Color de ojos:</span> {{cliente.color_ojos | colorOjos}}</p>
-                <p class="dato"><span class="dato-tipo">Tipo de sangre:</span> {{cliente.tipo_sangre | tipoSangre}}</p>
-                <p class="dato"><span class="dato-tipo">Días de vacaciones por año:</span> {{cliente.dias_vacaciones}}</p>
+            <div class="datos tito-card-granja">
+                <h2 class="datos-titulo tito-titulo-granja">Datos personales</h2>
+                <dl class="lista-datos">
+                    <div class="dato">
+                        <dt class="dato-tipo">Fecha de nacimiento</dt>
+                        <dd class="dato-valor">{{cliente.fecha_nacimiento | date: "dd/MM/yyyy"}}</dd>
+                    </div>
+                    <div class="dato">
+                        <dt class="dato-tipo">Color de ojos</dt>
+                        <dd class="dato-valor">{{cliente.color_ojos | colorOjos}}</dd>
+                    </div>
+                    <div class="dato">
+                        <dt class="dato-tipo">Tipo de sangre</dt>
+                        <dd class="dato-valor">{{cliente.tipo_sangre | tipoSangre}}</dd>
+                    </div>
+                    <div class="dato">
+                        <dt class="dato-tipo">Días de vacaciones por año</dt>
+                        <dd class="dato-valor">{{cliente.dias_vacaciones}}</dd>
+                    </div>
+                </dl>
             </div>
 
-            <div class="datos">
-                <h3 class="datos-titulo">Cupones disponibles</h3>
-                @for(cupon of cupones(); track cupon.tipo_cupon){
-                    <div class="cupon">
-                        <span class="cupon-nombre">{{cupon.tipo_cupon | tipoCupon}} <span class="cupon-descuento">{{cupon.cupon.descuento}}% OFF</span></span>
-                        <span class="cupon-cantidad">x{{cupon.cantidad}}</span>
-                    </div>
-                }
-                @empty{
-                    <p class="dato dato-tipo">Sin cupones</p>
-                }
+            <div class="datos tito-card-granja">
+                <h2 class="datos-titulo tito-titulo-granja">Cupones disponibles</h2>
+                <div class="cupones">
+                    @for(cupon of cupones(); track cupon.tipo_cupon){
+                        <!-- Cada cupon parece un ticket recortado -->
+                        <div class="cupon">
+                            <div class="cupon-textos">
+                                <span class="cupon-nombre">{{cupon.tipo_cupon | tipoCupon}}</span>
+                                <span class="cupon-descuento">{{cupon.cupon.descuento}}% OFF</span>
+                            </div>
+                            <span class="cupon-cantidad">x{{cupon.cantidad}}</span>
+                        </div>
+                    }
+                    @empty{
+                        <p class="sin-cupones">Todavía no tenés cupones.</p>
+                    }
+                </div>
             </div>
 
         </div>

@@ -21,7 +21,7 @@ import { CuponesDeClientesVisualizacion } from '../cupones-de-clientes/dto/cupon
 import { TipoCuponesEnum } from '../cupon/tipo-cupones.enum';
 import { TipoButacaService } from '../butaca-tipo/tipo-butaca.service';
 import { TipoButacaEnum } from '../butaca-tipo/tipo-butaca.enum';
-import { PeliculaFormatoService } from '../pelicula-formato/pelicula-formato.service';
+import { PeliculaFormatoService } from '../pelicula/pelicula-formato/pelicula-formato.service';
 import { EntradaCreacion } from '../entrada/dto/entrada-creacion.dto';
 import { DetalleCompraCandyCreacion } from '../detalle-compra-candy/dto/detalle-compra-candy-creacion.dto';
 import { canjeCandyCreacion } from '../canje-candy/dto/canje-candy-creacion.dto';

@@ -9,4 +9,5 @@ export interface PeliculaTabla {
     url_img: string,
     activo: boolean
     fecha_estreno: string,
+    vistas:number
 }

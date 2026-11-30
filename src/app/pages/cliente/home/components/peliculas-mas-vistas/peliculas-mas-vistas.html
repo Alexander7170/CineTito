@@ -1,35 +1,23 @@
 <section class="mas-vistas">
-    <h2 class="titulo">Las más vistas</h2>
+
+    <div class="cabecera tito-card-granja">
+        <h2 class="titulo tito-titulo-granja">Las más vistas</h2>
+        <p class="subtitulo">Las que más gente vino a ver al granero</p>
+    </div>
 
     @if(isLoading()){
         <app-cargando mensaje="Cargando películas..."></app-cargando>
     }
-    @else if(masVistas().length === 0){
-        <p class="vacio">Por el momento no hay películas en cartelera</p>
+    @else if(pelisMasVistas().length === 0){
+        <p class="txt-vacio">Por el momento no hay películas en cartelera</p>
     }
     @else{
         <div class="podio">
-            @for(pelicula of masVistas(); track pelicula.id){
-                <a class="tarjeta" [routerLink]="['/cliente/pelicula', pelicula.id]">
-
-                    <!-- El poster entero, y detras el mismo poster borroso para rellenar los costados -->
-                    <div class="poster">
-                        <img class="poster-fondo" [src]="pelicula.url_img" alt="">
-                        <img class="poster-img" [src]="pelicula.url_img" [alt]="'Póster de ' + pelicula.nombre">
-                        <span class="puesto">#{{$index + 1}}</span>
-                    </div>
-
-                    <div class="datos">
-                        <span class="nombre">{{pelicula.nombre}}</span>
-                        <div class="fila">
-                            <span class="dato">{{pelicula.clasificacion|clasificacion}}</span>
-                            <span class="dato">{{pelicula.duracion|duracion}}</span>
-                            @if(vistasPorPelicula.get(pelicula.id); as vistas){
-                                <span class="dato vistas">{{vistas}} {{vistas === 1 ? 'vista' : 'vistas'}}</span>
-                            }
-                        </div>
-                    </div>
-                </a>
+            @for(pelicula of pelisMasVistas(); track pelicula.id){
+                <div class="tito-pelicula-item">
+                    <app-tarjeta-pelicula [pelicula]="pelicula"/>
+                    <a class="tito-btn-primario" [routerLink]="['/cliente/pelicula', pelicula.id]">Ver funciones</a>
+                </div>
             }
         </div>
     }

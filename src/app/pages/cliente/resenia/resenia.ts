@@ -3,11 +3,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { PeliculaService } from '../../../features/pelicula/pelicula.service';
+import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.service';
 import { ReseniaService } from '../../../features/resenia/resenia.service';
 import { AuthService } from '../../../core/supabase/auth.service';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
-import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { ReseniaCreacion } from '../../../features/resenia/dto/resenia-creacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 
@@ -30,7 +30,7 @@ export class Resenia {
   protected readonly estrellas = [1, 2, 3, 4, 5];
   protected isLoadingPage = signal(true);
   protected isLoadingCreate = signal(false);
-  protected pelicula = signal<PeliculaVisualizacion|null>(null);
+  protected pelicula = signal<PeliculaModel|null>(null);
 
   protected formResenia = this.fb.group({
     calificacion: [0, Validators.min(1)],

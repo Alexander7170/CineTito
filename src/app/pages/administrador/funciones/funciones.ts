@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FuncionService } from '../../../features/funcion/funcion.service';
-import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { FuncionVisualizacion } from '../../../features/funcion/dto/funcion-visualizacion.dto';
 import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { DatePipe } from '@angular/common';
@@ -18,7 +18,7 @@ export class Funciones {
   private readonly funcionService = inject(FuncionService);
   
   protected funcionesProximas = signal<FuncionVisualizacion[]|null>(null);
-  protected pelicula = signal<PeliculaVisualizacion|null>(null);
+  protected pelicula = signal<PeliculaModel|null>(null);
   protected isLoading = signal(false);
 
 

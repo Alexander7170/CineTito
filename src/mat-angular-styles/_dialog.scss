@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../tema-granja' as granja;
 
 // Se aplica a TODOS los MatDialog: la caja del modal se ve como las tarjetas de la app (por defecto Material la pinta blanca).
 // mat.dialog-overrides -> tokens del dialog
@@ -13,4 +14,12 @@ html {
 // .mat-mdc-dialog-surface = la caja del modal. El borde no tiene token, se pone a mano
 .mat-mdc-dialog-surface {
   border: 1px solid var(--color-azul);
+}
+
+.mat-mdc-dialog-surface:has(#{granja.$fuera-del-shell}) {
+  @include mat.dialog-overrides((
+    container-color: var(--color-crema-campo),
+  ));
+  border: 2px solid var(--color-madera);
+  box-shadow: 0 6px 0 var(--color-madera-oscura), 0 18px 40px rgba(59, 42, 28, 0.3);
 }

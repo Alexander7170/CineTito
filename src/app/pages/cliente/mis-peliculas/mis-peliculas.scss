@@ -1,97 +1,171 @@
+.mis-peliculas{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 28px;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+}
+
+.cabecera{
+    padding: 22px 28px;
+}
+
 .titulo{
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--color-crema);
-    text-align: center;
-    margin: 30px 0 8px;
+    font-size: 38px;
+    line-height: 1.1;
 }
 
 .subtitulo{
-    margin: 0 0 24px;
-    padding: 0 16px;
-    text-align: center;
-    color: var(--color-gris);
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--color-tierra-suave);
 }
 
-// Posters uno al lado del otro, bajan de fila cuando no entran
 .peliculas{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px;
+}
+
+.item{
     display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    gap: 20px;
-    width: 95%;
-    max-width: 1100px;
-    margin: 0 auto 30px;
+    flex-flow: column nowrap;
+    gap: 10px;
+    perspective: 1200px;
 }
 
 .pelicula{
+    flex: 1;
+    display: grid;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+
+    &.girada{
+        transform: rotateY(180deg);
+    }
+    &:focus-visible{
+        outline: 3px solid var(--color-pasto);
+        outline-offset: 4px;
+        border-radius: 14px;
+    }
+}
+
+.cara{
+    grid-area: 1 / 1;
     display: flex;
     flex-flow: column nowrap;
-    width: 200px;
+    gap: 8px;
+    min-width: 0;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 14px;
+    box-shadow: 0 5px 0 var(--color-madera-oscura), 0 10px 22px rgba(59, 42, 28, 0.18);
     overflow: hidden;
-    color: var(--color-crema);
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-azul);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    backface-visibility: hidden;
+}
+
+.frente{
+    padding-bottom: 14px;
+}
+
+.dorso{
+    transform: rotateY(180deg);
+    gap: 12px;
+    padding: 16px;
 }
 
 .poster{
+    display: block;
     width: 100%;
-    height: 290px;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
-}
-
-.pelicula-datos{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 6px;
-    padding: 12px 14px 14px;
+    border-bottom: 2px solid var(--color-madera);
 }
 
 .pelicula-nombre{
-    margin: 0;
-    font-size: 16px;
+    padding: 0 14px;
+    font-family: var(--fuente-titulos);
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--color-tierra);
 }
 
-.dato{
-    font-size: 13px;
-    color: var(--color-gris);
-}
-
-.resenia{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 4px;
-    margin-top: 4px;
+.dorso .pelicula-nombre{
+    padding: 0;
 }
 
 .estrellas{
     display: flex;
+    gap: 2px;
+    padding: 0 14px;
     font-size: 20px;
-    color: var(--color-amarillo);
+    color: var(--color-trigo);
+
+    .vacia{
+        color: var(--color-paja-borde);
+    }
+}
+
+.fecha-vista{
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-madera-oscura);
 }
 
 .comentario{
-    margin: 0;
-    font-size: 13px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 15px;
     font-style: italic;
+    line-height: 1.45;
+    color: var(--color-tierra);
+    overflow-wrap: anywhere;
 }
 
-.btn-resenia{
-    margin-top: 6px;
-    text-align: center;
+.sin-comentario{
+    font-size: 14px;
+    color: var(--color-tierra-suave);
 }
 
 .sin-peliculas{
+    align-self: center;
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
     gap: 16px;
     font-size: 18px;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
+}
 
-    p{
-        margin: 0;
+@media (prefers-reduced-motion: reduce){
+    .pelicula{
+        transition: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .mis-peliculas{
+        padding: 16px 12px 48px;
+    }
+    .cabecera{
+        padding: 18px 16px;
+    }
+    .titulo{
+        font-size: 30px;
+    }
+    .peliculas{
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 14px;
     }
 }

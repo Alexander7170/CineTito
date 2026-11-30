@@ -1,0 +1,66 @@
+<div class="container-login">
+
+    <div class="cabecera">
+        <img class="logo" src="favicon.svg" alt="">
+        <h2 class="titulo">Iniciar sesión</h2>
+        <p class="subtitulo">Entrá al granero con tu cuenta</p>
+    </div>
+
+    <form class="form" (ngSubmit)="enviar()" [formGroup]="formulario">
+
+        <mat-form-field>
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput type="email" formControlName="mail" placeholder="cine@gmail.com">
+            <mat-error>
+                @if(formulario.controls.mail.hasError("required")){
+                    Campo obligatorio
+                }
+                @else if(formulario.controls.mail.hasError("datosInvalidos")){
+                    Datos invalidos
+                }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Contraseña</mat-label>
+            <input matInput type="password" formControlName="contrasenia" placeholder="****">
+            <mat-error>
+                @if(formulario.controls.contrasenia.hasError("required")){
+                    Campo obligatorio
+                }
+                @else if(formulario.controls.contrasenia.hasError("datosInvalidos")){
+                    Datos invalidos
+                }
+            </mat-error>
+        </mat-form-field>
+
+        <button class="tito-btn-primario btn-ingresar" type="submit" [disabled]="isLoading()">
+            {{ isLoading() ? 'Ingresando...' : 'Iniciar sesión' }}
+        </button>
+    </form>
+
+    <div class="registro">
+        <span>¿No tenés cuenta?</span>
+        <a class="tito-btn-secundario btn-registro" routerLink="/registro" mat-dialog-close>Crear cuenta</a>
+    </div>
+
+    <section class="accesos-rapidos">
+        <span class="accesos-titulo">Accesos rápidos</span>
+        <div class="botones">
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoAdmin()">Administrador</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoEmpleado()">Empleado</button>
+        </div>
+
+        <span class="accesos-titulo">Clientes por edad</span>
+        <div class="botones">
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoClienteMenor13()">11 años</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente17()">17 años</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente18()">18 años</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente19()">19 años</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente20()">20 años</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente21()">21 años</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoClienteMayorDe50()">56 años</button>
+        </div>
+    </section>
+
+</div>

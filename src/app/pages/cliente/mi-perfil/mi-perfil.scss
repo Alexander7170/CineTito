@@ -1,115 +1,223 @@
+// Mi perfil con el tema granja. Las tarjetas usan .tito-card-granja y los titulos .tito-titulo-granja
+
 .perfil{
     display: flex;
     flex-flow: column nowrap;
     gap: 24px;
-    width: 95%;
-    max-width: 700px;
-    margin: 30px auto;
-    padding: 24px;
-    color: var(--color-crema);
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-azul);
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
 }
 
+// CABECERA: identidad a la izquierda, saldos a la derecha. En celulares los saldos bajan
 .perfil-cabecera{
     display: flex;
-    flex-flow: column nowrap;
+    flex-flow: row wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: 4px;
-    text-align: center;
+    gap: 20px;
+}
+
+.perfil-identidad{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+// Circulo con las iniciales (no hay foto de perfil)
+.perfil-avatar{
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid var(--color-madera);
+    background-color: var(--color-pasto);
+    box-shadow: 0 3px 0 var(--color-madera-oscura);
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: 26px;
+    text-transform: uppercase;
+}
+
+.perfil-textos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+    min-width: 0;
 }
 
 .perfil-nombre{
-    margin: 0;
-    font-size: 24px;
+    font-size: 32px;
+    line-height: 1.1;
 }
 
 .perfil-mail{
-    font-size: 14px;
-    color: var(--color-gris);
+    font-size: 16px;
+    color: var(--color-tierra-suave);
+    overflow-wrap: anywhere; // mails largos no rompen el ancho en celulares
 }
 
-// Un recuadro al lado del otro. En celulares bajan uno debajo del otro
 .saldos{
     display: flex;
-    flex-flow: row wrap;
-    gap: 16px;
+    gap: 12px;
 }
 
+// Cada saldo es una "bolsa" de color: puntos en trigo, credito en pasto
 .saldo{
-    flex: 1 1 200px;
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
-    gap: 4px;
-    padding: 16px;
-    background-color: var(--color-azul-marino);
-    border: 1px solid var(--color-celeste);
+    min-width: 120px;
+    padding: 10px 18px;
+    border: 2px solid var(--color-madera);
     border-radius: 12px;
+    box-shadow: 0 3px 0 var(--color-madera-oscura);
+}
+
+.saldo-puntos{
+    background-color: var(--color-trigo-claro);
+}
+
+.saldo-credito{
+    background-color: var(--color-pasto-claro);
 }
 
 .saldo-valor{
+    font-family: var(--fuente-titulos);
     font-size: 28px;
-    font-weight: 700;
-    color: var(--color-celeste);
+    line-height: 1.2;
+    color: var(--color-tierra);
 }
 
 .saldo-tipo{
-    font-size: 13px;
-    color: var(--color-gris);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-madera-oscura);
 }
 
-// Datos personales y cupones uno al lado del otro, separados por una linea.
-// En celulares bajan uno debajo del otro
+// DATOS Y CUPONES: dos columnas que bajan una debajo de la otra si no entran
 .secciones{
     display: flex;
     flex-flow: row wrap;
     gap: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--color-azul);
 }
 
 .datos{
-    flex: 1 1 260px;
+    flex: 1 1 340px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 14px;
+}
+
+.datos-titulo{
+    font-size: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+}
+
+// Lista de datos: etiqueta a la izquierda, valor a la derecha
+.lista-datos{
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.dato{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-paja-borde) 60%, transparent);
+
+    &:last-child{
+        border-bottom: none;
+    }
+}
+
+.dato-tipo{
+    font-size: 15px;
+    color: var(--color-tierra-suave);
+}
+
+.dato-valor{
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.cupones{
     display: flex;
     flex-flow: column nowrap;
     gap: 10px;
 }
 
-.datos-titulo{
-    margin: 0;
-    font-size: 16px;
-}
-
-.dato{
-    margin: 0;
-    font-size: 14px;
-}
-
-.dato-tipo{
-    color: var(--color-gris);
-}
-
+// Cupon con forma de ticket: borde punteado y fondo trigo
 .cupon{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 14px;
-    background-color: var(--color-azul-marino);
-    border: 1px dashed var(--color-celeste);
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: var(--color-trigo-claro);
+    border: 2px dashed var(--color-trigo);
     border-radius: 10px;
-    font-size: 14px;
+}
+
+.cupon-textos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+}
+
+.cupon-nombre{
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .cupon-descuento{
-    margin-left: 6px;
-    font-size: 12px;
-    color: var(--color-gris);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
 }
 
+// Cantidad: circulito de madera
 .cupon-cantidad{
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background-color: var(--color-madera);
+    color: #ffffff;
     font-weight: 700;
-    color: var(--color-celeste);
+}
+
+.sin-cupones{
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--color-tierra-suave);
+}
+
+@media (max-width: 600px){
+    .perfil{
+        padding: 16px 12px 48px;
+    }
+    .perfil-nombre{
+        font-size: 26px;
+    }
+    .saldos{
+        width: 100%;
+    }
+    .saldo{
+        flex: 1;
+        min-width: 0;
+    }
 }

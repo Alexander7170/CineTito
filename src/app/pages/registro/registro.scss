@@ -1,0 +1,92 @@
+:host{
+    display: block;
+    min-height: 100dvh;
+    padding: 32px 16px;
+    background: var(--color-cielo) url('/fondo-campo.svg') center bottom / cover no-repeat fixed;
+}
+
+.tarjeta{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 20px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.cabecera{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+    text-align: center;
+}
+
+.volver{
+    align-self: flex-start;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-pasto);
+    text-decoration: underline;
+
+    &:hover{
+        color: var(--color-pasto-oscuro);
+    }
+}
+
+.logo{
+    height: 64px;
+    margin-bottom: 6px;
+}
+
+.titulo{
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.subtitulo{
+    font-size: 16px;
+    color: var(--color-tierra-suave);
+}
+
+.form{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 16px;
+
+    .fila{
+        display: flex;
+        flex-flow: row wrap;
+        gap: 0 14px;
+
+        mat-form-field{
+            flex: 1 1 150px;
+        }
+    }
+}
+
+.pie{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--color-paja-borde);
+}
+
+.btn-prueba{
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px){
+    :host{
+        padding: 16px 12px;
+    }
+    .titulo{
+        font-size: 26px;
+    }
+}

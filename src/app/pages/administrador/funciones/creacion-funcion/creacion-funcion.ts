@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FuncionService } from '../../../../features/funcion/funcion.service';
-import { PeliculaVisualizacion } from '../../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaModel } from '../../../../features/pelicula/pelicula/pelicula.model';
 import { TipoFormatoEnum } from '../../../../features/formato/tipo-formato.enum';
 import { IdiomaEnum } from '../../../../shared/enums/idioma.enum';
 import { Router } from '@angular/router';
-import { PeliculaService } from '../../../../features/pelicula/pelicula.service';
+import { PeliculaService } from '../../../../features/pelicula/pelicula/pelicula.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInput } from '@angular/material/input';
@@ -32,7 +32,7 @@ export class CreacionFuncion {
   private fb = inject(FormBuilder)
   private logService = inject(LogService);
 
-  protected peliculas = signal<PeliculaVisualizacion[]|null>(null);
+  protected peliculas = signal<PeliculaModel[]|null>(null);
   protected etapaCreacion = signal<number>(1);
   protected formatosDisponibles = signal<TipoFormatoEnum[]|null>(null);
   protected idiomasDisponibles = signal<IdiomaEnum[]|null>(null);
@@ -55,7 +55,7 @@ export class CreacionFuncion {
   // Etapa 1: que se proyecta. Etapa 2: cuando (y opcionalmente, la repeticion en varios dias)
   protected formCreacion = this.fb.group({
     etapa1:this.fb.group({
-      pelicula: [null as null|PeliculaVisualizacion, Validators.required],
+      pelicula: [null as null|PeliculaModel, Validators.required],
       formato:[null as null|TipoFormatoEnum, Validators.required],
       idioma: [null as null|IdiomaEnum, Validators.required],
     }),

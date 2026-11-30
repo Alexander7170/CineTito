@@ -1,72 +1,118 @@
-.titulo{
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--color-crema);
-    text-align: center;
-    margin: 30px 0 24px;
-}
+// Mis canjes con el tema granja: una tarjeta por compra pagada con puntos
 
 .historial{
     display: flex;
     flex-flow: column nowrap;
-    gap: 16px;
-    width: 95%;
-    max-width: 700px;
-    margin: 0 auto 30px;
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+}
+
+.cabecera{
+    padding: 22px 28px;
+}
+
+.titulo{
+    font-size: 38px;
+    line-height: 1.1;
+}
+
+.subtitulo{
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--color-tierra-suave);
 }
 
 .canje{
     display: flex;
     flex-flow: column nowrap;
-    gap: 10px;
-    padding: 16px 20px;
-    color: var(--color-crema);
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-azul);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    gap: 16px;
+    padding: 18px 24px;
 }
 
-// Fecha a la izquierda y codigo a la derecha. En celulares el codigo baja
+// Fecha a la izquierda y codigo de la compra a la derecha
 .canje-cabecera{
     display: flex;
     flex-flow: row wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 8px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--color-azul);
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--color-paja-borde);
 }
 
 .canje-fecha{
+    font-size: 17px;
     font-weight: 700;
 }
 
 .canje-codigo{
-    font-size: 13px;
-    color: var(--color-gris);
+    padding: 3px 10px;
+    border: 1.5px solid var(--color-madera);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-madera-oscura);
+}
+
+.canje-grupo{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
 }
 
 .canje-titulo{
-    margin: 4px 0 0;
-    font-size: 16px;
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 18px;
 }
 
+// Cada item: descripcion a la izquierda, puntos a la derecha
 .canje-item{
     display: flex;
-    flex-flow: row nowrap;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    font-size: 14px;
+    padding: 8px 12px;
+    background-color: var(--color-paja);
+    border-radius: 8px;
+    font-size: 15px;
 }
 
 .canje-puntos{
     flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--color-trigo);
+    color: var(--color-tierra);
+    font-size: 14px;
     font-weight: 700;
-    color: var(--color-celeste);
 }
 
 .sin-canjes{
-    text-align: center;
+    align-self: center;
+    padding: 14px 24px;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 12px;
     font-size: 18px;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
+    text-align: center;
+}
+
+@media (max-width: 600px){
+    .historial{
+        padding: 16px 12px 48px;
+    }
+    .cabecera{
+        padding: 18px 16px;
+    }
+    .titulo{
+        font-size: 30px;
+    }
+    .canje{
+        padding: 16px;
+    }
 }

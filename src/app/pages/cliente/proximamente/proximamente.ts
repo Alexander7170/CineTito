@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { PeliculaService } from '../../../features/pelicula/pelicula.service';
-import { PeliculaVisualizacion } from '../../../features/pelicula/dto/pelicula-visualizacion.dto';
+import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.service';
+import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
@@ -13,7 +13,7 @@ import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tar
 export class Proximamente {
 
   private readonly peliculaS = inject(PeliculaService);
-  protected peliculasProximamente = signal<PeliculaVisualizacion[]|null>(null) 
+  protected peliculasProximamente = signal<PeliculaModel[]|null>(null) 
   protected isLoading = signal(false);
   private canal: RealtimeChannel|null = null
 

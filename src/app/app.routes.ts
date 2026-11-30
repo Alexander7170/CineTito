@@ -39,6 +39,10 @@ export const routes: Routes = [
         loadChildren:()=>import("./pages/compra/compra.routes").then(m=>m.routes)
     },
     {
+        path:"registro",
+        loadComponent: ()=>import("./pages/registro/registro").then(m=>m.Registro)
+    },
+    {
         path: "error",
         loadComponent: ()=>import("./pages/error/error").then(m=>m.PaginaError)
     },

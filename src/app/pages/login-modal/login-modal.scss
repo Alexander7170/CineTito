@@ -1,0 +1,97 @@
+.container-login{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 420px;
+    max-width: 100%;
+    padding: 28px 28px 24px;
+}
+
+.cabecera{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+    text-align: center;
+}
+
+.logo{
+    height: 64px;
+    margin-bottom: 6px;
+}
+
+.titulo{
+    font-family: var(--fuente-titulos);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--color-tierra);
+}
+
+.subtitulo{
+    font-size: 15px;
+    color: var(--color-tierra-suave);
+}
+
+.form{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 4px;
+}
+
+.btn-ingresar{
+    width: 100%;
+    min-height: 50px;
+    margin-top: 6px;
+    font-size: 17px;
+}
+
+.registro{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--color-tierra-suave);
+}
+
+.btn-registro{
+    min-height: 38px;
+    padding: 4px 16px;
+    font-size: 15px;
+}
+
+.accesos-rapidos{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    background-color: var(--color-paja);
+    border: 1.5px solid var(--color-paja-borde);
+    border-radius: 12px;
+}
+
+.accesos-titulo{
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-madera-oscura);
+}
+
+.botones{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-acceso{
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 14px;
+    background-color: var(--color-crema-campo);
+}
