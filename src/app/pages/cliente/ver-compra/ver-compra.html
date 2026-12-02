@@ -58,7 +58,7 @@
                 @for(detalle of compra.detalle_compras_candy; track detalle.id_producto_candy){
                     <div class="detalle-item">
                         <span class="detalle-nombre">{{detalle.producto.nombre}} x{{detalle.cantidad}}</span>
-                        <span>$ {{detalle.precio_unitario * detalle.cantidad}}</span>
+                        <span>$ {{detalle.importe}}</span>
                     </div>
                 }
                 @for(canje of compra.canjes_candy; track canje.id_producto){

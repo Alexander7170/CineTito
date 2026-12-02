@@ -29,13 +29,15 @@ export class Informes {
   protected entradasVendidas = signal(0);
   protected totalEntradas = signal(0);
   protected totalCandy = signal(0);
+  protected totalCombos = signal(0);
   protected totalDescuentos = signal(0);
   protected totalFacturado = signal(0);
+  protected totalCanceladas = signal(0);
   protected totalCredito = signal(0);
 
-  // El credito es plata que entro antes, con una compra que despues se cancelo: no es plata nueva
+  // Las canceladas no se facturan, pero su plata entro ese dia y quedo como credito. El credito usado no es plata nueva
   protected get plataIngresada(): number {
-    return this.totalFacturado() - this.totalCredito();
+    return this.totalFacturado() + this.totalCanceladas() - this.totalCredito();
   }
 
   protected formInforme = this.fb.group({
@@ -62,18 +64,22 @@ export class Informes {
       ...await this.compraService.getPorEstadoEntreFechas(EstadoCompraEnum.ABONADA, desde, hasta),
       ...await this.compraService.getPorEstadoEntreFechas(EstadoCompraEnum.VALIDADA, desde, hasta),
     ];
+    const comprasCanceladas = await this.compraService.getPorEstadoEntreFechas(EstadoCompraEnum.CANCELADA, desde, hasta);
 
     // Mismo calculo que calcularTotalCompra, pero separado en partes para mostrar el desglose
     const entradas = compras.flatMap(compra => compra.entradas);
     const detallesCandy = compras.flatMap(compra => compra.detalle_compras_candy);
+    const detallesCombos = compras.flatMap(compra => compra.detalle_compras_combos);
 
     this.fechaInforme.set(desde);
     this.entradasVendidas.set(entradas.length);
     this.totalEntradas.set(entradas.reduce((total, e) => total + e.monto_abonado, 0));
-    this.totalCandy.set(detallesCandy.reduce((total, d) => total + d.precio_unitario * d.cantidad, 0));
+    this.totalCandy.set(detallesCandy.reduce((total, d) => total + d.importe, 0));
+    this.totalCombos.set(detallesCombos.reduce((total, c) => total + c.precio_unitario * c.cantidad, 0));
     this.totalDescuentos.set(compras.reduce((total, compra) => total + compra.descuento, 0));
     this.totalFacturado.set(compras.reduce((total, compra) => total + getTotalCompra(compra), 0));
-    this.totalCredito.set(compras.reduce((total, compra) => total + compra.credito_usado, 0));
+    this.totalCanceladas.set(comprasCanceladas.reduce((total, compra) => total + getTotalCompra(compra), 0));
+    this.totalCredito.set([...compras, ...comprasCanceladas].reduce((total, compra) => total + compra.credito_usado, 0));
 
     this.isInformeGenerado.set(true);
     this.isLoading.set(false);
@@ -86,12 +92,12 @@ export class Informes {
 
   protected clickExportarPDF(){
     descargarPDFInforme(this.fechaInforme()!, this.entradasVendidas(), this.totalEntradas(),
-      this.totalCandy(), this.totalDescuentos(), this.totalFacturado(), this.totalCredito());
+      this.totalCandy(), this.totalCombos(), this.totalDescuentos(), this.totalFacturado(), this.totalCanceladas(), this.totalCredito());
   }
 
   protected clickExportarExcel(){
     descargarExcelInforme(this.fechaInforme()!, this.entradasVendidas(), this.totalEntradas(),
-      this.totalCandy(), this.totalDescuentos(), this.totalFacturado(), this.totalCredito());
+      this.totalCandy(), this.totalCombos(), this.totalDescuentos(), this.totalFacturado(), this.totalCanceladas(), this.totalCredito());
   }
 
 }

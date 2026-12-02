@@ -73,12 +73,24 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
         for(const detalle of compra.detalle_compras_candy){
             bajar(7);
             pdf.text(`${detalle.producto.nombre} x${detalle.cantidad}`, 20, y);
-            pdf.text(`$ ${detalle.precio_unitario * detalle.cantidad}`, 190, y, { align: "right" });
+            pdf.text(`$ ${detalle.importe}`, 190, y, { align: "right" });
         }
         for(const canje of compra.canjes_candy){
             bajar(7);
             pdf.text(`${canje.producto.nombre} x${canje.cantidad}`, 20, y);
             pdf.text(`${canje.valor_punto_unitario * canje.cantidad} pts`, 190, y, { align: "right" });
+        }
+    }
+
+    if(compra.detalle_compras_combos.length > 0){
+        bajar(12);
+        pdf.setFontSize(14);
+        pdf.text("Combos", 20, y);
+        pdf.setFontSize(12);
+        for(const detalleCombo of compra.detalle_compras_combos){
+            bajar(7);
+            pdf.text(`${detalleCombo.combo.nombre} x${detalleCombo.cantidad}`, 20, y);
+            pdf.text(`$ ${detalleCombo.precio_unitario * detalleCombo.cantidad}`, 190, y, { align: "right" });
         }
     }
 
@@ -98,7 +110,7 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
 
 // Arma el PDF del informe de facturacion de un dia y lo descarga
 export function descargarPDFInforme(fecha: Date, entradasVendidas: number, totalEntradas: number,
-    totalCandy: number, totalDescuentos: number, totalFacturado: number, totalCredito: number): void {
+    totalCandy: number, totalCombos: number, totalDescuentos: number, totalFacturado: number, totalCanceladas: number, totalCredito: number): void {
 
     const pdf = new jsPDF();
     const centro = 105;
@@ -127,6 +139,9 @@ export function descargarPDFInforme(fecha: Date, entradasVendidas: number, total
     pdf.text("Candy", 20, y);
     pdf.text(`$ ${totalCandy}`, 190, y, { align: "right" });
     y += 7;
+    pdf.text("Combos", 20, y);
+    pdf.text(`$ ${totalCombos}`, 190, y, { align: "right" });
+    y += 7;
     pdf.text("Descuentos (cupones)", 20, y);
     pdf.text(`- $ ${totalDescuentos}`, 190, y, { align: "right" });
 
@@ -136,6 +151,9 @@ export function descargarPDFInforme(fecha: Date, entradasVendidas: number, total
     pdf.text("Total facturado", 20, y);
     pdf.text(`$ ${totalFacturado}`, 190, y, { align: "right" });
     y += 7;
+    pdf.text("Compras canceladas (quedó como crédito)", 20, y);
+    pdf.text(`$ ${totalCanceladas}`, 190, y, { align: "right" });
+    y += 7;
     pdf.text("Pagado con crédito", 20, y);
     pdf.text(`- $ ${totalCredito}`, 190, y, { align: "right" });
 
@@ -144,7 +162,7 @@ export function descargarPDFInforme(fecha: Date, entradasVendidas: number, total
     y += 8;
     pdf.setFontSize(14);
     pdf.text("Plata ingresada", 20, y);
-    pdf.text(`$ ${totalFacturado - totalCredito}`, 190, y, { align: "right" });
+    pdf.text(`$ ${totalFacturado + totalCanceladas - totalCredito}`, 190, y, { align: "right" });
 
     pdf.save(`informe-${fechaTexto.replaceAll("/", "-")}.pdf`);
 }
