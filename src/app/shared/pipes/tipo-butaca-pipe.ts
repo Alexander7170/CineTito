@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TipoButacaEnum } from '../../features/butaca-tipo/tipo-butaca.enum';
+import { TipoButacaEnum } from '../../features/butacas/butaca-tipo/tipo-butaca.enum';
 
 @Pipe({
   name: 'tipoButaca',

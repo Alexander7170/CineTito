@@ -1,23 +1,29 @@
 @use '@angular/material' as mat;
 
+// Material dibuja el snackbar en un "overlay" al final del <body>, por eso va aca y no en un componente.
+// .mat-mdc-snackbar-surface = la cajita del snackbar: borde grueso con franja a la izquierda y sombra de madera
+@mixin cajita($color-borde) {
+  .mat-mdc-snackbar-surface {
+    min-width: min(420px, 90vw);
+    padding: 10px 16px;
+    border: 2px solid $color-borde;
+    border-left-width: 8px;
+    box-shadow: 0 4px 0 var(--color-madera-oscura), 0 10px 24px rgba(59, 42, 28, 0.25);
+  }
+}
+
 // Va en el panelClass de MatSnackBar.open(): aviso de que algo salio bien.
-// Igual que el select, Material lo dibuja en un "overlay" al final del <body>, por eso va aca y no en el componente.
 .tito-snackbar-exito {
   // mat.snack-bar-overrides -> tokens del snackbar
   @include mat.snack-bar-overrides((
-    container-color: var(--color-verde-oscuro),                 // fondo
-    container-shape: 12px,                                      // bordes redondeados
-    supporting-text-color: var(--color-verde),                  // texto del mensaje
+    container-color: var(--color-pasto-claro),          // fondo
+    container-shape: 12px,                              // bordes redondeados
+    supporting-text-color: var(--color-pasto-oscuro),   // texto del mensaje
+    supporting-text-font: var(--fuente-granja),
     supporting-text-size: 1.1rem,
-    supporting-text-weight: 600,
+    supporting-text-weight: 700,
   ));
-  // .mat-mdc-snackbar-surface = la cajita del snackbar. Mas ancha y alta que la de Material
-  .mat-mdc-snackbar-surface {
-    min-width: 420px;
-    padding: 10px 16px;
-    border: 1px solid var(--color-verde);
-    border-left-width: 6px;
-  }
+  @include cajita(var(--color-pasto));
 }
 
 // Va en el panelClass de MatSnackBar.open(): aviso de que algo no se pudo hacer (ej: puntos insuficientes).
@@ -26,13 +32,9 @@
     container-color: var(--alerta-error-bg),
     container-shape: 12px,
     supporting-text-color: var(--alerta-error-color),
+    supporting-text-font: var(--fuente-granja),
     supporting-text-size: 1.1rem,
-    supporting-text-weight: 600,
+    supporting-text-weight: 700,
   ));
-  .mat-mdc-snackbar-surface {
-    min-width: 420px;
-    padding: 10px 16px;
-    border: 1px solid var(--alerta-error-borde);
-    border-left-width: 6px;
-  }
+  @include cajita(var(--alerta-error-borde));
 }

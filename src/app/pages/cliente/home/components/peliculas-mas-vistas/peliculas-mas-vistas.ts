@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { PeliculaService } from '../../../../../features/pelicula/pelicula/pelicula.service';
 import { PeliculaModel } from '../../../../../features/pelicula/pelicula/pelicula.model';
 import { Cargando } from '../../../../../shared/components/cargando/cargando';
-import { ClasificacionPipe, DuracionPipe } from '../../../../../shared/pipes';
 import { TarjetaPelicula } from '../../../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
 import { ReseniaService } from '../../../../../features/resenia/resenia.service';
 

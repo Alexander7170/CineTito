@@ -1,27 +1,19 @@
-// La compra ocupa justo el alto de la pantalla: la barra y el resumen quedan siempre a la vista
-// y el que scrollea es el contenido de cada paso
 :host{
     display: flex;
     flex-flow: column nowrap;
     height: 100dvh;
-
-    --nav-borde: var(--color-celeste);
 }
 
-// Los dos costados miden lo mismo (flex 1) para que el centro quede centrado de verdad
 .barra-compra{
     flex: 0 0 auto;
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
     gap: 16px;
-    width: 95%;
+    width: calc(100% - 32px);
     max-width: 1500px;
     margin: 16px auto 0;
-    padding: 10px 16px;
-    background-color: var(--nav-bg);
-    border: 1px solid var(--nav-borde);
-    border-radius: 12px;
+    padding: 12px 20px;
 }
 
 .barra-lado{
@@ -29,48 +21,111 @@
     display: flex;
 }
 
-.titulo{
-    font-size: 24px;
-    color: var(--color-crema);
+.barra-lado-derecho{
+    justify-content: flex-end;
 }
 
-// El <button> trae borde "outset" por defecto. El icono se achica al tamaño del texto para que queden alineados
 .btn-salir{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border-style: solid;
-    border-width: 1px;
-    font-weight: 700;
+    gap: 6px;
     white-space: nowrap;
 
     mat-icon{
-        width: 18px;
-        height: 18px;
-        font-size: 18px;
+        width: 20px;
+        height: 20px;
+        font-size: 20px;
     }
 }
 
-// min-height 0: sin esto el contenido estira la pantalla en vez de scrollear adentro
-.contenido{
-    flex: 1 1 0;
-    min-height: 0;
+.funcion-datos{
+    flex: 0 1 auto;
     display: flex;
-    flex-flow: row nowrap;
-    gap: 24px;
-    width: 95%;
-    max-width: 1500px;
-    margin: 16px auto;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    text-align: center;
 }
 
-// min-width 0: deja que el mapa de butacas se achique y haga scroll en vez de empujar al resumen
+.pelicula-nombre{
+    font-size: 26px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.funcion-detalle{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-tierra-suave);
+
+    .dia{
+        text-transform: capitalize;
+    }
+}
+
+.temporizador{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    border: 2px solid var(--color-pasto);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--color-pasto-oscuro);
+
+    .tiempo{
+        min-width: 3.2em;
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.poco-tiempo{
+    background-color: var(--color-tomate-claro);
+    color: var(--color-tomate);
+    border-color: var(--color-tomate);
+    box-shadow: 0 3px 0 var(--color-tomate);
+    animation: latido 1s ease-in-out infinite;
+}
+
+@keyframes latido{
+    50%{ transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .poco-tiempo{
+        animation: none;
+    }
+}
+
 .paso{
     flex: 1 1 0;
-    min-width: 0;
+    min-height: 0;
     overflow-y: auto;
+    width: calc(100% - 32px);
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px 0 32px;
 }
 
-.resumen{
-    flex: 0 0 460px;
-    display: flex;
+@media (max-width: 760px){
+    .barra-compra{
+        flex-flow: row wrap;
+        padding: 10px 14px;
+    }
+    .funcion-datos{
+        order: 3;
+        flex-basis: 100%;
+    }
+    .pelicula-nombre{
+        font-size: 21px;
+    }
+    .funcion-detalle{
+        font-size: 14px;
+    }
 }

@@ -1,5 +1,4 @@
 @use '@angular/material' as mat;
-@use '../tema-granja' as granja;
 
 // Va en el panelClass de <mat-select>: la lista desplegable de opciones.
 // Material la dibuja FUERA del formulario (en un "overlay" al final del <body>),
@@ -7,42 +6,19 @@
 // (El texto elegido y la flechita del select se configuran en _form-field.scss)
 .tito-form-panel {
   @include mat.select-overrides((
-    panel-background-color: var(--color-azul-marino),           // fondo de la lista
+    panel-background-color: var(--color-crema-campo),           // fondo de la lista
   ));
   // mat.option-overrides -> tokens de cada <mat-option>
   @include mat.option-overrides((
-    label-text-size: 0.875rem,
-    label-text-color: var(--color-crema),                       // texto de la opcion
-    selected-state-label-text-color: var(--color-celeste),      // texto de la opcion elegida
-    selected-state-layer-color: var(--color-purpura),           // fondo de la opcion elegida
-    hover-state-layer-color: color-mix(in srgb, var(--color-azul) 50%, transparent), // fondo con mouse encima
-    focus-state-layer-color: color-mix(in srgb, var(--color-azul) 50%, transparent), // fondo al moverse con el teclado
+    label-text-size: 1rem,
+    label-text-color: var(--color-tierra),                      // texto de la opcion
+    selected-state-label-text-color: var(--color-pasto-oscuro), // texto de la opcion elegida
+    selected-state-layer-color: var(--color-pasto-claro),       // fondo de la opcion elegida
+    hover-state-layer-color: var(--color-paja),                 // fondo con mouse encima
+    focus-state-layer-color: var(--color-paja),                 // fondo al moverse con el teclado
   ));
   // mat.pseudo-checkbox-overrides -> los cuadraditos que aparecen en los select "multiple"
   // full = cuadradito con relleno (select multiple) / minimal = solo el tilde (select simple)
-  @include mat.pseudo-checkbox-overrides((
-    full-unselected-icon-color: var(--color-gris),
-    full-selected-icon-color: var(--color-celeste),
-    full-selected-checkmark-color: var(--color-azul-marino),
-    minimal-selected-checkmark-color: var(--color-celeste),
-  ));
-  border: 1px solid var(--color-azul);
-}
-
-// TEMA GRANJA (ver src/_tema-granja.scss). La lista se dibuja fuera de <app-home> (overlay del body),
-// por eso se pregunta con :has() si en la pagina hay una pantalla rediseñada.
-#{granja.$selector-body} .tito-form-panel {
-  @include mat.select-overrides((
-    panel-background-color: var(--color-crema-campo),
-  ));
-  @include mat.option-overrides((
-    label-text-size: 1rem,
-    label-text-color: var(--color-tierra),
-    selected-state-label-text-color: var(--color-pasto-oscuro),
-    selected-state-layer-color: var(--color-pasto-claro),
-    hover-state-layer-color: var(--color-paja),
-    focus-state-layer-color: var(--color-paja),
-  ));
   @include mat.pseudo-checkbox-overrides((
     full-unselected-icon-color: var(--color-madera),
     full-selected-icon-color: var(--color-pasto),
@@ -50,7 +26,6 @@
     minimal-selected-checkmark-color: var(--color-pasto),
   ));
   border: 2px solid var(--color-madera);
-  font-family: var(--fuente-granja);
 
   .mat-mdc-option {
     font-family: var(--fuente-granja);

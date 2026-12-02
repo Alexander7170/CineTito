@@ -10,7 +10,7 @@ export class FormatoService {
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
     
 
-    public async getFormatosConValores():Promise<FormatoModel[]>{
+    public async getAll():Promise<FormatoModel[]>{
 
         const {data,error} = await this.table.select("*");
         if(error){
@@ -19,7 +19,7 @@ export class FormatoService {
         return data as FormatoModel[];
     }
 
-    public async getDatosFormato(formato: TipoFormatoEnum):Promise<FormatoModel>{
+    public async getDatosPorFormato(formato: TipoFormatoEnum):Promise<FormatoModel>{
 
         const {data,error} = await this.table.select("*").eq("tipo",formato).single();
         

@@ -2,19 +2,19 @@ import { Component, inject, signal } from '@angular/core';
 import { FormatoService } from '../../../features/formato/formato.service';
 import { FormatoModel } from '../../../features/formato/formato.model';
 import { RouterLink } from '@angular/router';
-import { TipoButacaService } from '../../../features/butaca-tipo/tipo-butaca.service';
-import { TipoButacaModel } from '../../../features/butaca-tipo/tipo-butaca.model';
+import { TipoButacaService } from '../../../features/butacas/butaca-tipo/tipo-butaca.service';
+import { TipoButacaModel } from '../../../features/butacas/butaca-tipo/tipo-butaca.model';
 import { Cargando } from '../../../shared/components/cargando/cargando';
-import { TipoButacaEnum } from '../../../features/butaca-tipo/tipo-butaca.enum';
+import { TipoButacaEnum } from '../../../features/butacas/butaca-tipo/tipo-butaca.enum';
 import { TipoButacaPipe, TipoCuponPipe } from '../../../shared/pipes';
-import { CuponModel } from '../../../features/cupon/cupon.model';
-import { CuponService } from '../../../features/cupon/cupon.service';
-import { TipoCuponesEnum } from '../../../features/cupon/tipo-cupones.enum';
-import { CuponesDeClientesServices } from '../../../features/cupones-de-clientes/cupones-de-clientes.services';
+import { CuponModel } from '../../../features/gestion-cupones/cupon/cupon.model';
+import { CuponService } from '../../../features/gestion-cupones/cupon/cupon.service';
+import { TipoCuponesEnum } from '../../../features/gestion-cupones/cupon/tipo-cupones.enum';
+import { CuponesDeClientesServices } from '../../../features/gestion-cupones/cupones-de-clientes/cupones-de-clientes.services';
 import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
-import { LogService } from '../../../features/log/log.service';
-import { AccionLogEnum } from '../../../features/log/accion-log.enum';
+import { LogService } from '../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 @Component({
   imports: [RouterLink,Cargando,TipoButacaPipe,TipoCuponPipe],
   selector: 'app-valores-formatos',
@@ -41,7 +41,7 @@ export class ValoresFormatos {
 
   public async setFormatos(){
     
-    this.formatos.set(await this.formatosService.getFormatosConValores());
+    this.formatos.set(await this.formatosService.getAll());
   
   }
 

@@ -2,8 +2,8 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 // Libreria de graficos. Instalacion: npm i chart.js
 // "chart.js/auto" registra solo todos los tipos de grafico (barras, torta, lineas...), no hay que configurar nada mas
 import Chart from 'chart.js/auto';
-import { CompraService } from '../../../features/compra/compra.service';
-import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
+import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
+import { EstadoCompraEnum } from '../../../features/flujo-compra/compra/estado-compra.enum';
 
 @Component({
   imports: [],

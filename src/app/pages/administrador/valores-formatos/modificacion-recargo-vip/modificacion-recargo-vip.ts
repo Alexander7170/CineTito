@@ -3,10 +3,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { TipoButacaService } from '../../../../features/butaca-tipo/tipo-butaca.service';
+import { TipoButacaService } from '../../../../features/butacas/butaca-tipo/tipo-butaca.service';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
-import { LogService } from '../../../../features/log/log.service';
-import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { LogService } from '../../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
   selector: 'app-modificacion-recargo-vip',

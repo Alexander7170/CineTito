@@ -2,7 +2,7 @@
     <app-cargando mensaje="Cargando tu compra..."></app-cargando>
 }
 @else if(isIdNoExiste()){
-    <section class="aviso">
+    <section class="aviso tito-card-granja">
         <p class="aviso-texto">La compra que buscás no existe.</p>
         <a class="tito-btn-primario" routerLink="/cliente/home">Volver al inicio</a>
     </section>
@@ -11,10 +11,10 @@
     <!-- Todas las entradas de una compra son de la misma funcion -->
     @let funcion = compra.entradas[0].funcion_butaca.funcion;
 
-    <section class="compra">
+    <section class="compra tito-card-granja">
 
         <div class="compra-cabecera">
-            <span class="compra-exito">¡Compra realizada!</span>
+            <span class="compra-exito tito-titulo-granja">¡Compra realizada!</span>
             <img class="compra-qr" [src]="codigoQR()" [alt]="'Código QR de la compra ' + compra.codigo" />
             <span class="compra-codigo-titulo">Código de tu compra</span>
             <span class="compra-codigo">{{compra.codigo}}</span>
@@ -24,7 +24,7 @@
         <div class="pelicula">
             <img class="pelicula-poster" [src]="funcion.pelicula.url_img" [alt]="funcion.pelicula.nombre" />
             <div class="pelicula-datos">
-                <h2 class="pelicula-nombre">{{funcion.pelicula.nombre}}</h2>
+                <h2 class="pelicula-nombre tito-titulo-granja">{{funcion.pelicula.nombre}}</h2>
                 <p class="dato"><span class="dato-tipo">Fecha:</span> {{funcion.fecha_inicio | date: "dd/MM/yyyy"}}</p>
                 <p class="dato"><span class="dato-tipo">Horario:</span> {{funcion.fecha_inicio | horario: funcion.pelicula.duracion}}</p>
                 <p class="dato"><span class="dato-tipo">Sala:</span> {{funcion.numero}}</p>

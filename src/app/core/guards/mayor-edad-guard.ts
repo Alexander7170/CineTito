@@ -8,11 +8,13 @@ import { ClasificacionPeliculasEnum } from '../../features/pelicula/pelicula/cla
 import { MatDialog } from '@angular/material/dialog';
 import { ModalError } from '../../shared/components/modal-error/modal-error';
 import { ModalInformacion } from '../../shared/components/modal-informacion/modal-informacion';
+import { PeliculaService } from '../../features/pelicula/pelicula/pelicula.service';
 export const mayorEdadGuard: CanActivateFn = async (route, state) => {
   
   const funcionService = inject(FuncionService);
   const authService = inject(AuthService);
   const clienteService = inject(ClienteService)
+  const peliculaService = inject(PeliculaService)
   const modal = inject(MatDialog);
 
   const idFuncion = route.paramMap.get("id");
@@ -21,8 +23,10 @@ export const mayorEdadGuard: CanActivateFn = async (route, state) => {
     throw new IdNoExiste();
   }
 
-  const clasificacionPeli = (await funcionService.getPorID(idFuncion)).pelicula.clasificacion;
-
+  const funcion = await funcionService.getPorID(idFuncion);
+  const pelicula = await peliculaService.getPorID(funcion.peliculaId);
+  const clasificacionPeli = pelicula.clasificacion;
+  
   if(clasificacionPeli === ClasificacionPeliculasEnum.SIN_RESTRICCION){
     return true
   }

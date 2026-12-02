@@ -5,9 +5,8 @@ import { AuthService } from '../../../core/supabase/auth.service';
 import { ClienteModelVisualizacion } from '../../../features/gestion-usuarios/cliente/dto/cliente-model-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { ColorOjosPipe, TipoCuponPipe, TipoSangrePipe } from '../../../shared/pipes';
-import { CuponesDeClientesServices } from '../../../features/cupones-de-clientes/cupones-de-clientes.services';
-import { CuponesDeClientesVisualizacion } from '../../../features/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';
-import { CompraService } from '../../../features/compra/compra.service';
+import { CuponesDeClientesServices } from '../../../features/gestion-cupones/cupones-de-clientes/cupones-de-clientes.services';
+import { CuponesDeClientesVisualizacion } from '../../../features/gestion-cupones/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';
 
 @Component({
   imports: [Cargando, DatePipe, ColorOjosPipe, TipoSangrePipe, TipoCuponPipe],
@@ -18,7 +17,6 @@ import { CompraService } from '../../../features/compra/compra.service';
 export class MiPerfil {
 
   private readonly clienteService = inject(ClienteService);
-  private readonly compraService = inject(CompraService);
   private readonly authService = inject(AuthService);
 
   private readonly cuponesDeClientesService = inject(CuponesDeClientesServices);

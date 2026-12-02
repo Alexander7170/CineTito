@@ -1,5 +1,4 @@
 @use '@angular/material' as mat;
-@use '../tema-granja' as granja;
 
 // Se aplica a TODOS los <mat-checkbox>: texto, cuadradito y tilde
 // .mat-mdc-checkbox = clase que Material le pone solo a cada <mat-checkbox>, no hace falta agregar ninguna clase en el html.
@@ -7,50 +6,28 @@
 .mat-mdc-checkbox {
   // mat.checkbox-overrides -> tokens de <mat-checkbox>
   @include mat.checkbox-overrides((
-    label-text-size: 0.95rem,
-    label-text-color: var(--color-crema),
-    disabled-label-color: color-mix(in srgb, var(--color-gris) 60%, transparent),
-    // Sin tildar
-    unselected-icon-color: var(--color-gris),                   // borde del cuadradito
-    unselected-hover-icon-color: var(--color-celeste),
-    unselected-focus-icon-color: var(--color-celeste),
-    unselected-hover-state-layer-color: var(--color-celeste),
-    unselected-focus-state-layer-color: var(--color-celeste),
-    unselected-pressed-state-layer-color: var(--color-celeste),
-    // Tildado
-    selected-icon-color: var(--color-verde),                    // relleno del cuadradito
-    selected-hover-icon-color: var(--color-verde),
-    selected-focus-icon-color: var(--color-verde),
-    selected-pressed-icon-color: var(--color-verde),
-    selected-checkmark-color: var(--color-verde-oscuro),        // el tilde ✓
-    selected-hover-state-layer-color: var(--color-verde),
-    selected-focus-state-layer-color: var(--color-verde),
-    selected-pressed-state-layer-color: var(--color-verde),
-    // Deshabilitado
-    disabled-unselected-icon-color: color-mix(in srgb, var(--color-gris) 40%, transparent),
-    disabled-selected-icon-color: color-mix(in srgb, var(--color-gris) 40%, transparent),
-    disabled-selected-checkmark-color: var(--color-azul-marino),
-  ));
-}
-
-// TEMA GRANJA (ver src/_tema-granja.scss)
-#{granja.$selector} .mat-mdc-checkbox {
-  @include mat.checkbox-overrides((
     label-text-size: 1rem,
     label-text-color: var(--color-tierra),
-    unselected-icon-color: var(--color-madera),
+    disabled-label-color: color-mix(in srgb, var(--color-tierra-suave) 60%, transparent),
+    // Sin tildar
+    unselected-icon-color: var(--color-madera),                 // borde del cuadradito
     unselected-hover-icon-color: var(--color-pasto),
     unselected-focus-icon-color: var(--color-pasto),
     unselected-hover-state-layer-color: var(--color-pasto),
     unselected-focus-state-layer-color: var(--color-pasto),
     unselected-pressed-state-layer-color: var(--color-pasto),
-    selected-icon-color: var(--color-pasto),
+    // Tildado
+    selected-icon-color: var(--color-pasto),                    // relleno del cuadradito
     selected-hover-icon-color: var(--color-pasto),
     selected-focus-icon-color: var(--color-pasto),
     selected-pressed-icon-color: var(--color-pasto),
-    selected-checkmark-color: #ffffff,
+    selected-checkmark-color: #ffffff,                          // el tilde ✓
     selected-hover-state-layer-color: var(--color-pasto),
     selected-focus-state-layer-color: var(--color-pasto),
     selected-pressed-state-layer-color: var(--color-pasto),
+    // Deshabilitado
+    disabled-unselected-icon-color: var(--color-paja-borde),
+    disabled-selected-icon-color: var(--color-paja-borde),
+    disabled-selected-checkmark-color: var(--color-crema-campo),
   ));
 }

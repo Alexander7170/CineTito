@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
-import { CompraService } from '../../../features/compra/compra.service';
-import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/flujo-compra/compra/dto/compra-visualizacion.dto';
 import { AuthService } from '../../../core/supabase/auth.service';
-import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
+import { EstadoCompraEnum } from '../../../features/flujo-compra/compra/estado-compra.enum';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';

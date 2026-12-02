@@ -8,8 +8,8 @@ import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../shared/components/cargando/cargando';
-import { LogService } from '../../../features/log/log.service';
-import { AccionLogEnum } from '../../../features/log/accion-log.enum';
+import { LogService } from '../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../shared/helpers/fechas';
 @Component({
   imports: [DuracionPipe,ClasificacionPipe, DatePipe, RecortarTextoPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando],

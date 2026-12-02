@@ -10,7 +10,7 @@ import { UsuarioModel } from '../usuario/usuario.model';
 import { RolUsuarioEnum } from '../usuario/rol-usuario.enum';
 import { AuthModel } from '../../../core/supabase/auth.dto';
 import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
-import { CuponesDeClientesServices } from '../../cupones-de-clientes/cupones-de-clientes.services';
+import { CuponesDeClientesServices } from '../../gestion-cupones/cupones-de-clientes/cupones-de-clientes.services';
 @Service()
 export class ClienteService {
     
@@ -91,6 +91,10 @@ export class ClienteService {
 
     public async updatePuntos(idCliente:string, puntos:number):Promise<void>{
 
+        if(puntos < 0){
+            throw new Error("Los puntos no pueden ser negativos")
+        }
+
         const {error} = await this.tabla.update({"puntos":puntos}).eq("id", idCliente);
 
         if(error){
@@ -100,6 +104,10 @@ export class ClienteService {
 
 
     public async updateCredito(idCliente:string, credito:number):Promise<void>{
+
+        if(credito < 0){
+            throw new Error("el credito no puede ser negativo")
+        }
 
         const {error} = await this.tabla.update({"credito":credito}).eq("id", idCliente);
 

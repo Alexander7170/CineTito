@@ -1,57 +1,50 @@
-.sala{
-    // El mapa tiene que entrar siempre a lo ancho: el tamaño de la butaca sale del ancho de la sala (100cqw).
-    // Una fila = 28 butacas + 202px fijos (2 letras, gaps y 2 pasillos). Nunca pasa de 32px
-    container-type: inline-size;
-    --butaca: min(32px, calc((100cqw - 202px) / 28));
+.butacas{
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.lateral{
+    flex: 0 0 270px;
     display: flex;
     flex-flow: column nowrap;
-    gap: 24px;
-    padding: 24px;
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-azul);
-    border-radius: 16px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
 }
 
-// Mismo encabezado que el candy: el boton a la izquierda y el titulo centrado
-.encabezado{
-    position: relative;
+.lateral-titulo{
+    font-family: var(--fuente-titulos);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--color-tierra);
+}
+
+.sala{
+    // El ancho de la butaca sale del ancho de la sala (100cqw): una fila = 28 butacas + 202px fijos
+    // (2 letras, gaps y 2 pasillos). El alto es menor que el ancho para que la sala entre sin tanto scroll
+    container-type: inline-size;
+    --butaca: min(32px, calc((100cqw - 202px) / 28));
+    --butaca-alto: calc(var(--butaca) * 0.72);
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-}
-
-.btn-volver{
-    position: absolute;
-    left: 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    border-style: solid;
-    border-width: 1px;
-
-    mat-icon{
-        width: 18px;
-        height: 18px;
-        font-size: 18px;
-    }
-}
-
-.titulo{
-    font-size: 22px;
-    text-align: center;
-    color: var(--color-crema);
+    flex-flow: column nowrap;
+    gap: 18px;
+    padding: 20px 24px;
 }
 
 .pantalla{
     align-self: center;
     width: 70%;
-    padding: 6px 0;
+    padding: 6px 0 0;
     text-align: center;
     font-size: 13px;
-    letter-spacing: 0.3em;
-    color: var(--color-gris);
-    border-top: 4px solid var(--color-celeste);
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--color-tierra-suave);
+    border-top: 5px solid var(--color-madera);
     border-radius: 50% 50% 0 0;
 }
 
@@ -61,9 +54,7 @@
     display: flex;
     flex-flow: row wrap;
     align-items: center;
-    // 3px arriba y abajo de cada salto: 6px entre filas
-    gap: 3px 4px;
-    // 2 letras (20) + 28 butacas con su gap (4) + 1 gap mas + 2 pasillos (22) + 2 de margen
+    gap: 4px;
     width: calc(28 * var(--butaca) + 202px);
     margin: 0 auto;
 }
@@ -74,47 +65,19 @@
     height: 0;
 }
 
-.fila-letra{
-    width: 20px;
+.fila-letra, .columna-numero{
     text-align: center;
     font-size: 12px;
     font-weight: 700;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
+}
+
+.fila-letra{
+    width: 20px;
 }
 
 .columna-numero{
     width: var(--butaca);
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--color-gris);
-}
-
-.butaca{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--butaca);
-    height: var(--butaca);
-    padding: 0;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--color-crema);
-    background-color: var(--color-azul);
-    border: none;
-    border-radius: 6px 6px 3px 3px;
-    cursor: pointer;
-
-    &:hover:enabled{
-        outline: 2px solid var(--color-celeste);
-    }
-
-    mat-icon{
-        width: calc(var(--butaca) * 0.7);
-        height: calc(var(--butaca) * 0.7);
-        font-size: calc(var(--butaca) * 0.7);
-        opacity: 0.6;
-    }
 }
 
 // Ultima butaca antes de cada pasillo: espacio a la derecha
@@ -122,46 +85,146 @@
     margin-right: 22px;
 }
 
-.vip{
-    background-color: var(--color-amarillo);
-    color: var(--color-amarillo-oscuro);
-}
-
-// Ocupan el lugar de 2 butacas (butaca + gap + butaca), asi las filas J y K miden lo mismo que las demas
-.discapacitados{
-    width: calc(2 * var(--butaca) + 4px);
-    background-color: var(--color-rojo);
-    color: var(--color-rojo-oscuro);
-}
-
-// Van despues de vip y discapacitados para pisar su color
-.seleccionada{
-    background-color: var(--color-verde-azulado);
-    color: var(--color-verde-oscuro);
-}
-
-.ocupada{
-    background-color: var(--color-gris);
-    color: var(--color-azul-marino);
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.referencias{
-    align-self: center;
+.referencias, .eleccion{
     display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    gap: 20px;
-    font-size: 13px;
-    color: var(--color-crema);
+    flex-flow: column nowrap;
+    gap: 10px;
+    padding: 16px 18px;
+}
 
-    .referencia{
+.referencia{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-tierra);
+
+    .butaca{
+        flex-shrink: 0;
         display: flex;
         align-items: center;
-        gap: 6px;
+        justify-content: center;
+        width: 28px;
+        height: 20px;
+        color: var(--color-crema-campo);
+        background-color: var(--color-madera);
+        border-radius: 6px 6px 3px 3px;
+        box-shadow: inset 0 -3px 0 var(--color-madera-oscura);
+
+        mat-icon{
+            width: 16px;
+            height: 16px;
+            font-size: 16px;
+        }
     }
-    .butaca{
-        cursor: default;
+    .vip{
+        background-color: var(--color-trigo);
+        color: var(--color-madera-oscura);
+        box-shadow: inset 0 -3px 0 var(--color-madera);
+    }
+    .discapacitados{
+        background-color: var(--color-cielo);
+        color: var(--color-tierra);
+        box-shadow: inset 0 -3px 0 var(--color-tierra-suave);
+    }
+    .seleccionada{
+        background-color: var(--color-pasto);
+        box-shadow: inset 0 -3px 0 var(--color-pasto-oscuro);
+    }
+    .ocupada{
+        background-color: var(--color-paja);
+        box-shadow: inset 0 0 0 2px var(--color-paja-borde);
+    }
+}
+
+.referencia-precio{
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
+    white-space: nowrap;
+}
+
+.subtotal{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 2px dashed var(--color-paja-borde);
+}
+
+.subtotal-fila{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-tierra);
+}
+
+.subtotal-monto{
+    font-size: 20px;
+    color: var(--color-pasto-oscuro);
+}
+
+.subtotal-aclaracion{
+    font-size: 13px;
+    color: var(--color-tierra-suave);
+}
+
+.elegidas{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 6px;
+}
+
+.elegida{
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 10px;
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    border: 2px solid var(--color-pasto);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+
+    mat-icon{
+        width: 15px;
+        height: 15px;
+        font-size: 15px;
+    }
+}
+
+.elegida-vip{
+    background-color: var(--color-trigo-claro);
+    color: var(--color-madera-oscura);
+    border-color: var(--color-trigo);
+}
+
+.elegidas-vacio{
+    font-size: 14px;
+    color: var(--color-tierra-suave);
+}
+
+.btn-continuar{
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+@media (max-width: 900px){
+    .butacas{
+        flex-flow: column nowrap;
+        align-items: stretch;
+    }
+    .lateral{
+        order: 2;
+        position: static;
+        flex-flow: row wrap;
+    }
+    .referencias, .eleccion{
+        flex: 1 1 260px;
     }
 }

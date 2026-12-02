@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf';
-import { CompraVisualizacion } from '../../features/compra/dto/compra-visualizacion.dto';
+import { CompraVisualizacion } from '../../features/flujo-compra/compra/dto/compra-visualizacion.dto';
 import { generarCodigoQR } from './manejador-qr';
 import { HorarioPipe, IdiomaPipe } from '../pipes';
 import { getPuntosCompra } from './calcular-puntos-compra';

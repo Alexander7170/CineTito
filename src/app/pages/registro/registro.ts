@@ -7,7 +7,6 @@ import { DatosCreacionCliente } from '../../features/gestion-usuarios/cliente/dt
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
-import { ModalInformacion } from '../../shared/components/modal-informacion/modal-informacion';
 import { ColorOjosPipe, TipoSangrePipe } from '../../shared/pipes';
 import { Cargando } from '../../shared/components/cargando/cargando';
 import { MailOcupadoError } from '../../core/errores-propios/mail-ocupado.error';

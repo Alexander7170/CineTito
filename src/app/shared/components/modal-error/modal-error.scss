@@ -2,16 +2,43 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 24px;
+    gap: 14px;
+    max-width: 440px;
+    padding: 28px 32px;
     text-align: center;
+
+    &::before{
+        content: '!';
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        font-family: var(--fuente-titulos);
+        font-size: 28px;
+        color: var(--color-tomate);
+        background-color: var(--color-tomate-claro);
+        border: 3px solid var(--color-tomate);
+        border-radius: 50%;
+    }
 
     h2{
         margin: 0;
-        color: var(--color-rojo);
+        font-family: var(--fuente-titulos);
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--color-tomate);
     }
 
     p{
         margin: 0;
+        font-size: 17px;
+        line-height: 1.4;
+        color: var(--color-tierra-suave);
+    }
+
+    button{
+        min-width: 140px;
+        margin-top: 6px;
     }
 }

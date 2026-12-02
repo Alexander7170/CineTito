@@ -1,4 +1,4 @@
-import { CompraVisualizacion } from "../../features/compra/dto/compra-visualizacion.dto";
+import { CompraVisualizacion } from "../../features/flujo-compra/compra/dto/compra-visualizacion.dto";
 
 // Suma los puntos gastados en entradas canjeadas y en productos del candy canjeados
 export function getPuntosCompra(compra: CompraVisualizacion):number{

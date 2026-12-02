@@ -1,13 +1,20 @@
 import { GeneroPeliculaEnum } from "../pelicula-genero/genero-pelicula.enum";
 import { IdiomaEnum } from "../../../shared/enums/idioma.enum";
-import { PeliculaFormatoVisualizacion } from "../pelicula-formato/dto/pelicula-formato-visualizacion.dto";
-import { ReseniaModel } from "../../resenia/resenia.model";
-import { PeliculaTabla } from "./pelicula.tabla";
+import { ClasificacionPeliculasEnum } from "./clasificacion-peliculas.enum";
+import { TipoFormatoEnum } from "../../formato/tipo-formato.enum";
 
-export interface PeliculaModel extends PeliculaTabla {
-    genero: GeneroPeliculaEnum[],
-    idioma: IdiomaEnum[],
-    peliculaFormato: PeliculaFormatoVisualizacion[],
-    resenias?: ReseniaModel[],
+export interface PeliculaModel{
+    id: string,
+    nombre: string,
+    sinopsis: string,
+    duracion: number,
+    url_img: string,
+    activo: boolean
+    fecha_estreno: Date,
+    vistas:number
+    clasificacion: ClasificacionPeliculasEnum
+    generos: GeneroPeliculaEnum[],
+    idiomas: IdiomaEnum[],
+    formatosDisponibles: {formato:TipoFormatoEnum, precio_preventa:number|null}[],
     promedio?: number,
 }

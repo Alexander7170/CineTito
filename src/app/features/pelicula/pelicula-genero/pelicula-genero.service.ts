@@ -31,8 +31,4 @@ export class PeliculaGeneroService {
         await this.crear(idPelicula, generos);
     }
 
-    public get generosSQL():string{
-        return `...${this.nombreTablaPeliculaGeneros}(genero)`
-    }
-
 }

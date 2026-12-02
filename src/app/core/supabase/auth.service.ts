@@ -1,7 +1,6 @@
 import { Service, inject} from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { AuthModel } from './auth.dto';
-import { UserNoLogueado } from '../errores-propios/user-no-logueado.error';
 import { LoginInvalidaError } from '../errores-propios/login-invalida.error';
 import { MailOcupadoError } from '../errores-propios/mail-ocupado.error';
 @Service()
