@@ -18,7 +18,8 @@ export class AccionLogPipe implements PipeTransform {
     MODIFICAR_RECARGO_VIP: "Modificar recargo VIP",
     MODIFICAR_CUPON: "Modificar cupón",
     GENERAR_CUPONES_MAYORES_50: "Generar cupones mayores de 50",
-    VALIDAR_COMPRA: "Validar compra"
+    VALIDAR_COMPRA: "Validar compra",
+    MODIFICAR_PRECIO_COMBO: "Modificar precio de combo"
   }
 
   transform(value: AccionLogEnum, ...args: unknown[]): string {

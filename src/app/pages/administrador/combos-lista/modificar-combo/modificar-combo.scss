@@ -1,0 +1,46 @@
+.formulario{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.formulario-cabecera{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+}
+
+.btn-volver{
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 15px;
+}
+
+.titulo{
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.nombre-combo{
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
+}
+
+.campo{
+    width: 100%;
+}
+
+.formulario-pie{
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}

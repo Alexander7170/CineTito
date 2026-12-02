@@ -1,0 +1,53 @@
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <div class="tito-tabla-contenedor tito-card-granja">
+        <div class="tito-tabla-barra">
+            <div>
+                <h1 class="tito-titulo-granja">Combos</h1>
+                <p>Entradas y candy juntos a un precio especial</p>
+            </div>
+        </div>
+        <div class="tito-tabla-scroll">
+        <table class="tito-tabla">
+            <thead>
+                <tr>
+                <th class="col-nombre">Nombre</th>
+                <th class="col-entradas tito-col-compacta">Entradas</th>
+                <th class="col-productos">Productos</th>
+                <th class="col-precio tito-col-compacta">Precio</th>
+                <th class="col-acciones tito-col-compacta">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (combo of combos(); track combo.id) {
+                <tr>
+                    <td class="col-nombre">{{ combo.nombre }}</td>
+                    <td class="col-entradas tito-col-compacta">x {{ combo.cantidadEntradas }} en {{combo.formato}}</td>
+                    <td class="col-productos">
+                        <ul class="productos">
+                            @for (comboProducto of combo.combosProductos; track comboProducto.producto.id) {
+                            <li class="producto">
+                                <img [src]="comboProducto.producto.url_img" [alt]="comboProducto.producto.nombre" />
+                                <span class="producto-cantidad">{{ comboProducto.cantidad }}x</span>
+                                <span>{{ comboProducto.producto.nombre }}</span>
+                            </li>
+                            }
+                        </ul>
+                    </td>
+                    <td class="col-precio tito-col-compacta">$ {{ combo.precio }}</td>
+                    <td class="col-acciones tito-col-compacta">
+                        <button type="button" class="tito-btn-secundario btn-accion" [routerLink]="['modificacion', combo.id]">Editar</button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="5" class="tabla-vacia">No hay combos cargados.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    </div>
+}

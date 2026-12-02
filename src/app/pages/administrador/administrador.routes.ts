@@ -87,6 +87,19 @@ export const RUTAS_ADMINISTRADOR: Routes =[
     {
         path: "informes",
         loadComponent: ()=>import("./informes/informes").then(m=>m.Informes)
+    },
+    {
+        path:"combos",
+        children: [
+            {
+                path:"",
+                loadComponent: ()=>import("./combos-lista/combos-lista").then(m=>m.CombosLista)
+            },
+            {
+                path:"modificacion/:id",
+                loadComponent: ()=>import("./combos-lista/modificar-combo/modificar-combo").then(m=>m.ModificarCombo)
+            }
+        ]
     }
     
 

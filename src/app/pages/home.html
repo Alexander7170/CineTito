@@ -14,6 +14,7 @@
                 <a class="btn-nav" routerLink="/administrador/candy" routerLinkActive="activo">Candy</a>
                 <a class="btn-nav" routerLink="/administrador/panel-log" routerLinkActive="activo">Panel log</a>
                 <a class="btn-nav" routerLink="/administrador/informes" routerLinkActive="activo">Informes</a>
+                <a class="btn-nav" routerLink="/administrador/combos" routerLinkActive="activo">Combos</a>
             }
             @else if (!userLogueado() || userLogueado()?.rol === rolUsuarioEnum.CLIENTE) {
                 <a class="btn-nav" routerLink="/cliente/cartelera" routerLinkActive="activo">Cartelera</a>
