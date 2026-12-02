@@ -13,6 +13,12 @@
     padding: 8px 18px;
 }
 
+.barra-acciones {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 10px;
+}
+
 // Poster chico en proporcion 2:3
 .col-poster img {
     display: block;

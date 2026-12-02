@@ -1,5 +1,5 @@
 export const environment = {
     SUPABASE_KEY: "sb_publishable_-i8jhjJlU5nHy_XFBzTtmw_CvZNjYW5",
     SUPABASE_URL: "https://njgenhcenubavbexgyip.supabase.co",
-    VAPID: "BE0akTrvS6XFyADuqDLDFIV-c7o8FiYjagET54kkILnWZjy1-jTB9VVBrfNJf7EMhWwrZ7U8MsP-L8xlGWb9XRU"
+    VAPID: "BGg3CQfySEi4Y-OKLWBnQxcVgNAKsDbvt0gGuS-TXiD0zcLrXVrQmjtvK9qUocoCDKi0R0-STsWeACuW_Ilxgyc"
 };

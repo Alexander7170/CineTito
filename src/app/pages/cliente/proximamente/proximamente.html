@@ -16,7 +16,12 @@
             @for(pelicula of peliculasProximamente(); track pelicula.id){
                 <div class="tito-pelicula-item">
                     <app-tarjeta-pelicula [pelicula]="pelicula"/>
-                    <button type="button" class="tito-btn-secundario">Suscribirme</button>
+                    <button *appCargando="isLoadingSuscripcion() === pelicula.id; diametro: 28" type="button"
+                        [class]="isSuscripto(pelicula) ? 'tito-btn-primario btn-aviso' : 'tito-btn-secundario btn-aviso'"
+                        (click)="clickSuscripcion(pelicula)">
+                        <mat-icon>{{isSuscripto(pelicula) ? 'notifications_active' : 'notifications'}}</mat-icon>
+                        {{isSuscripto(pelicula) ? 'Te vamos a avisar' : 'Avisarme'}}
+                    </button>
                 </div>
             }
         </div>

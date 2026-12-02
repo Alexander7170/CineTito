@@ -3,10 +3,18 @@ import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.se
 import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import { MatIconModule } from '@angular/material/icon';
 import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
+import { SuscripcionPeliculaService } from '../../../features/pelicula/suscripcion-pelicula/suscripcion-pelicula.service';
+import { UsuarioService } from '../../../features/gestion-usuarios/usuario/usuario.service';
+import { RolUsuarioEnum } from '../../../features/gestion-usuarios/usuario/rol-usuario.enum';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
+import { SuscripcionPushService } from '../../../features/suscripcion-push/suscripcion-push.service';
+import { NotificacionesNoDisponiblesError } from '../../../core/errores-propios/notificaciones-no-disponibles.error';
 @Component({
-  imports: [TarjetaPelicula, Cargando],
+  imports: [TarjetaPelicula, Cargando, CargandoDirective, MatIconModule],
   selector: 'app-proximamente',
   styleUrl: './proximamente.scss',
   templateUrl: './proximamente.html',
@@ -14,13 +22,21 @@ import { Cargando } from '../../../shared/components/cargando/cargando';
 export class Proximamente {
 
   private readonly peliculaS = inject(PeliculaService);
-  protected peliculasProximamente = signal<PeliculaModel[]|null>(null) 
+  private readonly suscripcionPeliculaService = inject(SuscripcionPeliculaService);
+  private readonly suscripcionPushService = inject(SuscripcionPushService);
+  private readonly usuarioService = inject(UsuarioService);
+  private readonly snackBar = inject(SnackBarService);
+  protected peliculasProximamente = signal<PeliculaModel[]|null>(null)
   protected isLoading = signal(false);
   private canal: RealtimeChannel|null = null
 
+  protected idCliente = signal<string|null>(null);
+  protected idsPeliculasSuscriptas = signal<string[]>([]);
+  protected isLoadingSuscripcion = signal<string|null>(null);
+
 
   private async cargarPeliculasProximamente(): Promise<void>{
-    
+
     try{
       this.isLoading.set(true);
       const resultado = await this.peliculaS.getPeliculasProximamente();
@@ -29,13 +45,57 @@ export class Proximamente {
     finally{
       this.isLoading.set(false);
     }
-    
+
+  }
+
+  protected isSuscripto(pelicula: PeliculaModel): boolean {
+    return this.idsPeliculasSuscriptas().includes(pelicula.id);
+  }
+
+  protected async clickSuscripcion(pelicula: PeliculaModel){
+
+    const idCliente = this.idCliente();
+    if(!idCliente){
+      this.snackBar.error("Iniciá sesión para que te avisemos cuando salga a la venta");
+      return;
+    }
+
+    this.isLoadingSuscripcion.set(pelicula.id);
+    try{
+      if(this.isSuscripto(pelicula)){
+        await this.suscripcionPeliculaService.desuscribirse(pelicula.id, idCliente);
+        this.idsPeliculasSuscriptas.update(ids => ids.filter(id => id !== pelicula.id));
+      }
+      else{
+        try{
+          await this.suscripcionPushService.registrarDispositivo(idCliente);
+        }
+        catch(error){
+          this.snackBar.error(error instanceof NotificacionesNoDisponiblesError
+            ? error.message
+            : "Activá las notificaciones del navegador para que te avisemos");
+          return;
+        }
+        await this.suscripcionPeliculaService.suscribirse(pelicula.id, idCliente);
+        this.idsPeliculasSuscriptas.update(ids => [...ids, pelicula.id]);
+        this.snackBar.exito(`Te vamos a avisar cuando ${pelicula.nombre} salga a la venta`);
+      }
+    }
+    finally{
+      this.isLoadingSuscripcion.set(null);
+    }
   }
 
 
   async ngOnInit(){
     this.canal = this.peliculaS.suscribirseAPeliculas(()=>this.cargarPeliculasProximamente());
     await this.cargarPeliculasProximamente();
+
+    const usuario = await this.usuarioService.getUserLogueado();
+    if(usuario?.rol === RolUsuarioEnum.CLIENTE){
+      this.idCliente.set(usuario.id);
+      this.idsPeliculasSuscriptas.set(await this.suscripcionPeliculaService.getIdsPeliculasSuscriptas(usuario.id));
+    }
   }
 
 
@@ -44,7 +104,7 @@ export class Proximamente {
       this.peliculaS.desuscribirse(this.canal!);
       this.canal = null;
     }
-    
+
   }
 
 }
