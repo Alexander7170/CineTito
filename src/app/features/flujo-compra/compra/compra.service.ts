@@ -143,6 +143,7 @@ export class CompraService {
             if(error.code === ErroresCodigosEnum.COMPRA_ESTA_CANCELADA) throw new CompraCanceladaError();
             if(error.code === ErroresCodigosEnum.COMPRA_ESTA_FUERA_HORARIO_PERMITIDO) throw new CompraFueraDeHorarioPermitidoError();
             if(error.code === ErroresCodigosEnum.COMPRA_YA_VALIDADA) throw new CompraValidadaError();
+            if(error.code === ErroresCodigosEnum.COMPRA_NO_SE_PUEDE_CANCELAR) throw new CancelacionHorarioInvalidoError();
             throw new Error(error.message);
         }
 
