@@ -36,6 +36,28 @@
     gap: 6px;
 }
 
+.estado-aviso{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1.5px solid var(--color-pasto);
+    border-radius: 10px;
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+
+    mat-icon{
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+}
+
 .txt-vacio{
     align-self: center;
     padding: 14px 24px;

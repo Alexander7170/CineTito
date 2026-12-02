@@ -4,15 +4,13 @@ import webpush from "npm:web-push@3.6.7";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-webpush.setVapidDetails(
-  Deno.env.get("VAPID_SUBJECT")!,
-  Deno.env.get("VAPID_PUBLIC_KEY")!,
-  Deno.env.get("VAPID_PRIVATE_KEY")!,
-);
+const responder = (cuerpo: unknown, status = 200) =>
+  new Response(JSON.stringify(cuerpo), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
 Deno.serve(async (req) => {
 
@@ -20,8 +18,20 @@ Deno.serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
-  const responder = (cuerpo: unknown, status = 200) =>
-    new Response(JSON.stringify(cuerpo), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  try {
+    webpush.setVapidDetails(
+      Deno.env.get("VAPID_SUBJECT")!,
+      Deno.env.get("VAPID_PUBLIC_KEY")!,
+      Deno.env.get("VAPID_PRIVATE_KEY")!,
+    );
+    return await avisarPeliculasALaVenta();
+  } catch (error) {
+    console.error(error);
+    return responder({ error: error instanceof Error ? error.message : String(error) }, 500);
+  }
+});
+
+async function avisarPeliculasALaVenta(): Promise<Response> {
 
   const { data: idsPeliculas, error: errorIds } = await supabase.rpc("peliculas_a_notificar");
   if (errorIds) return responder({ error: errorIds.message }, 500);
@@ -82,4 +92,4 @@ Deno.serve(async (req) => {
   await supabase.from("suscripcion_peliculas").delete().in("id_pelicula", idsPeliculas);
 
   return responder({ peliculas: idsPeliculas.length, enviados, fallidos });
-});
+}
