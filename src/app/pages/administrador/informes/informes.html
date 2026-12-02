@@ -53,6 +53,10 @@
                 <span>Candy</span>
                 <span class="detalle-monto">$ {{totalCandy()}}</span>
             </div>
+            <div class="detalle-fila">
+                <span>Combos</span>
+                <span class="detalle-monto">$ {{totalCombos()}}</span>
+            </div>
             <div class="detalle-fila detalle-resta">
                 <span>Descuentos (cupones)</span>
                 <span class="detalle-monto">− $ {{totalDescuentos()}}</span>
@@ -60,6 +64,10 @@
             <div class="detalle-fila detalle-subtotal">
                 <span>Total facturado</span>
                 <span class="detalle-monto">$ {{totalFacturado()}}</span>
+            </div>
+            <div class="detalle-fila">
+                <span>Compras canceladas (quedó como crédito)</span>
+                <span class="detalle-monto">$ {{totalCanceladas()}}</span>
             </div>
             <!-- Lo pagado con credito ya habia ingresado otro dia: se resta para saber la plata nueva -->
             <div class="detalle-fila detalle-resta">

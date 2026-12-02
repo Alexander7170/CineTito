@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseService } from '../../../core/supabase/supabase.service';
-import { CompraCreacionDTO } from './dto/compra-creacion.dto';
+import { ConfirmarCompraDTO } from './dto/compra-creacion.dto';
 import { CompraVisualizacion } from './dto/compra-visualizacion.dto';
 import { DetallesCompraCandyService } from '../sector-candy/detalle-compra-candy/detalles-compra-candy.service';
 import { EntradaService } from '../entrada/entrada.service';
@@ -20,6 +20,7 @@ import { ErroresCodigosEnum } from '../../../core/errores-propios/errores-codigo
 import { CompraCanceladaError } from '../../../core/errores-propios/errores-de-compra/compra-cancelada.error';
 import { CompraFueraDeHorarioPermitidoError } from '../../../core/errores-propios/errores-de-compra/compra-fuera-horario-permitido.error';
 import { CompraValidadaError } from '../../../core/errores-propios/errores-de-compra/compra-validada.error';
+import { DetalleCompraCombosService } from '../detalle-compra-combos/detalle-compra-combos.service';
 
 @Service()
 export class CompraService {
@@ -27,6 +28,7 @@ export class CompraService {
     private readonly tableName = "compras"
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
     private readonly detalleCompraCandyService = inject(DetallesCompraCandyService);
+    private readonly detalleCompraCombosService = inject(DetalleCompraCombosService);
     private readonly entradaService = inject(EntradaService);
     private readonly reservaButacaService = inject(ReservaButacaService);
     private readonly canjeCandyService = inject(CanjeCandyService);
@@ -35,7 +37,7 @@ export class CompraService {
 
 
     // Devuelve el id de la compra creada
-    private async crear(compraCreacionDTO: CompraCreacionDTO):Promise<string>{
+    private async crear(compraCreacionDTO: ConfirmarCompraDTO):Promise<string>{
 
         const compraInsert: InsertCompraDTO ={
             id_cliente:compraCreacionDTO.id_cliente,
@@ -55,12 +57,7 @@ export class CompraService {
 
 
     // Crea la compra con lo que ya armo CompraEnCursoService. Devuelve el id de la compra
-    public async confirmarCompra(compraCreacionDTO: CompraCreacionDTO):Promise<string>{
-
-
-        if(compraCreacionDTO.butacasCompradas.length === 0){
-            throw new Error("No se puede crear una compra sin entradas");
-        }
+    public async confirmarCompra(compraCreacionDTO: ConfirmarCompraDTO):Promise<string>{
 
         const reservaButaca = await this.reservaButacaService.getMiReserva()
         if(!reservaButaca) throw new EstadiaVencidaError();
@@ -77,6 +74,8 @@ export class CompraService {
         //Guardamos en supabase registro de compra del sector candy
         await this.detalleCompraCandyService.crear(compraCreacionDTO.productosCandy,idCompra);
 
+        await this.detalleCompraCombosService.crear(compraCreacionDTO.combosUsados,idCompra);
+
         //solo si tiene id cliente intento hacer los canjes
         if(compraCreacionDTO.id_cliente){
 
@@ -87,7 +86,7 @@ export class CompraService {
             compraCreacionDTO.butacasCompradas.forEach(butaca=>puntosUsados += butaca.puntosAbonados)
             
             await this.clienteService.updatePuntos(cliente.id, cliente.puntos - puntosUsados);
-
+            
             // Registramos las compras por canje de productos
             await this.canjeCandyService.crear(compraCreacionDTO.productosCandyCanjeados,idCompra);
 
@@ -104,10 +103,12 @@ export class CompraService {
     }
 
     
+
     public async validarCompra(id: string):Promise<void>{
 
         await this.updateEstadoCompra(id,EstadoCompraEnum.VALIDADA);
     }
+
 
 
     public async cancelarCompra(idcompra:string):Promise<void>{
@@ -236,6 +237,7 @@ export class CompraService {
             cliente:clientes(*, ...usuarios(nombre, apellido, mail)),
             entradas(*, funcion_butaca:funcion_butacas(butaca:butacas(*), funcion:funciones(*, ...salas(numero), pelicula:peliculas(*)))),
             detalle_compras_candy(*, producto:productos_candy(*)),
-            canjes_candy(*, producto:productos_candy(*))`;
+            canjes_candy(*, producto:productos_candy(*)),
+            detalle_compras_combos(*, combo:combos(nombre))`;
 
 }

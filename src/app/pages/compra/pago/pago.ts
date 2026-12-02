@@ -21,7 +21,9 @@ import { CuponesDeClientesServices } from '../../../features/gestion-cupones/cup
 import { CuponesDeClientesVisualizacion } from '../../../features/gestion-cupones/cupones-de-clientes/dto/cupones-de-clientes-visualizacion.dto';
 import { TipoCuponesEnum } from '../../../features/gestion-cupones/cupon/tipo-cupones.enum';
 import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
-import { CompraCreacionDTO } from '../../../features/flujo-compra/compra/dto/compra-creacion.dto';
+import { ConfirmarCompraDTO } from '../../../features/flujo-compra/compra/dto/compra-creacion.dto';
+import { CombosService } from '../../../features/combos/combos.service';
+import { CombosModel } from '../../../features/combos/combos.model';
 
 @Component({
   imports: [Cargando, CargandoDirective, MatIconModule, RouterLink, TipoButacaPipe, TipoCuponPipe],
@@ -43,6 +45,7 @@ export class Pago {
   private clienteService = inject(ClienteService);
   private cuponesDeClientesService = inject(CuponesDeClientesServices);
   private compraService = inject(CompraService);
+  private combosService = inject(CombosService);
 
   protected isLoadingPage = signal(true);
   protected isLoadingPago = signal(false);
@@ -54,6 +57,7 @@ export class Pago {
   protected butacas = signal<FuncionButacaModel[]>([]);
   protected productos = signal<ProductoCandyModel[]>([]);
   protected carrito = signal<StorageCarritoDTO[]>([]);
+  protected combos = signal<CombosModel[]>([])
 
   protected idCliente = signal<string|null>(null);
   protected puntosCliente = signal(0);
@@ -63,6 +67,7 @@ export class Pago {
   protected butacasCanjeadas = signal<string[]>([]);
   protected canjesCandy = signal<StorageCarritoDTO[]>([]);
   protected cuponElegido = signal<TipoCuponesEnum|null>(null);
+  protected combosElegidos = signal<{idCombo: string, cantidad: number}[]>([]);
 
   private get idFuncion(): string {
     return this.route.parent!.snapshot.paramMap.get('id')!;
@@ -70,6 +75,10 @@ export class Pago {
 
   protected getProducto(idProducto: string): ProductoCandyModel {
     return this.productos().find(p => p.id === idProducto)!;
+  }
+
+  private getCombo(idCombo: string): CombosModel {
+    return this.combos().find(c => c.id === idCombo)!;
   }
 
   protected getPrecioButaca(butaca: FuncionButacaModel): number {
@@ -84,16 +93,54 @@ export class Pago {
     return this.canjesCandy().find(c => c.idProducto === idProducto)?.cantidad ?? 0;
   }
 
+  protected getCantidadCombo(idCombo: string): number {
+    return this.combosElegidos().find(c => c.idCombo === idCombo)?.cantidad ?? 0;
+  }
+
+  private get entradasEnCombos(): number {
+    return this.combosElegidos().reduce((total, c) => total + this.getCombo(c.idCombo).cantidadEntradas * c.cantidad, 0);
+  }
+
+  protected getCantidadEnCombos(idProducto: string): number {
+    return this.combosElegidos().reduce((total, c) => {
+      const productoCombo = this.getCombo(c.idCombo).combosProductos.find(cp => cp.producto.id === idProducto);
+      return total + (productoCombo ? productoCombo.cantidad * c.cantidad : 0);
+    }, 0);
+  }
+
+  private get butacasLibres(): number {
+    return this.butacas().length - this.butacasCanjeadas().length - this.entradasEnCombos;
+  }
+
+  private getCandyLibre(item: StorageCarritoDTO): number {
+    return item.cantidad - this.getCantidadCanje(item.idProducto) - this.getCantidadEnCombos(item.idProducto);
+  }
+
+  protected isEnCombo(butaca: FuncionButacaModel): boolean {
+    if(this.isCanjeada(butaca)) return false;
+    return this.butacas().filter(b => !this.isCanjeada(b)).indexOf(butaca) < this.entradasEnCombos;
+  }
+
+  protected getPrecioAPagarButaca(butaca: FuncionButacaModel): number {
+    if(this.isCanjeada(butaca)) return 0;
+    if(this.isEnCombo(butaca)) return butaca.tipo === TipoButacaEnum.VIP ? this.recargoVip() : 0;
+    return this.getPrecioButaca(butaca);
+  }
+
   protected get totalEntradas(): number {
-    return this.butacas().filter(b => !this.isCanjeada(b)).reduce((total, b) => total + this.getPrecioButaca(b), 0);
+    return this.butacas().reduce((total, b) => total + this.getPrecioAPagarButaca(b), 0);
   }
 
   protected get totalCandy(): number {
-    return this.carrito().reduce((total, item) => total + this.getProducto(item.idProducto).precio * (item.cantidad - this.getCantidadCanje(item.idProducto)), 0);
+    return this.carrito().reduce((total, item) => total + this.getProducto(item.idProducto).precio * this.getCandyLibre(item), 0);
+  }
+
+  protected get totalCombos(): number {
+    return this.combosElegidos().reduce((total, c) => total + this.getCombo(c.idCombo).precio * c.cantidad, 0);
   }
 
   protected get totalEfectivo(): number {
-    return this.totalEntradas + this.totalCandy;
+    return this.totalEntradas + this.totalCandy + this.totalCombos;
   }
 
   protected get puntosUsados(): number {
@@ -130,6 +177,9 @@ export class Pago {
     if(this.isCanjeada(butaca)){
       this.butacasCanjeadas.update(ids => ids.filter(id => id !== butaca.idButaca));
     }
+    else if(this.butacasLibres <= 0){
+      this.snackBar.error("Esa entrada está dentro de un combo. Quitá el combo para canjearla");
+    }
     else if(this.alcanzanPuntos(this.puntosButaca())){
       this.butacasCanjeadas.update(ids => [...ids, butaca.idButaca]);
     }
@@ -137,7 +187,7 @@ export class Pago {
 
   protected sumarCanjeProducto(item: StorageCarritoDTO){
     const canje = this.getCantidadCanje(item.idProducto);
-    if(canje >= item.cantidad || !this.alcanzanPuntos(this.getProducto(item.idProducto).puntos)){
+    if(this.getCandyLibre(item) <= 0 || !this.alcanzanPuntos(this.getProducto(item.idProducto).puntos)){
       return;
     }
     if(canje === 0){
@@ -154,13 +204,40 @@ export class Pago {
       .filter(c => c.cantidad > 0));
   }
 
-  private armarCompra(): CompraCreacionDTO {
+  protected puedeSumarCombo(combo: CombosModel): boolean {
+    if(this.butacasLibres < combo.cantidadEntradas) return false;
+    return combo.combosProductos.every(cp => {
+      const item = this.carrito().find(i => i.idProducto === cp.producto.id);
+      return item !== undefined && this.getCandyLibre(item) >= cp.cantidad;
+    });
+  }
+
+  protected sumarCombo(combo: CombosModel){
+    if(!this.puedeSumarCombo(combo)){
+      this.snackBar.error("Te faltan entradas o productos del candy para armar este combo");
+      return;
+    }
+    if(this.getCantidadCombo(combo.id) === 0){
+      this.combosElegidos.update(combos => [...combos, {idCombo: combo.id, cantidad: 1}]);
+    }
+    else{
+      this.combosElegidos.update(combos => combos.map(c => c.idCombo === combo.id ? {...c, cantidad: c.cantidad + 1} : c));
+    }
+  }
+
+  protected restarCombo(combo: CombosModel){
+    this.combosElegidos.update(combos => combos
+      .map(c => c.idCombo === combo.id ? {...c, cantidad: c.cantidad - 1} : c)
+      .filter(c => c.cantidad > 0));
+  }
+
+  private armarCompra(): ConfirmarCompraDTO {
     return {
       idFuncion: this.idFuncion,
       id_cliente: this.idCliente(),
       butacasCompradas: this.butacas().map(b => ({
         idButaca: b.idButaca,
-        montoAbonado: this.isCanjeada(b) ? 0 : this.getPrecioButaca(b),
+        montoAbonado: this.getPrecioAPagarButaca(b),
         puntosAbonados: this.isCanjeada(b) ? this.puntosButaca() : 0
       })),
       productosCandy: this.carrito()
@@ -168,7 +245,8 @@ export class Pago {
         .map(item => ({
           id_producto_candy: item.idProducto,
           cantidad: item.cantidad - this.getCantidadCanje(item.idProducto),
-          precio_unitario: this.getProducto(item.idProducto).precio
+          precio_unitario: this.getProducto(item.idProducto).precio,
+          importe: this.getProducto(item.idProducto).precio * this.getCandyLibre(item)
         })),
       productosCandyCanjeados: this.canjesCandy().map(c => ({
         id_producto: c.idProducto,
@@ -177,7 +255,12 @@ export class Pago {
       })),
       cuponUsado: this.cuponElegido(),
       descuentoAplicado: this.descuento,
-      creditoUsado: this.creditoUsado
+      creditoUsado: this.creditoUsado,
+      combosUsados: this.combosElegidos().map(c => ({
+        id_combo: c.idCombo,
+        precio_unitario: this.getCombo(c.idCombo).precio,
+        cantidad: c.cantidad
+      }))
     };
   }
 
@@ -201,6 +284,7 @@ export class Pago {
 
     this.productos.set(await this.productoCandyService.getAllDisponibles());
     this.carrito.set(this.storageCarrito.getCarrito().filter(item => this.productos().some(p => p.id === item.idProducto)));
+    this.combos.set((await this.combosService.getCombos()).filter(combo => combo.formato === funcion.formato));
 
     const usuario = await this.usuarioService.getUserLogueado();
     if(usuario?.rol === RolUsuarioEnum.CLIENTE){

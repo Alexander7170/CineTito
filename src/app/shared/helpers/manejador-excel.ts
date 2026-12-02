@@ -6,7 +6,7 @@ import * as XLSX from 'xlsx';
 
 // Arma el Excel del informe de facturacion de un dia y lo descarga
 export function descargarExcelInforme(fecha: Date, entradasVendidas: number, totalEntradas: number,
-    totalCandy: number, totalDescuentos: number, totalFacturado: number, totalCredito: number): void {
+    totalCandy: number, totalCombos: number, totalDescuentos: number, totalFacturado: number, totalCanceladas: number, totalCredito: number): void {
 
     const fechaTexto = fecha.toLocaleDateString("es-AR");
 
@@ -19,15 +19,17 @@ export function descargarExcelInforme(fecha: Date, entradasVendidas: number, tot
         ["Entradas vendidas", entradasVendidas],
         ["Total Entradas", totalEntradas],
         ["Total Candy", totalCandy],
+        ["Total Combos", totalCombos],
         ["Descuentos (cupones)", -totalDescuentos],
         ["Total facturado", totalFacturado],
+        ["Compras canceladas (quedó como crédito)", totalCanceladas],
         ["Pagado con crédito", -totalCredito],
-        ["Plata ingresada", totalFacturado - totalCredito],
+        ["Plata ingresada", totalFacturado + totalCanceladas - totalCredito],
     ];
 
     const hoja = XLSX.utils.aoa_to_sheet(filas);
     // Ancho de las columnas (en caracteres) para que no se corten los textos
-    hoja["!cols"] = [{ wch: 25 }, { wch: 15 }];
+    hoja["!cols"] = [{ wch: 40 }, { wch: 15 }];
 
     const libro = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(libro, hoja, "Informe");

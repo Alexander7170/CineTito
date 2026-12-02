@@ -31,6 +31,12 @@
                                 @if(isCanjeada(butaca)){
                                     {{puntosButaca()}} pts
                                 }
+                                @else if(isEnCombo(butaca)){
+                                    <span class="fila-combo">En combo</span>
+                                    @if(getPrecioAPagarButaca(butaca) > 0){
+                                        <span>+ $ {{getPrecioAPagarButaca(butaca)}}</span>
+                                    }
+                                }
                                 @else{
                                     $ {{getPrecioButaca(butaca)}}
                                 }
@@ -51,6 +57,7 @@
                         @for(item of carrito(); track item.idProducto){
                             @let producto = getProducto(item.idProducto);
                             @let canje = getCantidadCanje(item.idProducto);
+                            @let enCombo = getCantidadEnCombos(item.idProducto);
                             <div class="fila" [class.fila-canjeada]="canje > 0">
                                 <span class="fila-nombre">
                                     <strong>{{producto.nombre}}</strong>
@@ -64,20 +71,59 @@
                                             <mat-icon>remove</mat-icon>
                                         </button>
                                         <span class="contador-cantidad">{{canje}}</span>
-                                        <button type="button" class="contador-btn" (click)="sumarCanjeProducto(item)" [disabled]="canje === item.cantidad" [attr.aria-label]="'Canjear una más de ' + producto.nombre">
+                                        <button type="button" class="contador-btn" (click)="sumarCanjeProducto(item)" [disabled]="canje + enCombo >= item.cantidad" [attr.aria-label]="'Canjear una más de ' + producto.nombre">
                                             <mat-icon>add</mat-icon>
                                         </button>
                                     </div>
                                 }
 
                                 <span class="fila-precio">
-                                    @if(item.cantidad - canje > 0){
-                                        <span>$ {{producto.precio * (item.cantidad - canje)}}</span>
+                                    @if(item.cantidad - canje - enCombo > 0){
+                                        <span>$ {{producto.precio * (item.cantidad - canje - enCombo)}}</span>
                                     }
                                     @if(canje > 0){
                                         <span class="fila-puntos">{{producto.puntos * canje}} pts</span>
                                     }
+                                    @if(enCombo > 0){
+                                        <span class="fila-combo">{{enCombo}} en combo</span>
+                                    }
                                 </span>
+                            </div>
+                        }
+                    </div>
+                </section>
+            }
+
+            @if(combos().length > 0){
+                <section class="bloque tito-card-granja">
+                    <h2 class="bloque-titulo tito-titulo-granja">Combos</h2>
+                    <p class="bloque-ayuda">Se arman con las entradas y el candy que ya elegiste. Las butacas VIP pagan su recargo aparte.</p>
+
+                    <div class="filas">
+                        @for(combo of combos(); track combo.id){
+                            @let cantidadCombo = getCantidadCombo(combo.id);
+                            <div class="fila" [class.fila-canjeada]="cantidadCombo > 0">
+                                <span class="fila-nombre">
+                                    <strong>{{combo.nombre}}</strong>
+                                    <span class="fila-tipo">
+                                        {{combo.cantidadEntradas}} {{combo.cantidadEntradas === 1 ? 'entrada' : 'entradas'}} {{combo.formato}}
+                                        @for(comboProducto of combo.combosProductos; track comboProducto.producto.id){
+                                            · {{comboProducto.cantidad}}x {{comboProducto.producto.nombre}}
+                                        }
+                                    </span>
+                                </span>
+
+                                <div class="contador">
+                                    <button type="button" class="contador-btn" (click)="restarCombo(combo)" [disabled]="cantidadCombo === 0" [attr.aria-label]="'Quitar un ' + combo.nombre">
+                                        <mat-icon>remove</mat-icon>
+                                    </button>
+                                    <span class="contador-cantidad">{{cantidadCombo}}</span>
+                                    <button type="button" class="contador-btn" (click)="sumarCombo(combo)" [disabled]="!puedeSumarCombo(combo)" [attr.aria-label]="'Agregar un ' + combo.nombre">
+                                        <mat-icon>add</mat-icon>
+                                    </button>
+                                </div>
+
+                                <span class="fila-precio">$ {{combo.precio}}</span>
                             </div>
                         }
                     </div>
@@ -120,6 +166,9 @@
                 <div class="resumen-filas">
                     <span class="resumen-fila">Entradas <span>$ {{totalEntradas}}</span></span>
                     <span class="resumen-fila">Candy <span>$ {{totalCandy}}</span></span>
+                    @if(totalCombos > 0){
+                        <span class="resumen-fila">Combos <span>$ {{totalCombos}}</span></span>
+                    }
                     @if(descuento > 0){
                         <span class="resumen-fila resumen-resta">Cupón <span>- $ {{descuento}}</span></span>
                     }
