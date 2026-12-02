@@ -29,7 +29,7 @@ Los mails no piden que el precio cambie segun el formato (2D, 3D, 4D, 5D). Es de
 y sus puntos (valores-formatos), porque en la vida real un 3D o 4D cuesta mas. Justificarlo en la defensa y en el README.
 
 Supabase como backend
-No hay backend propio: Supabase (tablas + politicas RLS + funciones/triggers + pg_cron) cumple ese rol.
+No hay backend propio: Supabase (tablas + politicas RLS + funciones/triggers + pg_cron + Edge Functions) cumple ese rol.
 Las reglas de negocio que no se pueden saltear desde el front (por ejemplo, desde la consola del navegador) van en la base.
 Los triggers lanzan errores con codigos propios (CP001, CP002...) y el front los traduce a errores propios
 (ErroresCodigosEnum + core/errores-propios/errores-de-compra) para mostrar un mensaje segun el caso.
@@ -96,15 +96,48 @@ Flujo:
 -6. Cliente registrado entra a sector de "Proximamente"
 -7. Cliente registado visualiza todos las peliculas proximamente a estrenarse, con su fecha de estreno.
 
-### *Suscripcion a peliculas proximas* Estado: POR HACER
+### *Suscripcion a peliculas proximas* Estado: COMPLETADO
 Como cliente registrado quiero suscribirme a peliculas que estan en proximamente y recibir notificacion cuando este disponible para comprar entradas.
-Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
+Una vez que se avisa, los usuarios ya no quedan suscritos (la suscripcion se borra).
 
-Definir antes de programar:
-- ¿Que es la notificacion? Dentro de la app (tabla notificaciones + aviso al entrar o realtime) o mail.
-  Sin backend propio, el mail es complicado; dentro de la app es lo mas simple.
-- ¿Cuando se dispara? Cuando se crea la primera funcion de una pelicula en Proximamente (ver punto 3 de mas abajo).
-- ¿Quien crea la notificacion? El admin al crear la funcion (desde el front), para cada suscripto.
+Decisiones:
+- Es una notificacion PUSH real (Web Push): llega aunque la app este cerrada (el navegador tiene que estar abierto).
+  Suma al punto de PWA de la consigna. Funciona en PC y Android desde el navegador; en iPhone solo con la app instalada.
+- Solo clientes registrados. El anonimo no tiene un id que dure en el tiempo (la estadia dura 5 minutos y se borra)
+  y sin anonymous sign-in no hay forma segura de guardarle algo propio. Si toca el boton: "Las notificaciones solo
+  estan disponibles para usuarios registrados".
+- Cuando se avisa: cuando se pueden comprar entradas. Con preventa (algun formato con precio_preventa) en
+  fecha_estreno - 7 dias; sin preventa en fecha_estreno. Solo peliculas activas. No depende de que tenga funciones.
+- La fecha de aviso no se guarda: se calcula cada vez en la funcion SQL peliculas_a_notificar().
+- Las notificaciones son de la SESION, no solo del dispositivo: al cerrar sesion se desregistra el dispositivo
+  (se borra su fila y se hace unsubscribe del navegador); al iniciar sesion (o abrir la app logueado) se vuelve a
+  registrar a nombre de quien entro, si el navegador ya tiene el permiso. Dos pestanias = una sesion = un aviso.
+  Si el cliente no tiene ninguna sesion abierta cuando se avisa, ese aviso no le llega.
+- Un aviso por pelicula y por dispositivo: suscrito a 2 peliculas que abren la venta juntas -> 2 notificaciones.
+
+Como esta hecho:
+- Boton en Proximamente: "Recibir notificacion" / "No recibir notificacion" (+ etiqueta "Te avisamos cuando salga
+  a la venta"). Al suscribirse pide el permiso del navegador (SwPush.requestSubscription con la clave VAPID publica)
+  y guarda el dispositivo; si no hay permiso o no hay service worker, no guarda la pelicula.
+- Tablas: suscripcion_peliculas (id_pelicula, id_cliente, fecha_suscripcion) = que peliculas quiere cada cliente;
+  suscripciones_push (id, id_cliente, endpoint unico, p256dh, auth) = sus dispositivos. Separadas para no repetir
+  los datos del dispositivo por cada pelicula y soportar varios dispositivos por cliente.
+- Claves VAPID: la publica en environment.ts (campo VAPID), la privada solo en los Secrets de Supabase
+  (VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT). La privada firma cada push.
+- Funcion SQL peliculas_a_notificar(): devuelve las peliculas activas con suscriptores y la venta abierta.
+- Edge Function avisar-peliculas-a-la-venta (Verify JWT apagado): manda el push a cada dispositivo de cada
+  suscriptor (libreria web-push), borra los dispositivos vencidos (404/410) y borra las suscripciones avisadas.
+  Al tocar la notificacion se abre /cliente/pelicula/:id (lo resuelve el service worker de Angular).
+- Cron avisar-peliculas-a-la-venta cada 10 minutos (pg_cron + pg_net): ejecuta lanzar_avisos_de_venta(), que solo
+  llama a la Edge Function si peliculas_a_notificar() devuelve algo.
+- Boton "Enviar avisos de venta" en administrador/peliculas: llama a la misma Edge Function a mano (para la demo).
+- El codigo de la Edge Function y los SQL estan en la carpeta supabase/ del repo (copia; lo que corre es lo del Dashboard).
+- El service worker solo corre en el build de produccion: para probar en local, npm run build +
+  npx serve -s dist/sistema-de-cine/browser -l 8080.
+
+Limitacion conocida: si la sesion termina sin "Cerrar sesion" (vence o se borran los datos del navegador), la fila
+del dispositivo queda a nombre del cliente anterior y no se reasigna al siguiente (RLS no deja tocar filas ajenas).
+Se resolveria con una funcion SQL security definer que reasigne el dispositivo.
 
 ### *Las peliculas deben mostrar su puntuacion* ESTADO: COMPLETADO
 Todas las peliculas que tengan reseñas muestran la puntuacion promedio, sino un msj simple de sin reseñas
@@ -131,11 +164,6 @@ Flujo:
 Flujo alternativo: 
 
 No hay sala disponible: Mostrar mensaje si la sala no esta disponible EN ESE horario
-
-Flujo:
--1. Cliente registrado presiona el boton de suscripcion
--2. Sistema avisa que se a suscrito.
--3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada.
 
 ### *Crear muchas funciones* ESTADO: COMPLETADO
 
@@ -472,7 +500,7 @@ Arreglos:
    Dar un cupon = insert, usarlo = delete. Quita las filas en 0 y la lectura previa para sumar 1.
 4. Arreglos chicos de la lista de arriba.
 5. Combos: HECHO (diciembre). Falta probar de punta a punta: compra con combo, validarla y cancelarla.
-6. Suscripcion / notificacion (definir primero que es la notificacion).
+6. Suscripcion / notificacion: HECHO (diciembre). Funciona el boton del admin y el cron cada 10 minutos.
 7. Mejorar SCSS.
 
 
