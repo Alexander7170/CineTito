@@ -16,6 +16,10 @@ import { getPuntosCompra } from '../../../shared/helpers/calcular-puntos-compra'
 import { CancelacionHorarioInvalidoError } from '../../../core/errores-propios/cancelacion-horario-invalido.error';
 import { CrearEntradasDTO } from '../entrada/dto/crear-entradas-dto';
 import { InsertCompraDTO } from './dto/insert-compra.dto';
+import { ErroresCodigosEnum } from '../../../core/errores-propios/errores-codigos.enum';
+import { CompraCanceladaError } from '../../../core/errores-propios/errores-de-compra/compra-cancelada.error';
+import { CompraFueraDeHorarioPermitidoError } from '../../../core/errores-propios/errores-de-compra/compra-fuera-horario-permitido.error';
+import { CompraValidadaError } from '../../../core/errores-propios/errores-de-compra/compra-validada.error';
 
 @Service()
 export class CompraService {
@@ -60,7 +64,7 @@ export class CompraService {
 
         const reservaButaca = await this.reservaButacaService.getMiReserva()
         if(!reservaButaca) throw new EstadiaVencidaError();
-        
+
         //Creamos la compra
         const idCompra = await this.crear(compraCreacionDTO);
 
@@ -135,8 +139,12 @@ export class CompraService {
         const {error} = await this.table.update({estado_compra: estado}).eq("id", idCompra);
         
         if(error){
+            if(error.code === ErroresCodigosEnum.COMPRA_ESTA_CANCELADA) throw new CompraCanceladaError();
+            if(error.code === ErroresCodigosEnum.COMPRA_ESTA_FUERA_HORARIO_PERMITIDO) throw new CompraFueraDeHorarioPermitidoError();
+            if(error.code === ErroresCodigosEnum.COMPRA_YA_VALIDADA) throw new CompraValidadaError();
             throw new Error(error.message);
         }
+
     }
 
 
@@ -177,6 +185,12 @@ export class CompraService {
         }
 
         return data;
+    }
+
+    public async getMisComprasPendientes(idCliente:string):Promise<CompraVisualizacion[]>{
+        const compras = await this.getPorClientePorEstado(idCliente,EstadoCompraEnum.ABONADA);
+        const ahora = new Date();
+        return compras.filter(compra => new Date(compra.entradas[0].funcion_butaca.funcion.fecha_inicio) > ahora);
     }
 
 

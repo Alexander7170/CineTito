@@ -41,7 +41,7 @@ export class MisCompras {
       throw new Error("No se puede ver las compras si no estas logueado")
     }
 
-    this.misComprasAbonadas.set(await this.compraService.getPorClientePorEstado(idLogueado,EstadoCompraEnum.ABONADA))
+    this.misComprasAbonadas.set(await this.compraService.getMisComprasPendientes(idLogueado))
   }
 
   // El modal ya le muestra cuanto se le devuelve, por eso el snack de exito no lo repite

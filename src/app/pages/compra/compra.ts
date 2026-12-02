@@ -6,7 +6,6 @@ import { ModalError } from '../../shared/components/modal-error/modal-error';
 import { MatIconModule } from '@angular/material/icon';
 import { ModalService } from '../../shared/services/modal.service';
 import { Cargando } from '../../shared/components/cargando/cargando';
-import { CompraEnCursoService } from '../../features/flujo-compra/compra/compra-en-curso.service';
 import { EstadiaVencidaError } from '../../core/errores-propios/estadia-vencida.error';
 import { ReservaButacaModel } from '../../features/flujo-compra/estadia-compra/reserva-butaca.model';
 import { PeliculaService } from '../../features/pelicula/pelicula/pelicula.service';
@@ -18,7 +17,6 @@ import { DiaSemanaPipe, HorarioPipe, IdiomaPipe } from '../../shared/pipes';
 
 @Component({
   imports: [RouterOutlet, MatIconModule, Cargando, DatePipe, DiaSemanaPipe, HorarioPipe, IdiomaPipe],
-  providers: [CompraEnCursoService],
   selector: 'app-compra',
   styleUrl: './compra.scss',
   templateUrl: './compra.html',
@@ -30,8 +28,6 @@ export class Compra {
   private readonly reservaButacaService = inject(ReservaButacaService);
   private readonly peliculaService = inject(PeliculaService);
   private readonly funcionService = inject(FuncionService);
-
-  protected compraEnCurso = inject(CompraEnCursoService);
 
   private modal = inject(MatDialog);
   private modalService = inject(ModalService);
