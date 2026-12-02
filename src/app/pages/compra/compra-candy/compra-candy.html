@@ -2,36 +2,86 @@
     <app-cargando mensaje="Cargando productos..."></app-cargando>
 }
 @else{
-    <section class="compra-candy">
+    <div class="compra-candy">
 
-        <div class="encabezado">
-            <button type="button" class="tito-btn-secundario btn-volver" (click)="volver()">
-                <mat-icon>arrow_back</mat-icon>
-                Volver a butacas
-            </button>
-            <h2 class="titulo">Productos candy</h2>
-        </div>
+        <aside class="lateral">
+            <section class="pedido tito-card-granja">
+                <h3 class="lateral-titulo">Tu pedido</h3>
 
-        <div class="productos">
-            @for(producto of compraEnCurso.productos(); track producto.id){
-                <article class="producto">
-                    <img class="producto-img" [src]="producto.url_img" [alt]="producto.nombre" appImagenRespaldo />
-                    <span class="producto-categoria">{{ producto.categoria | categoriaProductoCandy }}</span>
-                    <h3 class="producto-nombre">{{ producto.nombre }}</h3>
-                    <p class="producto-descripcion">{{ producto.descripcion }}</p>
-                    <div class="producto-valores">
-                        <span class="producto-precio">$ {{ producto.precio }}</span>
-                        <span class="producto-puntos">{{ producto.puntos }} pts</span>
+                <div class="items">
+                    @for(item of carrito(); track item.idProducto){
+                        @let producto = getProducto(item.idProducto)!;
+                        <div class="item">
+                            <span class="item-nombre">{{producto.nombre}}</span>
+                            <span class="item-cantidad">x{{item.cantidad}}</span>
+                            <span class="item-subtotal">$ {{producto.precio * item.cantidad}}</span>
+                        </div>
+                    }
+                    @empty{
+                        <p class="items-vacio">Todavía no agregaste productos. El candy es opcional.</p>
+                    }
+                </div>
+
+                @if(carrito().length > 0){
+                    <div class="total">
+                        <span class="total-fila">
+                            Total candy
+                            <strong class="total-monto">$ {{total}}</strong>
+                        </span>
+                        <span class="total-aclaracion">Los canjes por puntos se eligen en el pago</span>
                     </div>
-                    <div class="producto-acciones">
-                        <button type="button" class="tito-btn-primario" (click)="compraEnCurso.sumarProducto(producto)">Comprar</button>
-                        <button type="button" class="tito-btn-secundario" (click)="compraEnCurso.canjearProducto(producto)">Canjear</button>
-                    </div>
-                </article>
-            } @empty {
-                <p class="aviso">No hay productos disponibles.</p>
-            }
-        </div>
+                }
 
-    </section>
+                <a class="tito-btn-primario btn-ancho" routerLink="../pago">
+                    Continuar al pago
+                    <mat-icon>arrow_forward</mat-icon>
+                </a>
+                <button type="button" class="tito-btn-secundario btn-ancho" (click)="volver()">
+                    <mat-icon>arrow_back</mat-icon>
+                    Volver a butacas
+                </button>
+            </section>
+        </aside>
+
+        <section class="catalogo tito-card-granja">
+            <h2 class="titulo tito-titulo-granja">Candy</h2>
+
+            <div class="productos">
+                @for(producto of productos(); track producto.id){
+                    @let cantidad = getCantidad(producto.id);
+                    <article class="producto" [class.producto-elegido]="cantidad > 0">
+                        <img class="producto-img" [src]="producto.url_img" [alt]="producto.nombre" appImagenRespaldo />
+                        <div class="producto-datos">
+                            <span class="producto-categoria">{{ producto.categoria | categoriaProductoCandy }}</span>
+                            <h3 class="producto-nombre">{{ producto.nombre }}</h3>
+                            <p class="producto-descripcion">{{ producto.descripcion }}</p>
+                        </div>
+                        <div class="producto-pie">
+                            <span class="producto-precio">$ {{ producto.precio }}</span>
+                            @if(cantidad === 0){
+                                <button type="button" class="tito-btn-primario btn-agregar" (click)="sumar(producto.id)">
+                                    <mat-icon>add</mat-icon>
+                                    Agregar
+                                </button>
+                            }
+                            @else{
+                                <div class="contador">
+                                    <button type="button" class="contador-btn" (click)="restar(producto.id)" [attr.aria-label]="'Quitar ' + producto.nombre">
+                                        <mat-icon>remove</mat-icon>
+                                    </button>
+                                    <span class="contador-cantidad">{{cantidad}}</span>
+                                    <button type="button" class="contador-btn" (click)="sumar(producto.id)" [attr.aria-label]="'Agregar ' + producto.nombre">
+                                        <mat-icon>add</mat-icon>
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    </article>
+                } @empty {
+                    <p class="aviso">No hay productos disponibles.</p>
+                }
+            </div>
+        </section>
+
+    </div>
 }

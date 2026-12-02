@@ -1,0 +1,287 @@
+.pago{
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.detalle{
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 18px;
+}
+
+.bloque{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 12px;
+    padding: 18px 22px;
+}
+
+.bloque-titulo{
+    font-size: 24px;
+    line-height: 1.1;
+}
+
+.bloque-ayuda{
+    font-size: 14px;
+    color: var(--color-tierra-suave);
+}
+
+.filas{
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.fila{
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 4px;
+    border-top: 2px dashed var(--color-paja-borde);
+
+    &:first-child{
+        border-top: none;
+    }
+}
+
+.fila-nombre{
+    flex: 1 1 200px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+    font-size: 16px;
+    color: var(--color-tierra);
+}
+
+.fila-tipo{
+    font-size: 13px;
+    color: var(--color-tierra-suave);
+}
+
+.fila-precio{
+    min-width: 90px;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-end;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
+}
+
+.fila-puntos, .fila-canjeada .fila-precio{
+    color: var(--color-madera);
+}
+
+.btn-canje{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    background-color: var(--color-crema-campo);
+    color: var(--color-madera-oscura);
+    border: 2px solid var(--color-trigo);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover{
+        background-color: var(--color-trigo-claro);
+    }
+
+    mat-icon{
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+}
+
+.btn-canje-activo, .btn-canje-activo:hover{
+    background-color: var(--color-trigo);
+}
+
+.contador{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.contador-texto{
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-tierra-suave);
+}
+
+.contador-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background-color: var(--color-crema-campo);
+    color: var(--color-madera-oscura);
+    border: 2px solid var(--color-trigo);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover:enabled{
+        background-color: var(--color-trigo);
+    }
+
+    &:disabled{
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    mat-icon{
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+}
+
+.contador-cantidad{
+    min-width: 1.4em;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-tierra);
+}
+
+.btn-canje, .contador-btn, .cupon{
+    &:focus-visible{
+        outline: 3px solid var(--color-pasto);
+        outline-offset: 2px;
+    }
+}
+
+.cupones{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 10px;
+}
+
+.cupon{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background-color: var(--color-paja);
+    color: var(--color-tierra);
+    border: 2px solid var(--color-paja-borde);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    mat-icon{
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+}
+
+.cupon-descuento{
+    color: var(--color-pasto-oscuro);
+}
+
+.cupon-activo{
+    background-color: var(--color-pasto-claro);
+    border-color: var(--color-pasto);
+}
+
+.aviso-anonimo{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--color-tierra-suave);
+}
+
+.lateral{
+    flex: 0 0 300px;
+    position: sticky;
+    top: 0;
+}
+
+.resumen{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 12px;
+    padding: 16px 18px;
+}
+
+.lateral-titulo{
+    font-family: var(--fuente-titulos);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--color-tierra);
+}
+
+.resumen-filas, .puntos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
+}
+
+.resumen-fila{
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--color-tierra);
+}
+
+.resumen-resta{
+    color: var(--color-pasto-oscuro);
+    font-weight: 700;
+}
+
+.total{
+    padding-top: 10px;
+    border-top: 2px dashed var(--color-paja-borde);
+}
+
+.total-fila{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-tierra);
+}
+
+.total-monto{
+    font-size: 22px;
+    color: var(--color-pasto-oscuro);
+}
+
+.puntos{
+    padding: 10px 12px;
+    background-color: var(--color-trigo-claro);
+    border-radius: 10px;
+}
+
+.puntos-restantes{
+    font-weight: 700;
+}
+
+.btn-ancho{
+    gap: 8px;
+    width: 100%;
+}
+
+@media (max-width: 900px){
+    .pago{
+        flex-flow: column nowrap;
+        align-items: stretch;
+    }
+    .lateral{
+        position: static;
+    }
+}

@@ -53,7 +53,7 @@ export class Cartelera {
     if(generosAFiltrar.length === 0){
         return cartelera.filter((p)=> p.nombre.toLowerCase().includes(nombreAFiltrar))
     }
-    return cartelera.filter((p)=> p.nombre.toLowerCase().includes(nombreAFiltrar) && p.genero.some(g=>generosAFiltrar.includes(g)))
+    return cartelera.filter((p)=> p.nombre.toLowerCase().includes(nombreAFiltrar) && p.generos.some(g=>generosAFiltrar.includes(g)))
 
   }
 

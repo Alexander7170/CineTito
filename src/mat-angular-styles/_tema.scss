@@ -9,10 +9,13 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: 'Zilla Slab',
+        brand-family: 'Alfa Slab One',
+      ),
       density: 0,
     )
   );

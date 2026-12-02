@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { AccionLogEnum } from '../../features/log/accion-log.enum';
+import { AccionLogEnum } from '../../features/gestion-log/accion-log.enum';
 
 @Pipe({
   name: 'accionLog',

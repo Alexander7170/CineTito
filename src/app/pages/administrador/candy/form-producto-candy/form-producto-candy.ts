@@ -15,8 +15,8 @@ import { SnackBarService } from '../../../../shared/services/snack-bar.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
-import { LogService } from '../../../../features/log/log.service';
-import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { LogService } from '../../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 
 @Component({
   imports: [ReactiveFormsModule, MatInput, MatSelectModule, MatFormFieldModule, CategoriaProductoCandyPipe, MatCheckboxModule, Cargando],

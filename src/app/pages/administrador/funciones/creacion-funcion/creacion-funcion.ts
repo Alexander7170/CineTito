@@ -16,8 +16,8 @@ import { FuncionSinSalaError } from '../../../../core/errores-propios/funcion-si
 import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
 import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
-import { LogService } from '../../../../features/log/log.service';
-import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { LogService } from '../../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
   imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe, Cargando],
   selector: 'app-creacion-funcion',
@@ -94,16 +94,16 @@ export class CreacionFuncion {
   protected setearDataFormPorPeli(){
 
     const peliculaElegida =  this.controles.etapa1.controls.pelicula.value!;
-    this.idiomasDisponibles.set(peliculaElegida.idioma);
-    this.formatosDisponibles.set(peliculaElegida.peliculaFormato.map(formato => formato.tipo_formato));
+    this.idiomasDisponibles.set(peliculaElegida.idiomas);
+    this.formatosDisponibles.set(peliculaElegida.formatosDisponibles.map(formato => formato.formato));
     this.controlsEtapa1.formato.reset();
     this.controlsEtapa1.idioma.reset();
     this.controles.etapa2.reset();
     this.controles.repeticion.reset();
 
     // Ni antes del estreno ni antes de hoy: si la pelicula ya esta en cartelera, el minimo es hoy
-    const hoy = hoyTexto();
-    this.fechaMinima.set(peliculaElegida.fecha_estreno > hoy ? peliculaElegida.fecha_estreno : hoy);
+    const hoy = new Date()
+    this.fechaMinima.set(peliculaElegida.fecha_estreno > hoy ? peliculaElegida.fecha_estreno.toISOString() : new Date().toISOString());
     this.controlsEtapa2.fechaInicio.setValidators([Validators.required, fechaPasada(this.fechaMinima())]);
     // Despues del reset (si no, lo borra): arranca en el primer dia permitido
     this.controlsEtapa2.fechaInicio.setValue(this.fechaMinima());

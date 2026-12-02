@@ -1,0 +1,163 @@
+@if(isLoadingPage()){
+    <app-cargando mensaje="Preparando el pago..."></app-cargando>
+}
+@else{
+    <div class="pago">
+
+        <div class="detalle">
+
+            <section class="bloque tito-card-granja">
+                <h2 class="bloque-titulo tito-titulo-granja">Entradas</h2>
+                @if(idCliente()){
+                    <p class="bloque-ayuda">Podés canjear cada entrada estándar por {{puntosButaca()}} pts. Las VIP no son canjeables.</p>
+                }
+
+                <div class="filas">
+                    @for(butaca of butacas(); track butaca.idButaca){
+                        <div class="fila" [class.fila-canjeada]="isCanjeada(butaca)">
+                            <span class="fila-nombre">
+                                <strong>{{butaca.letraFila}}{{butaca.numeroColumna}}</strong>
+                                <span class="fila-tipo">{{butaca.tipo | tipoButaca}}</span>
+                            </span>
+
+                            @if(idCliente() && butaca.tipo !== tipoButacaEnum.VIP){
+                                <button type="button" class="btn-canje" [class.btn-canje-activo]="isCanjeada(butaca)" (click)="clickCanjearButaca(butaca)">
+                                    <mat-icon>{{isCanjeada(butaca) ? 'check_circle' : 'stars'}}</mat-icon>
+                                    {{isCanjeada(butaca) ? 'Canjeada' : 'Canjear'}}
+                                </button>
+                            }
+
+                            <span class="fila-precio">
+                                @if(isCanjeada(butaca)){
+                                    {{puntosButaca()}} pts
+                                }
+                                @else{
+                                    $ {{getPrecioButaca(butaca)}}
+                                }
+                            </span>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            @if(carrito().length > 0){
+                <section class="bloque tito-card-granja">
+                    <h2 class="bloque-titulo tito-titulo-granja">Candy</h2>
+                    @if(idCliente()){
+                        <p class="bloque-ayuda">Elegí cuántas unidades de cada producto pagás con puntos.</p>
+                    }
+
+                    <div class="filas">
+                        @for(item of carrito(); track item.idProducto){
+                            @let producto = getProducto(item.idProducto);
+                            @let canje = getCantidadCanje(item.idProducto);
+                            <div class="fila" [class.fila-canjeada]="canje > 0">
+                                <span class="fila-nombre">
+                                    <strong>{{producto.nombre}}</strong>
+                                    <span class="fila-tipo">x{{item.cantidad}} · $ {{producto.precio}} c/u · {{producto.puntos}} pts c/u</span>
+                                </span>
+
+                                @if(idCliente()){
+                                    <div class="contador">
+                                        <span class="contador-texto">Canjear</span>
+                                        <button type="button" class="contador-btn" (click)="restarCanjeProducto(item)" [disabled]="canje === 0" [attr.aria-label]="'Canjear una menos de ' + producto.nombre">
+                                            <mat-icon>remove</mat-icon>
+                                        </button>
+                                        <span class="contador-cantidad">{{canje}}</span>
+                                        <button type="button" class="contador-btn" (click)="sumarCanjeProducto(item)" [disabled]="canje === item.cantidad" [attr.aria-label]="'Canjear una más de ' + producto.nombre">
+                                            <mat-icon>add</mat-icon>
+                                        </button>
+                                    </div>
+                                }
+
+                                <span class="fila-precio">
+                                    @if(item.cantidad - canje > 0){
+                                        <span>$ {{producto.precio * (item.cantidad - canje)}}</span>
+                                    }
+                                    @if(canje > 0){
+                                        <span class="fila-puntos">{{producto.puntos * canje}} pts</span>
+                                    }
+                                </span>
+                            </div>
+                        }
+                    </div>
+                </section>
+            }
+
+            @if(cupones().length > 0){
+                <section class="bloque tito-card-granja">
+                    <h2 class="bloque-titulo tito-titulo-granja">Cupón</h2>
+                    <p class="bloque-ayuda">Los cupones no son acumulables y descuentan sobre lo que pagás con plata.</p>
+
+                    <div class="cupones">
+                        <button type="button" class="cupon" [class.cupon-activo]="cuponElegido() === null" (click)="cuponElegido.set(null)">
+                            Sin cupón
+                        </button>
+                        @for(cupon of cupones(); track cupon.tipo_cupon){
+                            <button type="button" class="cupon" [class.cupon-activo]="cuponElegido() === cupon.tipo_cupon" (click)="cuponElegido.set(cupon.tipo_cupon)">
+                                <mat-icon>sell</mat-icon>
+                                {{cupon.tipo_cupon | tipoCupon}}
+                                <span class="cupon-descuento">-{{cupon.cupon.descuento}}%</span>
+                            </button>
+                        }
+                    </div>
+                </section>
+            }
+
+            @if(!idCliente()){
+                <p class="aviso-anonimo tito-card-granja">
+                    <mat-icon>info</mat-icon>
+                    Iniciá sesión para canjear puntos, usar cupones y tu crédito.
+                </p>
+            }
+
+        </div>
+
+        <aside class="lateral">
+            <section class="resumen tito-card-granja">
+                <h3 class="lateral-titulo">Resumen</h3>
+
+                <div class="resumen-filas">
+                    <span class="resumen-fila">Entradas <span>$ {{totalEntradas}}</span></span>
+                    <span class="resumen-fila">Candy <span>$ {{totalCandy}}</span></span>
+                    @if(descuento > 0){
+                        <span class="resumen-fila resumen-resta">Cupón <span>- $ {{descuento}}</span></span>
+                    }
+                    @if(creditoUsado > 0){
+                        <span class="resumen-fila resumen-resta">Crédito <span>- $ {{creditoUsado}}</span></span>
+                    }
+                </div>
+
+                <div class="total">
+                    <span class="total-fila">
+                        Total a pagar
+                        <strong class="total-monto">$ {{totalAPagar}}</strong>
+                    </span>
+                </div>
+
+                @if(idCliente()){
+                    <div class="puntos">
+                        <span class="resumen-fila">Tus puntos <span>{{puntosCliente()}}</span></span>
+                        <span class="resumen-fila">Usás <span>{{puntosUsados}}</span></span>
+                        <span class="resumen-fila puntos-restantes">Te quedan <span>{{puntosRestantes}}</span></span>
+                    </div>
+                }
+
+                <button type="button" class="tito-btn-primario btn-ancho" (click)="confirmarCompra()" [disabled]="isLoadingPago()">
+                    @if(isLoadingPago()){
+                        Procesando...
+                    }
+                    @else{
+                        <mat-icon>check</mat-icon>
+                        Confirmar compra
+                    }
+                </button>
+                <a class="tito-btn-secundario btn-ancho" routerLink="../candy">
+                    <mat-icon>arrow_back</mat-icon>
+                    Volver al candy
+                </a>
+            </section>
+        </aside>
+
+    </div>
+}

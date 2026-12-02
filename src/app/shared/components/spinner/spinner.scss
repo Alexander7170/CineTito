@@ -5,8 +5,9 @@
     justify-content: center;
     gap: 0.5em;
     text-align: center;
-    color: var(--color-celeste);
-    --mat-progress-spinner-active-indicator-color: var(--color-celeste);
+    color: var(--color-tierra-suave);
+    font-weight: 600;
+    --mat-progress-spinner-active-indicator-color: var(--color-pasto);
 }
 
 .mensaje {

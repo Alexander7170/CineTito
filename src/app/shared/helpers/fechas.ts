@@ -10,14 +10,14 @@ export function hoyTexto(diasASumar = 0): string {
 }
 
 // Con formato "aaaa-mm-dd", comparar los textos da el mismo resultado que comparar las fechas
-export function isFechaEstrenoFutura(fechaEstreno: string): boolean {
-    return fechaEstreno > hoyTexto();
+export function isFechaEstrenoFutura(fechaEstreno: Date): boolean {
+    return fechaEstreno > new Date();
 }
 
-// Solo el periodo: desde 7 dias antes del estreno hasta el dia anterior. El dia del estreno ya es precio normal.
-// Si ese formato tiene preventa o no lo dice su precio_preventa (null = no tiene)
-export function isEnPeriodoPreventa(fechaEstreno: string): boolean {
-    return isFechaEstrenoFutura(fechaEstreno) && fechaEstreno <= hoyTexto(7);
+export function isEnPeriodoPreventa(fechaEstreno: Date): boolean {
+    const enSieteDias = new Date()
+    enSieteDias.setDate(enSieteDias.getDate()+7)
+    return isFechaEstrenoFutura(fechaEstreno) && fechaEstreno <= enSieteDias;
 }
 
 // Preventa no se guarda: es estar en el periodo y que al menos un formato tenga precio de preventa.
@@ -28,7 +28,7 @@ export function isPeliculaEnPreventa(pelicula: PeliculaModel): boolean {
 
 // Se sabe desde que se crea la pelicula, sin importar la fecha: si ningun formato tiene precio de preventa, no tiene
 export function tienePreventa(pelicula: PeliculaModel): boolean {
-    return pelicula.peliculaFormato.some(pf => pf.precio_preventa !== null);
+    return pelicula.formatosDisponibles.some(pf => pf.precio_preventa !== null);
 }
 
 export function convertirFechaATexto(fecha:Date):string{

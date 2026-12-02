@@ -39,13 +39,14 @@
                     <td class="col-cartelera">
                         <span class="estado" [class.oculto]="!peli.activo" [class.preventa]="getEstado(peli) === 'Preventa'" [class.proximamente]="getEstado(peli).startsWith('Próximamente')">{{getEstado(peli)}}</span>
                     </td>
-                    <td class="col-generos">{{ peli.genero | genero }}</td>
+                    <td class="col-generos">{{ peli.generos| genero }}</td>
                     <td class="col-formatos">
-                        @for(formato of peli.peliculaFormato; track formato.tipo_formato){
-                            {{ formato.tipo_formato }}@if(!$last){, }
+                        @for(formato of peli.formatosDisponibles; track formato.formato){
+                            {{ formato.formato }}
+                            @if(!$last){,}
                         }
                     </td>
-                    <td class="col-idiomas">{{ peli.idioma|idioma}}</td>
+                    <td class="col-idiomas">{{ peli.idiomas|idioma}}</td>
                     <td class="col-acciones tito-col-compacta">
                         <div class="botones-acciones">
                             <a class="tito-btn-secundario btn-accion" [routerLink]="['modificacion', peli.id]">Editar</a>

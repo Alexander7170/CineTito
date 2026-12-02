@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { CompraService } from '../../../features/compra/compra.service';
+import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
 import { AuthService } from '../../../core/supabase/auth.service';
-import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { CompraVisualizacion } from '../../../features/flujo-compra/compra/dto/compra-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 
 @Component({

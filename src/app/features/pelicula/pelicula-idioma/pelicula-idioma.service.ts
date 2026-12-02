@@ -21,8 +21,4 @@ export class PeliculaIdiomaService {
         }
         console.log("Idiomas de peliculas insertados ");
     }
-
-    public get idiomasSQL():string{
-        return `...${this.nombreTablaPeliculaIdioma}(idioma)`
-    }
 }

@@ -2,21 +2,26 @@
     <app-cargando mensaje="Cargando película..."></app-cargando>
 }
 @else if(isIdNull() || isIdNoExiste()){
-    <section class="aviso">
+    <section class="aviso tito-card-granja">
         <p class="aviso-texto">La película que buscás no existe o ya no está disponible.</p>
     </section>
 }
 @else if(pelicula(); as pelicula){
 
-    <section class="pelicula">
+    <div class="precompra">
 
-        <!-- IZQUIERDA: dias y funciones -->
-            <div class="funciones">
-                <h2 class="funciones-titulo">Funciones</h2>
+        <section class="pelicula">
+
+            <!-- IZQUIERDA: dias y funciones -->
+            <div class="funciones tito-card-granja">
+                <h2 class="funciones-titulo tito-titulo-granja">Funciones</h2>
 
                 @if(isPeliculaEnPreventa(pelicula)){
                     <div class="cartel-preventa">
-                        <span class="cartel-titulo">Preventa</span>
+                        <span class="cartel-titulo">
+                            <mat-icon>confirmation_number</mat-icon>
+                            Preventa
+                        </span>
                         <p>Precio especial hasta el estreno ({{pelicula.fecha_estreno|date: "dd/MM/yyyy"}}). Desde ese día se cobra el precio normal.</p>
                     </div>
                 }
@@ -45,91 +50,68 @@
                         }
                     </div>
 
-                    <!-- Cada grupo son las funciones de un mismo idioma; el nombre se toma de la primera -->
-                    @for(grupo of funcionesDelDia(); track grupo[0].id){
-                        <div class="grupo">
-                            <span class="grupo-nombre">{{grupo[0].idioma|idioma}}</span>
-
-                            <div class="fila">
-                                @for(funcion of grupo; track funcion.id){
-                                    <button type="button" class="horario" [class.horario-activo]="funcion === funcionElegida()" (click)="funcionElegida.set(funcion)">
-                                        {{funcion.fecha_inicio|horario: pelicula.duracion}} ({{funcion.formato}})
-                                    </button>
-                                }
-                            </div>
-                        </div>
-                    }
-                }
-            </div>    
-
-        <!-- DERECHA: datos de la pelicula. Queda fijo al hacer scroll (sticky) -->
-        <aside class="pelicula-panel">
-
-            <h1 class="pelicula-nombre">{{pelicula.nombre}}</h1>
-
-            <!-- Dos columnas: poster a la izquierda, datos a la derecha -->
-            <div class="panel-cabecera">
-
-                <img class="pelicula-poster" [src]="pelicula.url_img" [alt]="'Póster de ' + pelicula.nombre">
-
-                <div class="panel-datos">
-                    <p class="dato"><span class="dato-tipo">Duración:</span> {{pelicula.duracion|duracion}}</p>
-                    <p class="dato"><span class="dato-tipo">Clasificación:</span> {{pelicula.clasificacion|clasificacion}}</p>
-                    <p class="dato"><span class="dato-tipo">Géneros:</span>
-                        @for(genero of pelicula.genero; track genero){
-                            {{genero|genero}}@if(!$last){, }
+                    <div class="fila">
+                        @for(funcion of funcionesDelDia(); track funcion.id){
+                            <button type="button" class="horario" [class.horario-activo]="funcion === funcionElegida()" (click)="funcionElegida.set(funcion)">
+                                <span class="horario-hora">{{funcion.fechaInicio|horario: funcion.peliculaDuracion}}</span>
+                                <span class="horario-detalle">{{funcion.formato}} · {{funcion.idioma|idioma}}</span>
+                            </button>
                         }
-                    </p>
-                    <p class="dato"> <span class="dato-tipo">Fecha estreno:</span> {{pelicula.fecha_estreno|date: ("dd/MM/yyyy")}}</p>
-                    <p class="dato"> <span class="dato-tipo">Sinopsis: </span>{{pelicula.sinopsis}}</p>
-                </div>
-
+                    </div>
+                }
             </div>
 
-            <button class="tito-btn-primario btn-comprar" (click)="comprarEntradas()" [disabled]="!funcionElegida() || isLoadingCompra()">
-                
-                @if(isLoadingCompra()){
-                    Cargando...
+            <!-- DERECHA: datos de la pelicula. Queda fijo al hacer scroll (sticky) -->
+            <aside class="pelicula-panel">
+
+                <app-tarjeta-pelicula [pelicula]="pelicula"></app-tarjeta-pelicula>
+
+                <button class="tito-btn-primario btn-comprar" (click)="reservarEntradas()" [disabled]="!funcionElegida() || isLoadingCompra()">
+
+                    @if(isLoadingCompra()){
+                        Cargando...
+                    }
+                    @else if(!funcionElegida()){
+                        Elige una funcion primero
+                    }
+                    @else if(funcionElegida()){
+                        Comprar entradas a las {{funcionElegida()!.fechaInicio|horario: funcionElegida()!.peliculaDuracion}}
+                    }
+                </button>
+                @if(!hayLugarEnEsaFuncion()){
+                    <p class="alerta-error">La funcion se encuentra llena</p>
                 }
-                @else if(!funcionElegida()){
-                    Elige una funcion primero
-                }
-                @else if(funcionElegida()){
-                    Comprar entradas a las {{funcionElegida()!.fecha_inicio|horario: funcionElegida()!.pelicula.duracion}}
-                }
-            </button>
-            @if(!isFuncionDisponible()){
-                <p class="alerta-error">La funcion se encuentra llena</p>
+
+            </aside>
+
+        </section>
+
+        <section class="resenias tito-card-granja">
+            <h2 class="resenias-titulo tito-titulo-granja">Comentarios</h2>
+
+            @for(resenia of reseniasDePeli(); track resenia.id_cliente){
+                <div class="resenia">
+                    <div class="resenia-autor">
+                        <mat-icon>account_circle</mat-icon>
+                        <span>Usuario anónimo</span>
+                    </div>
+
+                    <!-- Solo las estrellas que puso: 3 de calificacion = 3 estrellas -->
+                    <div class="estrellas" [attr.aria-label]="resenia.calificacion + ' de 5 estrellas'">
+                        @for(estrella of estrellas; track estrella){
+                            @if(estrella <= resenia.calificacion){
+                                ★
+                            }
+                        }
+                    </div>
+
+                    <p class="resenia-comentario">"{{resenia.comentario}}"</p>
+                </div>
             }
+            @empty{
+                <p class="resenias-vacio">Sin comentarios</p>
+            }
+        </section>
 
-        </aside>
-
-    </section>
-
-    <section class="resenias">
-        <h2 class="resenias-titulo">Comentarios</h2>
-
-        @for(resenia of pelicula.resenias; track resenia.id_cliente){
-            <div class="resenia">
-                <div class="resenia-autor">
-                    <mat-icon>account_circle</mat-icon>
-                    <span>Usuario anónimo</span>
-                </div>
-
-                <!-- Solo las estrellas que puso: 3 de calificacion = 3 estrellas -->
-                <div class="estrellas" [attr.aria-label]="resenia.calificacion + ' de 5 estrellas'">
-                    @for(estrella of estrellas; track estrella){
-                        @if(estrella <= resenia.calificacion){
-                            ★
-                        }
-                    }
-                </div>
-
-                <p class="resenia-comentario">"{{resenia.comentario}}"</p>
-            </div>
-        }
-        @empty{
-            <p class="resenias-vacio">Sin comentarios</p>
-        }
-    </section>
+    </div>
 }

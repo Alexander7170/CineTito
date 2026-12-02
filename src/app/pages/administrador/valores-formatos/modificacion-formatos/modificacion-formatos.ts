@@ -8,8 +8,8 @@ import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
-import { LogService } from '../../../../features/log/log.service';
-import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { LogService } from '../../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
   selector: 'app-modificacion-formatos',
@@ -86,7 +86,7 @@ export class ModificacionFormatos {
 
     try{
       this.isLoading.set(true);
-      const formatoModel = await this.formatoService.getDatosFormato(formatoDelURL as TipoFormatoEnum);
+      const formatoModel = await this.formatoService.getDatosPorFormato(formatoDelURL as TipoFormatoEnum);
       this.setDatosFormulario(formatoModel);
     }
     finally{

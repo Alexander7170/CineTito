@@ -1,28 +1,31 @@
 import { Service, inject } from '@angular/core';
 import { SupabaseService } from '../../core/supabase/supabase.service';
-import { FuncionButacaConPrecio } from './dto/funcion-butaca-con-precio.dto';
 import { FuncionButacaModel } from './funcion-butaca.model';
-import { FuncionButacaVisualizacion } from './dto/funcion-butaca-visualizacion.dto';
-import { ButacaService } from '../butaca/butaca.service';
-import { EstadiaCompraService } from '../estadia-compra/estadia-compra.service';
+import { FuncionButacaTabla } from './funcion-butaca.tabla';
+import { GetFuncionButacaDTO } from './dto/get-funcion-butaca.dto';
+import { ButacaService } from '../butacas/butaca/butaca.service';
+import { ReservaButacaService } from '../flujo-compra/estadia-compra/reserva-butaca.service';
 import { EstadiaVencidaError } from '../../core/errores-propios/estadia-vencida.error';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { getIdEstadia } from '../../shared/services/storage-estadia';
+import { ReservaButacaStorage } from '../../shared/services/storage/storage-estadia';
+
+const COLUMNAS_BUTACA = "*, ...butacas(letra_fila, numero_columna, tipo), entrada:entradas(id_compra)";
+
 @Service()
 export class FuncionButacaService {
 
     private readonly tableName = "funcion_butacas";
     private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
     private readonly butacaService = inject(ButacaService);
-    private readonly estadiaCompraService = inject(EstadiaCompraService);
     private readonly supabaseService = inject(SupabaseService).Supabase
+    private readonly reservaButacaStorage = inject(ReservaButacaStorage);
 
 
     public async crear(idFunciones: string[]):Promise<void>{
 
         const butacas = await this.butacaService.selectAllButacas();
 
-        const funcionesButacas: FuncionButacaModel[] = butacas.flatMap((b) =>
+        const funcionesButacas: FuncionButacaTabla[] = butacas.flatMap((b) =>
             idFunciones.map((id) => ({
                 id_butaca: b.id,
                 id_funcion: id,
@@ -38,10 +41,10 @@ export class FuncionButacaService {
     }
 
     // Solo la reserva si sigue libre, si otro la reservo antes no se pisa
-    public async marcarButacaComoReservada(funcionButaca:FuncionButacaModel):Promise<void>{
+    public async marcarButacaComoReservada(funcionButaca:FuncionButacaTabla):Promise<FuncionButacaModel>{
 
-        const {error} = await this.table.update(funcionButaca).eq("id_funcion", funcionButaca.id_funcion).eq("id_butaca", funcionButaca.id_butaca)
-            .is("id_estadia_compra", null);
+        const {data, error} = await this.table.update(funcionButaca).eq("id_funcion", funcionButaca.id_funcion).eq("id_butaca", funcionButaca.id_butaca)
+            .is("id_estadia_compra", null).select(COLUMNAS_BUTACA).maybeSingle<GetFuncionButacaDTO>();
 
         // 23503: violacion de FK, la estadia ya no existe en estadia_compra (se vencio y se elimino)
         if(error?.code === "23503"){
@@ -50,56 +53,91 @@ export class FuncionButacaService {
         if(error){
             throw new Error(error.message);
         }
+
+        if(!data){
+            return await this.getButaca(funcionButaca.id_funcion, funcionButaca.id_butaca);
+        }
+        return this.mapearGetFuncionButacaAModel(data, this.reservaButacaStorage.getNumeroReserva());
     }
 
-    public async eliminarReserva(funcionButaca: FuncionButacaModel):Promise<void>{
+    public async eliminarReserva(funcionButaca: FuncionButacaTabla):Promise<FuncionButacaModel>{
 
-        const {error} = await this.table.update(funcionButaca).eq("id_funcion", funcionButaca.id_funcion).eq("id_butaca", funcionButaca.id_butaca);
+        const {data, error} = await this.table.update(funcionButaca).eq("id_funcion", funcionButaca.id_funcion).eq("id_butaca", funcionButaca.id_butaca)
+            .select(COLUMNAS_BUTACA).single<GetFuncionButacaDTO>();
 
         if(error){
             throw new Error(error.message);
         }
+        return this.mapearGetFuncionButacaAModel(data, this.reservaButacaStorage.getNumeroReserva());
     }
 
-    public async getButacasPorFuncion(idFuncion:string):Promise<FuncionButacaVisualizacion[]>{
+    public async getButaca(idFuncion:string, idButaca:string):Promise<FuncionButacaModel>{
 
-        // Antes de traer las butacas se eliminan las estadias vencidas, asi se liberan sus butacas
-        await this.estadiaCompraService.eliminarEstadiasVencidas();
-
-        const {data,error} = await this.table.select("*, butaca:butacas(*), entrada:entradas(id_compra)").eq("id_funcion",idFuncion).
-        overrideTypes<FuncionButacaVisualizacion[], {merge:false}>();
+        const {data,error} = await this.selectButacas().eq("id_funcion",idFuncion).eq("id_butaca",idButaca).single();
 
         if(error){
             throw new Error(error.message);
         }
-        return data;
+        return this.mapearGetFuncionButacaAModel(data, this.reservaButacaStorage.getNumeroReserva());
     }
 
-    
-    public async getButacasPorEstadia(idEstadia: string):Promise<FuncionButacaConPrecio[]>{
+    public async getButacasPorFuncion(idFuncion:string):Promise<FuncionButacaModel[]>{
 
-        const {data,error} = await this.table.select("*, butaca:butacas(*), funcion:funciones(id_pelicula, tipo_formato:formato, formato:formatos(precio, puntos), pelicula:peliculas(fecha_estreno))").eq("id_estadia_compra",idEstadia).
-        overrideTypes<FuncionButacaConPrecio[], {merge:false}>();
+        const {data,error} = await this.selectButacas().eq("id_funcion",idFuncion);
 
         if(error){
             throw new Error(error.message);
         }
-        return data
+        return this.mapearButacas(data);
     }
 
-    public async getButacasPorMiEstadia(){
-        const idEstadia = getIdEstadia();
+    public async getButacasPorEstadia(idEstadia: string):Promise<FuncionButacaModel[]>{
+
+        const {data,error} = await this.selectButacas().eq("id_estadia_compra",idEstadia);
+
+        if(error){
+            throw new Error(error.message);
+        }
+        return this.mapearButacas(data);
+    }
+
+    public async getButacasPorMiEstadia():Promise<FuncionButacaModel[]>{
+        const idEstadia = this.reservaButacaStorage.getNumeroReserva();
         if(!idEstadia){
             throw new EstadiaVencidaError();
         }
         return await this.getButacasPorEstadia(idEstadia);
     }
 
+    private selectButacas(){
+        return this.table.select<typeof COLUMNAS_BUTACA,GetFuncionButacaDTO>(COLUMNAS_BUTACA);
+    }
 
-    public suscribirseAPeliculas(callback: () => void): RealtimeChannel {
+    private mapearButacas(data: GetFuncionButacaDTO[]):FuncionButacaModel[]{
+        const idEstadia = this.reservaButacaStorage.getNumeroReserva();
+        return data
+            .sort((a, b) => a.letra_fila.localeCompare(b.letra_fila) || a.numero_columna - b.numero_columna)
+            .map(funcionButaca => this.mapearGetFuncionButacaAModel(funcionButaca, idEstadia));
+    }
+
+    private mapearGetFuncionButacaAModel(getFuncionButaca: GetFuncionButacaDTO, idEstadia: string|null):FuncionButacaModel{
+        const esMia = getFuncionButaca.id_estadia_compra !== null && getFuncionButaca.id_estadia_compra === idEstadia;
+        return {
+            idButaca: getFuncionButaca.id_butaca,
+            idFuncion: getFuncionButaca.id_funcion,
+            letraFila: getFuncionButaca.letra_fila,
+            numeroColumna: getFuncionButaca.numero_columna,
+            tipo: getFuncionButaca.tipo,
+            esMia: esMia,
+            disponible: getFuncionButaca.entrada === null && (getFuncionButaca.id_estadia_compra === null || esMia)
+        }
+    }
+
+
+    public suscribirseAButacasDeFuncion(idFuncion: string, callback: (idButaca: string) => void): RealtimeChannel {
             return this.supabaseService.channel(`canal_actualizar_butacas-${crypto.randomUUID()}`).on('postgres_changes',
-                    { event: 'UPDATE', schema: 'public', table: this.tableName },
-                    () => callback()).subscribe();
+                    { event: 'UPDATE', schema: 'public', table: this.tableName, filter: `id_funcion=eq.${idFuncion}` },
+                    (payload) => callback(payload.new['id_butaca'])).subscribe();
     }
     
 

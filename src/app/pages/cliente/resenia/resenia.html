@@ -3,14 +3,14 @@
 }
 @else if(pelicula(); as pelicula){
 
-    <form class="formulario" [formGroup]="formResenia">
+    <form class="formulario tito-card-granja" [formGroup]="formResenia">
 
         <!-- Poster a la izquierda, nombre y calificacion a la derecha -->
         <div class="cabecera">
             <img class="poster" [src]="pelicula.url_img" [alt]="'Póster de ' + pelicula.nombre">
 
             <div class="cabecera-datos">
-                <h1 class="titulo">Reseña de {{pelicula.nombre}}</h1>
+                <h1 class="titulo tito-titulo-granja">Reseña de {{pelicula.nombre}}</h1>
 
                 <span class="etiqueta">Tu calificación</span>
                 <!-- Se pintan todas las estrellas hasta la elegida: click en la 3 = 3 estrellas -->
@@ -40,7 +40,7 @@
         }
         @else{
             <div class="formulario-pie">
-                <input class="tito-btn-primario" type="button" (click)="salir()" value="Cancelar">
+                <input class="tito-btn-secundario" type="button" (click)="salir()" value="Cancelar">
                 <input class="tito-btn-primario" type="submit" (click)="clickCrearResenia()" value="Publicar reseña">
             </div>
         }

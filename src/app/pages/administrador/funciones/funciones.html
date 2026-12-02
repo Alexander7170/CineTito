@@ -25,10 +25,10 @@
             <tbody>
                 @for(funcion of funcionesProximas(); track funcion.id){
                     <tr>
-                        <td class="col-fecha tito-col-compacta">{{funcion.fecha_inicio|date:("dd/MM/yyyy")}}</td>
-                        <td class="col-horario tito-col-compacta">{{funcion.fecha_inicio|horario:(funcion.pelicula.duracion)}}</td>
-                        <td class="col-sala tito-col-compacta">{{funcion.numero}}</td>
-                        <td class="col-pelicula">{{funcion.pelicula.nombre}}</td>
+                        <td class="col-fecha tito-col-compacta">{{funcion.fechaInicio|date:("dd/MM/yyyy")}}</td>
+                        <td class="col-horario tito-col-compacta">{{funcion.fechaInicio|horario:(funcion.peliculaDuracion)}}</td>
+                        <td class="col-sala tito-col-compacta">{{funcion.numeroSala}}</td>
+                        <td class="col-pelicula">{{funcion.peliculaTitulo}}</td>
                         <td class="col-version tito-col-compacta">
                             <span class="formato">{{funcion.formato}}</span> {{funcion.idioma|idioma}}
                         </td>

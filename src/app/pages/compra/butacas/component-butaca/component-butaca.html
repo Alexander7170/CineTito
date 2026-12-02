@@ -1,0 +1,14 @@
+<button *appCargando="procesando(); diametro: 14" type="button" class="butaca" (click)="clickButaca()"
+    [class.vip]="butaca().tipo === tipoButacaEnum.VIP"
+    [class.discapacitados]="butaca().tipo === tipoButacaEnum.DISCAPACITADOS"
+    [class.seleccionada]="butaca().esMia"
+    [class.ocupada]="!butaca().disponible"
+    [disabled]="!butaca().disponible"
+    [attr.aria-label]="'Butaca ' + butaca().letraFila + butaca().numeroColumna">
+    @if(butaca().tipo === tipoButacaEnum.VIP){
+        <mat-icon>star</mat-icon>
+    }
+    @else if(butaca().tipo === tipoButacaEnum.DISCAPACITADOS){
+        <mat-icon>accessible</mat-icon>
+    }
+</button>

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Cinema management system (UTN – Programación IV coursework). Angular 22 standalone app + Angular Material + Supabase (auth, tables, storage). Code, identifiers, comments and UI text are in **Spanish** — keep new code consistent with that.
 
-Business requirements, decisions and feature status live in [requerimientos.md](requerimientos.md) (seats layout A–T with VIP/disability rows, functions with the 30-min gap rule, points, coupons, presale, combos, candy, etc.). Check it before implementing any domain feature.
+Business requirements, decisions and feature status live in [src/requerimientos.md](src/requerimientos.md) (seats layout A–T with VIP/disability rows, functions with the 30-min gap rule, points, coupons, presale, combos, candy, etc.). Check it before implementing any domain feature.
 
 ## Commands
 
@@ -35,7 +35,16 @@ Formatting: Prettier (`printWidth: 100`, single quotes, Angular parser for HTML)
   - `supabase/` — `SupabaseService` (creates the client, exposes it via the `Supabase` getter), `AuthService` (sign up / login / logout / current user id), `StorageService`.
   - `guards/` — functional guards (see Routing).
   - `errores-propios/` — custom error classes (`*.error.ts`).
-- `features/<tabla>/` — one folder per Supabase table (`gestion-usuarios/` groups `usuario/` and `cliente/`). Each holds:
+- `features/` — one folder per Supabase table. Related tables are grouped in a parent folder, one subfolder per table:
+  - `butacas/` → `butaca/`, `butaca-tipo/`
+  - `flujo-compra/` → `compra/`, `entrada/`, `estadia-compra/`, `detalle-compra-candy/`, `canje-candy/`
+  - `gestion-cupones/` → `cupon/`, `cupones-de-clientes/`
+  - `gestion-usuarios/` → `usuario/`, `cliente/`
+  - `pelicula/` → `pelicula/`, `pelicula-formato/`, `pelicula-genero/`, `pelicula-idioma/`
+  - Single-table folders: `formato/`, `funcion/`, `funcion-butaca/`, `producto-candy/`, `resenia/`, `sala/`, `gestion-log/` (table `log`, files directly inside).
+  - When moving a folder, relative imports change depth (e.g. a service in `flujo-compra/compra/` reaches `core/` with `../../../core/...`). Run `npx tsc -p tsconfig.app.json --noEmit` afterwards to catch broken paths.
+
+  Each table folder holds:
   - `<x>.tabla.ts` → `XTabla`: the row exactly as stored (FKs as plain values).
   - `<x>.model.ts` → `XModel`: the object used across the app (`extends XTabla`; meant to hold resolved relations — changing it requires updating the `select` that returns it).
   - `dto/<nombre>.dto.ts` → one file per DTO. Creation/update DTOs derive from `XTabla`; query-result DTOs from models.
@@ -95,7 +104,7 @@ When the task is to change how the app looks:
   - **`th` and `td` base styles are fixed (global); only column behavior varies.** In a component's `.scss`: `.col-x` only for column behavior (`width`, `min-width`, `text-align`, `white-space`), and `td.col-x` for the look of the cell content (`color`, `font-size`, `font-weight`, `line-height`). Never style the `th` from a component — a plain `.col-x` with appearance props would beat `.tito-tabla th` (Angular adds an attribute selector) and change the column header.
   - Goal for every table: it fits the screen width with **no horizontal scroll** (vertical scroll is fine), and the action buttons are never cut off. Don't put `min-width` on the `<table>`; don't rely on `max-width` on cells (browsers ignore it).
   - All 5 admin tables already use `.tito-tabla-contenedor` / `.tito-tabla-barra` / `.tito-tabla-scroll` / `.tito-tabla` / `.tito-col-compacta` (see the TABLAS section in `styles.scss`). Any new table must follow the same structure.
-- **Granja theme — current state**: the redesign ("tema granja": `--color-cielo`, `--color-pasto`, `--color-madera`, … and the `--fuente-titulos` / `--fuente-granja` fonts) is applied **only to the admin** so far. The shell (`pages/home`) adds `.alto-pantalla` to `<app-home>` only for admins, and `styles.scss` and `mat-angular-styles/` override the tokens inside `app-home.alto-pantalla { … }` (the Material select panel, drawn outside `<app-home>`, uses `body:has(app-home.alto-pantalla)`). The `fondo-campo.svg` background is set there too (`::before`). The cliente/empleado/compra pages still use the old dark palette. When the whole app is migrated, those values move to `:root` and the `app-home.alto-pantalla` blocks are deleted.
-  - Admin pages already redesigned, to use as reference: tables → `administrador/candy`, `peliculas`, `funciones`, `panel-log`, `valores-formatos`; 2-step forms → `peliculas/creacion-pelicula`, `funciones/creacion-funcion`; summary page → `informes`. Global theme classes: `.tito-card-granja`, `.tito-titulo-granja`, `.tito-btn-ancho`.
-  - **Sass nesting trap**: inside a block like `app-home.alto-pantalla { … }`, never write `.estado-del-padre &` (e.g. `.mdc-text-field--focused & { … }` inside `mat-label { … }`). The `&` is the **whole** selector, so it compiles to `.mdc-text-field--focused app-home.alto-pantalla mat-label` — it looks for `app-home` *inside* the field, never matches, and the old-palette rule wins silently (this made the admin's `mat-label` turn almost white on hover). Write the full selector instead (`.mdc-text-field--focused mat-label { … }` directly inside the `app-home.alto-pantalla` block) and check the compiled CSS when in doubt.
+- **Granja theme — current state**: the whole app uses the "tema granja" (`--color-cielo`, `--color-pasto`, `--color-madera`, … and the `--fuente-titulos` / `--fuente-granja` fonts). Its values live directly in `:root` (`styles.scss`); the old dark palette and `_tema-granja.scss` were removed. The `fondo-campo.svg` background is `body::before`, the font is set globally on `*:not(mat-icon)`, and `mat-angular-styles/` (form-field, select, checkbox, dialog, snack-bar) have no conditional selectors. The shell still adds `.alto-pantalla` to `<app-home>` for admins, but only for layout (full-height so admin tables scroll inside).
+  - Reference pages: tables → `administrador/candy`, `peliculas`, `funciones`, `panel-log`, `valores-formatos`; 2-step forms → `peliculas/creacion-pelicula`, `funciones/creacion-funcion`; summary page → `informes`; side column + sticky summary → `compra/butacas`, `compra/compra-candy`, `compra/pago`. Global theme classes: `.tito-card-granja`, `.tito-titulo-granja`, `.tito-btn-ancho`.
+  - **Sass nesting trap**: never write `.estado-del-padre &` inside a nested block (e.g. `.mdc-text-field--focused & { … }` inside `mat-label { … }` inside another selector). The `&` is the **whole** parent selector, so the result looks for the outer element *inside* the field and never matches. Write the full selector instead and check the compiled CSS when in doubt.
 - `public/fondo-campo.svg` (light countryside scene: sky, sun, hay texture) is the redesign background; `public/favicon.svg` is the app logo (also used in the nav's home button). Note: `src/index.html` still points the tab icon to `favicon.png`, which no longer exists.

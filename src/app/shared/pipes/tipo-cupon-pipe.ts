@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TipoCuponesEnum } from '../../features/cupon/tipo-cupones.enum';
+import { TipoCuponesEnum } from '../../features/gestion-cupones/cupon/tipo-cupones.enum';
 
 @Pipe({
   name: 'tipoCupon',

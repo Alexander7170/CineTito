@@ -1,4 +1,4 @@
-import { CompraVisualizacion } from "../../features/compra/dto/compra-visualizacion.dto";
+import { CompraVisualizacion } from "../../features/flujo-compra/compra/dto/compra-visualizacion.dto";
 
 // Total de la compra, sin importar si se pago con tarjeta o con credito: entradas + candy - descuento del cupon
 export function getTotalCompra(compra: CompraVisualizacion):number{

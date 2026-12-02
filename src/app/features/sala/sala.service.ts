@@ -1,7 +1,6 @@
 import { Service, inject} from '@angular/core';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { SalaModel } from './sala.model';
-import { FuncionCreacionDTO } from '../funcion/dto/funcion-creacion.dto';
 @Service()
 export class SalaService {
 

@@ -6,8 +6,8 @@ import { RouterLink } from '@angular/router';
 import { CategoriaProductoCandyPipe } from '../../../shared/pipes/categoria-producto-candy-pipe';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { Cargando } from '../../../shared/components/cargando/cargando';
-import { LogService } from '../../../features/log/log.service';
-import { AccionLogEnum } from '../../../features/log/accion-log.enum';
+import { LogService } from '../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 
 @Component({
   imports: [RouterLink, CategoriaProductoCandyPipe, Cargando],

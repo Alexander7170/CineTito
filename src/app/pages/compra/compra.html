@@ -1,24 +1,40 @@
-<header class="barra-compra">
-    <div class="barra-lado">
-        <button type="button" class="tito-btn-secundario btn-salir" (click)="clickSalir()">
-            <mat-icon>logout</mat-icon>
-            Salir
-        </button>
-    </div>
-    <h1 class="titulo">Compra de entradas</h1>
-    <!-- Vacio: mide lo mismo que el lado del boton para que el titulo quede centrado -->
-    <div class="barra-lado"></div>
-</header>
-
-@if(!isLoadingInit()){
-    <div class="contenido">
-        <main class="paso">
-            <router-outlet (activate)="actualizarPaso()"></router-outlet>
-        </main>
-        <app-resumen-compra class="resumen" [paso]="pasoActual()" [isLoadingPago]="isLoadingPago()"
-            [tiempoRestante]="tiempoRestante" [pocoTiempo]="segundosRestantes() <= 60" (avanzar)="avanzar()"></app-resumen-compra>
-    </div>
+@if(isLoadingInit()){
+    <app-cargando mensaje="Preparando tu compra..."></app-cargando>
 }
 @else{
-    <app-cargando mensaje="Preparando tu compra..."></app-cargando>
+    <header class="barra-compra tito-card-granja">
+
+        <div class="barra-lado">
+            <button type="button" class="tito-btn-secundario btn-salir" (click)="clickSalir()">
+                <mat-icon>close</mat-icon>
+                Salir
+            </button>
+        </div>
+
+        <div class="funcion-datos">
+            @if(peliculaSeleccionada(); as pelicula){
+                <h1 class="pelicula-nombre tito-titulo-granja">{{pelicula.nombre}}</h1>
+            }
+            @if(funcionSeleccionada(); as funcion){
+                <p class="funcion-detalle">
+                    <span class="dia">{{funcion.fechaInicio|diaSemana}} {{funcion.fechaInicio|date: "dd/MM"}}</span>
+                    <span>{{funcion.fechaInicio|horario: funcion.peliculaDuracion}}</span>
+                    <span>Sala {{funcion.numeroSala}}</span>
+                    <span>{{funcion.formato}} · {{funcion.idioma|idioma}}</span>
+                </p>
+            }
+        </div>
+
+        <div class="barra-lado barra-lado-derecho">
+            <div class="temporizador" [class.poco-tiempo]="segundosRestantes() <= 60">
+                <mat-icon>timer</mat-icon>
+                <span class="tiempo">{{getTiempoRestante()}}</span>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="paso">
+        <router-outlet></router-outlet>
+    </main>
 }

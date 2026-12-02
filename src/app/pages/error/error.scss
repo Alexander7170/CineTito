@@ -1,0 +1,41 @@
+:host{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 16px;
+}
+
+.error{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 16px;
+    max-width: 520px;
+    text-align: center;
+
+    &::before{
+        content: '!';
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        font-family: var(--fuente-titulos);
+        font-size: 32px;
+        color: var(--color-tomate);
+        background-color: var(--color-tomate-claro);
+        border: 3px solid var(--color-tomate);
+        border-radius: 50%;
+    }
+}
+
+.titulo{
+    font-size: 28px;
+    line-height: 1.15;
+}
+
+.texto{
+    font-size: 17px;
+    color: var(--color-tierra-suave);
+}

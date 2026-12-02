@@ -3,13 +3,13 @@
     flex-flow: column nowrap;
     align-items: center;
     gap: 20px;
+    max-width: 520px;
     margin: 60px auto;
-    padding: 0 16px;
     text-align: center;
 
     .aviso-texto{
         font-size: 18px;
-        color: var(--color-gris);
+        color: var(--color-tierra-suave);
     }
 }
 
@@ -17,15 +17,9 @@
     display: flex;
     flex-flow: column nowrap;
     gap: 24px;
-    width: 95%;
+    width: calc(100% - 32px);
     max-width: 700px;
     margin: 30px auto;
-    padding: 24px;
-    color: var(--color-crema);
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-azul);
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .compra-cabecera{
@@ -37,22 +31,25 @@
 }
 
 .compra-exito{
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--color-verde-azulado);
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--color-pasto-oscuro);
 }
 
-// El QR tiene fondo blanco propio (los lectores necesitan contraste), se le redondean los bordes para que combine
+// El QR tiene fondo blanco propio (los lectores necesitan contraste): se lo enmarca como una tarjeta
 .compra-qr{
     width: 200px;
     height: 200px;
     margin: 8px 0;
+    padding: 6px;
+    background-color: #ffffff;
+    border: 2px solid var(--color-madera);
     border-radius: 12px;
 }
 
-.compra-codigo-titulo{
-    font-size: 13px;
-    color: var(--color-gris);
+.compra-codigo-titulo, .compra-ayuda{
+    font-size: 14px;
+    color: var(--color-tierra-suave);
 }
 
 .compra-codigo{
@@ -60,28 +57,27 @@
     font-size: 32px;
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: var(--color-celeste);
-    border: 2px dashed var(--color-celeste);
+    color: var(--color-madera-oscura);
+    background-color: var(--color-trigo-claro);
+    border: 2px dashed var(--color-trigo);
     border-radius: 10px;
-}
-
-.compra-ayuda{
-    font-size: 13px;
-    color: var(--color-gris);
 }
 
 // Poster a la izquierda y datos a la derecha. En celulares el poster queda arriba
 .pelicula{
     display: flex;
     flex-flow: row wrap;
-    gap: 16px;
+    gap: 18px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--color-paja-borde);
 }
 
 .pelicula-poster{
     width: 120px;
     height: 180px;
     object-fit: cover;
-    border-radius: 8px;
+    border: 2px solid var(--color-madera);
+    border-radius: 10px;
 }
 
 .pelicula-datos{
@@ -92,15 +88,18 @@
 
 .pelicula-nombre{
     margin: 0 0 6px;
-    font-size: 20px;
+    font-size: 24px;
+    line-height: 1.1;
 }
 
 .dato{
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
+    color: var(--color-tierra);
 
     .dato-tipo{
-        color: var(--color-gris);
+        font-weight: 700;
+        color: var(--color-tierra-suave);
     }
 }
 
@@ -108,22 +107,27 @@
     display: flex;
     flex-flow: column nowrap;
     gap: 10px;
-    padding: 16px;
-    background-color: var(--color-azul-marino);
-    border: 1px solid var(--color-celeste);
+    padding: 16px 18px;
+    background-color: var(--color-paja);
+    border: 2px solid var(--color-paja-borde);
     border-radius: 12px;
 }
 
 .detalle-titulo{
     margin: 4px 0 0;
-    font-size: 16px;
+    font-family: var(--fuente-titulos);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-madera-oscura);
 }
 
 .detalle-item{
     display: flex;
     flex-flow: row nowrap;
     justify-content: space-between;
-    font-size: 14px;
+    gap: 12px;
+    font-size: 16px;
+    color: var(--color-tierra);
 }
 
 .detalle-nombre{
@@ -133,33 +137,37 @@
 }
 
 .detalle-descuento{
-    color: var(--color-verde-azulado);
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
 }
 
 .detalle-pago{
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
 }
 
 .etiqueta-vip{
-    padding: 1px 6px;
-    font-size: 11px;
+    padding: 1px 8px;
+    font-size: 12px;
     font-weight: 700;
-    color: var(--color-amarillo-oscuro);
-    background-color: var(--color-amarillo);
-    border-radius: 4px;
+    color: var(--color-madera-oscura);
+    background-color: var(--color-trigo);
+    border-radius: 999px;
 }
 
 .detalle-total{
     padding-top: 10px;
     text-align: right;
+    font-size: 20px;
     font-weight: 700;
-    color: var(--color-celeste);
-    border-top: 1px solid var(--color-azul);
+    color: var(--color-pasto-oscuro);
+    border-top: 2px dashed var(--color-paja-borde);
 
     // El total de puntos va pegado debajo del de plata, sin otra linea
     & + .detalle-total{
         padding-top: 0;
         border-top: none;
+        font-size: 17px;
+        color: var(--color-madera);
     }
 }
 
@@ -169,16 +177,4 @@
     flex-flow: row wrap;
     justify-content: center;
     gap: 12px;
-}
-
-// El <button> trae borde "outset" de 2px por defecto
-.tito-btn-primario,
-.tito-btn-secundario{
-    border-style: solid;
-    border-width: 1px;
-    font-weight: 700;
-}
-
-.btn-inicio{
-    text-decoration: none;
 }

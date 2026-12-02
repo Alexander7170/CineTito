@@ -1,15 +1,14 @@
 import { Component, inject, LOCALE_ID, signal } from '@angular/core';
-import { CompraService } from '../../../features/compra/compra.service';
-import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/flujo-compra/compra/dto/compra-visualizacion.dto';
 import { AuthService } from '../../../core/supabase/auth.service';
-import { EstadoCompraEnum } from '../../../features/compra/estado-compra.enum';
+import { EstadoCompraEnum } from '../../../features/flujo-compra/compra/estado-compra.enum';
 import { DatePipe, formatDate } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
 import { CancelacionHorarioInvalidoError } from '../../../core/errores-propios/cancelacion-horario-invalido.error';
-import { ModalError } from '../../../shared/components/modal-error/modal-error';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { ModalService } from '../../../shared/services/modal.service';
 import { getPuntosCompra } from '../../../shared/helpers/calcular-puntos-compra';

@@ -1,41 +1,107 @@
 .compra-candy{
     display: flex;
+    flex-flow: row nowrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.lateral{
+    flex: 0 0 270px;
+    position: sticky;
+    top: 0;
+}
+
+.pedido{
+    display: flex;
     flex-flow: column nowrap;
-    gap: 24px;
-    padding: 24px;
-    background-color: var(--card-bg);
-    border: 1px solid var(--color-azul);
-    border-radius: 16px;
+    gap: 12px;
+    padding: 16px 18px;
 }
 
-// El titulo queda centrado aunque el boton de volver este a la izquierda
-.encabezado{
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
+.lateral-titulo{
+    font-family: var(--fuente-titulos);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--color-tierra);
 }
 
-.btn-volver{
-    position: absolute;
-    left: 0;
+.items{
     display: flex;
-    align-items: center;
-    gap: 6px;
-    border-style: solid;
-    border-width: 1px;
+    flex-flow: column nowrap;
+    gap: 8px;
+}
 
-    mat-icon{
-        width: 18px;
-        height: 18px;
-        font-size: 18px;
+.item{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--color-tierra);
+
+    .item-nombre{
+        flex: 1 1 auto;
+        min-width: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .item-cantidad{
+        color: var(--color-tierra-suave);
+    }
+    .item-subtotal{
+        font-weight: 700;
+        white-space: nowrap;
     }
 }
 
+.items-vacio{
+    font-size: 14px;
+    color: var(--color-tierra-suave);
+}
+
+.total{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 2px dashed var(--color-paja-borde);
+}
+
+.total-fila{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-tierra);
+}
+
+.total-monto{
+    font-size: 20px;
+    color: var(--color-pasto-oscuro);
+}
+
+.total-aclaracion{
+    font-size: 13px;
+    color: var(--color-tierra-suave);
+}
+
+.btn-ancho{
+    gap: 8px;
+    width: 100%;
+}
+
+.catalogo{
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 18px;
+    padding: 20px 24px;
+}
+
 .titulo{
-    font-size: 22px;
-    color: var(--color-crema);
+    font-size: 28px;
+    line-height: 1.1;
 }
 
 .productos{
@@ -45,67 +111,144 @@
 }
 
 .producto{
-    flex: 0 1 200px;
+    flex: 1 1 210px;
+    max-width: 280px;
     display: flex;
     flex-flow: column nowrap;
-    gap: 6px;
+    gap: 10px;
     padding: 12px;
-    color: var(--color-crema);
-    background-color: var(--color-azul-marino);
-    border: 1px solid var(--color-azul);
-    border-radius: 12px;
+    background-color: var(--color-paja);
+    border: 2px solid var(--color-paja-borde);
+    border-radius: 14px;
+    transition: border-color 0.2s;
+}
+
+.producto-elegido{
+    border-color: var(--color-pasto);
+    background-color: var(--color-pasto-claro);
 }
 
 .producto-img{
     width: 100%;
     height: 140px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 10px;
+    background-color: var(--color-crema-campo);
+}
+
+.producto-datos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 3px;
 }
 
 .producto-categoria{
     font-size: 12px;
-    color: var(--color-gris);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-madera);
 }
 
 .producto-nombre{
-    font-size: 16px;
+    font-size: 17px;
+    color: var(--color-tierra);
 }
 
 .producto-descripcion{
-    font-size: 13px;
-    color: var(--color-gris);
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--color-tierra-suave);
 }
 
-.producto-valores{
+// margin-top auto: el precio y el boton quedan abajo aunque la descripcion sea mas corta
+.producto-pie{
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    font-weight: 700;
+    gap: 8px;
+    margin-top: auto;
 }
 
 .producto-precio{
-    color: var(--color-celeste);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
 }
 
-.producto-puntos{
-    color: var(--color-amarillo);
-}
+.btn-agregar{
+    gap: 4px;
+    min-height: 38px;
+    padding: 4px 14px;
+    font-size: 15px;
 
-// margin-top auto: los botones quedan abajo aunque la descripcion sea mas corta
-.producto-acciones{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 6px;
-    margin-top: auto;
-
-    button{
-        border-style: solid;
-        border-width: 1px;
+    mat-icon{
+        width: 20px;
+        height: 20px;
+        font-size: 20px;
     }
+}
+
+.contador{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contador-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background-color: var(--color-crema-campo);
+    color: var(--color-pasto-oscuro);
+    border: 2px solid var(--color-pasto);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover{
+        background-color: var(--color-pasto);
+        color: #ffffff;
+    }
+
+    &:focus-visible{
+        outline: 3px solid var(--color-pasto);
+        outline-offset: 2px;
+    }
+
+    mat-icon{
+        width: 20px;
+        height: 20px;
+        font-size: 20px;
+    }
+}
+
+.contador-cantidad{
+    min-width: 1.5em;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-tierra);
 }
 
 .aviso{
     margin: 40px auto;
     font-size: 18px;
-    color: var(--color-gris);
+    color: var(--color-tierra-suave);
+}
+
+@media (max-width: 900px){
+    .compra-candy{
+        flex-flow: column nowrap;
+        align-items: stretch;
+    }
+    .lateral{
+        order: 2;
+        position: static;
+    }
+    .producto{
+        max-width: none;
+    }
 }

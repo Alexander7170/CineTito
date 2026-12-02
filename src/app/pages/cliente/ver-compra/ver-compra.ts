@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { CompraService } from '../../../features/compra/compra.service';
-import { CompraVisualizacion } from '../../../features/compra/dto/compra-visualizacion.dto';
+import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
+import { CompraVisualizacion } from '../../../features/flujo-compra/compra/dto/compra-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { HorarioPipe, IdiomaPipe, TipoCuponPipe } from '../../../shared/pipes';
 import { esFormatoUUIDCorrecto } from '../../../shared/helpers/verificar-formato-uuid';

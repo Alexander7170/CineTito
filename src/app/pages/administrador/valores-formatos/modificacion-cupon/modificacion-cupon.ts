@@ -3,12 +3,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { CuponService } from '../../../../features/cupon/cupon.service';
-import { TipoCuponesEnum } from '../../../../features/cupon/tipo-cupones.enum';
+import { CuponService } from '../../../../features/gestion-cupones/cupon/cupon.service';
+import { TipoCuponesEnum } from '../../../../features/gestion-cupones/cupon/tipo-cupones.enum';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
 import { TipoCuponPipe } from '../../../../shared/pipes';
-import { LogService } from '../../../../features/log/log.service';
-import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { LogService } from '../../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, TipoCuponPipe],
   selector: 'app-modificacion-cupon',

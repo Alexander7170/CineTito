@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { LogService } from '../../../features/log/log.service';
-import { LogVisualizacion } from '../../../features/log/dto/log-visualizacion.dto';
+import { LogService } from '../../../features/gestion-log/log.service';
+import { LogVisualizacion } from '../../../features/gestion-log/dto/log-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
 import { AccionLogPipe } from '../../../shared/pipes';
 

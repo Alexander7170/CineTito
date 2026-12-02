@@ -15,8 +15,8 @@ import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
 import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { Router } from '@angular/router';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
-import { LogService } from '../../../../features/log/log.service';
-import { AccionLogEnum } from '../../../../features/log/accion-log.enum';
+import { LogService } from '../../../../features/gestion-log/log.service';
+import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 import { ClasificacionPipe, GeneroPipe, IdiomaPipe } from '../../../../shared/pipes';
 import { PeliculaFormatoCreacion } from '../../../../features/pelicula/pelicula-formato/dto/pelicula-formato-creacion.dto';
 import { hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
@@ -123,7 +123,7 @@ export class CreacionPelicula {
     const {esProximamente, fechaEstreno, tienePreventa, preciosPreventa} = this.controlesPasoDos;
 
     // fechaPasada deja pasar hoy, pero una pelicula proximamente tiene que estrenarse despues de hoy
-    if(esProximamente.value && fechaEstreno.value && !isFechaEstrenoFutura(fechaEstreno.value)){
+    if(esProximamente.value && fechaEstreno.value && !isFechaEstrenoFutura(new Date(fechaEstreno.value))){
       fechaEstreno.setErrors({noEsFutura: true});
     }
 
