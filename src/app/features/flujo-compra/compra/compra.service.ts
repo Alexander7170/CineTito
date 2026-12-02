@@ -60,7 +60,7 @@ export class CompraService {
 
         const reservaButaca = await this.reservaButacaService.getMiReserva()
         if(!reservaButaca) throw new EstadiaVencidaError();
-        
+
         //Creamos la compra
         const idCompra = await this.crear(compraCreacionDTO);
 
@@ -177,6 +177,12 @@ export class CompraService {
         }
 
         return data;
+    }
+
+    public async getMisComprasPendientes(idCliente:string):Promise<CompraVisualizacion[]>{
+        const compras = await this.getPorClientePorEstado(idCliente,EstadoCompraEnum.ABONADA);
+        const ahora = new Date();
+        return compras.filter(compra => new Date(compra.entradas[0].funcion_butaca.funcion.fecha_inicio) > ahora);
     }
 
 

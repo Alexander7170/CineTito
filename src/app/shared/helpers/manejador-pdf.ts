@@ -44,7 +44,9 @@ export async function descargarPDFCompra(compra: CompraVisualizacion, total: num
     pdf.text(funcion.pelicula.nombre, 20, y);
     pdf.setFontSize(12);
     y += 8;
-    pdf.text(`Fecha: ${new Date(funcion.fecha_inicio).toLocaleDateString("es-AR")}`, 20, y);
+    pdf.text(`Fecha hoy: ${new Date().toLocaleDateString("es-AR")}`, 20, y);
+    y += 7;
+    pdf.text(`Fecha Inicio Funcion: ${new Date(funcion.fecha_inicio).toLocaleDateString("es-AR")}`, 20, y);
     y += 7;
     pdf.text(`Horario: ${new HorarioPipe().transform(funcion.fecha_inicio, funcion.pelicula.duracion)}`, 20, y);
     y += 7;
