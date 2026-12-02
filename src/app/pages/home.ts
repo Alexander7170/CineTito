@@ -8,6 +8,7 @@ import { UsuarioModel } from '../features/gestion-usuarios/usuario/usuario.model
 import { UsuarioService } from '../features/gestion-usuarios/usuario/usuario.service';
 import { getRutaHome } from '../shared/helpers/ruta-home';
 import { LoginModal } from './login-modal/login-modal';
+import { SuscripcionPushService } from '../features/suscripcion-push/suscripcion-push.service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
@@ -22,6 +23,7 @@ export class Home {
   private readonly authService = inject(AuthService);
   private readonly usuarioService = inject(UsuarioService);
   private readonly matDialog = inject(MatDialog);
+  private readonly suscripcionPushService = inject(SuscripcionPushService);
 
   protected isLoadingPage = signal(true);
   protected userLogueado = signal<UsuarioModel | null>(null);
@@ -32,6 +34,9 @@ export class Home {
   }
 
   protected async cerrarSesion() {
+    if (this.userLogueado()?.rol === RolUsuarioEnum.CLIENTE) {
+      await this.suscripcionPushService.desregistrarDispositivo();
+    }
     await this.authService.cerrarSesion();
     this.userLogueado.set(null);
     this.router.navigateByUrl(this.rutaHome());
@@ -40,13 +45,22 @@ export class Home {
   protected async iniciarSesion() {
     const rol: RolUsuarioEnum | undefined = await firstValueFrom(this.matDialog.open(LoginModal).afterClosed());
     if (!rol) return;
-    this.userLogueado.set(await this.usuarioService.getUserLogueado());
+    const usuario = await this.usuarioService.getUserLogueado();
+    this.userLogueado.set(usuario);
     this.router.navigateByUrl(getRutaHome(rol));
+    await this.registrarDispositivoDelCliente(usuario);
+  }
+
+  private async registrarDispositivoDelCliente(usuario: UsuarioModel | null) {
+    if (usuario?.rol === RolUsuarioEnum.CLIENTE) {
+      await this.suscripcionPushService.registrarDispositivoSiHayPermiso(usuario.id);
+    }
   }
 
   async ngOnInit() {
     const usuario = await this.usuarioService.getUserLogueado();
     this.userLogueado.set(usuario);
     this.isLoadingPage.set(false);
+    await this.registrarDispositivoDelCliente(usuario);
   }
 }

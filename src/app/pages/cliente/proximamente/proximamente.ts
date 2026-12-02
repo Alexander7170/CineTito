@@ -56,7 +56,7 @@ export class Proximamente {
 
     const idCliente = this.idCliente();
     if(!idCliente){
-      this.snackBar.error("Iniciá sesión para que te avisemos cuando salga a la venta");
+      this.snackBar.error("Las notificaciones solo están disponibles para usuarios registrados");
       return;
     }
 
@@ -65,6 +65,7 @@ export class Proximamente {
       if(this.isSuscripto(pelicula)){
         await this.suscripcionPeliculaService.desuscribirse(pelicula.id, idCliente);
         this.idsPeliculasSuscriptas.update(ids => ids.filter(id => id !== pelicula.id));
+        this.snackBar.exito(`Ya no vas a recibir notificaciones de ${pelicula.nombre}`);
       }
       else{
         try{

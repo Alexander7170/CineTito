@@ -38,4 +38,26 @@ export class SuscripcionPushService {
         if(error) throw new Error(error.message);
     }
 
+    public async registrarDispositivoSiHayPermiso(idCliente: string): Promise<void> {
+
+        if(!this.swPush.isEnabled || Notification.permission !== "granted") return;
+
+        await this.registrarDispositivo(idCliente);
+    }
+
+    public async desregistrarDispositivo(): Promise<void> {
+
+        if(!this.swPush.isEnabled) return;
+
+        const registro = await navigator.serviceWorker.getRegistration();
+        const suscripcion = await registro?.pushManager.getSubscription();
+        if(!suscripcion) return;
+
+        const { error } = await this.table.delete().eq("endpoint", suscripcion.endpoint);
+
+        if(error) throw new Error(error.message);
+
+        await suscripcion.unsubscribe();
+    }
+
 }
