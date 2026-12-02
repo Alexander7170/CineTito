@@ -72,6 +72,16 @@
                         }
                     </div>
 
+                    @if(compra.detalle_compras_combos.length > 0){
+                        <h3 class="detalle-titulo">Combos</h3>
+                        @for(detalleCombo of compra.detalle_compras_combos; track detalleCombo.id_combo){
+                            <div class="detalle-item">
+                                <span>{{detalleCombo.combo.nombre}}</span>
+                                <span class="detalle-cantidad">x{{detalleCombo.cantidad}}</span>
+                            </div>
+                        }
+                    }
+
                     @if(candyAEntregar.length > 0){
                         <h3 class="detalle-titulo">Candy a entregar</h3>
                         @for(producto of candyAEntregar; track producto.nombre){
