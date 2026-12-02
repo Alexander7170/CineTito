@@ -2,7 +2,8 @@
 Butacas: son 20 filas. De la A a la T y 4 columnas por el lado izquierdo, 20 en el centro y 4 columnas por el lado derecho.
 La fija J y K son para dispacitados, las columnas son 2 para el izquierdo, 10 al centro y 2 columnas al lado derecho
 Las ultimas 3 filas, las R, S, T filas son para VIP.
-Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en ningun combo, no vienen incluido en la preventa
+Las butacas VIP tiene un recargo extra, no son canjeables por puntos, no vienen incluido en la preventa.
+Si una butaca VIP entra en un combo, el combo cubre el precio base y la VIP paga solo su recargo aparte.
 El admin gestiona el precio de las butacas VIP.
 Cada tipo de butaca debe estar marcada de forma diferente. 
 
@@ -22,6 +23,16 @@ Una vez intanciada, si se quiere modificar el estado de la peli
     - La fecha de estreno de la pelicula NO SE PUEDE POSPONER
 
 Solo se permite modificar el nombre, sinopsis, portada, genero y clasificacion porque son los datos que no rompen nada con otras entidades o con logica de negocio.
+
+Precios por formato
+Los mails no piden que el precio cambie segun el formato (2D, 3D, 4D, 5D). Es decision propia: cada formato tiene su precio
+y sus puntos (valores-formatos), porque en la vida real un 3D o 4D cuesta mas. Justificarlo en la defensa y en el README.
+
+Supabase como backend
+No hay backend propio: Supabase (tablas + politicas RLS + funciones/triggers + pg_cron) cumple ese rol.
+Las reglas de negocio que no se pueden saltear desde el front (por ejemplo, desde la consola del navegador) van en la base.
+Los triggers lanzan errores con codigos propios (CP001, CP002...) y el front los traduce a errores propios
+(ErroresCodigosEnum + core/errores-propios/errores-de-compra) para mostrar un mensaje segun el caso.
 
 
 # LISTA DE FUNCIONALIDADES
@@ -163,6 +174,12 @@ Si la butaca esta disponible, entonces el cliente reserva esas butacas, y las qu
 Una vez que hizo la compa 
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
 
+### *Limpiar estadias vencidas* ESTADO: COMPLETADO
+Un job de pg_cron (eliminar-estadias-vencidas) corre todos los dias a las 03:00 UTC (00:00 Argentina) y ejecuta
+la funcion eliminar_estadias_vencidas(): primero libera las funcion_butacas que apuntan a estadias vencidas
+(id_estadia_compra = null) y despues borra de estadia_compra las que tienen vigencia < now().
+Corre dentro de Supabase, no depende de que haya usuarios en la app.
+
 # Modulo Candy
 Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
 que los productos del candy se verifica junto con el codigo QR.
@@ -192,11 +209,26 @@ Regla: La compra es solo un "click" a un boton, no mas que eso.
 Los clientes pueden visualizar su compra, mostrando el codigo, con su representacion en QR y los datos de la entrada
 y de los productos del sector candy si es que pidio.
 
+Como se guarda el candy (detalle_compras_candy):
+- cantidad: lo que se entrega (lo pagado aparte + lo que vino en combos). No incluye lo canjeado con puntos (eso va a canjes_candy).
+- precio_unitario: lo que valia cada unidad al momento de la compra.
+- importe: la plata que entro por esa fila. No siempre es precio_unitario x cantidad (lo que vino en combo ya esta cobrado en el combo).
+  Todas las cuentas de plata (total de la compra, informes, PDF) usan importe.
+
 ### *Generar PDF de la compra* ESTADO: COMPLETADO
 El sistema genera el PDF de la entrada y los clientes pueden descargarla localmente.
+Muestra entradas, candy, canjes y combos.
 
 ### *Validar compra* ESTADO: COMPLETADO
 Los empleados pueden validar una compra ingresando el codigo de la compra o escaneando el QR de la compra
+
+Reglas (las controla el trigger compras_cambio_estado en Supabase, funcion validar_cambio_estado_compra):
+- Solo se puede cambiar el estado de una compra ABONADA.
+- Ya validada -> error CP001. Cancelada -> error CP002.
+- Solo se puede validar dentro de las 2 horas previas al inicio de la funcion (ni antes, ni despues de que empezo) -> error CP003.
+El front (updateEstadoCompra) traduce el codigo a CompraValidadaError, CompraCanceladaError o CompraFueraDeHorarioPermitidoError
+y la pantalla del empleado muestra un mensaje segun el error.
+La pantalla del empleado muestra tambien los combos de la compra. El candy a entregar ya incluye el candy de los combos.
 
 ### *Resticcion de edad* ESTADO: COMPLETADO
 Al mometo de ingresar a ver las butacas de una funcion, se restringuira a los que no cumplen la edad minima.
@@ -277,15 +309,25 @@ El log se debe ver la fecha y hora, el cambio, el empleado involucrado, detalles
 El admin genera un informe por dia. Ese informe lo visualiza inmediatamente, no persiste en base de datos.
 Un informe contiene la facturacion de ese dia y la cantidad de entradas vendidas.
 Supongo que tambien muestra la facturacion del candy aparte.
-Cuentan las compras ABONADAS y VALIDADAS (no canceladas ni expiradas).
-Muestra "Plata ingresada" = Total facturado - Pagado con credito. El credito es plata que entro otro dia
-(con una compra que despues se cancelo), por eso no es plata nueva. Los puntos no aparecen en el informe.
-"Entradas vendidas" cuenta todas, tambien las canjeadas con puntos.
+Se toman las compras creadas ese dia.
+- "Total facturado": solo compras ABONADAS y VALIDADAS (las ventas que siguen en pie).
+  Desglose: Entradas + Candy + Combos - Descuentos (cupones).
+- "Compras canceladas (quedo como credito)": total de las compras CANCELADAS de ese dia. No se facturan,
+  pero su plata entro ese dia y se quedo en el cine como credito del cliente.
+- "Pagado con credito": credito usado en todas las compras del dia (tambien las canceladas). No es plata nueva,
+  ya habia entrado otro dia.
+- "Plata ingresada" = Total facturado + Compras canceladas - Pagado con credito.
+  Ejemplo: lunes compra A $5000 con tarjeta, martes la cancela, miercoles compra B $5000 con ese credito.
+  Lunes: plata ingresada $5000. Miercoles: $0. En total entraron $5000, que es lo real.
+Los puntos no aparecen en el informe.
+"Entradas vendidas" cuenta todas las de compras vigentes, tambien las canjeadas con puntos y las de combos.
+El credito no cambia el monto de cada entrada: se guarda una sola vez en compras.credito_usado.
 
 ### *Exportar informe a PDF* ESTADO: COMPLETADO
-El admin podra exportar el informe de facturacion a PDF
+El admin podra exportar el informe de facturacion a PDF. Incluye Combos y Compras canceladas en el desglose.
 
 ### *Exportar informe a Excel* ESTADO: COMPLETADO
+Mismas filas que el PDF.
 
 # Modulo visualizaciones peliculas
 
@@ -316,6 +358,7 @@ La preventa esta disponibles 7 dias antes de fecha de estreno de pelicula.
 
 ### *cancelar entrada* ESTADO: COMPLETADO
 Una entrada puede ser cancelada 2 horas antes de inicio de funcion
+Tambien lo controla el trigger de compras en Supabase: cancelar con menos de 2 horas -> error CP004.
 
 Reglas en concecuencia a la cancelacion de la entrada:
 
@@ -345,33 +388,51 @@ Como esta hecho: el credito es plata real que el cliente ya pago antes y el cine
 
 ## Modulo combos
 
-### *Crear combos*  ESTADO: POR HACER
-El admin puede crear combos, un conjunto de entradas,con mismo formato, y productos del candy, asignadas a un precio. 
-Los combos se abonan con dinero o credito, no con puntos, y es reembolsable (en forma de credito).
-Todas las entradas del combo son para un mismo formato de pelicula y teniendo en cuenta que la butaca es estandar (recargo extra si elige butaca VIP).
-Aparecen en pantalla principal
+Un combo es un conjunto de entradas (todas del mismo formato) y productos del candy, a un precio fijo.
+Los combos se abonan con dinero o credito, no con puntos, y son reembolsables (en forma de credito).
+Si una entrada del combo cae en una butaca VIP, paga solo el recargo VIP aparte.
 
-### *Ver combos como admin* ESTADO: POR HACER
+DECISION: el mail (03/03) solo pide "un precio fijo que yo pueda configurar desde el panel de admin".
+Los combos se cargan desde Supabase y el admin solo modifica el precio. No hay crear, borrar ni activar/desactivar
+desde la app (por eso la tabla combos no tiene estado).
 
-### *Ver combos en seccion de compra* ESTADO: POR HACER
+Tablas:
+- combos: id, nombre, precio, formato, cantidad_entradas.
+- combos_productos: el combo + id_producto + cantidad (que productos del candy incluye cada combo).
+- detalle_compras_combos: que combos se usaron en cada compra (combo, cantidad, precio_unitario al momento de la compra).
+  Se guarda el precio porque el admin puede cambiarlo despues y la compra vieja no tiene que cambiar.
 
-### *Ver combos que incluyan entradas en Home del cliente* ESTADO: POR HACER
+### *Crear combos* ESTADO: NO APLICA
+Se cargan directamente en Supabase (ver DECISION).
 
-### *Aplicar combo* ESTADO: POR HACER
+### *Ver combos como admin* ESTADO: COMPLETADO
+Tabla en administrador/combos con nombre, entradas, productos (imagen, cantidad, nombre) y precio.
 
-### *Desactivar/Activar combos*  ESTADO: POR HACER
-El admin puede desactivar o activar el combo. Los clientes escuchan en tiempo real los cambios del combo
-para vez si pueden aplicarlo o no.
+### *Modificar precio de combo* ESTADO: COMPLETADO
+Boton "Editar" en la tabla -> administrador/combos/modificacion/:id. Solo se edita el precio.
+Queda registrado en el log (MODIFICAR_PRECIO_COMBO).
 
-### Preguntas a definir ANTES de programar combos
-- ¿Como se guarda? Tabla combos (nombre, precio, formato, activo) + detalle con cantidad de entradas y productos del candy.
-- ¿Donde lo elige el cliente? ¿En el paso de entradas (reemplaza elegir entradas a mano) o se suma aparte?
-- ¿Se puede comprar un combo + entradas sueltas en la misma compra? ¿Varios combos?
-- ¿Como queda guardado en la compra? (ej: compras.id_combo, o las entradas y el candy con el precio del combo repartido)
-- Si el combo tiene entradas, ¿el candy del combo se agrega solo al carrito?
-- Cancelar: se devuelve el precio del combo como credito. ¿Y si tiene cupon?
-- ¿El combo da puntos al validar? (se paga con plata o credito, asi que deberia)
-- "Ver combos en Home del cliente": solo los que tienen entradas. ¿Para que pelicula/funcion, si el combo es por formato?
+### *Ver combos en Home del cliente* ESTADO: COMPLETADO
+Debajo de las peliculas mas vistas. Cada combo muestra nombre, cantidad de entradas y formato,
+los productos con imagen, cantidad y nombre, y el precio grande.
+
+### *Ver combos en seccion de compra* ESTADO: COMPLETADO
+En la pagina de pago. Solo aparecen los combos del mismo formato que la funcion.
+
+### *Aplicar combo* ESTADO: COMPLETADO
+El cliente no elige el combo antes: elige butacas y candy como siempre, y en el pago aplica el combo con + / -.
+- Solo se puede sumar un combo si alcanzan las butacas libres (ni canjeadas ni ya usadas en otro combo)
+  y el candy libre de cada producto del combo. Se puede aplicar varias veces el mismo combo y varios combos distintos.
+- Las butacas del combo quedan con monto_abonado 0 (o el recargo si es VIP). El candy del combo sigue en
+  detalle_compras_candy (cuenta en cantidad, no en importe). La plata del combo va en detalle_compras_combos.
+- Lo que esta dentro de un combo no se puede canjear con puntos.
+- El cupon tambien descuenta sobre los combos. El credito tambien paga combos.
+- Cancelar devuelve el precio del combo como credito (getTotalCompra incluye los combos, ya con el descuento restado).
+- Da puntos al validar, igual que el resto de lo pagado con plata o credito.
+- Ver compra, el PDF de la compra y la pantalla del empleado muestran los combos usados.
+
+### *Desactivar/Activar combos* ESTADO: NO APLICA
+Ver DECISION.
 
 
 ## Funcionalidades a debatir
@@ -410,7 +471,7 @@ Arreglos:
 3. Rediseño de cupones_de_clientes (opcional): una fila por cupon con su propio id, sin columna cantidad.
    Dar un cupon = insert, usarlo = delete. Quita las filas en 0 y la lectura previa para sumar 1.
 4. Arreglos chicos de la lista de arriba.
-5. Combos (responder primero las preguntas de la seccion COMBOS).
+5. Combos: HECHO (diciembre). Falta probar de punta a punta: compra con combo, validarla y cancelarla.
 6. Suscripcion / notificacion (definir primero que es la notificacion).
 7. Mejorar SCSS.
 

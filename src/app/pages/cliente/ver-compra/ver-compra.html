@@ -69,6 +69,16 @@
                 }
             }
 
+            @if(compra.detalle_compras_combos.length > 0){
+                <h3 class="detalle-titulo">Combos</h3>
+                @for(detalleCombo of compra.detalle_compras_combos; track detalleCombo.id_combo){
+                    <div class="detalle-item">
+                        <span class="detalle-nombre">{{detalleCombo.combo.nombre}} x{{detalleCombo.cantidad}}</span>
+                        <span>$ {{detalleCombo.precio_unitario * detalleCombo.cantidad}}</span>
+                    </div>
+                }
+            }
+
             @if(compra.tipo_cupon){
                 <h3 class="detalle-titulo">Cupón</h3>
                 <div class="detalle-item">
