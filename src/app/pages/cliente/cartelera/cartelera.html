@@ -43,4 +43,26 @@
             }
         </div>
     }
+
+    @if(!isLoading()){
+        <div class="propuesta tito-card-granja">
+            @if(propuestaPendiente(); as propuesta){
+                <div class="propuesta-textos">
+                    <h2 class="propuesta-titulo tito-titulo-granja">Tu propuesta: {{propuesta.titulo}}</h2>
+                    <p class="propuesta-texto">La estamos revisando. Cuando la resolvamos vas a poder proponer otra.</p>
+                </div>
+                <div class="propuesta-acciones">
+                    <span class="propuesta-estado">{{propuesta.estado | estadoPropuesta}}</span>
+                    <a class="tito-btn-secundario btn-propuesta" routerLink="/cliente/mis-propuestas">Ver mis propuestas</a>
+                </div>
+            }
+            @else{
+                <div class="propuesta-textos">
+                    <h2 class="propuesta-titulo tito-titulo-granja">¿No encontrás la película que querés ver?</h2>
+                    <p class="propuesta-texto">Proponela y la tenemos en cuenta para la cartelera.</p>
+                </div>
+                <button type="button" class="tito-btn-primario btn-propuesta" (click)="clickProponer()">Proponer película</button>
+            }
+        </div>
+    }
 </section>

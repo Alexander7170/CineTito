@@ -81,6 +81,10 @@ export const RUTAS_ADMINISTRADOR: Routes =[
         ]
     },
     {
+        path:"propuestas",
+        loadComponent: ()=>import("./propuestas/propuestas").then(m=>m.Propuestas),
+    },
+    {
         path:"panel-log",
         loadComponent: ()=>import("./panel-log/panel-log").then(m=>m.PanelLog),
     },

@@ -459,32 +459,67 @@ El cliente no elige el combo antes: elige butacas y candy como siempre, y en el 
 - Da puntos al validar, igual que el resto de lo pagado con plata o credito.
 - Ver compra, el PDF de la compra y la pantalla del empleado muestran los combos usados.
 
-### *Desactivar/Activar combos* ESTADO: NO APLICA
-Ver DECISION.
+# RECUPERATORIO (mail del 10/03, "Por el retraso del proyecto...")
 
+## Modulo propuestas de peliculas
 
-## Funcionalidades a debatir
+Los clientes proponen peliculas que no esten en la cartelera (titulo, descripcion y por que la quieren ver en el cine).
+El admin ve las propuestas y las acepta o rechaza. Al aceptar, lo lleva a crear pelicula con los datos ya cargados.
 
-### *Generar salas*
+Decisiones:
+- Solo clientes registrados. Un anonimo no tiene id, asi que no se podria controlar "una propuesta a la vez".
+  Si un anonimo toca el boton: "Las propuestas solo estan disponibles para usuarios registrados".
+- "Una propuesta a la vez" = un cliente puede tener muchas propuestas, pero solo una PENDIENTE al mismo tiempo.
+  Cuando el admin la resuelve, puede mandar otra.
+- La propuesta queda ACEPTADA recien cuando la pelicula se crea, no al tocar "Aceptar". Si el admin sale del
+  formulario sin crearla, la propuesta sigue pendiente (nunca queda una aceptada sin pelicula).
+- Sin realtime: el admin ve las propuestas nuevas al entrar o recargar la pagina.
+- El cliente ve el historial de sus propuestas con su estado (no lo pide el mail, pero si no, nunca se entera de
+  que paso con su propuesta).
 
-Arreglos:
-- Poner titulo en administrador/pelicula
-- Poner componente "Cargando" en administrador/formatos
-- concatenar evento realtime en peliculas, cuando se inserta una nueva pelicula
+Tabla propuestas_peliculas: id (PK, no cambia nunca), id_cliente, titulo, descripcion, motivo,
+estado (PENDIENTE / ACEPTADA / RECHAZADA), created_at.
+- Indice unico parcial una_propuesta_pendiente_por_cliente: unique (id_cliente) where estado = 'PENDIENTE'.
+  No es la clave primaria: es una regla de negocio. Si se viola, Postgres devuelve 23505 y el front lo traduce a
+  PropuestaPendienteError (ErroresCodigosEnum.PROPUESTA_REPETIDA_PENDIENTE).
+- Politicas: el cliente ve e inserta solo las suyas (y solo como PENDIENTE). El admin ve todas y solo puede pasar
+  una PENDIENTE a ACEPTADA o RECHAZADA. Grant de update solo sobre la columna estado.
+- SQL en supabase/sql/propuestas-peliculas.sql.
 
+Doble proteccion: el front no deja llegar al formulario si ya hay una pendiente (consulta + guard) y la base lo
+asegura con el indice (por si se saltea el front o hay dos pestanias).
 
-### Otros arregles necesarios
-- Eliminar el estado de una compra expirada, una compra se expira cuando esta abonada pero no validada y la funcion ya paso. 
-- Al validar una compra como empleado aparece un mensaje rojo del input. Es molestoso, eliminar ese msj de error del input
-- Mejorar el scss y la estructura de la creacion de funciones avanzada
-- Mejorar el nav del empleado, su cerrar sesion es medio al pedo.
-- Mejorar el loading de login
-- Mejorar los chips de "Sin reseña" que aparecen en los card de peliculas, algunas aparecen en la primer fila, otras en la segunda...
-- Poner promedio en las top 3 peliculas mas vendidas.
-- Cambiar logo de "Salir " en el flujo de compra que sale de la compra, ese logo de puerta esta muy feo, un logo como el de flecha es mucho mejor <--
+### *Proponer pelicula* ESTADO: COMPLETADO
+Al final de la cartelera: si el cliente no tiene propuesta pendiente, "¿No encontras la pelicula que queres ver?"
++ boton "Proponer pelicula"; si tiene una, se muestra "Tu propuesta: X" en revision + "Ver mis propuestas".
+Pagina cliente/proponer-pelicula: titulo, descripcion y motivo (obligatorios), Enviar y Volver.
+Guards: esRolUsuarioGuard (solo CLIENTE) + sinPropuestaPendienteGuard (si tiene una pendiente lo manda a
+Mis propuestas con un mensaje).
 
-- Bug, cuando estoy en sector compra y voy hacia atras, si llego a la eleccion de entradas, los productos candy no se limpian, deben limpiarse.
+### *Mis propuestas* ESTADO: COMPLETADO
+Pagina cliente/mis-propuestas (en el menu del cliente): todas sus propuestas, la mas nueva primero, con titulo,
+fecha, descripcion, motivo y estado (pipe estadoPropuesta: En revision / Aceptada / Rechazada).
 
+### *Ver y resolver propuestas como admin* ESTADO: COMPLETADO
+Pagina administrador/propuestas (en el menu del admin): tabla con las PENDIENTES (la mas vieja primero) con fecha,
+cliente (nombre, apellido, mail), titulo, descripcion y motivo.
+- Aceptar: va a administrador/peliculas/creacion?propuesta=<id>. Nombre y sinopsis se precargan con el titulo y la
+  descripcion; el resto lo completa el admin. Al crear la pelicula, la propuesta pasa a ACEPTADA.
+- Rechazar: pide confirmacion y la pasa a RECHAZADA.
+- Las dos acciones quedan en el log (ACEPTAR_PROPUESTA, RECHAZAR_PROPUESTA).
+
+## Modulo roles configurables ESTADO: POR HACER
+Crear roles que den acceso a ciertas partes del administrador (ej: un rol que solo vea reportes) y asignarlos a usuarios.
+
+## Modulo lista de espera ESTADO: POR HACER
+Funcion agotada -> los registrados se anotan en una lista de espera. Si alguien cancela y se liberan butacas, se
+avisa por push al primero de la lista, que tiene 15 minutos para comprar antes de pasar al siguiente.
+El usuario ve en su perfil en que listas esta y en que posicion. El admin ve cuanta gente espera por funcion.
+
+## Modulo cancelacion de funciones por el cine ESTADO: POR HACER
+El admin cancela una funcion completa: todas las compras pasan a credito (monto total, candy incluido), se liberan
+las butacas y cada comprador recibe una notificacion. Se le ofrece reubicarse en otra funcion de la misma pelicula
+con su credito. Tiene que ser ATOMICO (o se acredita a todos o a nadie): va con una funcion SQL / RPC.
 
 ## AL RETOMAR (orden sugerido)
 
@@ -496,12 +531,8 @@ Arreglos:
    - updateEstadoCompra: agregar .select("id") y tirar error si no actualizo ninguna fila
      (RLS bloquea en silencio, ya paso con cancelar compra).
 2. Arreglos que afectan datos: bug del candy al volver a entradas, y compras EXPIRADAS.
-3. Rediseño de cupones_de_clientes (opcional): una fila por cupon con su propio id, sin columna cantidad.
-   Dar un cupon = insert, usarlo = delete. Quita las filas en 0 y la lectura previa para sumar 1.
-4. Arreglos chicos de la lista de arriba.
-5. Combos: HECHO (diciembre). Falta probar de punta a punta: compra con combo, validarla y cancelarla.
 6. Suscripcion / notificacion: HECHO (diciembre). Funciona el boton del admin y el cron cada 10 minutos.
-7. Mejorar SCSS.
+7. Recuperatorio: propuestas de peliculas HECHO. Faltan roles configurables, lista de espera y cancelacion de funciones.
 
 
 

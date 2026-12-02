@@ -1,0 +1,43 @@
+@if(isLoading()){
+    <app-cargando mensaje="Cargando tus propuestas..."></app-cargando>
+}
+@else{
+    <section class="mis-propuestas">
+
+        <div class="cabecera tito-card-granja">
+            <div>
+                <h1 class="titulo tito-titulo-granja">Mis propuestas</h1>
+                <p class="subtitulo">Las películas que nos pediste traer al cine</p>
+            </div>
+            @if(!tienePendiente){
+                <a class="tito-btn-primario btn-proponer" routerLink="/cliente/proponer-pelicula">Proponer película</a>
+            }
+        </div>
+
+        @for(propuesta of propuestas(); track propuesta.id){
+            <article class="propuesta tito-card-granja">
+
+                <div class="propuesta-cabecera">
+                    <h2 class="propuesta-titulo">{{propuesta.titulo}}</h2>
+                    <span [class]="'estado estado-' + propuesta.estado">{{propuesta.estado | estadoPropuesta}}</span>
+                </div>
+
+                <span class="propuesta-fecha">Enviada el {{propuesta.created_at | date: "dd/MM/yyyy"}}</span>
+
+                <div class="propuesta-dato">
+                    <span class="dato-tipo">Descripción</span>
+                    <p>{{propuesta.descripcion}}</p>
+                </div>
+
+                <div class="propuesta-dato">
+                    <span class="dato-tipo">¿Por qué la querés ver?</span>
+                    <p>{{propuesta.motivo}}</p>
+                </div>
+
+            </article>
+        }
+        @empty{
+            <p class="sin-propuestas">Todavía no propusiste ninguna película.</p>
+        }
+    </section>
+}

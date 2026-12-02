@@ -15,6 +15,7 @@
                 <a class="btn-nav" routerLink="/administrador/panel-log" routerLinkActive="activo">Panel log</a>
                 <a class="btn-nav" routerLink="/administrador/informes" routerLinkActive="activo">Informes</a>
                 <a class="btn-nav" routerLink="/administrador/combos" routerLinkActive="activo">Combos</a>
+                <a class="btn-nav" routerLink="/administrador/propuestas" routerLinkActive="activo">Propuestas</a>
             }
             @else if (!userLogueado() || userLogueado()?.rol === rolUsuarioEnum.CLIENTE) {
                 <a class="btn-nav" routerLink="/cliente/cartelera" routerLinkActive="activo">Cartelera</a>
@@ -25,6 +26,7 @@
                 <a class="btn-nav" routerLink="/cliente/mis-compras" routerLinkActive="activo">Mis compras</a>
                 <a class="btn-nav" routerLink="/cliente/mis-peliculas" routerLinkActive="activo">Mis películas</a>
                 <a class="btn-nav" routerLink="/cliente/historial-canjes" routerLinkActive="activo">Mis canjes</a>
+                <a class="btn-nav" routerLink="/cliente/mis-propuestas" routerLinkActive="activo">Mis propuestas</a>
                 <a class="btn-nav" routerLink="/cliente/mi-perfil" routerLinkActive="activo">Mi perfil</a>
             }
 

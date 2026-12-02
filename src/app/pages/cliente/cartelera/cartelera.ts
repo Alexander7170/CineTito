@@ -11,10 +11,16 @@ import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tar
 import { GeneroPipe } from '../../../shared/pipes';
 import { ReseniaService } from '../../../features/resenia/resenia.service';
 import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { EstadoPropuestaPipe } from '../../../shared/pipes';
+import { UsuarioService } from '../../../features/gestion-usuarios/usuario/usuario.service';
+import { RolUsuarioEnum } from '../../../features/gestion-usuarios/usuario/rol-usuario.enum';
+import { PropuestaPeliculaService } from '../../../features/pelicula/propuesta-pelicula/propuesta-pelicula.service';
+import { PropuestaPeliculaTabla } from '../../../features/pelicula/propuesta-pelicula/propuesta-pelicula.tabla';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
 @Component({
-  imports: [TarjetaPelicula, RouterLink, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe, Cargando],
+  imports: [TarjetaPelicula, RouterLink, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe, Cargando, EstadoPropuestaPipe],
   selector: 'app-cartelera',
   styleUrl: './cartelera.scss',
   templateUrl: './cartelera.html',
@@ -33,6 +39,13 @@ export class Cartelera {
 
   protected carteleraConFiltros= computed(()=> this.filtrarPeliculas())
   private canalRealTime: RealtimeChannel|null = null
+
+  private readonly usuarioService = inject(UsuarioService);
+  private readonly propuestaPeliculaService = inject(PropuestaPeliculaService);
+  private readonly snackBar = inject(SnackBarService);
+  private readonly router = inject(Router);
+  private idCliente: string|null = null;
+  protected propuestaPendiente = signal<PropuestaPeliculaTabla|null>(null);
   
 
   protected async actualizarCartelera(){    
@@ -59,9 +72,22 @@ export class Cartelera {
   }
 
 
+  protected clickProponer(){
+    if(!this.idCliente){
+      this.snackBar.error("Las propuestas solo están disponibles para usuarios registrados");
+      return;
+    }
+    this.router.navigateByUrl("/cliente/proponer-pelicula");
+  }
+
   async ngOnInit(){
     this.isLoading.set(true);
     await this.actualizarCartelera();
+    const usuario = await this.usuarioService.getUserLogueado();
+    if(usuario?.rol === RolUsuarioEnum.CLIENTE){
+      this.idCliente = usuario.id;
+      this.propuestaPendiente.set(await this.propuestaPeliculaService.getMiPropuestaPendiente(usuario.id));
+    }
     this.canalRealTime = this.peliculaService.suscribirseAPeliculas(() =>this.actualizarCartelera());
     this.isLoading.set(false);
   }

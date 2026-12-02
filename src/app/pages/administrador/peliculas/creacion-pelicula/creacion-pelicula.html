@@ -4,6 +4,9 @@
             <div class="cabecera-textos">
                 <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Volver</button>
                 <h1 class="formulario-titulo tito-titulo-granja">Nueva película</h1>
+                @if(propuesta(); as propuesta){
+                    <p class="desde-propuesta">A partir de la propuesta "{{propuesta.titulo}}"</p>
+                }
             </div>
 
             <!-- Indicador de pasos: el circulo se pinta de verde cuando se llega a ese paso -->

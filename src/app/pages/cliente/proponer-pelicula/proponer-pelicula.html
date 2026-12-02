@@ -1,0 +1,52 @@
+<form [formGroup]="formPropuesta" class="formulario tito-card-granja">
+
+    <div class="formulario-cabecera">
+        <button type="button" class="tito-btn-secundario btn-volver" (click)="volver()">Volver</button>
+        <h1 class="titulo tito-titulo-granja">Proponer película</h1>
+        <p class="subtitulo">¿Hay una película que te gustaría ver en el cine y no está en la cartelera? Contanos cuál y por qué.</p>
+    </div>
+
+    <mat-form-field class="campo">
+        <mat-label>Título</mat-label>
+        <input matInput type="text" formControlName="titulo">
+        <mat-error>
+            @if(controlesFormulario.titulo.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.titulo.hasError("maxlength")){
+                Como máximo 100 caracteres
+            }
+        </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="campo">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput rows="4" formControlName="descripcion"></textarea>
+        <mat-error>
+            @if(controlesFormulario.descripcion.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.descripcion.hasError("maxlength")){
+                Como máximo 500 caracteres
+            }
+        </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="campo">
+        <mat-label>¿Por qué la querés ver en el cine?</mat-label>
+        <textarea matInput rows="4" formControlName="motivo"></textarea>
+        <mat-error>
+            @if(controlesFormulario.motivo.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.motivo.hasError("maxlength")){
+                Como máximo 500 caracteres
+            }
+        </mat-error>
+    </mat-form-field>
+
+    <div class="formulario-pie">
+        <input *appCargando="isEnviando(); mensaje: 'Enviando propuesta...'; diametro: 28" type="submit" (click)="enviarPropuesta()" class="tito-btn-primario tito-btn-ancho" value="Enviar propuesta">
+    </div>
+
+</form>

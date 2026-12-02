@@ -82,3 +82,48 @@
         gap: 14px;
     }
 }
+
+.propuesta{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 20px 28px;
+}
+
+.propuesta-textos{
+    flex: 1 1 320px;
+}
+
+.propuesta-titulo{
+    font-size: 24px;
+    line-height: 1.15;
+}
+
+.propuesta-texto{
+    margin-top: 4px;
+    font-size: 16px;
+    color: var(--color-tierra-suave);
+}
+
+.propuesta-acciones{
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.propuesta-estado{
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-trigo);
+    background-color: var(--color-trigo-claro);
+    color: var(--color-madera-oscura);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.btn-propuesta{
+    padding: 8px 18px;
+}
