@@ -1,0 +1,140 @@
+.combos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 28px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 72px;
+}
+
+.cabecera{
+    padding: 22px 28px;
+}
+
+.titulo{
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.subtitulo{
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--color-tierra-suave);
+}
+
+.lista-combos{
+    display: flex;
+    flex-flow: row wrap;
+    gap: 26px;
+}
+
+.combo{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 14px;
+    flex: 1 1 280px;
+    max-width: 460px;
+    padding: 22px 24px;
+}
+
+.combo-nombre{
+    font-size: 24px;
+    line-height: 1.15;
+}
+
+.combo-entradas{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.entradas-cantidad{
+    font-size: 22px;
+    color: var(--color-pasto-oscuro);
+}
+
+.entradas-formato{
+    padding: 2px 10px;
+    border: 1.5px solid var(--color-pasto);
+    border-radius: 999px;
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 14px;
+}
+
+.productos{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 0;
+    list-style: none;
+    border-top: 2px dashed var(--color-paja-borde);
+    border-bottom: 2px dashed var(--color-paja-borde);
+}
+
+.producto{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.producto-img{
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--color-madera);
+}
+
+.producto-cantidad{
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
+}
+
+.producto-nombre{
+    font-size: 16px;
+}
+
+.combo-precio{
+    margin-top: auto;
+    font-family: var(--fuente-titulos);
+    font-size: 40px;
+    line-height: 1;
+    text-align: right;
+    color: var(--color-tomate);
+}
+
+.txt-vacio{
+    align-self: center;
+    padding: 14px 24px;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 12px;
+    font-size: 18px;
+    color: var(--color-tierra-suave);
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .combos{
+        padding: 0 12px 48px;
+    }
+    .cabecera{
+        padding: 18px 16px;
+    }
+    .titulo{
+        font-size: 28px;
+    }
+    .combo{
+        max-width: none;
+    }
+    .combo-precio{
+        font-size: 34px;
+    }
+}

@@ -1,1 +1,43 @@
-<p>combos works!</p>
+<section class="combos">
+
+    <div class="cabecera tito-card-granja">
+        <h2 class="titulo tito-titulo-granja">Combos</h2>
+        <p class="subtitulo">Entradas y candy juntos, a un precio especial</p>
+    </div>
+
+    @if(isLoading()){
+        <app-cargando mensaje="Cargando combos..."></app-cargando>
+    }
+    @else if(combos().length === 0){
+        <p class="txt-vacio">Por el momento no hay combos disponibles</p>
+    }
+    @else{
+        <div class="lista-combos">
+            @for(combo of combos(); track combo.id){
+                <article class="combo tito-card-granja">
+
+                    <h3 class="combo-nombre tito-titulo-granja">{{ combo.nombre }}</h3>
+
+                    <p class="combo-entradas">
+                        <span class="entradas-cantidad">{{ combo.cantidadEntradas }}</span>
+                        {{ combo.cantidadEntradas === 1 ? 'entrada' : 'entradas' }}
+                        <span class="entradas-formato">{{ combo.formato }}</span>
+                    </p>
+
+                    <ul class="productos">
+                        @for(comboProducto of combo.combosProductos; track comboProducto.producto.id){
+                            <li class="producto">
+                                <img class="producto-img" [src]="comboProducto.producto.url_img" [alt]="comboProducto.producto.nombre" />
+                                <span class="producto-cantidad">{{ comboProducto.cantidad }}x</span>
+                                <span class="producto-nombre">{{ comboProducto.producto.nombre }}</span>
+                            </li>
+                        }
+                    </ul>
+
+                    <p class="combo-precio">$ {{ combo.precio }}</p>
+
+                </article>
+            }
+        </div>
+    }
+</section>
