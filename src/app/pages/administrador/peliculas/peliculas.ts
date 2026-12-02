@@ -8,11 +8,12 @@ import { DatePipe } from '@angular/common';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { LogService } from '../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../shared/helpers/fechas';
 @Component({
-  imports: [DuracionPipe,ClasificacionPipe, DatePipe, RecortarTextoPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando],
+  imports: [DuracionPipe,ClasificacionPipe, DatePipe, RecortarTextoPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando, CargandoDirective],
   selector: 'app-peliculas',
   styleUrl: './peliculas.scss',
   templateUrl: './peliculas.html',

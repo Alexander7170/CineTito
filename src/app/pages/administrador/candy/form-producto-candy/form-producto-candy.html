@@ -4,10 +4,10 @@
 @else{
     <form class="formulario tito-card-granja" [formGroup]="formCreacion">
 
-        <!-- CABECERA: Cancelar arriba a la izquierda, boton de prueba a la derecha -->
+        <!-- CABECERA: Volver arriba a la izquierda, boton de prueba a la derecha -->
         <div class="formulario-cabecera">
             <div class="cabecera-textos">
-                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Volver</button>
                 <h1 class="formulario-titulo tito-titulo-granja">{{isNewProduct() ? 'Nuevo producto' : 'Modificar producto'}}</h1>
             </div>
             <button type="button" class="btn-prueba" (click)="clickRellenarPrueba()">Rellenar con datos de prueba</button>
@@ -92,16 +92,11 @@
             </div>
         </section>
 
-        @if(isLoadingCreate()){
-            <app-cargando></app-cargando>
-        }
-        @else{
-            <div class="formulario-pie">
-                <input class="tito-btn-primario tito-btn-ancho" type="submit"
-                    (click)="isNewProduct()? clickCrearProducto():clickModificarProducto()"
-                    [value]="isNewProduct() ? 'Crear producto' : 'Guardar cambios'">
-            </div>
-        }
+        <div class="formulario-pie">
+            <input *appCargando="isLoadingCreate(); mensaje: 'Guardando producto...'; diametro: 28" class="tito-btn-primario tito-btn-ancho" type="submit"
+                (click)="isNewProduct()? clickCrearProducto():clickModificarProducto()"
+                [value]="isNewProduct() ? 'Crear producto' : 'Guardar cambios'">
+        </div>
 
     </form>
 }

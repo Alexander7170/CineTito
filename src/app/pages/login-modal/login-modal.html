@@ -34,8 +34,8 @@
             </mat-error>
         </mat-form-field>
 
-        <button class="tito-btn-primario btn-ingresar" type="submit" [disabled]="isLoading()">
-            {{ isLoading() ? 'Ingresando...' : 'Iniciar sesión' }}
+        <button *appCargando="isLoading(); mensaje: 'Ingresando...'; diametro: 28" class="tito-btn-primario btn-ingresar" type="submit">
+            Iniciar sesión
         </button>
     </form>
 

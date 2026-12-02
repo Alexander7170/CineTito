@@ -7,7 +7,7 @@
 
         <div class="formulario-cabecera">
             <div class="cabecera-textos">
-                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Volver</button>
                 <h1 class="formulario-titulo tito-titulo-granja">Nueva función</h1>
             </div>
 
@@ -137,7 +137,7 @@
                         </mat-form-field>
                     </div>
 
-                    <button type="button" class="tito-btn-secundario btn-repetir" (click)="crearFunciones()">Crear funciones repetidas</button>
+                    <button *appCargando="isLoadingCreacion(); mensaje: 'Creando funciones...'" type="button" class="tito-btn-secundario btn-repetir" (click)="crearFunciones()">Crear funciones repetidas</button>
                 </div>
             </details>
 
@@ -147,7 +147,7 @@
         </section>
 
         <div class="formulario-pie">
-            <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="crearFuncion()">Crear función</button>
+            <button *appCargando="isLoadingCreacion(); mensaje: 'Creando función...'; diametro: 28" type="button" class="tito-btn-primario tito-btn-ancho" (click)="crearFuncion()">Crear función</button>
             <button type="button" class="btn-volver" (click)="volverEtapaAtras()">Volver al paso anterior</button>
         </div>
     }

@@ -5,10 +5,11 @@ import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TipoButacaService } from '../../../../features/butacas/butaca-tipo/tipo-butaca.service';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { LogService } from '../../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, CargandoDirective],
   selector: 'app-modificacion-recargo-vip',
   styleUrl: './modificacion-recargo-vip.scss',
   templateUrl: './modificacion-recargo-vip.html',

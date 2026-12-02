@@ -4,9 +4,10 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import Chart from 'chart.js/auto';
 import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
 import { EstadoCompraEnum } from '../../../features/flujo-compra/compra/estado-compra.enum';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 
 @Component({
-  imports: [],
+  imports: [Cargando],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

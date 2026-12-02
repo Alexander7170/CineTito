@@ -5,7 +5,7 @@
     <form class="formulario tito-card-granja" [formGroup]="formModificacion">
 
         <div class="formulario-cabecera">
-            <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+            <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Volver</button>
             <h1 class="formulario-titulo tito-titulo-granja">Modificar película</h1>
         </div>
 
@@ -59,14 +59,9 @@
             </div>
         </section>
 
-        @if(isLoadingUpdate()){
-            <app-cargando mensaje="Guardando cambios..."></app-cargando>
-        }
-        @else{
-            <div class="formulario-pie">
-                <input class="tito-btn-primario tito-btn-ancho" type="submit" (click)="clickModificarPelicula()" value="Guardar cambios">
-            </div>
-        }
+        <div class="formulario-pie">
+            <input *appCargando="isLoadingUpdate(); mensaje: 'Guardando cambios...'; diametro: 28" class="tito-btn-primario tito-btn-ancho" type="submit" (click)="clickModificarPelicula()" value="Guardar cambios">
+        </div>
 
     </form>
 }

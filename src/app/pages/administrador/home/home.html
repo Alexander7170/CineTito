@@ -16,7 +16,7 @@
             <h2 class="tarjeta-titulo tito-titulo-granja">Películas más vistas</h2>
 
             @if(isLoading()){
-                <p class="aviso">Cargando...</p>
+                <app-cargando></app-cargando>
             }
             @else if(!hayVistas()){
                 <p class="aviso">No hubo películas vistas en este período</p>
@@ -33,7 +33,7 @@
             <h2 class="tarjeta-titulo tito-titulo-granja">Candy más vendido</h2>
 
             @if(isLoading()){
-                <p class="aviso">Cargando...</p>
+                <app-cargando></app-cargando>
             }
             @else if(!hayVentasCandy()){
                 <p class="aviso">No se vendieron productos de candy en este período</p>

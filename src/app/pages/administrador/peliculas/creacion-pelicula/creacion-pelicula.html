@@ -2,7 +2,7 @@
 
         <div class="formulario-cabecera">
             <div class="cabecera-textos">
-                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Cancelar</button>
+                <button type="button" class="tito-btn-secundario btn-cancelar" (click)="salir()">Volver</button>
                 <h1 class="formulario-titulo tito-titulo-granja">Nueva película</h1>
             </div>
 
@@ -186,7 +186,7 @@
         }
 
         <div class="formulario-pie">
-            <button type="button" class="tito-btn-primario tito-btn-ancho" (click)="crearPelicula()" [disabled]="isLoading()">{{isLoading() ? 'Creando...' : 'Crear película'}}</button>
+            <button *appCargando="isLoading(); mensaje: 'Creando película...'; diametro: 28" type="button" class="tito-btn-primario tito-btn-ancho" (click)="crearPelicula()">Crear película</button>
             <button type="button" class="btn-volver" (click)="paso.set(1)">Volver al paso anterior</button>
         </div>
     }

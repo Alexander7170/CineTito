@@ -67,8 +67,8 @@
                                 <div class="acciones">
                                     <button class="tito-btn-secundario btn-accion" [routerLink]="[`modificacion-cupon/`,cupon.tipo]">Modificar</button>
                                     @if(cupon.tipo === tipoCupones.MAYOR_50_ANIOS){
-                                        <button class="tito-btn-secundario btn-accion" (click)="generarCuponesMayores50()" [disabled]="isLoadingGeneracionCupon()">
-                                            {{ isLoadingGeneracionCupon() ? 'Generando...' : 'Generar' }}
+                                        <button *appCargando="isLoadingGeneracionCupon()" class="tito-btn-secundario btn-accion" (click)="generarCuponesMayores50()">
+                                            Generar
                                         </button>
                                     }
                                 </div>

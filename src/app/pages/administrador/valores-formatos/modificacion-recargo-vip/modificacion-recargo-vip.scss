@@ -1,28 +1,39 @@
-.titulo{
-    font-size: 32px;
-    line-height: 1.1;
-    text-align: center;
-    margin: 30px 16px 22px;
-}
-
 .formulario{
     display: flex;
     flex-flow: column nowrap;
     gap: 8px;
     width: calc(100% - 32px);
-    max-width: 480px;
-    margin: 0 auto 30px;
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.formulario-cabecera{
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+}
+
+.btn-volver{
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 15px;
+}
+
+.titulo{
+    font-size: 28px;
+    line-height: 1.1;
 }
 
 .campo{
     width: 100%;
 }
 
-.fila{
+.formulario-pie{
     display: flex;
-    gap: 14px;
-    margin-top: 6px;
-    > *{
-        flex: 1 1 0;
-    }
+    justify-content: center;
+    margin-top: 8px;
 }

@@ -16,10 +16,11 @@ import { FuncionSinSalaError } from '../../../../core/errores-propios/funcion-si
 import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
 import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { LogService } from '../../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
-  imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe, Cargando],
+  imports: [MatFormFieldModule, MatSelectModule, MatInput, ReactiveFormsModule, IdiomaPipe, DatePipe, Cargando, CargandoDirective],
   selector: 'app-creacion-funcion',
   styleUrl: './creacion-funcion.scss',
   templateUrl: './creacion-funcion.html',
@@ -40,6 +41,7 @@ export class CreacionFuncion {
   protected readonly isFechaEstrenoFutura = isFechaEstrenoFutura;
 
   protected isLoading = signal(false);
+  protected isLoadingCreacion = signal(false);
   protected huboErrorFuncionSinSala = signal(false);
 
   protected readonly diasSemana = [
@@ -131,7 +133,7 @@ export class CreacionFuncion {
     }
 
     try{
-      this.isLoading.set(true);
+      this.isLoadingCreacion.set(true);
       await this.funcionService.crearFunciones([funcion]);
       await this.logService.crearMiLog(AccionLogEnum.CREAR_FUNCION, `Película: ${pelicula.nombre} · ${funcion.formato} · ${fechaInicio.toLocaleString("es-AR")}`);
       this.salir()
@@ -145,7 +147,7 @@ export class CreacionFuncion {
       }
     }
     finally{
-      this.isLoading.set(false);
+      this.isLoadingCreacion.set(false);
     }
   }
 
@@ -162,7 +164,7 @@ export class CreacionFuncion {
     }
     const funciones = this.calcularFunciones();
     try{
-      this.isLoading.set(true);
+      this.isLoadingCreacion.set(true);
       await this.funcionService.crearFunciones(funciones);
       const pelicula = this.controles.etapa1.controls.pelicula.value!;
       await this.logService.crearMiLog(AccionLogEnum.CREAR_FUNCION, `Película: ${pelicula.nombre} · ${funciones.length} funciones desde ${this.controlsEtapa2.fechaInicio.value} hasta ${this.controlsRepeticion.fechaHasta.value}`);
@@ -177,7 +179,7 @@ export class CreacionFuncion {
       }
     }
     finally{
-      this.isLoading.set(false)
+      this.isLoadingCreacion.set(false)
     }
   }
 

@@ -15,6 +15,7 @@ import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
 import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { Router } from '@angular/router';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { LogService } from '../../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 import { ClasificacionPipe, GeneroPipe, IdiomaPipe } from '../../../../shared/pipes';
@@ -23,7 +24,7 @@ import { hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fecha
 
 
 @Component({
-  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, DatePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe],
+  imports: [MatCheckboxModule,ReactiveFormsModule, MatFormField, MatSelectModule, MatInputModule,Cargando, CargandoDirective, DatePipe, GeneroPipe, IdiomaPipe, ClasificacionPipe],
   selector: 'app-creacion-pelicula',
   styleUrl: './creacion-pelicula.scss',
   templateUrl: './creacion-pelicula.html',

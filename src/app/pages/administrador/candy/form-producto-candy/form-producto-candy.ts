@@ -15,11 +15,12 @@ import { SnackBarService } from '../../../../shared/services/snack-bar.service';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { LogService } from '../../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 
 @Component({
-  imports: [ReactiveFormsModule, MatInput, MatSelectModule, MatFormFieldModule, CategoriaProductoCandyPipe, MatCheckboxModule, Cargando],
+  imports: [ReactiveFormsModule, MatInput, MatSelectModule, MatFormFieldModule, CategoriaProductoCandyPipe, MatCheckboxModule, Cargando, CargandoDirective],
   selector: 'app-form-producto-candy',
   styleUrl: './form-producto-candy.scss',
   templateUrl: './form-producto-candy.html',

@@ -1,7 +1,4 @@
-@if(isLoading()){
-    <app-cargando mensaje="Generando informe..."></app-cargando>
-}
-@else if(!isInformeGenerado()){
+@if(!isInformeGenerado()){
     <form class="tarjeta tito-card-granja" [formGroup]="formInforme">
         <div class="cabecera">
             <h1 class="cabecera-titulo tito-titulo-granja">Informe por día</h1>
@@ -15,7 +12,7 @@
                 <mat-error>Elegí un día</mat-error>
             </mat-form-field>
 
-            <input class="tito-btn-primario btn-generar" type="submit" (click)="clickGenerarInforme()" value="Generar informe">
+            <input *appCargando="isLoading(); mensaje: 'Generando informe...'" class="tito-btn-primario btn-generar" type="submit" (click)="clickGenerarInforme()" value="Generar informe">
         </div>
     </form>
 }

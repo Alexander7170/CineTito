@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { TipoButacaPipe, TipoCuponPipe } from '../../../shared/pipes';
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { StorageCarrito } from '../../../shared/services/storage/storage-carrito';
@@ -23,7 +24,7 @@ import { CompraService } from '../../../features/flujo-compra/compra/compra.serv
 import { CompraCreacionDTO } from '../../../features/flujo-compra/compra/dto/compra-creacion.dto';
 
 @Component({
-  imports: [Cargando, MatIconModule, RouterLink, TipoButacaPipe, TipoCuponPipe],
+  imports: [Cargando, CargandoDirective, MatIconModule, RouterLink, TipoButacaPipe, TipoCuponPipe],
   selector: 'app-pago',
   styleUrl: './pago.scss',
   templateUrl: './pago.html',

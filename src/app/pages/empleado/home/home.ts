@@ -7,6 +7,7 @@ import { Html5Qrcode } from 'html5-qrcode';
 import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
 import { CompraVisualizacion } from '../../../features/flujo-compra/compra/dto/compra-visualizacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { ClienteService } from '../../../features/gestion-usuarios/cliente/cliente.service';
 import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
@@ -14,7 +15,7 @@ import { LogService } from '../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, DatePipe, HorarioPipe, IdiomaPipe],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, CargandoDirective, DatePipe, HorarioPipe, IdiomaPipe],
   selector: 'app-empleado-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

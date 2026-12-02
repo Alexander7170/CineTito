@@ -25,7 +25,7 @@
     </div>
 
     @if(isLoading()){
-        <p class="txt-cartelera-vacia">Cargando cartelera...</p>
+        <app-cargando mensaje="Cargando cartelera..."></app-cargando>
     }
     @else if(cartelera()!.length === 0){
         <p class="txt-cartelera-vacia">No se encuentra disponible ninguna película por el momento</p>

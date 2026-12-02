@@ -1,6 +1,6 @@
 <h1 class="titulo">Validar compra</h1>
 
-<section class="validacion">
+<section class="validacion tito-card-granja">
 
     <!-- Elegir como se ingresa la compra -->
     <div class="opciones">
@@ -29,11 +29,11 @@
                 </mat-error>
             </mat-form-field>
 
-            <button type="submit" class="tito-btn-primario btn-buscar" [disabled]="isBuscando()">Buscar</button>
+            <button *appCargando="isBuscando(); mensaje: 'Buscando...'" type="submit" class="tito-btn-primario btn-buscar">Buscar</button>
         </form>
     }
 
-    @if(isBuscando()){
+    @if(isBuscando() && isModoQR()){
         <app-cargando mensaje="Buscando la compra..."></app-cargando>
     }
     @else if(mensajeError(); as mensaje){
@@ -56,6 +56,8 @@
             @let funcion = compra.entradas[0].funcion_butaca.funcion;
 
             <div class="resultado">
+
+                <button type="button" class="tito-btn-secundario btn-volver" (click)="limpiar()">Volver</button>
 
                 <div class="resultado-cabecera">
                     <span class="resultado-codigo">{{compra.codigo}}</span>
@@ -93,13 +95,7 @@
                 </div>
 
                 <div class="fila">
-                    @if(isValidando()){
-                        <app-cargando mensaje="Validando..."></app-cargando>
-                    }
-                    @else{
-                        <button type="button" class="tito-btn-primario" (click)="validarCompra()">Validar compra</button>
-                        <button type="button" class="tito-btn-secundario" (click)="limpiar()">Cancelar</button>
-                    }
+                    <button *appCargando="isValidando(); mensaje: 'Validando...'; diametro: 28" type="button" class="tito-btn-primario tito-btn-ancho" (click)="validarCompra()">Validar compra</button>
                 </div>
 
             </div>

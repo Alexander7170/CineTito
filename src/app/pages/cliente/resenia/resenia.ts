@@ -10,9 +10,10 @@ import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { ReseniaCreacion } from '../../../features/resenia/dto/resenia-creacion.dto';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 
 @Component({
-  imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando],
+  imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando, CargandoDirective],
   selector: 'app-resenia',
   styleUrl: './resenia.scss',
   templateUrl: './resenia.html',

@@ -6,11 +6,12 @@ import { RouterLink } from '@angular/router';
 import { CategoriaProductoCandyPipe } from '../../../shared/pipes/categoria-producto-candy-pipe';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { LogService } from '../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 
 @Component({
-  imports: [RouterLink, CategoriaProductoCandyPipe, Cargando],
+  imports: [RouterLink, CategoriaProductoCandyPipe, Cargando, CargandoDirective],
   selector: 'app-candy',
   styleUrl: './candy.scss',
   templateUrl: './candy.html',

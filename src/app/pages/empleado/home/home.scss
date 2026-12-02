@@ -28,12 +28,6 @@
     width: 95%;
     max-width: 560px;
     margin: 0 auto 30px;
-    padding: 24px;
-    color: var(--color-tierra);
-    background-color: var(--color-crema-campo);
-    border: 2px solid var(--color-madera);
-    border-radius: 16px;
-    box-shadow: 0 6px 0 var(--color-madera-oscura), 0 12px 28px rgba(59, 42, 28, 0.2);
 }
 
 .opciones{
@@ -240,9 +234,9 @@
 
 .fila{
     display: flex;
-    gap: 16px;
+    justify-content: center;
+}
 
-    > *{
-        flex: 1 1 0;
-    }
+.btn-volver{
+    align-self: flex-start;
 }

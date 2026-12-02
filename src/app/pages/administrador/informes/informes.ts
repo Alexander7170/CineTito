@@ -5,13 +5,13 @@ import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { CompraService } from '../../../features/flujo-compra/compra/compra.service';
 import { EstadoCompraEnum } from '../../../features/flujo-compra/compra/estado-compra.enum';
-import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
 import { descargarPDFInforme } from '../../../shared/helpers/manejador-pdf';
 import { descargarExcelInforme } from '../../../shared/helpers/manejador-excel';
 
 @Component({
-  imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, Cargando, DatePipe],
+  imports: [ReactiveFormsModule, MatInput, MatFormFieldModule, CargandoDirective, DatePipe],
   selector: 'app-informes',
   styleUrl: './informes.scss',
   templateUrl: './informes.html',

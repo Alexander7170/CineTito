@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { TipoButacaService } from '../../../features/butacas/butaca-tipo/tipo-butaca.service';
 import { TipoButacaModel } from '../../../features/butacas/butaca-tipo/tipo-butaca.model';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { TipoButacaEnum } from '../../../features/butacas/butaca-tipo/tipo-butaca.enum';
 import { TipoButacaPipe, TipoCuponPipe } from '../../../shared/pipes';
 import { CuponModel } from '../../../features/gestion-cupones/cupon/cupon.model';
@@ -16,7 +17,7 @@ import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { LogService } from '../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 @Component({
-  imports: [RouterLink,Cargando,TipoButacaPipe,TipoCuponPipe],
+  imports: [RouterLink,Cargando,TipoButacaPipe,TipoCuponPipe,CargandoDirective],
   selector: 'app-valores-formatos',
   styleUrl: './valores-formatos.scss',
   templateUrl: './valores-formatos.html',

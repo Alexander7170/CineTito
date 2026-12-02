@@ -1,5 +1,3 @@
-<h1 class="titulo tito-titulo-granja">Modificación de cupón</h1>
-
 @if(isLoading()){
     <app-cargando></app-cargando>
 }
@@ -7,6 +5,11 @@
 @else{
 
 <form [formGroup]="formModificacionCupon" class="formulario tito-card-granja">
+
+    <div class="formulario-cabecera">
+        <button type="button" class="tito-btn-secundario btn-volver" (click)="salir()">Volver</button>
+        <h1 class="titulo tito-titulo-granja">Modificación de cupón</h1>
+    </div>
 
     <p class="tipo">{{tipoCupon()! | tipoCupon}}</p>
 
@@ -29,14 +32,8 @@
 
     </mat-form-field>
 
-    <div class="fila">
-        @if(isUpdating()){
-            <app-cargando></app-cargando>
-        }
-        @else{
-            <input type="submit" (click)="guardarModificacion()" class="tito-btn-primario">
-            <button type="button" (click)="salir()"  class="tito-btn-secundario">Cancelar</button>
-        }
+    <div class="formulario-pie">
+        <input *appCargando="isUpdating(); mensaje: 'Guardando cambios...'; diametro: 28" type="submit" (click)="guardarModificacion()" class="tito-btn-primario tito-btn-ancho" value="Guardar cambios">
     </div>
 
 </form>

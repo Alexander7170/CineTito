@@ -12,8 +12,9 @@ import { GeneroPipe } from '../../../shared/pipes';
 import { ReseniaService } from '../../../features/resenia/resenia.service';
 import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.model';
 import { RouterLink } from '@angular/router';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 @Component({
-  imports: [TarjetaPelicula, RouterLink, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe],
+  imports: [TarjetaPelicula, RouterLink, ReactiveFormsModule, MatSelectModule, MatInput, MatFormField, KeyValuePipe, GeneroPipe, Cargando],
   selector: 'app-cartelera',
   styleUrl: './cartelera.scss',
   templateUrl: './cartelera.html',

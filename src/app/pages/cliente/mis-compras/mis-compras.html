@@ -30,7 +30,7 @@
                             <span class="total">$ {{calcularTotalCompra(compra)}}</span>
                         </div>
                         <div class="compra-acciones">
-                            <button class="tito-btn-peligro" (click)="clickCancelarCompra(compra)" [disabled]="isLoadingCancelacion()">Cancelar compra</button>
+                            <button *appCargando="isLoadingCancelacion() === compra.id; mensaje: 'Cancelando...'" class="tito-btn-peligro" (click)="clickCancelarCompra(compra)">Cancelar compra</button>
                             <a class="tito-btn-primario" [routerLink]="['/cliente/compra', compra.id]">Ver compra</a>
                         </div>
                     </div>
