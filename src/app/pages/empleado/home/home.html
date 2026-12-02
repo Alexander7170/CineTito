@@ -44,21 +44,10 @@
         <p class="alerta alerta-exito">Compra validada. ¡Que disfrute la función!</p>
     }
     @else if(compra(); as compra){
-
-        @if(compra.estado_compra === 'VALIDADA'){
-            <p class="alerta alerta-advertencia">La compra {{compra.codigo}} ya fue validada.</p>
-        }
-        @else if(compra.estado_compra !== 'ABONADA'){
-            <p class="alerta alerta-advertencia">La compra {{compra.codigo}} no se puede validar porque está {{compra.estado_compra}}.</p>
-        }
-        @else{
-            <!-- Todas las entradas de una compra son de la misma funcion -->
+        <!-- Todas las entradas de una compra son de la misma funcion -->
             @let funcion = compra.entradas[0].funcion_butaca.funcion;
 
             <div class="resultado">
-
-                <button type="button" class="tito-btn-secundario btn-volver" (click)="limpiar()">Volver</button>
-
                 <div class="resultado-cabecera">
                     <span class="resultado-codigo">{{compra.codigo}}</span>
                     <span class="estado" [class]="'estado-' + compra.estado_compra">{{compra.estado_compra}}</span>
@@ -100,6 +89,4 @@
 
             </div>
         }
-    }
-
 </section>

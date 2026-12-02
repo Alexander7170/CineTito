@@ -13,6 +13,9 @@ import { ClienteService } from '../../../features/gestion-usuarios/cliente/clien
 import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
 import { LogService } from '../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
+import { CompraValidadaError } from '../../../core/errores-propios/errores-de-compra/compra-validada.error';
+import { CompraFueraDeHorarioPermitidoError } from '../../../core/errores-propios/errores-de-compra/compra-fuera-horario-permitido.error';
+import { CompraCanceladaError } from '../../../core/errores-propios/errores-de-compra/compra-cancelada.error';
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, CargandoDirective, DatePipe, HorarioPipe, IdiomaPipe],
@@ -133,17 +136,22 @@ export class Home implements OnDestroy {
     }
 
     this.isValidando.set(true);
-    await this.compraService.validarCompra(compra.id);
-    await this.logService.crearMiLog(AccionLogEnum.VALIDAR_COMPRA, `Código: ${compra.codigo}`)
-    if(compra.cliente){
-      console.log("Se intento otorgar puntos")
-      await this.clienteService.updatePuntos(compra.cliente.id, compra.cliente.puntos + getTotalCompra(compra))
+    try {
+      await this.compraService.validarCompra(compra.id);
+      await this.logService.crearMiLog(AccionLogEnum.VALIDAR_COMPRA, `Código: ${compra.codigo}`)
+      if(compra.cliente){
+        await this.clienteService.updatePuntos(compra.cliente.id, compra.cliente.puntos + getTotalCompra(compra))
+      }
+      this.isValidada.set(true);
+    } catch (error) {
+        if(error instanceof CompraValidadaError) this.mensajeError.set("No se puede validar una compra que ya esta validada");
+        else if(error instanceof CompraFueraDeHorarioPermitidoError) this.mensajeError.set("No se puede validar la compra, tiene que estar dentro de 2 horas antes de inicio de funcion");
+        else if(error instanceof CompraCanceladaError) this.mensajeError.set("No se puede validar la compra porque esta actualmente cancelada");
+        else throw error
+    }finally{
+      this.isValidando.set(false);
     }
     
-    // Se limpian los datos y queda solo el mensaje de exito
-    this.limpiar();
-    this.isValidada.set(true);
-    this.isValidando.set(false);
   }
 
   protected limpiar(){
