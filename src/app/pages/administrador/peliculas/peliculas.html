@@ -50,7 +50,7 @@
                     <td class="col-acciones tito-col-compacta">
                         <div class="botones-acciones">
                             <a class="tito-btn-secundario btn-accion" [routerLink]="['modificacion', peli.id]">Editar</a>
-                            <button type="button" class="tito-btn-secundario btn-accion" (click)="clickCambiarActividad(peli)" [disabled]="isLoadingUpdateActividad() === peli.id">
+                            <button *appCargando="isLoadingUpdateActividad() === peli.id" type="button" class="tito-btn-secundario btn-accion" (click)="clickCambiarActividad(peli)">
                                 {{peli.activo ? 'Ocultar' : 'Mostrar'}}
                             </button>
                         </div>

@@ -6,7 +6,7 @@
     </div>
 
     @if(isLoading()){
-        <p class="txt-vacio">Cargando películas...</p>
+        <app-cargando mensaje="Cargando películas..."></app-cargando>
     }
     @else if(peliculasProximamente()?.length === 0){
         <p class="txt-vacio">No se encuentra disponible ninguna película por el momento</p>

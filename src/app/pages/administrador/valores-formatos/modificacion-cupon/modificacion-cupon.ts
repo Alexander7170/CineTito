@@ -6,11 +6,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { CuponService } from '../../../../features/gestion-cupones/cupon/cupon.service';
 import { TipoCuponesEnum } from '../../../../features/gestion-cupones/cupon/tipo-cupones.enum';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { TipoCuponPipe } from '../../../../shared/pipes';
 import { LogService } from '../../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, TipoCuponPipe],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, CargandoDirective, TipoCuponPipe],
   selector: 'app-modificacion-cupon',
   styleUrl: './modificacion-cupon.scss',
   templateUrl: './modificacion-cupon.html',

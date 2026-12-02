@@ -4,8 +4,9 @@ import { PeliculaModel } from '../../../features/pelicula/pelicula/pelicula.mode
 import { signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { TarjetaPelicula } from '../../../shared/components/tarjeta-pelicula/tarjeta-pelicula';
+import { Cargando } from '../../../shared/components/cargando/cargando';
 @Component({
-  imports: [TarjetaPelicula],
+  imports: [TarjetaPelicula, Cargando],
   selector: 'app-proximamente',
   styleUrl: './proximamente.scss',
   templateUrl: './proximamente.html',

@@ -6,6 +6,7 @@ import { PeliculaService } from '../../../features/pelicula/pelicula/pelicula.se
 import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
 import { DiaSemanaPipe, HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ReseniaService } from '../../../features/resenia/resenia.service';
@@ -15,7 +16,7 @@ import { FuncionModel } from '../../../features/funcion/funcion.model';
 import { ReseniaModel } from '../../../features/resenia/resenia.model';
 
 @Component({
-  imports: [IdiomaPipe, Cargando, DatePipe, DiaSemanaPipe, HorarioPipe, MatIconModule, TarjetaPelicula],
+  imports: [IdiomaPipe, Cargando, CargandoDirective, DatePipe, DiaSemanaPipe, HorarioPipe, MatIconModule, TarjetaPelicula],
   selector: 'app-precompra',
   styleUrl: './precompra.scss',
   templateUrl: './precompra.html',

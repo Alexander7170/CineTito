@@ -8,10 +8,11 @@ import { MatInput } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { LogService } from '../../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInput, Cargando, CargandoDirective],
   selector: 'app-modificacion-formatos',
   styleUrl: './modificacion-formatos.scss',
   templateUrl: './modificacion-formatos.html',

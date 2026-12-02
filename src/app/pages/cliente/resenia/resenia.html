@@ -5,6 +5,8 @@
 
     <form class="formulario tito-card-granja" [formGroup]="formResenia">
 
+        <button type="button" class="tito-btn-secundario btn-volver" (click)="salir()">Volver</button>
+
         <!-- Poster a la izquierda, nombre y calificacion a la derecha -->
         <div class="cabecera">
             <img class="poster" [src]="pelicula.url_img" [alt]="'Póster de ' + pelicula.nombre">
@@ -35,15 +37,9 @@
             <mat-error>Campo requerido</mat-error>
         </mat-form-field>
 
-        @if(isLoadingCreate()){
-            <app-cargando></app-cargando>
-        }
-        @else{
-            <div class="formulario-pie">
-                <input class="tito-btn-secundario" type="button" (click)="salir()" value="Cancelar">
-                <input class="tito-btn-primario" type="submit" (click)="clickCrearResenia()" value="Publicar reseña">
-            </div>
-        }
+        <div class="formulario-pie">
+            <input *appCargando="isLoadingCreate(); mensaje: 'Publicando reseña...'; diametro: 28" class="tito-btn-primario tito-btn-ancho" type="submit" (click)="clickCrearResenia()" value="Publicar reseña">
+        </div>
 
     </form>
 }

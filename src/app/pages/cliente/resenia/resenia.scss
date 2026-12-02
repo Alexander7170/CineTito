@@ -73,10 +73,14 @@
     }
 }
 
-// Botones a la derecha
+.btn-volver {
+    align-self: flex-start;
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 15px;
+}
+
 .formulario-pie {
     display: flex;
-    flex-flow: row wrap;
-    justify-content: flex-end;
-    gap: 12px;
+    justify-content: center;
 }

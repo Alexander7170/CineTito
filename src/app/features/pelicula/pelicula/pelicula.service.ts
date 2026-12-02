@@ -161,8 +161,8 @@ export class PeliculaService {
 
 
     private selectPeliculas(){
-        return this.tablaPeliculas.select<"*, ...pelicula_generos(generos:genero), ...pelicula_formatos(formato:tipo_formato, precio_preventa), ...pelicula_idiomas(idiomas:idioma)", GetPeliculaDTO>(
-            "*, ...pelicula_generos(generos:genero), ...pelicula_formatos(formato:tipo_formato, precio_preventa), ...pelicula_idiomas(idiomas:idioma)"
+        return this.tablaPeliculas.select<"*, ...pelicula_generos(generos:genero), formatosDisponibles:pelicula_formatos(formato:tipo_formato, precio_preventa), ...pelicula_idiomas(idiomas:idioma)", GetPeliculaDTO>(
+            "*, ...pelicula_generos(generos:genero), formatosDisponibles:pelicula_formatos(formato:tipo_formato, precio_preventa), ...pelicula_idiomas(idiomas:idioma)"
         );
     }
 

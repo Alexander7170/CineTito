@@ -66,12 +66,9 @@
 
                 <app-tarjeta-pelicula [pelicula]="pelicula"></app-tarjeta-pelicula>
 
-                <button class="tito-btn-primario btn-comprar" (click)="reservarEntradas()" [disabled]="!funcionElegida() || isLoadingCompra()">
+                <button *appCargando="isLoadingCompra(); mensaje: 'Verificando lugares...'; diametro: 28" class="tito-btn-primario btn-comprar" (click)="reservarEntradas()" [disabled]="!funcionElegida()">
 
-                    @if(isLoadingCompra()){
-                        Cargando...
-                    }
-                    @else if(!funcionElegida()){
+                    @if(!funcionElegida()){
                         Elige una funcion primero
                     }
                     @else if(funcionElegida()){

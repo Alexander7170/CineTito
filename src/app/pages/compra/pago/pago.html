@@ -143,14 +143,9 @@
                     </div>
                 }
 
-                <button type="button" class="tito-btn-primario btn-ancho" (click)="confirmarCompra()" [disabled]="isLoadingPago()">
-                    @if(isLoadingPago()){
-                        Procesando...
-                    }
-                    @else{
-                        <mat-icon>check</mat-icon>
-                        Confirmar compra
-                    }
+                <button *appCargando="isLoadingPago(); mensaje: 'Procesando la compra...'; diametro: 28" type="button" class="tito-btn-primario btn-ancho" (click)="confirmarCompra()">
+                    <mat-icon>check</mat-icon>
+                    Confirmar compra
                 </button>
                 <a class="tito-btn-secundario btn-ancho" routerLink="../candy">
                     <mat-icon>arrow_back</mat-icon>

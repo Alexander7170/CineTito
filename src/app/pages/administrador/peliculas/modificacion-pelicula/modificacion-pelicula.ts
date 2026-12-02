@@ -14,11 +14,12 @@ import { GeneroPeliculaEnum } from '../../../../features/pelicula/pelicula-gener
 import { AccionLogEnum } from '../../../../features/gestion-log/accion-log.enum';
 import { ClasificacionPipe, GeneroPipe } from '../../../../shared/pipes';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { esFormatoUUIDCorrecto } from '../../../../shared/helpers/verificar-formato-uuid';
 import { IdNoExiste } from '../../../../core/errores-propios/id-no-existe.error';
 
 @Component({
-  imports: [ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule, ClasificacionPipe, GeneroPipe, Cargando],
+  imports: [ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule, ClasificacionPipe, GeneroPipe, Cargando, CargandoDirective],
   selector: 'app-modificacion-pelicula',
   styleUrl: './modificacion-pelicula.scss',
   templateUrl: './modificacion-pelicula.html',

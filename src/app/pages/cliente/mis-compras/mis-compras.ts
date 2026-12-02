@@ -6,6 +6,7 @@ import { EstadoCompraEnum } from '../../../features/flujo-compra/compra/estado-c
 import { DatePipe, formatDate } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Cargando } from '../../../shared/components/cargando/cargando';
+import { CargandoDirective } from '../../../shared/directives/cargando.directive';
 import { HorarioPipe, IdiomaPipe } from '../../../shared/pipes';
 import { getTotalCompra } from '../../../shared/helpers/calcular-total-compra';
 import { CancelacionHorarioInvalidoError } from '../../../core/errores-propios/cancelacion-horario-invalido.error';
@@ -14,7 +15,7 @@ import { ModalService } from '../../../shared/services/modal.service';
 import { getPuntosCompra } from '../../../shared/helpers/calcular-puntos-compra';
 
 @Component({
-  imports: [Cargando, DatePipe, RouterLink, HorarioPipe, IdiomaPipe],
+  imports: [Cargando, CargandoDirective, DatePipe, RouterLink, HorarioPipe, IdiomaPipe],
   selector: 'app-mis-compras',
   styleUrl: './mis-compras.scss',
   templateUrl: './mis-compras.html',
@@ -28,7 +29,7 @@ export class MisCompras {
   private readonly locale = inject(LOCALE_ID);
 
   protected isLoadingPage = signal(true);
-  protected isLoadingCancelacion = signal(false);
+  protected isLoadingCancelacion = signal<string|null>(null);
   protected isErrorCancelacion = signal(false);
   protected misComprasAbonadas = signal<CompraVisualizacion[]>([]);
   protected readonly calcularTotalCompra = getTotalCompra;
@@ -57,7 +58,7 @@ export class MisCompras {
 
   private async cancelarCompra(compra: CompraVisualizacion){
     try{
-      this.isLoadingCancelacion.set(true);
+      this.isLoadingCancelacion.set(compra.id);
       await this.compraService.cancelarCompra(compra.id);
       this.misComprasAbonadas.update(compras => compras.filter(c => c.id !== compra.id));
       this.snackService.exito("Tu compra fue cancelada. La devolución ya está en tu cuenta");
@@ -71,7 +72,7 @@ export class MisCompras {
       }
     }
     finally{
-      this.isLoadingCancelacion.set(false);
+      this.isLoadingCancelacion.set(null);
     }
 
   }

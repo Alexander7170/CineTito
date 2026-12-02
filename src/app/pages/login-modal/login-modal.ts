@@ -7,9 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
 import { UsuarioService } from '../../features/gestion-usuarios/usuario/usuario.service';
+import { CargandoDirective } from '../../shared/directives/cargando.directive';
 
 @Component({
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, RouterLink, MatDialogClose],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, RouterLink, MatDialogClose, CargandoDirective],
   selector: 'app-login-modal',
   styleUrl: './login-modal.scss',
   templateUrl: './login-modal.html',
