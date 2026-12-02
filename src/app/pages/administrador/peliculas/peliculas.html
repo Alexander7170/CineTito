@@ -9,7 +9,7 @@
                 <p>Todo lo que está sembrado en la cartelera</p>
             </div>
             <div class="barra-acciones">
-                <button type="button" class="tito-btn-secundario btn-crear" (click)="clickEnviarAvisos()">Enviar avisos de venta</button>
+                <button *appCargando="isEnviandoAvisos(); mensaje: 'Enviando avisos...'; diametro: 28" type="button" class="tito-btn-secundario btn-crear" (click)="clickEnviarAvisos()">Enviar avisos de venta</button>
                 <a class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</a>
             </div>
         </div>

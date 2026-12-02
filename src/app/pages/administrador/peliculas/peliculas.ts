@@ -12,6 +12,8 @@ import { CargandoDirective } from '../../../shared/directives/cargando.directive
 import { LogService } from '../../../features/gestion-log/log.service';
 import { AccionLogEnum } from '../../../features/gestion-log/accion-log.enum';
 import { isFechaEstrenoFutura, isPeliculaEnPreventa, tienePreventa } from '../../../shared/helpers/fechas';
+import { SuscripcionPushService } from '../../../features/suscripcion-push/suscripcion-push.service';
+import { SnackBarService } from '../../../shared/services/snack-bar.service';
 @Component({
   imports: [DuracionPipe,ClasificacionPipe, DatePipe, RecortarTextoPipe, GeneroPipe,IdiomaPipe, RouterLink, Cargando, CargandoDirective],
   selector: 'app-peliculas',
@@ -24,12 +26,28 @@ export class Peliculas {
   protected isLoadingUpdateActividad = signal<string|null>(null);
   private readonly peliculaService = inject(PeliculaService);
   private readonly logService = inject(LogService);
+  private readonly suscripcionPushService = inject(SuscripcionPushService);
+  private readonly snackBar = inject(SnackBarService);
+  protected isEnviandoAvisos = signal(false);
   protected peliculas = signal<PeliculaModel[]|null>(null);
   protected canalRealTime:RealtimeChannel| null = null
 
 
-  protected clickEnviarAvisos(){
+  protected async clickEnviarAvisos(){
 
+    this.isEnviandoAvisos.set(true);
+    try{
+      const resultado = await this.suscripcionPushService.enviarAvisosDeVenta();
+      if(resultado.peliculas === 0){
+        this.snackBar.exito("No hay películas con la venta abierta para avisar");
+      }
+      else{
+        this.snackBar.exito(`Se enviaron ${resultado.enviados} avisos de ${resultado.peliculas} película(s)`, 5);
+      }
+    }
+    finally{
+      this.isEnviandoAvisos.set(false);
+    }
   }
 
   // Proximamente/Cartelera no se guarda en la base: sale de comparar la fecha de estreno con hoy
