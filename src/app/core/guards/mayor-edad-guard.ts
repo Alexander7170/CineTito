@@ -9,6 +9,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ModalError } from '../../shared/components/modal-error/modal-error';
 import { ModalInformacion } from '../../shared/components/modal-informacion/modal-informacion';
 import { PeliculaService } from '../../features/pelicula/pelicula/pelicula.service';
+import { convertirFechaATexto } from '../../shared/helpers/fechas';
 export const mayorEdadGuard: CanActivateFn = async (route, state) => {
   
   const funcionService = inject(FuncionService);
@@ -45,10 +46,9 @@ export const mayorEdadGuard: CanActivateFn = async (route, state) => {
 
   const usuario = await clienteService.getClientePorID(idUsuario);
   const fechaLimite = new Date();
-  const fechaNacimientoUser = new Date(usuario.fecha_nacimiento);
   fechaLimite.setFullYear(fechaLimite.getFullYear() - edadMinima)
 
-  const cumpleEdad = fechaNacimientoUser <= fechaLimite;
+  const cumpleEdad = usuario.fecha_nacimiento.slice(0, 10) <= convertirFechaATexto(fechaLimite);
   if(!cumpleEdad){
     modal.open(ModalError, {data: `Esta película es para mayores de ${edadMinima} años.`});
   }
