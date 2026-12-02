@@ -8,8 +8,19 @@ import { environment } from '../../../environments/environment';
 export class SuscripcionPushService {
 
     private readonly tableName = "suscripciones_push";
-    private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
+    private readonly supabase = inject(SupabaseService).Supabase;
+    private readonly table = this.supabase.from(this.tableName);
     private readonly swPush = inject(SwPush);
+
+
+    public async enviarAvisosDeVenta(): Promise<{peliculas: number, enviados: number, fallidos: number}> {
+
+        const { data, error } = await this.supabase.functions.invoke("avisar-peliculas-a-la-venta");
+
+        if(error) throw new Error(error.message);
+
+        return data;
+    }
 
 
     public async registrarDispositivo(idCliente: string): Promise<void> {
