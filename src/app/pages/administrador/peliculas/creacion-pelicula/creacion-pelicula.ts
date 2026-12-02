@@ -124,7 +124,7 @@ export class CreacionPelicula {
     const {esProximamente, fechaEstreno, tienePreventa, preciosPreventa} = this.controlesPasoDos;
 
     // fechaPasada deja pasar hoy, pero una pelicula proximamente tiene que estrenarse despues de hoy
-    if(esProximamente.value && fechaEstreno.value && !isFechaEstrenoFutura(new Date(fechaEstreno.value))){
+    if(esProximamente.value && fechaEstreno.value && !isFechaEstrenoFutura(new Date(`${fechaEstreno.value}T00:00`))){
       fechaEstreno.setErrors({noEsFutura: true});
     }
 
@@ -134,6 +134,7 @@ export class CreacionPelicula {
     }
 
     const controles = this.controlesPasoUno;
+    const textoEstreno = esProximamente.value ? fechaEstreno.value! : hoyTexto();
 
     const pelicula: PeliculaCreacion = {
       nombre: controles.nombre.value!,
@@ -141,7 +142,7 @@ export class CreacionPelicula {
       duracion: controles.duracion.value!,
       clasificacion: controles.clasificacion.value!,
       activo: true,
-      fecha_estreno: esProximamente.value ? fechaEstreno.value! : hoyTexto(),
+      fecha_estreno: new Date(`${textoEstreno}T00:00`).toISOString(),
       generos: controles.generos.value!,
       idiomas: controles.idiomas.value!,
       file: controles.file.value!,
@@ -156,7 +157,7 @@ export class CreacionPelicula {
 
     this.isLoading.set(true);
     await this.peliculaS.crear(pelicula, formatos);
-    await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estreno: ${pelicula.fecha_estreno}`);
+    await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estreno: ${textoEstreno}`);
     this.isLoading.set(false);
     this.salir();
   }
@@ -179,6 +180,16 @@ export class CreacionPelicula {
         return;
       }
     }
+  }
+  protected accesoRapido(){
+    const valorAleatorio = Math.random().toString().slice(2,8);
+    this.controlesPasoUno.nombre.setValue(valorAleatorio);
+    this.controlesPasoUno.formatos.setValue([TipoFormatoEnum.DOS_D]);
+    this.controlesPasoUno.clasificacion.setValue(ClasificacionPeliculasEnum.SIN_RESTRICCION);
+    this.controlesPasoUno.sinopsis.setValue("SINOPSIS GENERADA POR ACCESO RAPIDO");
+    this.controlesPasoUno.generos.setValue([GeneroPeliculaEnum.DOCUMENTAL, GeneroPeliculaEnum.MUSICAL]);
+    this.controlesPasoUno.duracion.setValue(180);
+    this.controlesPasoUno.idiomas.setValue([IdiomaEnum.CASTELLANO])
   }
 
   protected salir(){

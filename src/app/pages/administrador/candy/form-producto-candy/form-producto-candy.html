@@ -96,7 +96,11 @@
             <input *appCargando="isLoadingCreate(); mensaje: 'Guardando producto...'; diametro: 28" class="tito-btn-primario tito-btn-ancho" type="submit"
                 (click)="isNewProduct()? clickCrearProducto():clickModificarProducto()"
                 [value]="isNewProduct() ? 'Crear producto' : 'Guardar cambios'">
+            
         </div>
+        @if(isNewProduct()){
+            <button (click)="accesoRapido()">Rellenar campos</button>
+        }
 
     </form>
 }

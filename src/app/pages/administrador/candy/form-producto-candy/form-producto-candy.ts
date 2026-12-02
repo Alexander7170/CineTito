@@ -145,6 +145,17 @@ export class FormProductoCandy {
     return this.route.snapshot.paramMap.get("id");
   }
 
+  protected accesoRapido(){
+    const valorAleatorio = Math.random().toString().slice(2,8);
+
+    this.formControls.nombre.setValue(valorAleatorio);
+    this.formControls.descripcion.setValue("DESCRIPCION GENERADA AUTOMATICAMENTE");
+    this.formControls.activo.setValue(true);
+    this.formControls.categoria.setValue(CategoriaProductoCandyEnum.SNACKS);
+    this.formControls.precio.setValue(20000);
+    this.formControls.puntos.setValue(40000);
+  }
+
   async ngOnInit(){
 
     const id = this.getId();

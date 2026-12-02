@@ -13,7 +13,7 @@ import { DatePipe } from '@angular/common';
 import { IdiomaPipe } from '../../../../shared/pipes';
 import { FuncionCreacionDTO } from '../../../../features/funcion/dto/funcion-creacion.dto';
 import { FuncionSinSalaError } from '../../../../core/errores-propios/funcion-sin-sala.error';
-import { getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
+import { convertirFechaATexto, getFechaFin, hoyTexto, isFechaEstrenoFutura } from '../../../../shared/helpers/fechas';
 import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
 import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
@@ -105,7 +105,7 @@ export class CreacionFuncion {
 
     // Ni antes del estreno ni antes de hoy: si la pelicula ya esta en cartelera, el minimo es hoy
     const hoy = new Date()
-    this.fechaMinima.set(peliculaElegida.fecha_estreno > hoy ? peliculaElegida.fecha_estreno.toISOString() : new Date().toISOString());
+    this.fechaMinima.set(convertirFechaATexto(peliculaElegida.fecha_estreno > hoy ? peliculaElegida.fecha_estreno : hoy));
     this.controlsEtapa2.fechaInicio.setValidators([Validators.required, fechaPasada(this.fechaMinima())]);
     // Despues del reset (si no, lo borra): arranca en el primer dia permitido
     this.controlsEtapa2.fechaInicio.setValue(this.fechaMinima());
