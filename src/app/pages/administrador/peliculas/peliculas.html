@@ -8,7 +8,10 @@
                 <h1 class="tito-titulo-granja">Películas</h1>
                 <p>Todo lo que está sembrado en la cartelera</p>
             </div>
-            <a class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</a>
+            <div class="barra-acciones">
+                <button type="button" class="tito-btn-secundario btn-crear" (click)="clickEnviarAvisos()">Enviar avisos de venta</button>
+                <a class="tito-btn-primario btn-crear" routerLink="creacion">Crear película</a>
+            </div>
         </div>
         <div class="tito-tabla-scroll">
         <table class="tito-tabla">

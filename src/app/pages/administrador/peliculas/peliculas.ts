@@ -28,6 +28,10 @@ export class Peliculas {
   protected canalRealTime:RealtimeChannel| null = null
 
 
+  protected clickEnviarAvisos(){
+
+  }
+
   // Proximamente/Cartelera no se guarda en la base: sale de comparar la fecha de estreno con hoy
   protected getEstado(pelicula: PeliculaModel): string {
     if(!pelicula.activo){
