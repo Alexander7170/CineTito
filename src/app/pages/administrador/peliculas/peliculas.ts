@@ -31,19 +31,15 @@ export class Peliculas {
   protected isEnviandoAvisos = signal(false);
   protected peliculas = signal<PeliculaModel[]|null>(null);
   protected canalRealTime:RealtimeChannel| null = null
+  private readonly idPeliculaAviso = "3962d71d-c19b-412e-81dc-6be91350b28a";
 
 
   protected async clickEnviarAvisos(){
 
     this.isEnviandoAvisos.set(true);
     try{
-      const resultado = await this.suscripcionPushService.enviarAvisosDeVenta();
-      if(resultado.peliculas === 0){
-        this.snackBar.exito("No hay películas con la venta abierta para avisar");
-      }
-      else{
-        this.snackBar.exito(`Se enviaron ${resultado.enviados} avisos de ${resultado.peliculas} película(s)`, 5);
-      }
+      const resultado = await this.suscripcionPushService.enviarAvisosDeVenta([this.idPeliculaAviso]);
+      this.snackBar.exito(`Se enviaron ${resultado.enviados} avisos`, 5);
     }
     finally{
       this.isEnviandoAvisos.set(false);

@@ -13,9 +13,11 @@ export class SuscripcionPushService {
     private readonly swPush = inject(SwPush);
 
 
-    public async enviarAvisosDeVenta(): Promise<{peliculas: number, enviados: number, fallidos: number}> {
+    public async enviarAvisosDeVenta(idsPeliculas: string[]): Promise<{peliculas: number, enviados: number, fallidos: number}> {
 
-        const { data, error } = await this.supabase.functions.invoke("avisar-peliculas-a-la-venta");
+        const { data, error } = await this.supabase.functions.invoke("avisar-peliculas-a-la-venta", {
+            body: { idsPeliculas }
+        });
 
         if(error) throw new Error(error.message);
 

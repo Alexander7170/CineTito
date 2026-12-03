@@ -24,18 +24,17 @@ Deno.serve(async (req) => {
       Deno.env.get("VAPID_PUBLIC_KEY")!,
       Deno.env.get("VAPID_PRIVATE_KEY")!,
     );
-    return await avisarPeliculasALaVenta();
+    const { idsPeliculas } = await req.json();
+    return await avisarPeliculasALaVenta(idsPeliculas);
   } catch (error) {
     console.error(error);
     return responder({ error: error instanceof Error ? error.message : String(error) }, 500);
   }
 });
 
-async function avisarPeliculasALaVenta(): Promise<Response> {
+async function avisarPeliculasALaVenta(idsPeliculas: string[]): Promise<Response> {
 
-  const { data: idsPeliculas, error: errorIds } = await supabase.rpc("peliculas_a_notificar");
-  if (errorIds) return responder({ error: errorIds.message }, 500);
-  if (!idsPeliculas || idsPeliculas.length === 0) return responder({ peliculas: 0, enviados: 0, fallidos: 0 });
+  if (!Array.isArray(idsPeliculas) || idsPeliculas.length === 0) return responder({ peliculas: 0, enviados: 0, fallidos: 0 });
 
   const { data: peliculas, error: errorPeliculas } = await supabase
     .from("peliculas").select("id, nombre").in("id", idsPeliculas);
