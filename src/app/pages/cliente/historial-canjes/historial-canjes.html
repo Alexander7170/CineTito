@@ -10,12 +10,17 @@
         </div>
 
         @for(compra of compras(); track compra.id){
-            <article class="canje tito-card-granja">
+            @let cancelada = compra.estado_compra === 'CANCELADA';
+            <article class="canje tito-card-granja" [class.canje-cancelado]="cancelada">
 
                 <div class="canje-cabecera">
                     <span class="canje-fecha">{{compra.created_at | date: "dd/MM/yyyy HH:mm"}}</span>
                     <span class="canje-codigo">Compra {{compra.codigo}}</span>
                 </div>
+
+                @if(cancelada){
+                    <p class="aviso-cancelada">Compra cancelada · te devolvimos los puntos</p>
+                }
 
                 @if(compra.entradas.length > 0){
                     <!-- Todas las entradas de una compra son de la misma funcion -->
