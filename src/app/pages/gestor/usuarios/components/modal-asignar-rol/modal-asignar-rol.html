@@ -1,0 +1,19 @@
+<div class="container-asignar">
+    <h2>Asignar rol</h2>
+    <p>{{data.usuario.nombre}} {{data.usuario.apellido}}</p>
+
+    <mat-form-field class="campo">
+        <mat-label>Rol</mat-label>
+        <mat-select [formControl]="rolElegido" canSelectNullableOptions>
+            <mat-option [value]="null">Sin rol</mat-option>
+            @for(rol of data.roles; track rol.id){
+                <mat-option [value]="rol.id">{{rol.nombre}}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <div class="botones">
+        <button type="button" class="tito-btn-secundario" [mat-dialog-close]="undefined">Cancelar</button>
+        <button type="button" class="tito-btn-primario" [mat-dialog-close]="rolElegido.value">Asignar</button>
+    </div>
+</div>

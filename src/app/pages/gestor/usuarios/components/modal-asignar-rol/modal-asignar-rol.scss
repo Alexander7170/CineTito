@@ -1,0 +1,39 @@
+.container-asignar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: min(400px, 90vw);
+    padding: 28px 32px;
+    text-align: center;
+
+    h2 {
+        margin: 0;
+        font-family: var(--fuente-titulos);
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--color-tierra);
+    }
+
+    p {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--color-tierra-suave);
+    }
+
+    .campo {
+        width: 100%;
+    }
+
+    .botones {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: center;
+        gap: 12px;
+
+        button {
+            min-width: 130px;
+        }
+    }
+}

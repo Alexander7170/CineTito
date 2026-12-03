@@ -1,0 +1,58 @@
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <div class="tito-tabla-contenedor tito-card-granja">
+        <div class="tito-tabla-barra">
+            <div>
+                <h1 class="tito-titulo-granja">Administradores</h1>
+                <p>Asigná a cada administrador el rol que define a qué zonas puede entrar</p>
+            </div>
+        </div>
+        <div class="tito-tabla-scroll">
+        <table class="tito-tabla">
+            <thead>
+                <tr>
+                <th class="col-administrador">Administrador</th>
+                <th class="col-rol tito-col-compacta">Rol</th>
+                <th class="col-zonas">Zonas</th>
+                <th class="col-acciones tito-col-compacta">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (usuario of administradores(); track usuario.id) {
+                @let rol = usuario.rol_admin;
+                <tr [class.cargando]="isLoadingAsignacion() === usuario.id">
+                    <td class="col-administrador">
+                        <span class="administrador-nombre">{{ usuario.nombre }} {{ usuario.apellido }}</span>
+                        <span class="administrador-mail">{{ usuario.mail }}</span>
+                    </td>
+                    <td class="col-rol tito-col-compacta">
+                        <span class="rol" [class.sin-rol]="!rol">{{ rol ? rol.nombre : 'Sin rol' }}</span>
+                    </td>
+                    <td class="col-zonas">
+                        @if(rol){
+                            <div class="zonas">
+                                @for (zona of rol.zonasQueCubre; track zona) {
+                                    <span class="zona">{{ zona | zona }}</span>
+                                }
+                            </div>
+                        }
+                        @else{
+                            <span class="sin-zonas">No puede entrar a ninguna zona</span>
+                        }
+                    </td>
+                    <td class="col-acciones tito-col-compacta">
+                        <button *appCargando="isLoadingAsignacion() === usuario.id" type="button" class="tito-btn-primario btn-accion" (click)="clickAsignarRol(usuario)">Asignar rol</button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="4" class="tabla-vacia">No hay administradores cargados.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    </div>
+}

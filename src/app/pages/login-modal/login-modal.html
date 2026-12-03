@@ -1,5 +1,6 @@
 <div class="container-login">
 
+  <div class="columna-login">
     <div class="cabecera">
         <img class="logo" src="favicon.svg" alt="">
         <h2 class="titulo">Iniciar sesión</h2>
@@ -43,12 +44,22 @@
         <span>¿No tenés cuenta?</span>
         <a class="tito-btn-secundario btn-registro" routerLink="/registro" mat-dialog-close>Crear cuenta</a>
     </div>
+  </div>
 
     <section class="accesos-rapidos">
         <span class="accesos-titulo">Accesos rápidos</span>
         <div class="botones">
             <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoAdmin()">Administrador</button>
             <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoEmpleado()">Empleado</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoGestor()">Gestor</button>
+
+        </div>
+
+        <span class="accesos-titulo">Administradores con rol del gestor</span>
+        <div class="botones">
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoAdministradorConRol('juan@tito.com')">Juan</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoAdministradorConRol('ana@tito.com')">Ana</button>
+            <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoAdministradorConRol('pedro@tito.com')">Pedro</button>
         </div>
 
         <span class="accesos-titulo">Clientes por edad</span>
@@ -60,6 +71,7 @@
             <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente20()">20 años</button>
             <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoCliente21()">21 años</button>
             <button type="button" class="tito-btn-secundario btn-acceso" (click)="accederComoClienteMayorDe50()">56 años</button>
+
         </div>
     </section>
 

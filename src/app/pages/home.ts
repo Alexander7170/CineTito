@@ -9,6 +9,7 @@ import { UsuarioService } from '../features/gestion-usuarios/usuario/usuario.ser
 import { getRutaHome } from '../shared/helpers/ruta-home';
 import { LoginModal } from './login-modal/login-modal';
 import { SuscripcionPushService } from '../features/suscripcion-push/suscripcion-push.service';
+import { ZonasEnum } from '../features/roles-usuarios/zonas.enum';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
@@ -16,7 +17,7 @@ import { SuscripcionPushService } from '../features/suscripcion-push/suscripcion
   styleUrl: './home.scss',
   templateUrl: './home.html',
   // Las paginas del admin (candy, peliculas) necesitan el alto exacto de la pantalla para scrollear solo la tabla
-  host: { '[class.alto-pantalla]': 'userLogueado()?.rol === rolUsuarioEnum.ADMINISTRADOR' },
+  host: { '[class.alto-pantalla]': 'userLogueado()?.rol === rolUsuarioEnum.ADMINISTRADOR || userLogueado()?.rol === rolUsuarioEnum.GESTOR' },
 })
 export class Home {
   private readonly router = inject(Router);
@@ -28,6 +29,11 @@ export class Home {
   protected isLoadingPage = signal(true);
   protected userLogueado = signal<UsuarioModel | null>(null);
   protected rolUsuarioEnum = RolUsuarioEnum;
+  protected zonasEnum = ZonasEnum;
+
+  protected tieneZona(zona: ZonasEnum): boolean {
+    return this.userLogueado()?.rol_admin?.zonasQueCubre.includes(zona) ?? false;
+  }
 
   protected rutaHome(): string {
     return getRutaHome(this.userLogueado()?.rol ?? RolUsuarioEnum.ANONIMO);

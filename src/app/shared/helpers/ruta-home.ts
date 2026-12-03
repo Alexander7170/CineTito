@@ -8,7 +8,7 @@ export function getRutaHome(rol: RolUsuarioEnum): string {
         case RolUsuarioEnum.EMPLEADO:
             return "/empleado/home";
         case RolUsuarioEnum.GESTOR:
-            return "/gestor/home"
+            return "/gestor/usuarios"
         default:
             return "/cliente/home";
     }

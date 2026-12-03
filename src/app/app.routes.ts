@@ -26,10 +26,10 @@ export const routes: Routes = [
                 loadChildren:()=>import ("./pages/cliente/cliente.routes").then(m => m.RUTAS_CLIENTES)
             },
             {
-                path:"gestor/home",
+                path:"gestor",
                 data:{rolesPermitidos:[RolUsuarioEnum.GESTOR]},
                 canActivate:[esRolUsuarioGuard],
-                loadComponent:()=>import ("./pages/gestor/gestor").then(m=>m.Gestor)
+                loadChildren:()=>import ("./pages/gestor/gestor.routes").then(m=>m.RUTAS_GESTOR)
             },
             {
                 path:"",

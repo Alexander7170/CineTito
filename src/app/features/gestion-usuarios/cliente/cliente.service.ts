@@ -6,7 +6,7 @@ import { SupabaseService } from '../../../core/supabase/supabase.service';
 import { inject } from '@angular/core';
 import { UsuarioService } from '../usuario/usuario.service';
 import { AuthService } from '../../../core/supabase/auth.service';
-import { UsuarioModel } from '../usuario/usuario.model';
+import { UsuarioTabla } from '../usuario/usuario.tabla';
 import { RolUsuarioEnum } from '../usuario/rol-usuario.enum';
 import { AuthModel } from '../../../core/supabase/auth.dto';
 import { IdNoExiste } from '../../../core/errores-propios/id-no-existe.error';
@@ -26,7 +26,7 @@ export class ClienteService {
 
         const idUserAuth = await this.authS.registrarse(authModel);
 
-        const usuarioNuevo:UsuarioModel= {
+        const usuarioNuevo:UsuarioTabla= {
             id:idUserAuth,
             nombre: userCreacion.nombre,
             apellido: userCreacion.apellido,

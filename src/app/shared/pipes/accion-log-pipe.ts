@@ -21,7 +21,9 @@ export class AccionLogPipe implements PipeTransform {
     VALIDAR_COMPRA: "Validar compra",
     MODIFICAR_PRECIO_COMBO: "Modificar precio de combo",
     ACEPTAR_PROPUESTA: "Aceptar propuesta de película",
-    RECHAZAR_PROPUESTA: "Rechazar propuesta de película"
+    RECHAZAR_PROPUESTA: "Rechazar propuesta de película",
+    CREAR_ROL: "Crear rol",
+    ASIGNAR_ROL: "Asignar rol"
   }
 
   transform(value: AccionLogEnum, ...args: unknown[]): string {

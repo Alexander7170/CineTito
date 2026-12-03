@@ -1,14 +1,24 @@
 import { Routes } from "@angular/router";
+import { tieneZonaGuard } from "../../core/guards/tiene-zona-guard";
+import { ZonasEnum } from "../../features/roles-usuarios/zonas.enum";
 
 export const RUTAS_ADMINISTRADOR: Routes =[
-    
+
     {
         path:"home",
         loadComponent:()=>import("./home/home").then(m=>m.Home)
     },
+    {
+        path:"estadisticas",
+        data:{zona: ZonasEnum.ZONA_ESTADISTICAS},
+        canActivate:[tieneZonaGuard],
+        loadComponent:()=>import("./estadisticas/estadisticas").then(m=>m.Estadisticas)
+    },
 
     {
         path: "peliculas",
+        data:{zona: ZonasEnum.ZONA_PELICULAS},
+        canActivate:[tieneZonaGuard],
         children:[
             {
                 path: "",
@@ -27,6 +37,8 @@ export const RUTAS_ADMINISTRADOR: Routes =[
 
     {
         path:"funciones",
+        data:{zona: ZonasEnum.ZONA_FUNCIONES},
+        canActivate:[tieneZonaGuard],
         children: [
             {
                 path:"",
@@ -42,6 +54,8 @@ export const RUTAS_ADMINISTRADOR: Routes =[
 
     {
         path: "valores-formatos",
+        data:{zona: ZonasEnum.ZONA_FORMATOS},
+        canActivate:[tieneZonaGuard],
         children: [
             {
                 path:"",
@@ -64,6 +78,8 @@ export const RUTAS_ADMINISTRADOR: Routes =[
     },
     {
         path:"candy",
+        data:{zona: ZonasEnum.ZONA_CANDY},
+        canActivate:[tieneZonaGuard],
         children: [
             {
                 path:"",
@@ -77,23 +93,31 @@ export const RUTAS_ADMINISTRADOR: Routes =[
                 path:"modificacion/:id",
                 loadComponent: ()=>import("./candy/form-producto-candy/form-producto-candy").then(m=>m.FormProductoCandy)
             }
-                
+
         ]
     },
     {
         path:"propuestas",
+        data:{zona: ZonasEnum.ZONA_PELICULAS},
+        canActivate:[tieneZonaGuard],
         loadComponent: ()=>import("./propuestas/propuestas").then(m=>m.Propuestas),
     },
     {
         path:"panel-log",
+        data:{zona: ZonasEnum.ZONA_PANEL_LOG},
+        canActivate:[tieneZonaGuard],
         loadComponent: ()=>import("./panel-log/panel-log").then(m=>m.PanelLog),
     },
     {
         path: "informes",
+        data:{zona: ZonasEnum.ZONA_INFORMES},
+        canActivate:[tieneZonaGuard],
         loadComponent: ()=>import("./informes/informes").then(m=>m.Informes)
     },
     {
         path:"combos",
+        data:{zona: ZonasEnum.ZONA_COMBOS},
+        canActivate:[tieneZonaGuard],
         children: [
             {
                 path:"",
@@ -105,6 +129,6 @@ export const RUTAS_ADMINISTRADOR: Routes =[
             }
         ]
     }
-    
 
-] 
+
+]

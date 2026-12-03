@@ -8,14 +8,37 @@
     @if (!isLoadingPage()) {
         <div class="card-links">
             @if (userLogueado()?.rol === rolUsuarioEnum.ADMINISTRADOR) {
-                <a class="btn-nav" routerLink="/administrador/peliculas" routerLinkActive="activo">Películas</a>
-                <a class="btn-nav" routerLink="/administrador/funciones" routerLinkActive="activo">Funciones</a>
-                <a class="btn-nav" routerLink="/administrador/valores-formatos" routerLinkActive="activo">Formatos</a>
-                <a class="btn-nav" routerLink="/administrador/candy" routerLinkActive="activo">Candy</a>
-                <a class="btn-nav" routerLink="/administrador/panel-log" routerLinkActive="activo">Panel log</a>
-                <a class="btn-nav" routerLink="/administrador/informes" routerLinkActive="activo">Informes</a>
-                <a class="btn-nav" routerLink="/administrador/combos" routerLinkActive="activo">Combos</a>
-                <a class="btn-nav" routerLink="/administrador/propuestas" routerLinkActive="activo">Propuestas</a>
+                @if (tieneZona(zonasEnum.ZONA_PELICULAS)) {
+                    <a class="btn-nav" routerLink="/administrador/peliculas" routerLinkActive="activo">Películas</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_FUNCIONES)) {
+                    <a class="btn-nav" routerLink="/administrador/funciones" routerLinkActive="activo">Funciones</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_FORMATOS)) {
+                    <a class="btn-nav" routerLink="/administrador/valores-formatos" routerLinkActive="activo">Formatos</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_CANDY)) {
+                    <a class="btn-nav" routerLink="/administrador/candy" routerLinkActive="activo">Candy</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_PANEL_LOG)) {
+                    <a class="btn-nav" routerLink="/administrador/panel-log" routerLinkActive="activo">Panel log</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_INFORMES)) {
+                    <a class="btn-nav" routerLink="/administrador/informes" routerLinkActive="activo">Informes</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_ESTADISTICAS)) {
+                    <a class="btn-nav" routerLink="/administrador/estadisticas" routerLinkActive="activo">Estadísticas</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_COMBOS)) {
+                    <a class="btn-nav" routerLink="/administrador/combos" routerLinkActive="activo">Combos</a>
+                }
+                @if (tieneZona(zonasEnum.ZONA_PELICULAS)) {
+                    <a class="btn-nav" routerLink="/administrador/propuestas" routerLinkActive="activo">Propuestas</a>
+                }
+            }
+            @else if (userLogueado()?.rol === rolUsuarioEnum.GESTOR) {
+                <a class="btn-nav" routerLink="/gestor/usuarios" routerLinkActive="activo">Administradores</a>
+                <a class="btn-nav" routerLink="/gestor/roles" routerLinkActive="activo">Roles</a>
             }
             @else if (!userLogueado() || userLogueado()?.rol === rolUsuarioEnum.CLIENTE) {
                 <a class="btn-nav" routerLink="/cliente/cartelera" routerLinkActive="activo">Cartelera</a>

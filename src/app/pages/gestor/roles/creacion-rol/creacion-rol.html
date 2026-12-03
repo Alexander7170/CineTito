@@ -1,0 +1,38 @@
+<form [formGroup]="formRol" class="formulario tito-card-granja">
+
+    <div class="formulario-cabecera">
+        <button type="button" class="tito-btn-secundario btn-volver" (click)="salir()">Volver</button>
+        <h1 class="titulo tito-titulo-granja">Nuevo rol</h1>
+        <p class="subtitulo">Elegí un nombre y las zonas del administrador a las que va a poder entrar.</p>
+    </div>
+
+    <mat-form-field class="campo">
+        <mat-label>Nombre del rol</mat-label>
+        <input matInput type="text" formControlName="nombre" placeholder="Ej: Reportes">
+        <mat-error>
+            @if(controlesFormulario.nombre.hasError("required")){
+                El campo es obligatorio
+            }
+            @else if(controlesFormulario.nombre.hasError("maxlength")){
+                Como máximo 50 caracteres
+            }
+        </mat-error>
+    </mat-form-field>
+
+    <fieldset class="zonas">
+        <legend class="zonas-titulo">Zonas</legend>
+        <div class="zonas-lista">
+            @for(zona of zonas; track zona){
+                <mat-checkbox [checked]="estaMarcada(zona)" (change)="cambiarZona(zona, $event.checked)">{{zona | zona}}</mat-checkbox>
+            }
+        </div>
+        @if(controlesFormulario.zonas.touched && controlesFormulario.zonas.hasError("required")){
+            <mat-error>Elegí al menos una zona</mat-error>
+        }
+    </fieldset>
+
+    <div class="formulario-pie">
+        <input *appCargando="isCreando(); mensaje: 'Creando rol...'; diametro: 28" type="submit" (click)="crearRol()" class="tito-btn-primario tito-btn-ancho" value="Crear rol">
+    </div>
+
+</form>
