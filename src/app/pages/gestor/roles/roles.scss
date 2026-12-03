@@ -1,0 +1,36 @@
+:host {
+    display: flex;
+    flex-flow: column nowrap;
+    flex: 1;
+    min-height: 0;
+}
+
+.btn-crear {
+    padding: 8px 18px;
+}
+
+.col-nombre {
+    width: 30%;
+    min-width: 140px;
+}
+td.col-nombre {
+    font-weight: 700;
+}
+
+.zonas {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.zona {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-pasto);
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}

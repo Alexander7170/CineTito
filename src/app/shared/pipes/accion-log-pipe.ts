@@ -19,7 +19,11 @@ export class AccionLogPipe implements PipeTransform {
     MODIFICAR_CUPON: "Modificar cupón",
     GENERAR_CUPONES_MAYORES_50: "Generar cupones mayores de 50",
     VALIDAR_COMPRA: "Validar compra",
-    MODIFICAR_PRECIO_COMBO: "Modificar precio de combo"
+    MODIFICAR_PRECIO_COMBO: "Modificar precio de combo",
+    ACEPTAR_PROPUESTA: "Aceptar propuesta de película",
+    RECHAZAR_PROPUESTA: "Rechazar propuesta de película",
+    CREAR_ROL: "Crear rol",
+    ASIGNAR_ROL: "Asignar rol"
   }
 
   transform(value: AccionLogEnum, ...args: unknown[]): string {

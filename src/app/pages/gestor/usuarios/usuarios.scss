@@ -1,0 +1,74 @@
+:host {
+    display: flex;
+    flex-flow: column nowrap;
+    flex: 1;
+    min-height: 0;
+}
+
+.col-administrador {
+    min-width: 170px;
+}
+td.col-administrador {
+    line-height: 1.3;
+}
+
+.administrador-nombre {
+    display: block;
+    font-weight: 700;
+}
+
+.administrador-mail {
+    display: block;
+    font-size: 13px;
+    color: var(--color-tierra-suave);
+}
+
+.rol {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-trigo);
+    background-color: var(--color-trigo-claro);
+    color: var(--color-madera-oscura);
+    font-size: 13px;
+    font-weight: 700;
+
+    &.sin-rol {
+        border-color: var(--color-tomate);
+        background-color: var(--color-tomate-claro);
+        color: var(--color-tomate);
+    }
+}
+
+.col-zonas {
+    min-width: 200px;
+}
+
+.zonas {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.zona {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-pasto);
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td .sin-zonas {
+    font-size: 13px;
+    color: var(--color-tierra-suave);
+}
+
+.btn-accion {
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 14px;
+}

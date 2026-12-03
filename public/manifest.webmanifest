@@ -1,9 +1,13 @@
 {
-  "name": "sistema-de-cine",
-  "short_name": "sistema-de-cine",
+  "name": "CineTito",
+  "short_name": "CineTito",
+  "description": "Cartelera, entradas y candy del cine CineTito",
+  "lang": "es",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
+  "theme_color": "#faf5ea",
+  "background_color": "#faf5ea",
   "icons": [
     {
       "src": "icons/icon-72x72.png",

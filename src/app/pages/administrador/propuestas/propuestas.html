@@ -1,0 +1,51 @@
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <div class="tito-tabla-contenedor tito-card-granja">
+        <div class="tito-tabla-barra">
+            <div>
+                <h1 class="tito-titulo-granja">Propuestas</h1>
+                <p>Las películas que los clientes quieren ver en el cine</p>
+            </div>
+        </div>
+        <div class="tito-tabla-scroll">
+        <table class="tito-tabla">
+            <thead>
+                <tr>
+                <th class="col-fecha tito-col-compacta">Fecha</th>
+                <th class="col-cliente">Cliente</th>
+                <th class="col-titulo">Título</th>
+                <th class="col-texto">Descripción</th>
+                <th class="col-texto">Motivo</th>
+                <th class="col-acciones tito-col-compacta">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (propuesta of propuestas(); track propuesta.id) {
+                <tr [class.cargando]="isLoadingRechazo() === propuesta.id">
+                    <td class="col-fecha tito-col-compacta">{{ propuesta.fechaPropuesta | date: "dd/MM/yyyy" }}</td>
+                    <td class="col-cliente">
+                        <span class="cliente-nombre">{{ propuesta.nombreCliente }} {{ propuesta.apellidoCliente }}</span>
+                        <span class="cliente-mail">{{ propuesta.mailCliente }}</span>
+                    </td>
+                    <td class="col-titulo">{{ propuesta.titulo }}</td>
+                    <td class="col-texto">{{ propuesta.descripcion }}</td>
+                    <td class="col-texto">{{ propuesta.motivo }}</td>
+                    <td class="col-acciones tito-col-compacta">
+                        <div class="botones-acciones">
+                            <button type="button" class="tito-btn-primario btn-accion" (click)="clickAceptar(propuesta)">Aceptar</button>
+                            <button *appCargando="isLoadingRechazo() === propuesta.id" type="button" class="tito-btn-peligro btn-accion" (click)="clickRechazar(propuesta)">Rechazar</button>
+                        </div>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="6" class="tabla-vacia">No hay propuestas pendientes.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    </div>
+}

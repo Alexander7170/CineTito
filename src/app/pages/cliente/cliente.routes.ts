@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 import { RolUsuarioEnum } from "../../features/gestion-usuarios/usuario/rol-usuario.enum";
 import { esRolUsuarioGuard } from "../../core/guards/es-rol-usuario-guard";
+import { sinPropuestaPendienteGuard } from "../../core/guards/sin-propuesta-pendiente-guard";
 export const RUTAS_CLIENTES: Routes = [
     {
         path: "home",
@@ -45,6 +46,18 @@ export const RUTAS_CLIENTES: Routes = [
         data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
         canActivate: [esRolUsuarioGuard],
         loadComponent: ()=> import("./mis-peliculas/mis-peliculas").then(m=>m.MisPeliculas),
+    },
+    {
+        path:"proponer-pelicula",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard, sinPropuestaPendienteGuard],
+        loadComponent: ()=> import("./proponer-pelicula/proponer-pelicula").then(m=>m.ProponerPelicula),
+    },
+    {
+        path:"mis-propuestas",
+        data:{rolesPermitidos: [RolUsuarioEnum.CLIENTE]},
+        canActivate: [esRolUsuarioGuard],
+        loadComponent: ()=> import("./mis-propuestas/mis-propuestas").then(m=>m.MisPropuestas),
     },
     {
         path:"resenia/:id",

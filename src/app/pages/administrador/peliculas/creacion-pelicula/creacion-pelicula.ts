@@ -13,7 +13,9 @@ import { DatePipe } from '@angular/common';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import { fechaPasada } from '../../../../shared/validaciones/fecha-pasada';
 import { numeroEntero } from '../../../../shared/validaciones/numero-entero';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { PropuestaPeliculaService } from '../../../../features/pelicula/propuesta-pelicula/propuesta-pelicula.service';
+import { PropuestaPeliculaTabla } from '../../../../features/pelicula/propuesta-pelicula/propuesta-pelicula.tabla';
 import { Cargando } from '../../../../shared/components/cargando/cargando';
 import { CargandoDirective } from '../../../../shared/directives/cargando.directive';
 import { LogService } from '../../../../features/gestion-log/log.service';
@@ -35,7 +37,11 @@ export class CreacionPelicula {
 
   private readonly peliculaS = inject(PeliculaService);
   private router = inject(Router)
+  private route = inject(ActivatedRoute);
   private logService = inject(LogService);
+  private readonly propuestaPeliculaService = inject(PropuestaPeliculaService);
+
+  protected propuesta = signal<PropuestaPeliculaTabla|null>(null);
 
   protected readonly clasificaciones = Object.values(ClasificacionPeliculasEnum);
   protected readonly generos = Object.values(GeneroPeliculaEnum);
@@ -158,8 +164,23 @@ export class CreacionPelicula {
     this.isLoading.set(true);
     await this.peliculaS.crear(pelicula, formatos);
     await this.logService.crearMiLog(AccionLogEnum.CREAR_PELICULA, `Película: ${pelicula.nombre} · Estreno: ${textoEstreno}`);
+    const propuesta = this.propuesta();
+    if(propuesta){
+      await this.propuestaPeliculaService.aceptar(propuesta.id);
+      await this.logService.crearMiLog(AccionLogEnum.ACEPTAR_PROPUESTA, `Propuesta: ${propuesta.titulo} · Película creada: ${pelicula.nombre}`);
+    }
     this.isLoading.set(false);
     this.salir();
+  }
+
+  async ngOnInit(){
+    const idPropuesta = this.route.snapshot.queryParamMap.get("propuesta");
+    if(!idPropuesta) return;
+
+    const propuesta = await this.propuestaPeliculaService.getPorId(idPropuesta);
+    this.propuesta.set(propuesta);
+    this.controlesPasoUno.nombre.setValue(propuesta.titulo);
+    this.controlesPasoUno.sinopsis.setValue(propuesta.descripcion);
   }
 
   /* Metodo que se ejecuta cada vez que el usuario elige un archivo, */

@@ -1,48 +1,38 @@
-<section class="estadisticas">
+@if(isLoadingPage()){
+    <app-cargando></app-cargando>
+}
+@else{
+    <section class="bienvenida">
 
-    <div class="cabecera tito-card-granja">
-        <h1 class="titulo tito-titulo-granja">Estadísticas</h1>
-
-        <!-- Afecta a todos los graficos de la pagina -->
-        <div class="periodos">
-            <button type="button" class="periodo" [class.periodo-activo]="diasPeriodo() === 7" (click)="elegirPeriodo(7)">Última semana</button>
-            <button type="button" class="periodo" [class.periodo-activo]="diasPeriodo() === 30" (click)="elegirPeriodo(30)">Último mes</button>
+        <div class="cabecera tito-card-granja">
+            <h1 class="titulo tito-titulo-granja">¡Hola, {{usuario()!.nombre}} {{usuario()!.apellido}}!</h1>
+            @if(usuario()?.rol_admin; as rol){
+                <p class="subtitulo">
+                    Tu rol es <span class="rol">{{rol.nombre}}</span>. Estas son las zonas que el gestor te asigno que tenés a cargo:
+                </p>
+            }
+            @else{
+                <p class="subtitulo">Bienvenido al administrador del cine.</p>
+            }
         </div>
-    </div>
 
-    <!-- Un grafico debajo del otro -->
-    <div class="graficos">
-        <div class="tarjeta tito-card-granja">
-            <h2 class="tarjeta-titulo tito-titulo-granja">Películas más vistas</h2>
-
-            @if(isLoading()){
-                <app-cargando></app-cargando>
-            }
-            @else if(!hayVistas()){
-                <p class="aviso">No hubo películas vistas en este período</p>
-            }
-
-            <!-- El canvas siempre tiene que existir (no va dentro del @if) porque Chart.js dibuja sobre el.
-                 Mientras carga o si no hay datos, solo se oculta -->
-            <div class="grafico" [class.oculto]="isLoading() || !hayVistas()">
-                <canvas #graficoPeliculas></canvas>
+        @if(usuario()?.rol_admin; as rol){
+            <div class="zonas">
+                @for(zona of rol.zonasQueCubre; track zona){
+                    <a class="zona tito-card-granja" [routerLink]="zonas[zona].ruta">
+                        <h2 class="zona-titulo">{{zona | zona}}</h2>
+                        <p class="zona-descripcion">{{zonas[zona].descripcion}}</p>
+                        <span class="zona-ir">Entrar →</span>
+                    </a>
+                }
             </div>
-        </div>
-
-        <div class="tarjeta tito-card-granja">
-            <h2 class="tarjeta-titulo tito-titulo-granja">Candy más vendido</h2>
-
-            @if(isLoading()){
-                <app-cargando></app-cargando>
-            }
-            @else if(!hayVentasCandy()){
-                <p class="aviso">No se vendieron productos de candy en este período</p>
-            }
-
-            <div class="grafico" [class.oculto]="isLoading() || !hayVentasCandy()">
-                <canvas #graficoCandy></canvas>
+        }
+        @else{
+            <div class="sin-rol tito-card-granja">
+                <h2 class="sin-rol-titulo">Todavía no tenés un rol asignado</h2>
+                <p>Por ahora no podés entrar a ninguna zona. Pedile al gestor que te asigne un rol para empezar a trabajar.</p>
             </div>
-        </div>
-    </div>
+        }
 
-</section>
+    </section>
+}

@@ -1,0 +1,121 @@
+.mis-propuestas{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+}
+
+.cabecera{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 28px;
+}
+
+.titulo{
+    font-size: 38px;
+    line-height: 1.1;
+}
+
+.subtitulo{
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--color-tierra-suave);
+}
+
+.btn-proponer{
+    padding: 8px 18px;
+}
+
+.propuesta{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 12px;
+    padding: 18px 24px;
+}
+
+.propuesta-cabecera{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--color-paja-borde);
+}
+
+.propuesta-titulo{
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 22px;
+}
+
+.propuesta-fecha{
+    font-size: 14px;
+    color: var(--color-tierra-suave);
+}
+
+.propuesta-dato{
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.dato-tipo{
+    font-weight: 700;
+}
+
+.estado{
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-trigo);
+    background-color: var(--color-trigo-claro);
+    color: var(--color-madera-oscura);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.estado-ACEPTADA{
+    border-color: var(--color-pasto);
+    background-color: var(--color-pasto-claro);
+    color: var(--color-pasto-oscuro);
+}
+
+.estado-RECHAZADA{
+    border-color: var(--color-tomate);
+    background-color: var(--color-tomate-claro);
+    color: var(--color-tomate);
+}
+
+.sin-propuestas{
+    align-self: center;
+    padding: 14px 24px;
+    background-color: var(--color-crema-campo);
+    border: 2px solid var(--color-madera);
+    border-radius: 12px;
+    font-size: 18px;
+    color: var(--color-tierra-suave);
+    text-align: center;
+}
+
+@media (max-width: 600px){
+    .mis-propuestas{
+        padding: 16px 12px 48px;
+    }
+    .cabecera{
+        padding: 18px 16px;
+    }
+    .titulo{
+        font-size: 30px;
+    }
+    .propuesta{
+        padding: 16px;
+    }
+}

@@ -29,7 +29,7 @@ Los mails no piden que el precio cambie segun el formato (2D, 3D, 4D, 5D). Es de
 y sus puntos (valores-formatos), porque en la vida real un 3D o 4D cuesta mas. Justificarlo en la defensa y en el README.
 
 Supabase como backend
-No hay backend propio: Supabase (tablas + politicas RLS + funciones/triggers + pg_cron) cumple ese rol.
+No hay backend propio: Supabase (tablas + politicas RLS + funciones/triggers + pg_cron + Edge Functions) cumple ese rol.
 Las reglas de negocio que no se pueden saltear desde el front (por ejemplo, desde la consola del navegador) van en la base.
 Los triggers lanzan errores con codigos propios (CP001, CP002...) y el front los traduce a errores propios
 (ErroresCodigosEnum + core/errores-propios/errores-de-compra) para mostrar un mensaje segun el caso.
@@ -96,15 +96,48 @@ Flujo:
 -6. Cliente registrado entra a sector de "Proximamente"
 -7. Cliente registado visualiza todos las peliculas proximamente a estrenarse, con su fecha de estreno.
 
-### *Suscripcion a peliculas proximas* Estado: POR HACER
+### *Suscripcion a peliculas proximas* Estado: COMPLETADO
 Como cliente registrado quiero suscribirme a peliculas que estan en proximamente y recibir notificacion cuando este disponible para comprar entradas.
-Una vez que la pelicula se extrena, los usuarios ya no quedaran suscribidos automaticamente
+Una vez que se avisa, los usuarios ya no quedan suscritos (la suscripcion se borra).
 
-Definir antes de programar:
-- ¿Que es la notificacion? Dentro de la app (tabla notificaciones + aviso al entrar o realtime) o mail.
-  Sin backend propio, el mail es complicado; dentro de la app es lo mas simple.
-- ¿Cuando se dispara? Cuando se crea la primera funcion de una pelicula en Proximamente (ver punto 3 de mas abajo).
-- ¿Quien crea la notificacion? El admin al crear la funcion (desde el front), para cada suscripto.
+Decisiones:
+- Es una notificacion PUSH real (Web Push): llega aunque la app este cerrada (el navegador tiene que estar abierto).
+  Suma al punto de PWA de la consigna. Funciona en PC y Android desde el navegador; en iPhone solo con la app instalada.
+- Solo clientes registrados. El anonimo no tiene un id que dure en el tiempo (la estadia dura 5 minutos y se borra)
+  y sin anonymous sign-in no hay forma segura de guardarle algo propio. Si toca el boton: "Las notificaciones solo
+  estan disponibles para usuarios registrados".
+- Cuando se avisa: cuando se pueden comprar entradas. Con preventa (algun formato con precio_preventa) en
+  fecha_estreno - 7 dias; sin preventa en fecha_estreno. Solo peliculas activas. No depende de que tenga funciones.
+- La fecha de aviso no se guarda: se calcula cada vez en la funcion SQL peliculas_a_notificar().
+- Las notificaciones son de la SESION, no solo del dispositivo: al cerrar sesion se desregistra el dispositivo
+  (se borra su fila y se hace unsubscribe del navegador); al iniciar sesion (o abrir la app logueado) se vuelve a
+  registrar a nombre de quien entro, si el navegador ya tiene el permiso. Dos pestanias = una sesion = un aviso.
+  Si el cliente no tiene ninguna sesion abierta cuando se avisa, ese aviso no le llega.
+- Un aviso por pelicula y por dispositivo: suscrito a 2 peliculas que abren la venta juntas -> 2 notificaciones.
+
+Como esta hecho:
+- Boton en Proximamente: "Recibir notificacion" / "No recibir notificacion" (+ etiqueta "Te avisamos cuando salga
+  a la venta"). Al suscribirse pide el permiso del navegador (SwPush.requestSubscription con la clave VAPID publica)
+  y guarda el dispositivo; si no hay permiso o no hay service worker, no guarda la pelicula.
+- Tablas: suscripcion_peliculas (id_pelicula, id_cliente, fecha_suscripcion) = que peliculas quiere cada cliente;
+  suscripciones_push (id, id_cliente, endpoint unico, p256dh, auth) = sus dispositivos. Separadas para no repetir
+  los datos del dispositivo por cada pelicula y soportar varios dispositivos por cliente.
+- Claves VAPID: la publica en environment.ts (campo VAPID), la privada solo en los Secrets de Supabase
+  (VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT). La privada firma cada push.
+- Funcion SQL peliculas_a_notificar(): devuelve las peliculas activas con suscriptores y la venta abierta.
+- Edge Function avisar-peliculas-a-la-venta (Verify JWT apagado): manda el push a cada dispositivo de cada
+  suscriptor (libreria web-push), borra los dispositivos vencidos (404/410) y borra las suscripciones avisadas.
+  Al tocar la notificacion se abre /cliente/pelicula/:id (lo resuelve el service worker de Angular).
+- Cron avisar-peliculas-a-la-venta cada 10 minutos (pg_cron + pg_net): ejecuta lanzar_avisos_de_venta(), que solo
+  llama a la Edge Function si peliculas_a_notificar() devuelve algo.
+- Boton "Enviar avisos de venta" en administrador/peliculas: llama a la misma Edge Function a mano (para la demo).
+- El codigo de la Edge Function y los SQL estan en la carpeta supabase/ del repo (copia; lo que corre es lo del Dashboard).
+- El service worker solo corre en el build de produccion: para probar en local, npm run build +
+  npx serve -s dist/sistema-de-cine/browser -l 8080.
+
+Limitacion conocida: si la sesion termina sin "Cerrar sesion" (vence o se borran los datos del navegador), la fila
+del dispositivo queda a nombre del cliente anterior y no se reasigna al siguiente (RLS no deja tocar filas ajenas).
+Se resolveria con una funcion SQL security definer que reasigne el dispositivo.
 
 ### *Las peliculas deben mostrar su puntuacion* ESTADO: COMPLETADO
 Todas las peliculas que tengan reseñas muestran la puntuacion promedio, sino un msj simple de sin reseñas
@@ -131,11 +164,6 @@ Flujo:
 Flujo alternativo: 
 
 No hay sala disponible: Mostrar mensaje si la sala no esta disponible EN ESE horario
-
-Flujo:
--1. Cliente registrado presiona el boton de suscripcion
--2. Sistema avisa que se a suscrito.
--3. Sistema envia notificacion cuando una pelicula esta en estado "proximamente" y tenga su primera funcion sacada.
 
 ### *Crear muchas funciones* ESTADO: COMPLETADO
 
@@ -431,32 +459,67 @@ El cliente no elige el combo antes: elige butacas y candy como siempre, y en el 
 - Da puntos al validar, igual que el resto de lo pagado con plata o credito.
 - Ver compra, el PDF de la compra y la pantalla del empleado muestran los combos usados.
 
-### *Desactivar/Activar combos* ESTADO: NO APLICA
-Ver DECISION.
+# RECUPERATORIO (mail del 10/03, "Por el retraso del proyecto...")
 
+## Modulo propuestas de peliculas
 
-## Funcionalidades a debatir
+Los clientes proponen peliculas que no esten en la cartelera (titulo, descripcion y por que la quieren ver en el cine).
+El admin ve las propuestas y las acepta o rechaza. Al aceptar, lo lleva a crear pelicula con los datos ya cargados.
 
-### *Generar salas*
+Decisiones:
+- Solo clientes registrados. Un anonimo no tiene id, asi que no se podria controlar "una propuesta a la vez".
+  Si un anonimo toca el boton: "Las propuestas solo estan disponibles para usuarios registrados".
+- "Una propuesta a la vez" = un cliente puede tener muchas propuestas, pero solo una PENDIENTE al mismo tiempo.
+  Cuando el admin la resuelve, puede mandar otra.
+- La propuesta queda ACEPTADA recien cuando la pelicula se crea, no al tocar "Aceptar". Si el admin sale del
+  formulario sin crearla, la propuesta sigue pendiente (nunca queda una aceptada sin pelicula).
+- Sin realtime: el admin ve las propuestas nuevas al entrar o recargar la pagina.
+- El cliente ve el historial de sus propuestas con su estado (no lo pide el mail, pero si no, nunca se entera de
+  que paso con su propuesta).
 
-Arreglos:
-- Poner titulo en administrador/pelicula
-- Poner componente "Cargando" en administrador/formatos
-- concatenar evento realtime en peliculas, cuando se inserta una nueva pelicula
+Tabla propuestas_peliculas: id (PK, no cambia nunca), id_cliente, titulo, descripcion, motivo,
+estado (PENDIENTE / ACEPTADA / RECHAZADA), created_at.
+- Indice unico parcial una_propuesta_pendiente_por_cliente: unique (id_cliente) where estado = 'PENDIENTE'.
+  No es la clave primaria: es una regla de negocio. Si se viola, Postgres devuelve 23505 y el front lo traduce a
+  PropuestaPendienteError (ErroresCodigosEnum.PROPUESTA_REPETIDA_PENDIENTE).
+- Politicas: el cliente ve e inserta solo las suyas (y solo como PENDIENTE). El admin ve todas y solo puede pasar
+  una PENDIENTE a ACEPTADA o RECHAZADA. Grant de update solo sobre la columna estado.
+- SQL en supabase/sql/propuestas-peliculas.sql.
 
+Doble proteccion: el front no deja llegar al formulario si ya hay una pendiente (consulta + guard) y la base lo
+asegura con el indice (por si se saltea el front o hay dos pestanias).
 
-### Otros arregles necesarios
-- Eliminar el estado de una compra expirada, una compra se expira cuando esta abonada pero no validada y la funcion ya paso. 
-- Al validar una compra como empleado aparece un mensaje rojo del input. Es molestoso, eliminar ese msj de error del input
-- Mejorar el scss y la estructura de la creacion de funciones avanzada
-- Mejorar el nav del empleado, su cerrar sesion es medio al pedo.
-- Mejorar el loading de login
-- Mejorar los chips de "Sin reseña" que aparecen en los card de peliculas, algunas aparecen en la primer fila, otras en la segunda...
-- Poner promedio en las top 3 peliculas mas vendidas.
-- Cambiar logo de "Salir " en el flujo de compra que sale de la compra, ese logo de puerta esta muy feo, un logo como el de flecha es mucho mejor <--
+### *Proponer pelicula* ESTADO: COMPLETADO
+Al final de la cartelera: si el cliente no tiene propuesta pendiente, "¿No encontras la pelicula que queres ver?"
++ boton "Proponer pelicula"; si tiene una, se muestra "Tu propuesta: X" en revision + "Ver mis propuestas".
+Pagina cliente/proponer-pelicula: titulo, descripcion y motivo (obligatorios), Enviar y Volver.
+Guards: esRolUsuarioGuard (solo CLIENTE) + sinPropuestaPendienteGuard (si tiene una pendiente lo manda a
+Mis propuestas con un mensaje).
 
-- Bug, cuando estoy en sector compra y voy hacia atras, si llego a la eleccion de entradas, los productos candy no se limpian, deben limpiarse.
+### *Mis propuestas* ESTADO: COMPLETADO
+Pagina cliente/mis-propuestas (en el menu del cliente): todas sus propuestas, la mas nueva primero, con titulo,
+fecha, descripcion, motivo y estado (pipe estadoPropuesta: En revision / Aceptada / Rechazada).
 
+### *Ver y resolver propuestas como admin* ESTADO: COMPLETADO
+Pagina administrador/propuestas (en el menu del admin): tabla con las PENDIENTES (la mas vieja primero) con fecha,
+cliente (nombre, apellido, mail), titulo, descripcion y motivo.
+- Aceptar: va a administrador/peliculas/creacion?propuesta=<id>. Nombre y sinopsis se precargan con el titulo y la
+  descripcion; el resto lo completa el admin. Al crear la pelicula, la propuesta pasa a ACEPTADA.
+- Rechazar: pide confirmacion y la pasa a RECHAZADA.
+- Las dos acciones quedan en el log (ACEPTAR_PROPUESTA, RECHAZAR_PROPUESTA).
+
+## Modulo roles configurables ESTADO: POR HACER
+Crear roles que den acceso a ciertas partes del administrador (ej: un rol que solo vea reportes) y asignarlos a usuarios.
+
+## Modulo lista de espera ESTADO: POR HACER
+Funcion agotada -> los registrados se anotan en una lista de espera. Si alguien cancela y se liberan butacas, se
+avisa por push al primero de la lista, que tiene 15 minutos para comprar antes de pasar al siguiente.
+El usuario ve en su perfil en que listas esta y en que posicion. El admin ve cuanta gente espera por funcion.
+
+## Modulo cancelacion de funciones por el cine ESTADO: POR HACER
+El admin cancela una funcion completa: todas las compras pasan a credito (monto total, candy incluido), se liberan
+las butacas y cada comprador recibe una notificacion. Se le ofrece reubicarse en otra funcion de la misma pelicula
+con su credito. Tiene que ser ATOMICO (o se acredita a todos o a nadie): va con una funcion SQL / RPC.
 
 ## AL RETOMAR (orden sugerido)
 
@@ -468,12 +531,8 @@ Arreglos:
    - updateEstadoCompra: agregar .select("id") y tirar error si no actualizo ninguna fila
      (RLS bloquea en silencio, ya paso con cancelar compra).
 2. Arreglos que afectan datos: bug del candy al volver a entradas, y compras EXPIRADAS.
-3. Rediseño de cupones_de_clientes (opcional): una fila por cupon con su propio id, sin columna cantidad.
-   Dar un cupon = insert, usarlo = delete. Quita las filas en 0 y la lectura previa para sumar 1.
-4. Arreglos chicos de la lista de arriba.
-5. Combos: HECHO (diciembre). Falta probar de punta a punta: compra con combo, validarla y cancelarla.
-6. Suscripcion / notificacion (definir primero que es la notificacion).
-7. Mejorar SCSS.
+6. Suscripcion / notificacion: HECHO (diciembre). Funciona el boton del admin y el cron cada 10 minutos.
+7. Recuperatorio: propuestas de peliculas HECHO. Faltan roles configurables, lista de espera y cancelacion de funciones.
 
 
 

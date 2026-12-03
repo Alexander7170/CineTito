@@ -50,36 +50,45 @@ export class LoginModal {
   }
 
   protected async accederComoAdmin() {
-    this.setearAccesosRapidos("administrador@cinetito.com", "Cine123!");
+    await this.setearAccesosRapidos("administrador@cinetito.com", "Cine123!");
   }
   protected async accederComoEmpleado() {
-    this.setearAccesosRapidos("empleado@cinetito.com", "Cine123!");
+    await this.setearAccesosRapidos("empleado@cinetito.com", "Cine123!");
   }
   protected async accederComoCliente() {
-    this.setearAccesosRapidos("cliente@cinetito.com", "Cine123!");
+    await this.setearAccesosRapidos("cliente@cinetito.com", "Cine123!");
   }
   protected async accederComoClienteMenor13(){
-    this.setearAccesosRapidos("marcos@cine.com", "marcos@cine.com")
+    await this.setearAccesosRapidos("marcos@cine.com", "marcos@cine.com")
   }
   protected async accederComoCliente17(){
-    this.setearAccesosRapidos("cliente17@cinetito.com", "Cine123!")
+    await this.setearAccesosRapidos("cliente17@cinetito.com", "Cine123!")
   }
   protected async accederComoCliente18(){
-    this.setearAccesosRapidos("cliente18@cinetito.com", "Cine123!")
+    await this.setearAccesosRapidos("cliente18@cinetito.com", "Cine123!")
   }
   protected async accederComoCliente19(){
-    this.setearAccesosRapidos("alexandertito121@gmail.com", "Cine123!")
+    await this.setearAccesosRapidos("alexandertito121@gmail.com", "Cine123!")
   }
   protected async accederComoCliente20(){
-    this.setearAccesosRapidos("cliente20@cinetito.com", "Cine123!")
+    await this.setearAccesosRapidos("cliente20@cinetito.com", "Cine123!")
   }
   protected async accederComoCliente21(){
-    this.setearAccesosRapidos("cliente21@cinetito.com", "Cine123!")
+    await this.setearAccesosRapidos("cliente21@cinetito.com", "Cine123!")
   }
 
   protected async accederComoClienteMayorDe50(){
-    this.setearAccesosRapidos("freddy@cinetito.com","Cine123!")
+    await this.setearAccesosRapidos("freddy@cinetito.com","Cine123!")
   }
+
+  protected async accederComoGestor(){
+    await this.setearAccesosRapidos("maria@tito.com","Cine123!")
+  }
+
+  protected async accederComoAdministradorConRol(mail: string){
+    await this.setearAccesosRapidos(mail, "Cine123!")
+  }
+  
   private async setearAccesosRapidos(mail:string, constrasenia:string){
     this.formulario.controls.mail.setValue(mail);
     this.formulario.controls.contrasenia.setValue(constrasenia);

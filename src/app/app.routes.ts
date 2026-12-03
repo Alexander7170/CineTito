@@ -14,15 +14,10 @@ export const routes: Routes = [
                 loadChildren: ()=>import ("./pages/administrador/administrador.routes").then(m=>m.RUTAS_ADMINISTRADOR)
             },
             {
-                path:"empleado",
+                path:"empleado/home",
                 data:{rolesPermitidos: [RolUsuarioEnum.EMPLEADO]},
                 canActivate: [esRolUsuarioGuard],
-                children:[
-                    {
-                        path:"home",
-                        loadComponent:()=>import("./pages/empleado/home/home").then(m=>m.Home)
-                    }
-                ]
+                loadComponent:()=>import("./pages/empleado/home/home").then(m=>m.Home)
             },
             {
                 path:"cliente",
@@ -31,10 +26,17 @@ export const routes: Routes = [
                 loadChildren:()=>import ("./pages/cliente/cliente.routes").then(m => m.RUTAS_CLIENTES)
             },
             {
+                path:"gestor",
+                data:{rolesPermitidos:[RolUsuarioEnum.GESTOR]},
+                canActivate:[esRolUsuarioGuard],
+                loadChildren:()=>import ("./pages/gestor/gestor.routes").then(m=>m.RUTAS_GESTOR)
+            },
+            {
                 path:"",
                 pathMatch:"prefix",
                 redirectTo:"cliente/home"
-            }
+            },
+            
         ]
     },
     {

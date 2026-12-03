@@ -1,100 +1,117 @@
-// Ocupa el alto que le deja el nav y scrollea por dentro (el fondo de campo queda quieto)
-:host{
+:host {
     display: block;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
 }
 
-.estadisticas{
+.bienvenida {
     display: flex;
     flex-flow: column nowrap;
-    gap: 28px;
+    gap: 24px;
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
     padding: 40px 24px 80px;
 }
 
-// Titulo a la izquierda y selector de periodo a la derecha. En celulares se bajan
-.cabecera{
+.cabecera {
     display: flex;
-    flex-flow: row wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
+    flex-flow: column nowrap;
+    gap: 8px;
+    padding: 24px 28px;
 }
 
-.titulo{
-    font-size: 40px;
+.titulo {
+    font-size: 38px;
     line-height: 1.1;
 }
 
-// Selector tipo "pastilla": los dos botones dentro de una caja de paja
-.periodos{
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    background-color: var(--color-paja);
-    border: 1px solid var(--color-paja-borde);
-    border-radius: 12px;
-}
-
-.periodo{
-    min-height: 44px;
-    padding: 8px 16px;
-    background-color: transparent;
-    color: var(--color-tierra);
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s;
-
-    &:hover{
-        background-color: var(--color-crema-campo);
-    }
-}
-
-.periodo-activo,
-.periodo-activo:hover{
-    background-color: var(--color-pasto);
-    color: #ffffff;
-    box-shadow: 0 2px 0 var(--color-pasto-oscuro);
-}
-
-// Un grafico debajo del otro, cada uno a todo el ancho
-.graficos{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 28px;
-}
-
-.tarjeta{
-    min-width: 0;   // permite que el canvas se achique dentro de la tarjeta
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 16px;
-}
-
-.tarjeta-titulo{
-    font-size: 24px;
-    padding-bottom: 14px;
-    border-bottom: 2px dashed var(--color-paja-borde);
-}
-
-.aviso{
+.subtitulo {
+    font-size: 18px;
+    line-height: 1.45;
     color: var(--color-tierra-suave);
 }
 
-// Chart.js toma este alto (maintainAspectRatio: false en el ts)
-.grafico{
-    position: relative;
-    height: 360px;
+.rol {
+    display: inline-block;
+    padding: 1px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-trigo);
+    background-color: var(--color-trigo-claro);
+    color: var(--color-madera-oscura);
+    font-weight: 700;
 }
 
-// display: none y no @if, porque el canvas tiene que seguir existiendo
-.oculto{
-    display: none;
+.zonas {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 18px;
+}
+
+.zona {
+    flex: 1 1 280px;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+    padding: 20px 22px;
+    color: var(--color-tierra);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 0 var(--color-madera-oscura);
+    }
+}
+
+.zona-titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--color-madera-oscura);
+}
+
+.zona-descripcion {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--color-tierra-suave);
+}
+
+.zona-ir {
+    align-self: flex-end;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
+}
+
+.sin-rol {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+    padding: 24px 28px;
+    border-color: var(--color-tomate);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--color-tierra-suave);
+}
+
+.sin-rol-titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--color-tomate);
+}
+
+@media (max-width: 600px) {
+    .bienvenida {
+        padding: 20px 12px 48px;
+    }
+    .cabecera,
+    .sin-rol {
+        padding: 18px 16px;
+    }
+    .titulo {
+        font-size: 30px;
+    }
 }
