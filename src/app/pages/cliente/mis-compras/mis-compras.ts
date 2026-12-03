@@ -32,6 +32,7 @@ export class MisCompras {
   protected isLoadingCancelacion = signal<string|null>(null);
   protected isErrorCancelacion = signal(false);
   protected misComprasAbonadas = signal<CompraVisualizacion[]>([]);
+  protected comprasCanceladasPorElCine = signal<CompraVisualizacion[]>([]);
   protected readonly calcularTotalCompra = getTotalCompra;
 
   private async setMisCompras(){
@@ -42,6 +43,7 @@ export class MisCompras {
     }
 
     this.misComprasAbonadas.set(await this.compraService.getMisComprasPendientes(idLogueado))
+    this.comprasCanceladasPorElCine.set(await this.compraService.getMisComprasCanceladasPorElCine(idLogueado))
   }
 
   // El modal ya le muestra cuanto se le devuelve, por eso el snack de exito no lo repite

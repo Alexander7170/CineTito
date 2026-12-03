@@ -9,4 +9,5 @@ export interface FuncionTabla {
     formato:TipoFormatoEnum
     idioma:IdiomaEnum
     fecha_inicio: string
+    cancelada: boolean
 }

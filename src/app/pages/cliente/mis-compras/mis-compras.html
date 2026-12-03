@@ -5,6 +5,33 @@
     <h1 class="titulo">Mis compras</h1>
     <p class="subtitulo">Tus compras pendientes de usar. Presentá el QR en la entrada del cine.</p>
 
+    @if(comprasCanceladasPorElCine().length > 0){
+        <section class="compras">
+            @for(compra of comprasCanceladasPorElCine(); track compra.id){
+                @let funcion = compra.entradas[0].funcion_butaca.funcion;
+
+                <div class="compra compra-cancelada">
+                    <img class="poster" [src]="funcion.pelicula.url_img" [alt]="funcion.pelicula.nombre" />
+
+                    <div class="compra-datos">
+                        <span class="etiqueta-cancelada">Función cancelada por el cine</span>
+                        <h2 class="pelicula-nombre">{{funcion.pelicula.nombre}}</h2>
+                        <p class="dato">{{funcion.fecha_inicio | date: "dd/MM/yyyy"}} · {{funcion.fecha_inicio | horario: funcion.pelicula.duracion}} · Sala {{funcion.numero}}</p>
+                        <p class="aviso-cancelada">
+                            Tuvimos un problema en la sala y suspendimos la función. Te acreditamos
+                            <strong>$ {{calcularTotalCompra(compra)}}</strong> en tu cuenta para que elijas otra función.
+                        </p>
+
+                        <div class="compra-pie">
+                            <span class="codigo">{{compra.codigo}}</span>
+                            <a class="tito-btn-primario" [routerLink]="['/cliente/pelicula', funcion.pelicula.id]">Elegir otra función</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </section>
+    }
+
     <section class="compras">
         @for(compra of misComprasAbonadas(); track compra.id){
             <!-- Todas las entradas de una compra son de la misma funcion -->

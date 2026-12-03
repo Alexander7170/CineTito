@@ -24,7 +24,7 @@
             </thead>
             <tbody>
                 @for(funcion of funcionesProximas(); track funcion.id){
-                    <tr>
+                    <tr [class.cargando]="isEliminandoFuncion() === funcion.id">
                         <td class="col-fecha tito-col-compacta">{{funcion.fechaInicio|date:("dd/MM/yyyy")}}</td>
                         <td class="col-horario tito-col-compacta">{{funcion.fechaInicio|horario:(funcion.peliculaDuracion)}}</td>
                         <td class="col-sala tito-col-compacta">{{funcion.numeroSala}}</td>
@@ -32,7 +32,9 @@
                         <td class="col-version tito-col-compacta">
                             <span class="formato">{{funcion.formato}}</span> {{funcion.idioma|idioma}}
                         </td>
-                        <td class="col-acciones tito-col-compacta"><button class="tito-btn-secundario btn-accion">Eliminar</button></td>
+                        <td class="col-acciones tito-col-compacta">
+                            <button *appCargando="isEliminandoFuncion() === funcion.id" type="button" class="tito-btn-peligro btn-accion" (click)="eliminarFuncion(funcion)">Cancelar función</button>
+                        </td>
                     </tr>
                 }
                 @empty{
