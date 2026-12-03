@@ -9,6 +9,8 @@
         <section class="compras">
             @for(compra of comprasCanceladasPorElCine(); track compra.id){
                 @let funcion = compra.entradas[0].funcion_butaca.funcion;
+                @let creditoDevuelto = calcularTotalCompra(compra);
+                @let puntosDevueltos = calcularPuntosCompra(compra);
 
                 <div class="compra compra-cancelada">
                     <img class="poster" [src]="funcion.pelicula.url_img" [alt]="funcion.pelicula.nombre" />
@@ -18,8 +20,17 @@
                         <h2 class="pelicula-nombre">{{funcion.pelicula.nombre}}</h2>
                         <p class="dato">{{funcion.fecha_inicio | date: "dd/MM/yyyy"}} · {{funcion.fecha_inicio | horario: funcion.pelicula.duracion}} · Sala {{funcion.numero}}</p>
                         <p class="aviso-cancelada">
-                            Tuvimos un problema en la sala y suspendimos la función. Te acreditamos
-                            <strong>$ {{calcularTotalCompra(compra)}}</strong> en tu cuenta para que elijas otra función.
+                            Tuvimos un problema en la sala y suspendimos la función.
+                            @if(creditoDevuelto > 0){
+                                Te acreditamos <strong>$ {{creditoDevuelto}}</strong>
+                                @if(puntosDevueltos > 0){
+                                    y te devolvimos <strong>{{puntosDevueltos}} puntos</strong>
+                                }
+                            }
+                            @else{
+                                Te devolvimos <strong>{{puntosDevueltos}} puntos</strong>
+                            }
+                            en tu cuenta para que elijas otra función.
                         </p>
 
                         <div class="compra-pie">

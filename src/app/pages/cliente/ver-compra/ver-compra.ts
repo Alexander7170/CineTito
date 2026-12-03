@@ -36,6 +36,22 @@ export class VerCompra {
     return getPuntosCompra(this.compra()!);
   }
 
+  protected get subtotalEntradas(): number {
+    return this.compra()!.entradas.reduce((total, e) => total + e.monto_abonado, 0);
+  }
+
+  protected get subtotalPuntosEntradas(): number {
+    return this.compra()!.entradas.reduce((total, e) => total + e.puntos_abonados, 0);
+  }
+
+  protected get subtotalCandy(): number {
+    return this.compra()!.detalle_compras_candy.reduce((total, d) => total + d.importe, 0);
+  }
+
+  protected get subtotalPuntosCandy(): number {
+    return this.compra()!.canjes_candy.reduce((total, c) => total + c.valor_punto_unitario * c.cantidad, 0);
+  }
+
   protected async descargarPDF(){
     await descargarPDFCompra(this.compra()!, this.total);
   }

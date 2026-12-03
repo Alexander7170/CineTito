@@ -47,19 +47,36 @@
                     @if(entrada.puntos_abonados > 0){
                         <span>{{entrada.puntos_abonados}} pts{{ entrada.monto_abonado > 0 ? ' + $ ' + entrada.monto_abonado : '' }}</span>
                     }
+                    @else if(entrada.monto_abonado === 0){
+                        <span class="etiqueta-combo">En combo</span>
+                    }
                     @else{
                         <span>$ {{entrada.monto_abonado}}</span>
                     }
                 </div>
             }
+            <div class="detalle-item detalle-subtotal">
+                <span>Subtotal entradas</span>
+                <span>$ {{subtotalEntradas}}{{ subtotalPuntosEntradas > 0 ? ' + ' + subtotalPuntosEntradas + ' pts' : '' }}</span>
+            </div>
 
             @if(compra.detalle_compras_candy.length > 0 || compra.canjes_candy.length > 0){
                 <h3 class="detalle-titulo">Candy</h3>
                 @for(detalle of compra.detalle_compras_candy; track detalle.id_producto_candy){
-                    <div class="detalle-item">
-                        <span class="detalle-nombre">{{detalle.producto.nombre}} x{{detalle.cantidad}}</span>
-                        <span>$ {{detalle.importe}}</span>
-                    </div>
+                    @let pagados = detalle.precio_unitario > 0 ? detalle.importe / detalle.precio_unitario : detalle.cantidad;
+                    @let enCombo = detalle.cantidad - pagados;
+                    @if(pagados > 0){
+                        <div class="detalle-item">
+                            <span class="detalle-nombre">{{detalle.producto.nombre}} x{{pagados}}</span>
+                            <span>$ {{detalle.importe}}</span>
+                        </div>
+                    }
+                    @if(enCombo > 0){
+                        <div class="detalle-item">
+                            <span class="detalle-nombre">{{detalle.producto.nombre}} x{{enCombo}}</span>
+                            <span class="etiqueta-combo">En combo</span>
+                        </div>
+                    }
                 }
                 @for(canje of compra.canjes_candy; track canje.id_producto){
                     <div class="detalle-item">
@@ -67,6 +84,10 @@
                         <span>{{canje.valor_punto_unitario * canje.cantidad}} pts</span>
                     </div>
                 }
+                <div class="detalle-item detalle-subtotal">
+                    <span>Subtotal candy</span>
+                    <span>$ {{subtotalCandy}}{{ subtotalPuntosCandy > 0 ? ' + ' + subtotalPuntosCandy + ' pts' : '' }}</span>
+                </div>
             }
 
             @if(compra.detalle_compras_combos.length > 0){

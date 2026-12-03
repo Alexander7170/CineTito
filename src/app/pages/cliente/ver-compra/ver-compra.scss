@@ -154,6 +154,23 @@
     border-radius: 999px;
 }
 
+.etiqueta-combo{
+    padding: 1px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-pasto-oscuro);
+    background-color: var(--color-trigo-claro);
+    border: 1px solid var(--color-pasto-oscuro);
+    border-radius: 999px;
+}
+
+.detalle-subtotal{
+    padding-top: 6px;
+    font-weight: 700;
+    color: var(--color-madera-oscura);
+    border-top: 1px dotted var(--color-paja-borde);
+}
+
 .detalle-total{
     padding-top: 10px;
     text-align: right;
