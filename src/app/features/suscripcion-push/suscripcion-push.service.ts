@@ -23,6 +23,18 @@ export class SuscripcionPushService {
     }
 
 
+    public async avisarFuncionCancelada(idFuncion: string, idsClientes: string[]): Promise<{enviados: number, fallidos: number}> {
+
+        const { data, error } = await this.supabase.functions.invoke("avisar-funcion-cancelada", {
+            body: { idFuncion, idsClientes }
+        });
+
+        if(error) throw new Error(error.message);
+
+        return data;
+    }
+
+
     public async registrarDispositivo(idCliente: string): Promise<void> {
 
         if(!this.swPush.isEnabled) throw new NotificacionesNoDisponiblesError();

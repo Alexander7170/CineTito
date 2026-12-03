@@ -508,18 +508,155 @@ cliente (nombre, apellido, mail), titulo, descripcion y motivo.
 - Rechazar: pide confirmacion y la pasa a RECHAZADA.
 - Las dos acciones quedan en el log (ACEPTAR_PROPUESTA, RECHAZAR_PROPUESTA).
 
-## Modulo roles configurables ESTADO: POR HACER
-Crear roles que den acceso a ciertas partes del administrador (ej: un rol que solo vea reportes) y asignarlos a usuarios.
+## Modulo roles configurables
 
-## Modulo lista de espera ESTADO: POR HACER
+Crear roles que den acceso a ciertas partes del administrador (ej: un rol que solo vea reportes) y asignarlos a usuarios.
+El ejemplo del mail ("un rol que solo acceda a reportes") es lo que el sistema tiene que PERMITIR hacer: los roles no
+vienen cargados, los crea el gestor desde la app.
+
+Decisiones:
+- Nuevo tipo de usuario GESTOR (valor nuevo en rol_usuario y en RolUsuarioEnum), aparte de ADMINISTRADOR y EMPLEADO.
+  El gestor solo crea roles y los asigna; no entra al administrador. El que reparte permisos no los usa y el que los
+  usa no los reparte, asi que nadie puede darse permisos a si mismo.
+- Los usuarios (administradores y gestores) los carga el dueño a mano en Supabase. La app no crea usuarios de staff.
+- Zonas = las partes del administrador. Son un enum FIJO (zonas en Supabase, ZonasEnum en el front) porque cada zona es
+  una pagina que existe en el codigo: el gestor no puede inventar una zona nueva. Una zona = un link del nav:
+  ZONA_PELICULAS, ZONA_FUNCIONES, ZONA_FORMATOS, ZONA_CANDY, ZONA_PANEL_LOG, ZONA_INFORMES, ZONA_COMBOS, ZONA_ESTADISTICAS.
+  Excepcion: Propuestas va dentro de ZONA_PELICULAS, porque aceptar una propuesta es crear una pelicula (mismo permiso).
+  Informes y Estadisticas van separadas: juntarlas es trabajo del gestor al armar un rol, no del enum.
+  La lista de espera y la cancelacion de funciones (cuando se hagan) entrarian en ZONA_FUNCIONES; no se agregan zonas
+  por adelantado (en un enum de Postgres agregar es facil y sacar es dificil).
+- Roles = filas de una tabla (los crea el gestor). Un rol tiene nombre y al menos una zona.
+- Un administrador tiene un solo rol (o ninguno). Sin rol no entra a ninguna zona: es el estado inicial de todo admin.
+- El home del admin (/administrador/home) es una bienvenida sin guard: "Hola X, tu rol es Y" + una tarjeta por zona,
+  o "todavia no tenes un rol asignado". Estadisticas paso a /administrador/estadisticas (antes era el home): si no,
+  un admin sin esa zona entraba en loop (el guard lo mandaba al home y el home lo rebotaba).
+- DUENIO y ANONIMO quedan en el tipo rol_usuario de Supabase sin uso (sacar un valor de un enum de Postgres obliga a
+  recrear el tipo y las politicas que lo usan). ANONIMO se usa solo en el front ("no hay sesion"), nunca se guarda.
+
+Tablas:
+- roles_generadas_por_gestor: id, nombre (unique). Nombre repetido -> 23505 -> RolNombreRepetidoError
+  (ErroresCodigosEnum.ROL_NOMBRE_REPETIDO).
+- roles_con_zonas: PK (id_rol, zona). id_rol -> roles_generadas_por_gestor (on delete cascade). Una fila por zona del rol.
+  Se eligio tabla en vez de un array zonas[] (mas normalizado). Consecuencia: crear un rol son 2 inserts (rol + zonas)
+  y no es atomico; "al menos una zona" lo controla el formulario.
+- usuarios.rol_admin_id: uuid null -> roles_generadas_por_gestor. Columna (no tabla aparte) para que la estructura
+  asegure "un solo rol por usuario". null = sin rol.
+
+Politicas (todas nuevas, no se modifico ninguna existente):
+- roles_generadas_por_gestor y roles_con_zonas: el gestor puede todo; el admin solo lee (el guard y el nav leen sus zonas).
+- usuarios: "gestor ve administradores" (select de filas con rol ADMINISTRADOR) y "gestor asigna rol a administradores"
+  (update solo de filas ADMINISTRADOR, y siguen siendolo despues).
+- usuarios: "solo gestor modifica usuarios" es RESTRICTIVE (se cumple con AND sobre las demas). Sin ella, la politica
+  vieja "admin gestiona usuarios" dejaba que un admin se cambiara su propio rol_admin_id desde la consola.
+- revoke update on usuarios + grant update (rol_admin_id): desde la app solo se puede cambiar esa columna.
+
+Como esta hecho:
+- UsuarioModel trae rol_admin: RolConZonasModel | null (id, nombre, zonasQueCubre). UsuarioService lo resuelve en una sola
+  consulta: select("*, rol_admin:rol_admin_id(id, nombre, roles_con_zonas(zona))") + mapearAModel.
+  registrarUsuario recibe UsuarioTabla (para insertar se manda la fila como es en la base).
+- tieneZonaGuard (core/guards): cada ruta padre del admin tiene data.zona; si la zona no esta en el rol del usuario
+  logueado -> snackbar "Tu rol no tiene acceso a esa zona" y vuelve a /administrador/home. Consulta la base en cada
+  entrada, asi que un cambio de rol vale desde la proxima navegacion.
+- Nav: cada link del admin se muestra solo si el rol tiene esa zona (tieneZona en el shell). Se actualiza al recargar
+  o al volver a iniciar sesion; el guard igual frena aunque el nav este viejo.
+- Log: CREAR_ROL y ASIGNAR_ROL.
+- Accesos rapidos del login: Gestor (maria@tito.com) y administradores Juan, Ana y Pedro (juan/ana/pedro@tito.com),
+  todos con Cine123!.
+
+Limitacion conocida: las zonas se controlan en el front (guard + nav). Las politicas de escritura de cada tabla siguen
+siendo rol_actual() = 'ADMINISTRADOR', asi que desde la consola un admin con rol "Reportes" todavia podria escribir en
+peliculas. Llevarlo a la base seria una funcion tiene_zona('ZONA_X') en cada politica de escritura.
+
+### *Gestor: crear roles* ESTADO: COMPLETADO
+Pagina gestor/roles: tabla de roles con sus zonas + boton "Crear rol" -> gestor/roles/creacion (nombre + un checkbox
+por zona, al menos una). No se pueden modificar ni borrar roles desde la app.
+
+### *Gestor: asignar roles* ESTADO: COMPLETADO
+Pagina gestor/usuarios (home del gestor): tabla de administradores con nombre, mail, rol y zonas. Boton "Asignar rol"
+-> modal con un select (los roles + "Sin rol"). Cancelar, Escape o click afuera no cambian nada.
+
+### *Admin: acceso segun rol* ESTADO: COMPLETADO
+Home de bienvenida, guard por zona y nav filtrado (ver "Como esta hecho").
+
+## Modulo lista de espera ESTADO: NO SE HACE
 Funcion agotada -> los registrados se anotan en una lista de espera. Si alguien cancela y se liberan butacas, se
 avisa por push al primero de la lista, que tiene 15 minutos para comprar antes de pasar al siguiente.
 El usuario ve en su perfil en que listas esta y en que posicion. El admin ve cuanta gente espera por funcion.
 
-## Modulo cancelacion de funciones por el cine ESTADO: POR HACER
+DECISION: no se llego a hacer por tiempo. Se priorizo la cancelacion de funciones porque es acotada (una sola accion
+atomica que reusa credito, push y la logica de cancelacion) y porque la lista de espera la necesita antes (si el cine
+cancela una funcion, su lista de espera tambien se tiene que limpiar).
+Por que es la mas compleja: es una maquina de estados con tiempo (anotado -> en turno -> compro / vencio -> siguiente)
+que corre sola: hace falta un trigger que detecte la cancelacion, reservarle la butaca al primero para que nadie se la
+gane en esos 15 minutos (choca con el sistema de estadias de 5 minutos), un cron que venza turnos y avise al
+siguiente, y casos borde (se liberan varias butacas, la funcion empieza con alguien en turno, alguien sale de la lista).
+Si se hiciera, la parte del admin entraria en ZONA_FUNCIONES.
+
+## Modulo cancelacion de funciones por el cine
+
 El admin cancela una funcion completa: todas las compras pasan a credito (monto total, candy incluido), se liberan
 las butacas y cada comprador recibe una notificacion. Se le ofrece reubicarse en otra funcion de la misma pelicula
-con su credito. Tiene que ser ATOMICO (o se acredita a todos o a nadie): va con una funcion SQL / RPC.
+con su credito. Tiene que ser ATOMICO (o se acredita a todos o a nadie).
+
+Decisiones:
+- "Atomico" se refiere a la parte de plata: marcar la funcion, acreditar a cada cliente, cancelar sus compras y
+  liberar las reservas pasa todo junto o nada. La reubicacion NO es automatica: es una oferta que cada cliente acepta
+  cuando quiere (no se sabe que horario le sirve, puede no haber lugar para todos, el precio puede ser otro).
+  Reubicarse = comprar otra funcion normalmente; el credito se usa solo al pagar (modulo "Usar credito").
+- La notificacion se manda DESPUES de la transaccion, nunca adentro: un push no se puede deshacer. Si la cancelacion
+  falla no se avisa a nadie; si falla el push la plata igual quedo acreditada y el cliente lo ve en Mis compras.
+- La funcion no se borra: queda marcada (funciones.cancelada = true). Las entradas no se borran porque son el
+  historial de la compra (Mis compras, PDF, monto acreditado).
+- "Liberar butacas" = limpiar las reservas en curso (estadias de quien estaba eligiendo butacas). Si esa persona
+  intenta pagar, el flujo ya tira EstadiaVencidaError. Las entradas vendidas quedan como historial de una funcion que
+  ya no se vende.
+- Se puede cancelar hasta que la funcion termina (inicio + duracion). Despues -> CF002.
+- Compras ABONADAS: credito = total de la compra (mismo calculo que getTotalCompra: entradas + candy + combos - cupon)
+  y se devuelven los puntos canjeados (mismo calculo que getPuntosCompra). Igual que cuando cancela el cliente.
+- Compras VALIDADAS: tambien reciben el credito completo (el mail dice "todas las entradas vendidas"). Como al validar
+  ganaron 1 punto por peso (= el total de la compra, ver empleado/home), esos puntos se descuentan porque la compra se
+  devolvio; nunca bajan de 0 (regla de no tener puntos negativos). Si ya los habia gastado, el cine absorbe esa parte
+  porque la falla fue del cine. La plata nunca se descuenta: el cliente siempre recupera el 100%.
+- Compras de anonimos: se cancelan igual (la entrada deja de valer y se libera la reserva) pero no se acredita nada
+  porque no tienen cuenta ("credito en la cuenta de cada usuario"). Se reembolsan en boleteria: al escanear su codigo
+  el sistema responde "La compra esta cancelada" (CP002). Misma decision que propuestas y notificaciones: el anonimo
+  no tiene un id que dure en el tiempo.
+- La sala de una funcion cancelada queda libre para crear otra en ese horario (getAll filtra las canceladas).
+
+Como esta hecho:
+- RPC cancelar_funcion(p_id_funcion) (funcion plpgsql, security invoker: RLS se sigue aplicando). Corre en una sola
+  transaccion: cualquier error deshace todo.
+  1. Permiso en la base: ADMINISTRADOR con ZONA_FUNCIONES en su rol (primera accion donde las zonas tambien se
+     controlan en Supabase, no solo en el guard). Hace falta porque cualquiera puede llamar una funcion de public.
+  2. select ... for update de la funcion: si dos admins cancelan a la vez, el segundo espera y recibe CF001.
+  3. CF001 ya cancelada / CF002 ya termino -> FuncionYaCanceladaError / FuncionYaTerminoError.
+  4. set_config('cine.cancelando_funcion', 'true', true): marca local a la transaccion para que el trigger de compras
+     (validar_cambio_estado_compra) deje pasar CP001 (validada) y CP004 (menos de 2 horas). Al terminar la RPC la
+     marca desaparece. Un cliente no puede activarla: Supabase solo expone funciones de public y set_config no esta.
+  5. Por cada compra ABONADA o VALIDADA: la pasa a CANCELADA y acredita credito/puntos segun las reglas de arriba.
+  6. Marca la funcion cancelada, libera las reservas en curso (funcion_butacas.id_estadia_compra = null y borra esas
+     estadias) y devuelve los ids de los clientes afectados (sin repetir) para el push.
+- Front: FuncionService.eliminarFuncion llama al rpc. En administrador/funciones el boton "Cancelar funcion" pide
+  confirmacion, muestra la cantidad de clientes acreditados y deja log (CANCELAR_FUNCION).
+- Las consultas de funciones en venta (cliente), la tabla del admin y la asignacion de salas filtran cancelada = false.
+  getPorID no filtra: Mis compras y el guard de edad tienen que poder leer la funcion de una compra cancelada.
+- Notificacion: Edge Function avisar-funcion-cancelada (copia en supabase/functions). Recibe { idFuncion, idsClientes },
+  verifica que la funcion este cancelada, se queda solo con los clientes que tienen compras en esa funcion y arma el
+  texto desde la base (nadie puede mandar avisos falsos). Al tocar el push abre Mis compras. Verify JWT activado.
+- Mis compras: arriba de las pendientes, las compras canceladas por el cine (CANCELADA + funcion.cancelada) con
+  "Te acreditamos $X" y el boton "Elegir otra funcion" (va a la pelicula). Se muestran hasta 7 dias despues de la funcion.
+
+Limitaciones conocidas:
+- El push solo le llega a quien tiene un dispositivo registrado y el navegador abierto (igual que el aviso de venta).
+  Por eso tambien esta el aviso en Mis compras.
+- En Informes, las compras canceladas de anonimos suman en "Compras canceladas (quedo como credito)" aunque se
+  devuelven en boleteria.
+- Cuando el CLIENTE cancela su compra la butaca no se libera (la entrada sigue existiendo y una butaca esta ocupada si
+  tiene entrada). Viene de antes de este modulo.
+
+### *Cancelar funcion (admin)* ESTADO: COMPLETADO
+### *Aviso al cliente (push + Mis compras) y reubicacion* ESTADO: COMPLETADO
 
 ## AL RETOMAR (orden sugerido)
 
@@ -532,7 +669,10 @@ con su credito. Tiene que ser ATOMICO (o se acredita a todos o a nadie): va con 
      (RLS bloquea en silencio, ya paso con cancelar compra).
 2. Arreglos que afectan datos: bug del candy al volver a entradas, y compras EXPIRADAS.
 6. Suscripcion / notificacion: HECHO (diciembre). Funciona el boton del admin y el cron cada 10 minutos.
-7. Recuperatorio: propuestas de peliculas HECHO. Faltan roles configurables, lista de espera y cancelacion de funciones.
+7. Recuperatorio: propuestas de peliculas, roles configurables y cancelacion de funciones HECHO. La lista de espera
+   no se hace (ver su modulo).
+   Pendiente guardar en supabase/sql los SQL de roles y de cancelar_funcion (+ el cambio del trigger) y, opcional,
+   tiene_zona() en las politicas de escritura.
 
 
 

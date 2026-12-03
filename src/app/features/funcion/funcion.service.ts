@@ -8,12 +8,16 @@ import { FuncionSinSalaError } from '../../core/errores-propios/funcion-sin-sala
 import { getFechaFin, isEnPeriodoPreventa, isFechaEstrenoFutura } from '../../shared/helpers/fechas';
 import { FuncionModel } from './funcion.model';
 import { getFuncionDTO } from './dto/get-funcion.dto';
+import { ErroresCodigosEnum } from '../../core/errores-propios/errores-codigos.enum';
+import { FuncionYaCanceladaError } from '../../core/errores-propios/funcion-ya-cancelada.error';
+import { FuncionYaTerminoError } from '../../core/errores-propios/funcion-ya-termino.error';
 
 @Service()
 export class FuncionService {
 
     private readonly tableName = "funciones";
-    private readonly table = inject(SupabaseService).Supabase.from(this.tableName);
+    private readonly supabase = inject(SupabaseService).Supabase;
+    private readonly table = this.supabase.from(this.tableName);
     private readonly funcionButacaService = inject(FuncionButacaService);
     private readonly salaService = inject(SalaService);
 
@@ -78,7 +82,7 @@ export class FuncionService {
     // - Proximamente con preventa: desde 7 dias antes del estreno, solo las de formatos con precio de preventa
     public async getFuncionesEnVentaPorPelicula(pelicula:PeliculaModel): Promise<FuncionModel[]>{
 
-        let consulta = this.selectFunciones().eq("id_pelicula",pelicula.id);
+        let consulta = this.selectFunciones().eq("id_pelicula",pelicula.id).eq("cancelada", false);
 
         if(isFechaEstrenoFutura(pelicula.fecha_estreno)){
 
@@ -115,7 +119,7 @@ export class FuncionService {
 
     public async getAll(): Promise<FuncionModel[]>{
 
-        const {data,error} = await this.selectFunciones();
+        const {data,error} = await this.selectFunciones().eq("cancelada", false);
 
         if(error){
             throw new Error(error.message);
@@ -126,7 +130,7 @@ export class FuncionService {
 
     public async getProximas(): Promise<FuncionModel[]>{
 
-        const {data,error} = await this.selectFunciones().gte("fecha_inicio", new Date().toISOString()).order("fecha_inicio");
+        const {data,error} = await this.selectFunciones().eq("cancelada", false).gte("fecha_inicio", new Date().toISOString()).order("fecha_inicio");
 
         if(error){
             throw new Error(error.message);
@@ -203,6 +207,19 @@ export class FuncionService {
     private selectFunciones(){
         return this.table.select<"*, ...salas(numero_sala:numero), ...formatos(precio_base:precio, puntos_canje:puntos), ...peliculas(duracion, titulo:nombre, fecha_estreno, pelicula_formatos(tipo_formato, precio_preventa))",getFuncionDTO>(
             "*, ...salas(numero_sala:numero), ...formatos(precio_base:precio, puntos_canje:puntos), ...peliculas(duracion, titulo:nombre, fecha_estreno, pelicula_formatos(tipo_formato, precio_preventa))");
+    }
+
+    public async eliminarFuncion(idFuncion:string):Promise<string[]>{
+
+        const {data, error} = await this.supabase.rpc("cancelar_funcion", {p_id_funcion: idFuncion});
+
+        if(error){
+            if(error.code === ErroresCodigosEnum.FUNCION_YA_CANCELADA) throw new FuncionYaCanceladaError();
+            if(error.code === ErroresCodigosEnum.FUNCION_YA_TERMINO) throw new FuncionYaTerminoError();
+            throw new Error(error.message);
+        }
+
+        return data as string[];
     }
 
 }

@@ -23,7 +23,8 @@ export class AccionLogPipe implements PipeTransform {
     ACEPTAR_PROPUESTA: "Aceptar propuesta de película",
     RECHAZAR_PROPUESTA: "Rechazar propuesta de película",
     CREAR_ROL: "Crear rol",
-    ASIGNAR_ROL: "Asignar rol"
+    ASIGNAR_ROL: "Asignar rol",
+    CANCELAR_FUNCION: "Cancelar función"
   }
 
   transform(value: AccionLogEnum, ...args: unknown[]): string {

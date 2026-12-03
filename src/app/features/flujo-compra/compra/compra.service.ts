@@ -195,6 +195,16 @@ export class CompraService {
         return compras.filter(compra => new Date(compra.entradas[0].funcion_butaca.funcion.fecha_inicio) > ahora);
     }
 
+    public async getMisComprasCanceladasPorElCine(idCliente:string):Promise<CompraVisualizacion[]>{
+        const compras = await this.getPorClientePorEstado(idCliente,EstadoCompraEnum.CANCELADA);
+        const limite = new Date();
+        limite.setDate(limite.getDate() - 7);
+        return compras.filter(compra => {
+            const funcion = compra.entradas[0].funcion_butaca.funcion;
+            return funcion.cancelada && new Date(funcion.fecha_inicio) > limite;
+        });
+    }
+
 
     public async getPorEstado(estado:EstadoCompraEnum):Promise<CompraVisualizacion[]>{
 
