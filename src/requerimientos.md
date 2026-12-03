@@ -125,12 +125,14 @@ Como esta hecho:
 - Claves VAPID: la publica en environment.ts (campo VAPID), la privada solo en los Secrets de Supabase
   (VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT). La privada firma cada push.
 - Funcion SQL peliculas_a_notificar(): devuelve las peliculas activas con suscriptores y la venta abierta.
-- Edge Function avisar-peliculas-a-la-venta (Verify JWT apagado): manda el push a cada dispositivo de cada
-  suscriptor (libreria web-push), borra los dispositivos vencidos (404/410) y borra las suscripciones avisadas.
+- Edge Function avisar-peliculas-a-la-venta (Verify JWT apagado): recibe { idsPeliculas } y no valida si estan a la
+  venta (eso lo decide quien la llama). Manda el push a cada dispositivo de cada suscriptor de esas peliculas
+  (libreria web-push), borra los dispositivos vencidos (404/410) y borra las suscripciones avisadas.
   Al tocar la notificacion se abre /cliente/pelicula/:id (lo resuelve el service worker de Angular).
 - Cron avisar-peliculas-a-la-venta cada 10 minutos (pg_cron + pg_net): ejecuta lanzar_avisos_de_venta(), que solo
-  llama a la Edge Function si peliculas_a_notificar() devuelve algo.
-- Boton "Enviar avisos de venta" en administrador/peliculas: llama a la misma Edge Function a mano (para la demo).
+  llama a la Edge Function si peliculas_a_notificar() devuelve algo, y le pasa esos ids.
+- Boton "Enviar avisos de venta" en administrador/peliculas (temporal, para la demo): llama a la Edge Function con
+  una pelicula fija, este o no a la venta, para mostrar que la notificacion llega.
 - El codigo de la Edge Function y los SQL estan en la carpeta supabase/ del repo (copia; lo que corre es lo del Dashboard).
 - El service worker solo corre en el build de produccion: para probar en local, npm run build +
   npx serve -s dist/sistema-de-cine/browser -l 8080.
@@ -203,10 +205,14 @@ Una vez que hizo la compa
 Visualizar, al momento de seleccionar la butaca, las butacas disponibles y ocupadas y con discapacidad(resaltadas visualmente).
 
 ### *Limpiar estadias vencidas* ESTADO: COMPLETADO
-Un job de pg_cron (eliminar-estadias-vencidas) corre todos los dias a las 03:00 UTC (00:00 Argentina) y ejecuta
-la funcion eliminar_estadias_vencidas(): primero libera las funcion_butacas que apuntan a estadias vencidas
-(id_estadia_compra = null) y despues borra de estadia_compra las que tienen vigencia < now().
+Un job de pg_cron (eliminar-estadias-vencidas) corre cada minuto y ejecuta
+delete from estadia_compra where vigencia < now().
+La FK funcion_butacas.id_estadia_compra es ON DELETE SET NULL: al borrar la estadia, la base libera sola sus butacas.
+Ese update dispara Realtime, asi que el mapa de butacas de todos se actualiza sin recargar.
+Cubre el caso de quien cierra la pestaña de golpe (la app no llega a borrar su reserva): la butaca queda libre como
+mucho un minuto despues de vencer. Indice en funcion_butacas(id_estadia_compra) para que liberar sea directo.
 Corre dentro de Supabase, no depende de que haya usuarios en la app.
+Antes corria una vez por noche y una butaca abandonada quedaba bloqueada hasta la madrugada.
 
 # Modulo Candy
 Los usuarios pueden comprar productos del sector candy adheridas a una compra, esto quiere decir,
