@@ -34,6 +34,7 @@ export class MisCompras {
   protected misComprasAbonadas = signal<CompraVisualizacion[]>([]);
   protected comprasCanceladasPorElCine = signal<CompraVisualizacion[]>([]);
   protected readonly calcularTotalCompra = getTotalCompra;
+  protected readonly calcularPuntosCompra = getPuntosCompra;
 
   private async setMisCompras(){
 

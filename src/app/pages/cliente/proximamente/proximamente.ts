@@ -13,8 +13,10 @@ import { RolUsuarioEnum } from '../../../features/gestion-usuarios/usuario/rol-u
 import { SnackBarService } from '../../../shared/services/snack-bar.service';
 import { SuscripcionPushService } from '../../../features/suscripcion-push/suscripcion-push.service';
 import { NotificacionesNoDisponiblesError } from '../../../core/errores-propios/notificaciones-no-disponibles.error';
+import { RouterLink } from '@angular/router';
+import { isPeliculaEnPreventa } from '../../../shared/helpers/fechas';
 @Component({
-  imports: [TarjetaPelicula, Cargando, CargandoDirective, MatIconModule],
+  imports: [TarjetaPelicula, Cargando, CargandoDirective, MatIconModule, RouterLink],
   selector: 'app-proximamente',
   styleUrl: './proximamente.scss',
   templateUrl: './proximamente.html',
@@ -33,6 +35,7 @@ export class Proximamente {
   protected idCliente = signal<string|null>(null);
   protected idsPeliculasSuscriptas = signal<string[]>([]);
   protected isLoadingSuscripcion = signal<string|null>(null);
+  protected readonly isPeliculaEnPreventa = isPeliculaEnPreventa;
 
 
   private async cargarPeliculasProximamente(): Promise<void>{

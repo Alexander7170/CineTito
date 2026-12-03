@@ -16,18 +16,30 @@
             @for(pelicula of peliculasProximamente(); track pelicula.id){
                 <div class="tito-pelicula-item">
                     <app-tarjeta-pelicula [pelicula]="pelicula"/>
-                    @if(isSuscripto(pelicula)){
+                    @if(isPeliculaEnPreventa(pelicula)){
                         <p class="estado-aviso">
-                            <mat-icon>notifications_active</mat-icon>
-                            Te avisamos cuando salga a la venta
+                            <mat-icon>local_activity</mat-icon>
+                            ¡Ya está en preventa!
                         </p>
+                        <a class="tito-btn-primario btn-aviso" [routerLink]="['/cliente/pelicula', pelicula.id]">
+                            <mat-icon>confirmation_number</mat-icon>
+                            Comprar entradas
+                        </a>
                     }
-                    <button *appCargando="isLoadingSuscripcion() === pelicula.id; diametro: 28" type="button"
-                        [class]="isSuscripto(pelicula) ? 'tito-btn-secundario btn-aviso' : 'tito-btn-primario btn-aviso'"
-                        (click)="clickSuscripcion(pelicula)">
-                        <mat-icon>{{isSuscripto(pelicula) ? 'notifications_off' : 'notifications'}}</mat-icon>
-                        {{isSuscripto(pelicula) ? 'No recibir notificación' : 'Recibir notificación'}}
-                    </button>
+                    @else{
+                        @if(isSuscripto(pelicula)){
+                            <p class="estado-aviso">
+                                <mat-icon>notifications_active</mat-icon>
+                                Te avisamos cuando salga a la venta
+                            </p>
+                        }
+                        <button *appCargando="isLoadingSuscripcion() === pelicula.id; diametro: 28" type="button"
+                            [class]="isSuscripto(pelicula) ? 'tito-btn-secundario btn-aviso' : 'tito-btn-primario btn-aviso'"
+                            (click)="clickSuscripcion(pelicula)">
+                            <mat-icon>{{isSuscripto(pelicula) ? 'notifications_off' : 'notifications'}}</mat-icon>
+                            {{isSuscripto(pelicula) ? 'No recibir notificación' : 'Recibir notificación'}}
+                        </button>
+                    }
                 </div>
             }
         </div>
