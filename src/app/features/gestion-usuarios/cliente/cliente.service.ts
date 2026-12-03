@@ -31,7 +31,8 @@ export class ClienteService {
             nombre: userCreacion.nombre,
             apellido: userCreacion.apellido,
             mail: userCreacion.mail,
-            rol: RolUsuarioEnum.CLIENTE
+            rol: RolUsuarioEnum.CLIENTE,
+            rol_admin_id: null
         }
         
         await this.usuarioS.registrarUsuario(usuarioNuevo);

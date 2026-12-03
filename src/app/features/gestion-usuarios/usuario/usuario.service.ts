@@ -15,20 +15,12 @@ export class UsuarioService {
 
     public async getUsuarioPorId(id: string): Promise<UsuarioModel>{
 
-        const {data, error} = await this.tablaUsuario.select("*").eq("id",id).single();
+        const {data, error} = await this.tablaUsuario.select<"*",UsuarioTabla>("*").eq("id",id).single();
         
         if(error){
             throw new Error(error.message);
         }
-        const usuario:UsuarioModel = 
-        {
-            id: data.id,
-            nombre: data.nombre,
-            apellido: data.apellido,
-            mail: data.mail,
-            rol: data.rol,
-        } 
-        return usuario;
+        return data;
     }
 
     

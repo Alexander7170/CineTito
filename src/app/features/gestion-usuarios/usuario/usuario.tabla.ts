@@ -6,4 +6,5 @@ export interface UsuarioTabla {
     apellido:string
     mail:string
     rol: RolUsuarioEnum
+    rol_admin_id:null|string
 }
